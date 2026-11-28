@@ -13075,7 +13075,7 @@ var init_frames = __esm({
 // src/state/album.ts
 function albumFrameSize(format) {
   const ratio = FRAME_SPECS[format].card.h / FRAME_SPECS[format].card.w;
-  const h4 = Math.min(PAGE_HEIGHT * 0.27, ratio * 190);
+  const h4 = Math.min(1115 * 0.27, ratio * 190);
   return { w: h4 / ratio, h: h4 };
 }
 function newAlbumClientId() {
@@ -41915,8 +41915,8 @@ function mount2D(host, d3, index, onChange, surface = renderSurface, maxPageWidt
     outer.appendChild(bookHost);
     portrait = host.clientWidth < portraitBreakpoint && (portraitBreakpoint === 720 || host.clientHeight > host.clientWidth);
     closedMode = current === 0 || current === d3.pages.length + 1;
-    const pageRatio = fitSpreadToHost ? Math.floor(host.clientWidth / 2) / host.clientHeight : 877 / 1115;
-    const width = fitSpreadToHost ? Math.floor(host.clientWidth / 2) : Math.max(120, Math.min(maxPageWidth, Math.floor((host.clientWidth - inset) / (portrait || closedMode || terminal ? 1 : 2)), Math.floor((host.clientHeight - (inset === 60 ? 45 : 12)) * 877 / 1115)));
+    const pageRatio = fitSpreadToHost ? Math.floor(host.clientWidth / 2) / host.clientHeight : PAGE_WIDTH2 / PAGE_HEIGHT;
+    const width = fitSpreadToHost ? Math.floor(host.clientWidth / 2) : Math.max(120, Math.min(maxPageWidth, Math.floor((host.clientWidth - inset) / (portrait || closedMode || terminal ? 1 : 2)), Math.floor((host.clientHeight - (inset === 60 ? 45 : 12)) * PAGE_WIDTH2 / PAGE_HEIGHT)));
     outer.style.setProperty("--page-width", `${width}px`);
     if (terminal) {
       const p4 = document.createElement("div");
@@ -78990,6 +78990,7 @@ function AlbumPage() {
   const paletteElements = generatedElements.filter((element) => element.kind !== "Stickers");
   const albumState = useAlbum();
   const { album, page, open, cover, details } = albumState;
+  applyNotebookFormat(albumState.format || "current");
   const [inspiredPick, setInspiredPick] = (0, import_react30.useState)(() => readInspiredPick());
   const [pickDismissed, setPickDismissed] = (0, import_react30.useState)(false);
   const showPick = !!inspiredPick && !pickDismissed && (!details || details.cover !== inspiredPick.cover || details.paper !== inspiredPick.paper);
@@ -80232,6 +80233,7 @@ function AlbumPage() {
             }, children: "Fit" }),
             /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "tb tb--pct", children: `${Math.round(zoom * 100)}%` })
           ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "studio__command-group studio__format", role: "group", "aria-label": lang2 === "fr" ? "Taille du carnet" : "Notebook size", children: [/* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "tb tb--pct", children: lang2 === "fr" ? "Taille" : "Size" }, "lbl"), ...[["current", lang2 === "fr" ? "Actuel" : "Current"], ["a5", "A5"], ["b6", "B6"]].map(([fid, label]) => /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: `tb${(albumState.format || "current") === fid ? " tb--dark" : ""}`, "aria-pressed": (albumState.format || "current") === fid, title: lang2 === "fr" ? "Taille du carnet" : "Notebook size", onClick: () => changeNotebookFormat(fid), children: label }, fid))] }),
           open && /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "studio__pagination", children: [
             /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", { type: "button", className: "tb tb--sq", "aria-label": "Previous page", disabled: !open || page === 0, onClick: () => void turnPage(-1), children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(PageArrow, { dir: "prev", s: 26 }) }),
             /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "studio__pg", "aria-live": "polite", children: `${Math.min(labelPage, pageCount - 1) * 2 + 2 > innerPageCount ? "Page" : "Pages"} ${Math.min(labelPage, pageCount - 1) * 2 + 1}${Math.min(labelPage, pageCount - 1) * 2 + 2 <= innerPageCount ? "-" + (Math.min(labelPage, pageCount - 1) * 2 + 2) : ""} ${lang2 === "fr" ? "sur" : "of"} ${innerPageCount}` }),
@@ -80787,6 +80789,7 @@ function createNotebookState(options) {
     cover: [],
     savedId: null,
     savedName: options.details?.title?.trim() || "Local notebook",
+    format: options.details?.size || "current",
     clientId: newAlbumClientId(),
     details: options.details ? { ...options.details, title: options.details.title?.trim() || "Local notebook" } : void 0
   };
@@ -80799,6 +80802,87 @@ function LocalStudioView({ onNavigate }) {
   }, [location2.pathname, location2.search]);
   return (0, import_react31.createElement)(AlbumPage);
 }
+var NOTEBOOK_FORMATS = { current: [877, 1115], a5: [518, 735], b6: [438, 616] };
+function applyNotebookFormat(id) {
+  const f = NOTEBOOK_FORMATS[id] || NOTEBOOK_FORMATS.current;
+  const w = f[0], h = f[1], gap = 37;
+  PAGE_WIDTH = w; PAGE_WIDTH2 = w; PAGE_HEIGHT = h;
+  SPREAD_OFFSET = w + gap; SPREAD_OFFSET2 = w + gap; SPREAD_OFFSET3 = w + gap; SPREAD_WIDTH = w * 2 + gap;
+  CELL_W = (w - MARGIN * 2) / 2; CELL_H = (h - MARGIN * 2) / 2;
+  CELL_X = [MARGIN, MARGIN + CELL_W]; CELL_Y = [MARGIN, MARGIN + CELL_H];
+  READER_PAGE_ASPECT = w / h;
+}
+function packSpread(items, nw, nh) {
+  const nOff = nw + 37;
+  const side = (i3) => i3.x >= nOff ? 1 : 0;
+  const hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  let bad = false;
+  for (let i3 = 0; i3 < items.length && !bad; i3++) {
+    const a = items[i3];
+    const lx = a.x - side(a) * nOff;
+    if (lx < -0.5 || lx + a.w > nw + 0.5 || a.y < -0.5 || a.y + a.h > nh + 0.5) bad = true;
+    for (let j2 = i3 + 1; j2 < items.length && !bad; j2++) if (side(a) === side(items[j2]) && hit(a, items[j2])) bad = true;
+  }
+  if (!bad) return items;
+  const order = [...items].sort((a, b) => side(a) - side(b) || a.y - b.y || a.x - b.x);
+  let best = null;
+  for (const [m, spill] of [[24, false], [12, false], [6, false], [24, true], [12, true], [6, true]]) {
+    let pg = 0, cx = m, cy = m, rowH = 0, fits = true;
+    const out = new Map();
+    for (const it of order) {
+      for (;;) {
+        if (cx + it.w > nw - m && cx > m) {
+          cx = m;
+          cy += rowH + m;
+          rowH = 0;
+        }
+        if (spill && cy + it.h > nh - m && pg < 1 && (cy > m || cx > m)) {
+          pg++;
+          cx = m;
+          cy = m;
+          rowH = 0;
+          continue;
+        }
+        break;
+      }
+      if (cy + it.h > nh - m) fits = false;
+      out.set(it.id, { x: pg * nOff + cx, y: cy });
+      cx += it.w + m;
+      rowH = Math.max(rowH, it.h);
+    }
+    best = out;
+    if (fits) break;
+  }
+  return items.map((it) => {
+    const q = best.get(it.id);
+    return { ...it, x: q.x, y: q.y, _fmt: { home: it._fmt.home, at: { f: it._fmt.at.f, x: q.x, y: q.y } } };
+  });
+}
+function changeNotebookFormat(id) {
+  const st = albumStore.get();
+  const oldId = st.format || "current";
+  if (!NOTEBOOK_FORMATS[id] || id === oldId) return;
+  const [nw, nh] = NOTEBOOK_FORMATS[id];
+  const nOff = nw + 37;
+  const move = (item) => {
+    const mark = item._fmt;
+    const base = mark && mark.at.f === oldId && mark.at.x === item.x && mark.at.y === item.y ? mark.home : { f: oldId, x: item.x, y: item.y };
+    let x, y;
+    if (base.f === id) {
+      x = base.x;
+      y = base.y;
+    } else {
+      const [bw, bh] = NOTEBOOK_FORMATS[base.f];
+      const right = base.x >= bw + 37;
+      const lx = base.x - (right ? bw + 37 : 0);
+      x = Math.max(0, Math.min(lx * nw / bw, nw - (item.w || 0))) + (right ? nOff : 0);
+      y = Math.max(0, Math.min(base.y * nh / bh, nh - (item.h || 0)));
+    }
+    return { ...item, x, y, _fmt: { home: base, at: { f: id, x, y } } };
+  };
+  applyNotebookFormat(id);
+  albumStore.patch({ format: id, album: st.album.map((sp) => packSpread(sp.map(move), nw, nh)), cover: (st.cover || []).map(move), details: st.details ? { ...st.details, size: id } : st.details });
+}
 function mountLocalStudio(container, options = {}) {
   const originalFetch = window.fetch;
   window.fetch = (input, init) => {
@@ -80810,6 +80894,7 @@ function mountLocalStudio(container, options = {}) {
   startI18n();
   refreshLocalFixtureGallery(options.frames ?? [], options.elements ?? []);
   const initial = options.initialState ?? createNotebookState(options);
+  applyNotebookFormat(initial.format || "current");
   albumStore.patch(initial);
   const banner = document.createElement("div");
   banner.setAttribute("data-local-demo-banner", "");
@@ -80884,6 +80969,7 @@ export {
   listSavedElements,
   migrateGuestWorkToAccount,
   mountLocalStudio,
+  changeNotebookFormat,
   paywallState,
   permanentlyDeleteSavedAlbum,
   premiumUnlocked,
