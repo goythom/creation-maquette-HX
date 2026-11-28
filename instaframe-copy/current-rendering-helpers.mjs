@@ -19511,6 +19511,34 @@ async function buildInspiredAlbum(name) {
   return { album, innerPageCount: album.length * 2 };
 }
 
+// Notebook format (A5 / B6). Templates are scaled uniformly so nothing overlaps or gets cut.
+var NOTEBOOK_FORMATS = { current: [877, 1115], a5: [518, 735], b6: [438, 616] };
+function setRenderFormat(id) {
+  const f = NOTEBOOK_FORMATS[id] || NOTEBOOK_FORMATS.current;
+  PAGE_WIDTH = PAGE_W = PAGE_WIDTH2 = f[0];
+  PAGE_H = PAGE_HEIGHT = f[1];
+  SPREAD_OFFSET = SPREAD_OFFSET2 = f[0] + 37;
+  SPREAD_WIDTH = f[0] * 2 + 37;
+}
+function scaleTemplateAlbum(album, id) {
+  const f = NOTEBOOK_FORMATS[id];
+  if (!f || id === "current") return album;
+  const s = f[0] / 877;
+  const dy = Math.max(0, (f[1] - 1115 * s) / 2);
+  const nOff = f[0] + 37;
+  const tx = (x2) => x2 >= 914 ? nOff + (x2 - 914) * s : x2 * s;
+  return album.map((spread) => spread.map((it) => {
+    const o = { ...it, x: tx(it.x), y: it.y * s + dy, w: it.w * s, h: it.h * s };
+    if (typeof it.fontSize === "number") o.fontSize = it.fontSize * s;
+    if (it.kind === "stroke") {
+      o.pts = it.pts.map(([px, py]) => [tx(px), py * s + dy]);
+      o.size = it.size * s;
+      o.x = it.x; o.y = it.y; o.w = it.w; o.h = it.h;
+    }
+    return o;
+  }));
+}
+
 // rendering-source/src/lib/photos.ts
 var MAX_PHOTO_BYTES = 15 * 1024 * 1024;
 var IMPORT_MAX_SIDE = 2400;
@@ -21355,8 +21383,8 @@ function mount2D(host, d2, index, onChange, surface = renderSurface, maxPageWidt
     outer.appendChild(bookHost);
     portrait = host.clientWidth < portraitBreakpoint && (portraitBreakpoint === 720 || host.clientHeight > host.clientWidth);
     closedMode = current === 0 || current === d2.pages.length + 1;
-    const pageRatio = fitSpreadToHost ? Math.floor(host.clientWidth / 2) / host.clientHeight : 877 / 1115;
-    const width = fitSpreadToHost ? Math.floor(host.clientWidth / 2) : Math.max(120, Math.min(maxPageWidth, Math.floor((host.clientWidth - inset) / (portrait || closedMode || terminal ? 1 : 2)), Math.floor((host.clientHeight - (inset === 60 ? 45 : 12)) * 877 / 1115)));
+    const pageRatio = fitSpreadToHost ? Math.floor(host.clientWidth / 2) / host.clientHeight : PAGE_WIDTH2 / PAGE_HEIGHT;
+    const width = fitSpreadToHost ? Math.floor(host.clientWidth / 2) : Math.max(120, Math.min(maxPageWidth, Math.floor((host.clientWidth - inset) / (portrait || closedMode || terminal ? 1 : 2)), Math.floor((host.clientHeight - (inset === 60 ? 45 : 12)) * PAGE_WIDTH2 / PAGE_HEIGHT)));
     outer.style.setProperty("--page-width", `${width}px`);
     if (terminal) {
       const p2 = document.createElement("div");
@@ -21653,6 +21681,8 @@ export {
   renderSurface,
   renderVideoCard,
   setRenderLanguage,
+  setRenderFormat,
+  scaleTemplateAlbum,
   stickerCanvas,
   stripLayout,
   textFamily,
