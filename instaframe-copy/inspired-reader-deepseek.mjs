@@ -11,6 +11,8 @@ import {
   INSPIRED_THEME_COLORS,
   PAPERS,
   setRenderLanguage,
+  setRenderFormat,
+  scaleTemplateAlbum,
 } from './current-rendering-helpers.mjs'
 
 const PAGE_ARROW_PATHS = {
@@ -116,6 +118,36 @@ export function renderInspiredReader({
 
   const actions = el('div', { class: 'reader-actions' })
   actions.appendChild(makeLanguageToggle(lang, onLanguage))
+  let format = 'current'
+  const sizeGroup = el('div', { class: 'reader-size', role: 'group', 'aria-label': t('Taille du carnet', 'Notebook size') })
+  sizeGroup.style.cssText = 'display:inline-flex;gap:6px;align-items:center;margin-right:8px'
+  const sizeLabel = el('span', { text: t('Taille', 'Size') })
+  sizeLabel.style.cssText = 'font-size:13px'
+  sizeGroup.appendChild(sizeLabel)
+  const sizeButtons = {}
+  for (const [key, label] of [['current', t('Actuel', 'Current')], ['a5', 'A5'], ['b6', 'B6']]) {
+    const b = el('button', { type: 'button', text: label })
+    b.style.cssText = 'font:inherit;font-size:13px;padding:6px 10px;border:2px solid #111;border-radius:8px;background:#fff;color:#111;cursor:pointer'
+    b.setAttribute('aria-pressed', String(key === format))
+    b.addEventListener('click', () => {
+      if (key === format) return
+      format = key
+      for (const [k, x] of Object.entries(sizeButtons)) {
+        x.setAttribute('aria-pressed', String(k === key))
+        x.style.background = k === key ? '#111' : '#fff'
+        x.style.color = k === key ? '#fff' : '#111'
+      }
+      try { api?.dispose?.() } catch { /* ignore */ }
+      api = null
+      host.replaceChildren()
+      void build()
+    })
+    sizeButtons[key] = b
+    sizeGroup.appendChild(b)
+  }
+  sizeButtons.current.style.background = '#111'
+  sizeButtons.current.style.color = '#fff'
+  actions.appendChild(sizeGroup)
   const useBtn = el('button', {
     class: 'reader-share-btn',
     type: 'button',
@@ -285,6 +317,7 @@ export function renderInspiredReader({
     resizeObserver = null
     try { api?.dispose?.() } catch { /* ignore */ }
     api = null
+    setRenderFormat('current')
     if (previousFocus?.isConnected) previousFocus.focus()
     previousFocus = null
   }
@@ -305,9 +338,10 @@ export function renderInspiredReader({
       // Wait for fonts before drawing (source: ensureTextFont + document.fonts.ready)
       try { await document.fonts?.ready } catch { /* ignore */ }
 
-      const { album } = await buildInspiredAlbum(name)
+      setRenderFormat(format)
+      const built = await buildInspiredAlbum(name)
       if (disposed) return
-      const albumArr = Array.isArray(album) ? album : []
+      const albumArr = scaleTemplateAlbum(Array.isArray(built.album) ? built.album : [], format)
       count = albumArr.length * 2 || 8
 
       const images = await buildAlbumPages(
