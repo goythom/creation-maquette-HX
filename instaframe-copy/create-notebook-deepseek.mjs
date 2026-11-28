@@ -65,6 +65,7 @@ function validDetails(value) {
       d.cover && Object.hasOwn(COVERS, d.cover) ? d.cover : 'graphite',
     paper:
       d.paper && Object.hasOwn(PAPERS, d.paper) ? d.paper : 'black',
+    size: d.size === 'a5' || d.size === 'b6' ? d.size : 'current',
     grain:
       typeof d.grain === 'number' && Number.isFinite(d.grain)
         ? Math.max(0, Math.min(1, d.grain))
@@ -121,6 +122,7 @@ function createNotebookState(_frames, _elements, details, fr) {
     savedName: notebookTitle(details, fr),
     clientId: newAlbumClientId(),
     details,
+    format: (details && details.size) || 'current',
   }
 }
 
@@ -591,6 +593,29 @@ export function renderCreateNotebookDialog({
   }
   paperFieldset.appendChild(papers)
   settings.appendChild(paperFieldset)
+
+  // Notebook size (A5 / B6)
+  const sizeFieldset = document.createElement('fieldset')
+  const sizeLegend = document.createElement('legend')
+  sizeLegend.textContent = t('Taille du carnet', 'Notebook size')
+  sizeFieldset.appendChild(sizeLegend)
+  const sizes = document.createElement('div')
+  sizes.className = 'create-book__papers'
+  for (const [key, label] of [['current', t('Actuel', 'Current')], ['a5', 'A5 (148 × 210 mm)'], ['b6', 'B6 (125 × 176 mm)']]) {
+    const btn = document.createElement('button')
+    btn.type = 'button'
+    btn.dataset.size = key
+    btn.setAttribute('aria-pressed', String((details.size || 'current') === key))
+    btn.appendChild(document.createTextNode(label))
+    btn.addEventListener('click', () => {
+      details = { ...details, size: key }
+      for (const b of sizes.children) b.setAttribute('aria-pressed', String(b.dataset.size === key))
+      scheduleDraftWrite()
+    })
+    sizes.appendChild(btn)
+  }
+  sizeFieldset.appendChild(sizes)
+  settings.appendChild(sizeFieldset)
 
   // Grain slider
   const grainLabel = document.createElement('label')
