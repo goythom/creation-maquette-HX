@@ -120,7 +120,7 @@ export function renderInspiredReader({
   actions.appendChild(makeLanguageToggle(lang, onLanguage))
   let format = 'current'
   const sizeGroup = el('div', { class: 'reader-size', role: 'group', 'aria-label': t('Taille du carnet', 'Notebook size') })
-  sizeGroup.style.cssText = 'display:inline-flex;gap:6px;align-items:center;margin-right:8px'
+  sizeGroup.style.cssText = 'display:flex;gap:6px;align-items:center;justify-content:center;padding:8px 0 0'
   const sizeLabel = el('span', { text: t('Taille', 'Size') })
   sizeLabel.style.cssText = 'font-size:13px'
   sizeGroup.appendChild(sizeLabel)
@@ -147,7 +147,7 @@ export function renderInspiredReader({
   }
   sizeButtons.current.style.background = '#111'
   sizeButtons.current.style.color = '#fff'
-  actions.appendChild(sizeGroup)
+
   const useBtn = el('button', {
     class: 'reader-share-btn',
     type: 'button',
@@ -158,6 +158,7 @@ export function renderInspiredReader({
 
   const header = el('header', {}, [backBtn, title, actions])
   main.appendChild(header)
+  main.appendChild(sizeGroup)
 
   // ---- stage ----
   const host = el('div', { class: 'notebook-host' })
