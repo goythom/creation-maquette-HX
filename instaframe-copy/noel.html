@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InstaFrame — Noël × papier collage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/dmsans-400.woff2) format("woff2")}
+@font-face{font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/kalam-regular.woff2) format("woff2")}
+@font-face{font-family:"Kalam";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/kalam-bold.ttf) format("truetype")}
+@font-face{font-family:"Silkscreen";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/silkscreen-700.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/poppins-600.woff2) format("woff2")}
+@font-face{font-family:"Arimo";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/arimo-700.woff2) format("woff2")}
+:root{
+ --vert:#77A25E; --rouge:#C55650; --journal:#BEB28E; --kraft:#B08F56; --encre:#232629;
+ --journal-l:#EAE3D3; --kraft-l:#D9C6A5; --creme:#F6F1E5; --blanc:#FDFBF6;
+ --ombre:2px 2px 0 rgba(35,38,41,.16);
+}
+*{box-sizing:border-box}
+body{margin:0;background:#efefed;color:var(--encre);font:15px/1.5 "DM Sans",sans-serif}
+.nl-wrap{max-width:1440px;margin:0 auto;padding:36px 28px 72px}
+.nl-kicker{font:700 12px "Silkscreen",monospace;letter-spacing:.06em;color:var(--rouge);text-transform:uppercase;margin:0 0 10px}
+.nl-title{font:400 34px/1.15 "Archivo Black",sans-serif;letter-spacing:-.01em;margin:0 0 14px;max-width:900px}
+.nl-intro{font-size:15px;color:#3a3d42;max-width:860px;margin:0 0 8px}
+.nl-note{font-size:13px;color:#6b6f75;max-width:860px;margin:0 0 26px}
+.nl-h2{font:400 24px/1.2 "Archivo Black",sans-serif;margin:56px 0 6px;max-width:900px}
+.nl-h3{font:700 13px "DM Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6b6f75;margin:34px 0 14px}
+.nl-sub{font-size:14px;color:#4a4d55;max-width:860px;margin:0 0 20px}
+/* --- papier : texture, ombres, bords --- */
+.papier{position:relative;box-shadow:var(--ombre)}
+.papier::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .42 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+.journal-fond{background-color:var(--journal-l);
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='j'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23j)'/%3E%3C/svg%3E")}
+/* lettres découpées : chaque lettre sa police, son papier, rotation ±3° */
+.cutword{display:inline-flex;flex-wrap:wrap;gap:.06em;align-items:baseline}
+.cutl{display:inline-block;padding:.04em .14em .02em;line-height:1.06;color:var(--encre);box-shadow:var(--ombre);position:relative}
+.cutl::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='70'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .35 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='70' height='70' filter='url(%23c)'/%3E%3C/svg%3E")}
+.cutl.inv{color:var(--creme)}
+.cutword.plain .cutl{background:none!important;box-shadow:none!important;padding:0 .02em;color:inherit}
+.cutword.plain .cutl::after{display:none}
+/* étiquette / tag */
+.tag{display:inline-block;background:var(--kraft-l);color:var(--encre);padding:8px 16px 8px 26px;font:700 13px "DM Sans";box-shadow:var(--ombre);position:relative}
+.tag::before{content:"";position:absolute;left:9px;top:50%;width:7px;height:7px;border-radius:50%;background:#efefed;transform:translateY(-50%);box-shadow:inset 1px 1px 1px rgba(35,38,41,.4)}
+/* ruban adhésif */
+.tape{position:absolute;width:92px;height:26px;background:rgba(190,178,142,.75);box-shadow:1px 1px 0 rgba(35,38,41,.12);z-index:5}
+.tape.v{background:rgba(119,162,94,.62)}
+.tape.r{background:rgba(197,86,80,.6)}
+/* boutons papier */
+.btnp{display:inline-block;font:400 15px "Archivo Black";letter-spacing:.02em;padding:14px 26px;text-decoration:none;color:var(--creme);background:var(--encre);box-shadow:var(--ombre);border:0;cursor:pointer}
+.btnp.rouge{background:var(--rouge)}
+.btnp.vert{background:var(--vert);color:var(--encre)}
+.btnp.kraft{background:var(--kraft-l);color:var(--encre)}
+.btnp.ghost{background:transparent;color:var(--encre);box-shadow:none;outline:2px solid var(--encre);outline-offset:-2px}
+/* pastilles / chips */
+.chipp{display:inline-flex;align-items:center;gap:8px;background:var(--blanc);padding:7px 14px;font-size:13px;color:#3a3d42;box-shadow:var(--ombre)}
+/* cadres */
+.framep{background:var(--blanc);padding:12px 12px 44px;box-shadow:2px 3px 0 rgba(35,38,41,.18);position:relative}
+.framep img{display:block;width:100%;height:auto;object-fit:cover}
+.framep .cap{position:absolute;left:0;right:0;bottom:10px;text-align:center;font:400 16px "Kalam";color:#3a352c}
+.framep.pola{padding:12px 12px 40px}
+/* ticket */
+.ticket{display:inline-flex;align-items:center;gap:12px;background:var(--journal-l);padding:12px 20px;font:400 15px "Archivo Black";box-shadow:var(--ombre);position:relative}
+.ticket small{font:700 11px "DM Sans";letter-spacing:.14em;color:#6b6f75;text-transform:uppercase}
+</style>
+<style>
+/* --- maquette de page accueil --- */
+.home{border:2px solid var(--encre);background:var(--creme);position:relative;overflow:hidden}
+.home-nav{display:flex;align-items:center;gap:26px;padding:16px 30px;background:var(--blanc);border-bottom:2px solid var(--encre);position:relative;z-index:3}
+.home-logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--encre)}
+.home-links{display:flex;gap:22px}
+.home-links a{color:var(--encre);text-decoration:none;font-size:14px;font-weight:600}
+.home-links a:hover{text-decoration:underline 2px}
+.home-sp{flex:1}
+.home-badge{font:700 11px "DM Sans";letter-spacing:.1em;text-transform:uppercase;background:var(--journal-l);padding:6px 12px;color:#57503e}
+.langt{display:inline-flex;border:2px solid var(--encre)}
+.langt button{border:0;background:var(--blanc);font:700 12px "DM Sans";padding:6px 10px;cursor:pointer;color:var(--encre)}
+.langt button[aria-pressed="true"]{background:var(--encre);color:var(--creme)}
+.home-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px;align-items:center;padding:84px 64px 96px}
+.hero-kicker{display:inline-block;background:var(--rouge);color:var(--creme);font:700 12px "DM Sans";letter-spacing:.16em;text-transform:uppercase;padding:7px 14px;box-shadow:var(--ombre);transform:rotate(-1.5deg)}
+.home-hero h1{font:400 58px/1.04 "Archivo Black";letter-spacing:-.015em;margin:26px 0 8px}
+.hero-word{font-size:88px;margin:6px 0 18px;display:block}
+.hero-lead{font-size:17px;color:#3a3d42;max-width:520px;margin:0 0 28px}
+.hero-actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.hero-chips{display:flex;gap:10px;flex-wrap:wrap}
+.hero-scene{position:relative;min-height:560px}
+.ticker{overflow:hidden;border-top:2px solid var(--encre);border-bottom:2px solid var(--encre);background:var(--journal-l);padding:12px 0;position:relative;z-index:2}
+.ticker-track{display:flex;gap:44px;width:max-content;animation:tick 36s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker span{font:400 15px "Archivo Black";letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;display:inline-flex;align-items:center;gap:12px}
+.ticker i{font-style:normal;color:var(--rouge)}
+@keyframes tick{to{transform:translateX(-50%)}}
+.sec{padding:72px 64px;position:relative}
+.sec.alt{background:var(--blanc)}
+.sec-n{font:400 13px "Silkscreen";color:var(--rouge);letter-spacing:.08em;display:block;margin-bottom:8px}
+.sec-k{font:700 12px "DM Sans";letter-spacing:.14em;text-transform:uppercase;color:#6b6f75;display:block;margin-bottom:10px}
+.sec-t{font:400 34px/1.15 "Archivo Black";margin:0 0 40px;max-width:700px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.step{background:var(--kraft-l);padding:30px 28px 32px;position:relative}
+.step .num{font:400 44px "Archivo Black";color:var(--rouge)}
+.step b{display:block;font:400 19px "Archivo Black";margin:14px 0 8px}
+.step p{margin:0;font-size:14.5px;color:#3a3d42}
+.elems{display:flex;flex-wrap:wrap;gap:26px}
+.elem{width:200px;background:var(--creme);padding:18px 16px 20px;text-align:center;position:relative}
+.elem .art{height:120px;display:grid;place-items:center;margin-bottom:12px}
+.elem b{font:400 15px "Archivo Black";display:block}
+.elem span{font-size:12.5px;color:#57503e;display:block;margin-top:4px}
+.showlane{overflow:hidden;margin:0 -64px;padding:8px 0 18px}
+.showtrack{display:flex;gap:30px;width:max-content;padding:0 64px;animation:tick 44s linear infinite}
+.showlane:hover .showtrack{animation-play-state:paused}
+.showcard{width:230px;background:var(--blanc);padding:16px;box-shadow:var(--ombre);flex:none}
+.showcard .art{height:170px;display:grid;place-items:center}
+.showcard b{display:block;font:400 15px "Archivo Black";margin-top:12px}
+.showcard p{margin:4px 0 12px;font-size:12.5px;color:#57503e}
+.showcard .try{font:700 12.5px "DM Sans";color:var(--rouge);text-decoration:none;letter-spacing:.04em}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:30px;max-width:900px}
+.plan{background:var(--blanc);padding:30px 30px 32px;position:relative}
+.plan.hl{background:var(--journal-l);outline:2px solid var(--encre);outline-offset:-2px}
+.plan .pt{font:400 20px "Archivo Black";margin-bottom:6px}
+.plan .price{font:400 40px "Archivo Black";margin:10px 0 8px}
+.plan ul{margin:14px 0 22px;padding-left:20px;font-size:14px;color:#3a3d42}
+.plan li{margin-bottom:6px}
+.plan .freebadge{position:absolute;top:-12px;right:22px;background:var(--vert);font:700 11px "DM Sans";letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;box-shadow:var(--ombre);transform:rotate(2deg)}
+.gift{margin-top:30px;max-width:900px;background:var(--kraft);color:var(--creme);padding:26px 30px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.gift b{font:400 20px "Archivo Black";color:var(--creme)}
+.gift p{margin:0;font-size:14px;max-width:560px}
+.plannote{font-size:12.5px;color:#6b6f75;margin-top:14px}
+.faq{max-width:860px}
+.faq details{background:var(--journal-l);margin-bottom:14px;padding:0;box-shadow:var(--ombre)}
+.faq summary{cursor:pointer;list-style:none;font:400 16.5px "Archivo Black";padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 22px "Archivo Black";color:var(--rouge)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0;padding:0 22px 20px;font-size:14.5px;color:#3a3d42;max-width:700px}
+.final{background:var(--kraft-l);text-align:center;padding:96px 40px;position:relative;overflow:hidden}
+.final h2{font:400 40px/1.12 "Archivo Black";margin:18px auto 14px;max-width:640px}
+.final p{font-size:16px;color:#3a3d42;max-width:520px;margin:0 auto 30px}
+.final .row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.home-foot{display:flex;align-items:center;gap:26px;padding:22px 30px;background:var(--encre);color:var(--creme)}
+.home-foot a{color:var(--creme);text-decoration:none;font-size:13px;opacity:.85}
+.home-foot a:hover{opacity:1;text-decoration:underline}
+.home-foot .flogo{font:400 16px "Archivo Black";letter-spacing:.02em}
+@media(max-width:1100px){
+ .home-nav{flex-wrap:wrap;gap:10px 14px;padding:12px 16px}
+ .home-links{order:5;width:100%;gap:16px}
+ .home-badge{display:none}
+ .home-hero{grid-template-columns:1fr;padding:56px 34px 64px}
+ .hero-scene{min-height:0;margin-top:20px}
+ .sec{padding:56px 34px}
+ .steps{grid-template-columns:1fr}
+ .plans{grid-template-columns:1fr}
+ .showlane{margin:0 -34px}
+ .showtrack{padding:0 34px}
+}
+</style>
+<style>
+/* --- planche de composants --- */
+.board{background:var(--journal-l);border:2px solid var(--encre);padding:40px 36px 48px;position:relative}
+.bgrid{display:flex;flex-wrap:wrap;gap:44px 56px;align-items:flex-start}
+.bcell{display:flex;flex-direction:column;gap:12px}
+.bcap{font:700 11.5px "DM Sans";letter-spacing:.1em;text-transform:uppercase;color:#57503e;max-width:300px}
+.swatches{display:flex;gap:0;box-shadow:var(--ombre)}
+.sw{width:120px;height:86px;padding:10px;display:flex;flex-direction:column;justify-content:flex-end}
+.sw b{font:700 12px "DM Sans";letter-spacing:.02em}
+.sw span{font:400 11px "DM Sans";opacity:.8}
+.sw.light{color:var(--creme)}
+.objrow{display:flex;gap:34px;align-items:flex-end;flex-wrap:wrap}
+.obj{filter:drop-shadow(2px 2px 0 rgba(35,38,41,.16))}
+.logos{display:flex;flex-direction:column;gap:30px}
+.logorow{display:flex;gap:40px;align-items:center;flex-wrap:wrap;background:var(--blanc);padding:26px 28px;box-shadow:var(--ombre)}
+.logorow.dark{background:var(--encre)}
+.couverture{width:300px;height:400px;background:var(--kraft);position:relative;box-shadow:3px 4px 0 rgba(35,38,41,.22);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:52px}
+.couverture .spine{position:absolute;left:0;top:0;bottom:0;width:14px;background:rgba(35,38,41,.14)}
+.etiquette{background:var(--blanc);border:1.5px solid var(--encre);padding:12px 18px;font:400 15px "Kalam";color:#3a352c;box-shadow:var(--ombre);transform:rotate(-2deg)}
+.etiquette b{font:700 12px "DM Sans";letter-spacing:.1em;text-transform:uppercase;display:block;color:#6b6f75;font-family:"DM Sans"}
+.demo-title{font-size:64px}
+.demo-word{font-size:44px}
+</style>
+</head>
+<body>
+<div class="nl-wrap">
+ <p class="nl-kicker">Maquette — direction Noël, moodboard 01</p>
+ <h1 class="nl-title">Papier collage × Noël : page accueil et composants</h1>
+ <p class="nl-intro"><strong>La direction du moodboard « Papier journal » déclinée sur la maquette InstaFrame.</strong> Lettres découpées (chaque lettre sa police), 2 ou 3 papiers unis par composition, photo découpée à la main, rotation de ±3°, ombre de papier de 2 px, jamais plus de 5 couches. La page d'accueil ci-dessous reprend la structure du site actuel, en version édition de Noël, avec bascule EN / FR.</p>
+ <p class="nl-note">Palette du moodboard : vert papier #77A25E, rouge papier #C55650, journal vieilli #BEB28E, kraft #B08F56, encre #232629. Typo de base : Archivo Black. Maquette sans modification du site réel : aucun lien ne navigue.</p>
+
+ <h2 class="nl-h2" id="accueil">1 · La page accueil, édition Noël</h2>
+ <p class="nl-sub">Mêmes sections que l'accueil actuel (nav, héro, bandeau, 3 étapes, éléments, générateur, offres, FAQ, appel final, pied), reprises en papier collage. Le carnet du héro devient une couverture kraft avec titre en lettres découpées.</p>
+
+ <div class="home journal-fond" id="home" lang="en">
+  <nav class="home-nav">
+   <a class="home-logo" href="#" onclick="return false"><span data-cut="InstaFrame" data-cut-size="15"></span></a>
+   <div class="home-links">
+    <a href="#" onclick="return false">Get Inspired</a>
+    <a href="#" onclick="return false">Generator</a>
+    <a href="#" onclick="return false">Album Studio</a>
+    <a href="#" onclick="return false">Shop</a>
+   </div>
+   <span class="home-sp"></span>
+   <span class="home-badge" data-en="Made for desktop and iPad" data-fr="Fait pour ordinateur et iPad">Made for desktop and iPad</span>
+   <span class="langt" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button>
+   </span>
+   <a class="btnp kraft" style="padding:10px 18px;font-size:13px" href="#" onclick="return false" data-en="Sign in" data-fr="Se connecter">Sign in</a>
+   <a class="btnp" style="padding:10px 18px;font-size:13px" href="#" onclick="return false" data-en="Open the app" data-fr="Ouvrir l'app">Open the app</a>
+  </nav>
+
+  <section class="home-hero">
+   <div>
+    <span class="hero-kicker" data-en="Christmas edition" data-fr="Édition de Noël">Christmas edition</span>
+    <h1 data-en="Cut. Paste. Give." data-fr="Couper. Coller. Offrir.">Cut. Paste. Give.</h1>
+    <span class="hero-word" data-cut="NOËL" data-cut-size="88"></span>
+    <p class="hero-lead" data-en="A notebook made of memories, for the person who matters. Get inspired, create your elements, fill it with your photos, words and drawings — then put it under the tree." data-fr="Un carnet fait de souvenirs, pour la personne qui compte. Inspirez-vous, créez vos éléments, remplissez-le de vos photos, mots et dessins — puis glissez-le sous le sapin.">A notebook made of memories, for the person who matters. Get inspired, create your elements, fill it with your photos, words and drawings — then put it under the tree.</p>
+    <div class="hero-actions">
+     <a class="btnp rouge" href="#" onclick="return false" data-en="Start free" data-fr="Commencer gratuitement">Start free</a>
+     <a class="btnp ghost" href="#" onclick="return false" data-en="30-second tour" data-fr="Visite de 30 secondes">30-second tour</a>
+    </div>
+    <div class="hero-chips">
+     <span class="chipp" data-en="No account needed to start" data-fr="Sans compte pour commencer">No account needed to start</span>
+     <span class="chipp" data-en="Import photos by QR code" data-fr="Photos importées par QR code">Import photos by QR code</span>
+    </div>
+   </div>
+   <div class="hero-scene" id="heroScene">
+    <div class="couverture papier" style="width:340px;height:452px;margin:20px auto 0;transform:rotate(1.5deg)">
+     <span class="spine"></span>
+     <span class="tape v" style="top:-12px;left:38px;transform:rotate(-4deg)"></span>
+     <span class="tape" style="top:-12px;right:38px;transform:rotate(3deg)"></span>
+     <div style="text-align:center;padding:0 26px">
+      <span data-cut="NOËL" data-cut-size="54"></span>
+      <div style="font:400 16px 'Kalam';color:#4a3f28;margin-top:14px" data-en="our first winter" data-fr="notre premier hiver">our first winter</div>
+     </div>
+     <div class="framep papier" style="position:absolute;left:50%;bottom:44px;width:150px;transform:translateX(-50%) rotate(-2.5deg);padding:8px 8px 26px">
+      <img src="demo-couples/summer-2026.webp" alt="Photo du couple, découpée à la main" style="clip-path:polygon(2% 1%,97% 0,99% 96%,1% 99%)">
+      <span class="cap" style="font-size:12px;bottom:5px">24 · 12</span>
+     </div>
+     <span class="tag" style="position:absolute;top:64px;right:-24px;transform:rotate(4deg)" data-en="to: you" data-fr="pour : toi">to: you</span>
+    </div>
+    <div class="framep pola papier" style="position:absolute;left:-6px;top:6px;width:170px;transform:rotate(-5deg)">
+     <img src="demo-couples/trip-polaroid.webp" alt="Photo polaroïd du voyage">
+     <span class="cap">road trip</span>
+     <span class="tape r" style="top:-12px;left:50%;transform:translateX(-50%) rotate(-2deg);width:70px"></span>
+    </div>
+    <div class="framep papier" style="position:absolute;right:-4px;bottom:24px;width:158px;transform:rotate(4deg)">
+     <img src="demo-couples/just-because.webp" alt="Photo au bord cranté" style="clip-path:polygon(1% 3%,98% 1%,99% 98%,2% 97%)">
+     <span class="cap">just because</span>
+    </div>
+   </div>
+  </section>
+  <div class="ticker" aria-hidden="true">
+   <div class="ticker-track" id="tickerTrack">
+    <span><i>✂</i> Christmas Eve</span><span><i>✂</i> Family dinner</span><span><i>✂</i> First snow</span><span><i>✂</i> Just because</span><span><i>✂</i> Handmade</span><span><i>✂</i> Black pages</span>
+   </div>
+  </div>
+
+  <section class="sec">
+   <span class="sec-n">01</span><span class="sec-k" data-en="How it works" data-fr="Comment ça marche">How it works</span>
+   <h2 class="sec-t" data-en="Three steps to say I care about you" data-fr="Trois étapes pour dire je tiens à toi">Three steps to say I care about you</h2>
+   <div class="steps">
+    <div class="step papier" style="transform:rotate(-1deg)">
+     <span class="num">01</span>
+     <b data-en="Find inspiration" data-fr="Trouvez l'inspiration">Find inspiration</b>
+     <p data-en="Browse Get Inspired for ideas of what you can tell." data-fr="Parcourez Get Inspired pour trouver des idées d'histoires à raconter.">Browse Get Inspired for ideas of what you can tell.</p>
+    </div>
+    <div class="step papier" style="transform:rotate(.8deg)">
+     <span class="num">02</span>
+     <b data-en="Create, then fill" data-fr="Créez, puis remplissez">Create, then fill</b>
+     <p data-en="Create your photos, stickers and drawings in the generator, then fill your notebook: the caption only you two understand, black pages, like a notebook passed in class." data-fr="Créez vos photos, stickers et dessins dans le générateur, puis remplissez votre carnet : la légende que vous seuls comprenez, les pages noires, comme un carnet passé en classe.">Create your photos, stickers and drawings in the generator, then fill your notebook: the caption only you two understand, black pages, like a notebook passed in class.</p>
+    </div>
+    <div class="step papier" style="transform:rotate(-.6deg)">
+     <span class="num">03</span>
+     <b data-en="Give it" data-fr="Offrez-le">Give it</b>
+     <p data-en="They discover it, and see that someone took the time." data-fr="Ils le découvrent, et voient que quelqu'un a pris le temps.">They discover it, and see that someone took the time.</p>
+    </div>
+   </div>
+  </section>
+
+  <section class="sec alt">
+   <span class="sec-n">02</span><span class="sec-k" data-en="What you can create" data-fr="Ce que vous pouvez créer">What you can create</span>
+   <h2 class="sec-t" data-en="Some memories deserve better than a camera roll" data-fr="Certains souvenirs méritent mieux qu'une pellicule">Some memories deserve better than a camera roll</h2>
+   <div class="elems" id="elems">
+    <div class="elem papier" style="transform:rotate(-1.4deg)">
+     <div class="art"><div class="framep" style="width:84px;padding:5px 5px 18px"><img src="demo-couples/our-first-trip.webp" alt="Cadre photo"><span class="cap" style="font-size:9px;bottom:3px">first trip</span></div></div>
+     <b>Frames</b><span data-en="Cut edges, real photos" data-fr="Bords découpés, vraies photos">Cut edges, real photos</span>
+    </div>
+    <div class="elem papier" style="transform:rotate(1.2deg)">
+     <div class="art"><div style="width:92px;height:82px;background:var(--journal);box-shadow:var(--ombre);display:grid;place-items:center;font:400 13px 'Kalam';color:#3d3317;transform:rotate(-2deg);padding:10px;text-align:center">you &amp; me</div></div>
+     <b>Post-its</b><span data-en="Notes on found paper" data-fr="Notes sur papier trouvé">Notes on found paper</span>
+    </div>
+    <div class="elem papier" style="transform:rotate(-.8deg)">
+     <div class="art"><div style="width:96px;height:64px;background:var(--encre);box-shadow:var(--ombre);display:grid;place-items:center;color:var(--creme);font:400 11px 'Silkscreen'">▶ 0:42</div></div>
+     <b>Audio</b><span data-en="A voice message that plays" data-fr="Un message vocal à écouter">A voice message that plays</span>
+    </div>
+    <div class="elem papier" style="transform:rotate(1.6deg)">
+     <div class="art"><div style="width:88px;height:88px;background:var(--rouge);box-shadow:var(--ombre);display:grid;place-items:center;color:var(--creme);font:400 26px 'Kalam'">♪</div></div>
+     <b>Music</b><span data-en="Your song, on a card" data-fr="Votre chanson, en carte">Your song, on a card</span>
+    </div>
+    <div class="elem papier" style="transform:rotate(-1.8deg)">
+     <div class="art"><div style="width:92px;height:106px;background:var(--vert);box-shadow:var(--ombre);display:grid;place-items:center;color:var(--encre);font:400 12px 'Silkscreen';padding:16px;text-align:center;line-height:1.7" class="pinked">24<br>12</div></div>
+     <b>Stamps</b><span data-en="Hand-cut stamp edges" data-fr="Bords de timbre découpés">Hand-cut stamp edges</span>
+    </div>
+    <div class="elem papier" style="transform:rotate(.9deg)">
+     <div class="art"><svg class="obj" width="86" height="86" viewBox="0 0 86 86" aria-hidden="true"><polygon points="43,6 50,32 78,32 55,48 63,76 43,59 23,76 31,48 8,32 36,32" fill="#C55650"/></svg></div>
+     <b>Stickers</b><span data-en="Paper shapes, ready to place" data-fr="Formes en papier, prêtes à poser">Paper shapes, ready to place</span>
+    </div>
+    <div class="elem papier" style="transform:rotate(-1deg)">
+     <div class="art"><div style="width:104px;height:66px;background:var(--encre);box-shadow:var(--ombre);display:grid;place-items:center"><span style="width:0;height:0;border-left:20px solid var(--creme);border-top:12px solid transparent;border-bottom:12px solid transparent"></span></div></div>
+     <b>Video</b><span data-en="A clip in its own frame" data-fr="Un clip dans son cadre">A clip in its own frame</span>
+    </div>
+   </div>
+  </section>
+
+  <section class="sec">
+   <span class="sec-n">03</span><span class="sec-k" data-en="The generator" data-fr="Le générateur">The generator</span>
+   <h2 class="sec-t" data-en="Everything you can create for your notebook" data-fr="Tout ce que vous pouvez créer pour votre carnet">Everything you can create for your notebook</h2>
+   <div class="showlane" aria-hidden="true"><div class="showtrack" id="showTrack"></div></div>
+   <a class="btnp rouge" href="#" onclick="return false" data-en="Try the generator" data-fr="Essayer le générateur">Try the generator</a>
+  </section>
+
+  <section class="sec alt">
+   <span class="sec-n">04</span><span class="sec-k" data-en="Plans" data-fr="Offres">Plans</span>
+   <h2 class="sec-t" data-en="Start free. Upgrade when you're ready to send it." data-fr="Commencez gratuitement. Passez au supérieur quand vous êtes prêt à l'envoyer.">Start free. Upgrade when you're ready to send it.</h2>
+   <div class="plans">
+    <div class="plan papier" style="transform:rotate(-.7deg)">
+     <div class="pt">Free</div>
+     <div class="price">0 €</div>
+     <p data-en="To get started, no account needed." data-fr="Pour commencer, sans compte.">To get started, no account needed.</p>
+     <ul>
+      <li data-en="Forever" data-fr="Pour toujours">Forever</li>
+      <li data-en="The free generator elements" data-fr="Les éléments gratuits du générateur">The free generator elements</li>
+      <li data-en="No account needed to start" data-fr="Sans compte pour commencer">No account needed to start</li>
+     </ul>
+     <a class="btnp ghost" href="#" onclick="return false" data-en="Start free" data-fr="Commencer">Start free</a>
+    </div>
+    <div class="plan hl papier" style="transform:rotate(.6deg)">
+     <span class="freebadge" data-en="free for now" data-fr="gratuit pour l'instant">free for now</span>
+     <div class="pt" data-en="Premium · to come" data-fr="Premium · à venir">Premium · to come</div>
+     <div class="price">7,99 €</div>
+     <p data-en="All of InstaFrame, paid once. One-time payment, lifetime access." data-fr="Tout InstaFrame, payé une fois. Paiement unique, accès à vie.">All of InstaFrame, paid once. One-time payment, lifetime access.</p>
+     <ul>
+      <li data-en="Premium generator elements marked PRO" data-fr="Les éléments PRO du générateur">Premium generator elements marked PRO</li>
+      <li data-en="The notebook editor (Album Studio)" data-fr="L'éditeur de carnet (Studio Album)">The notebook editor (Album Studio)</li>
+      <li data-en="Lifetime access, no subscription" data-fr="Accès à vie, sans abonnement">Lifetime access, no subscription</li>
+     </ul>
+     <a class="btnp rouge" href="#" onclick="return false" data-en="Choose Premium" data-fr="Choisir Premium">Choose Premium</a>
+    </div>
+   </div>
+   <div class="gift papier" style="transform:rotate(-.4deg)">
+    <svg class="obj" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="22" width="48" height="36" fill="#F6F1E5"/><rect x="8" y="22" width="48" height="10" fill="#C55650"/><rect x="28" y="22" width="8" height="36" fill="#C55650"/><rect x="4" y="14" width="56" height="10" fill="#77A25E"/><rect x="28" y="14" width="8" height="10" fill="#77A25E"/></svg>
+    <div>
+     <b data-en="A gift they can hold" data-fr="Un cadeau qu'on tient dans les mains">A gift they can hold</b>
+     <p data-en="Later, get your physical notebook delivered. Pick a print pack, or shop frames, crayons and stickers individually." data-fr="Plus tard, recevez votre carnet physique. Choisissez un pack d'impression, ou achetez cadres, crayons et stickers à l'unité.">Later, get your physical notebook delivered. Pick a print pack, or shop frames, crayons and stickers individually.</p>
+    </div>
+   </div>
+   <p class="plannote" data-en="Prices in EUR. The delivered physical notebook is not included." data-fr="Prix en euros. Le carnet physique livré n'est pas inclus.">Prices in EUR. The delivered physical notebook is not included.</p>
+  </section>
+
+  <section class="sec">
+   <span class="sec-n">05</span><span class="sec-k">FAQ</span>
+   <div class="faq">
+    <details open>
+     <summary data-en="What can I create with InstaFrame?" data-fr="Que peut-on créer avec InstaFrame ?">What can I create with InstaFrame?</summary>
+     <p data-en="Use the generator to create photo frames and other elements, then arrange them in a notebook in Album Studio. You can add text, stickers and drawings, personalise the cover, and browse your notebook in the preview." data-fr="Le générateur permet de créer des cadres photo et d'autres éléments, puis de les disposer dans un carnet dans Studio Album. Ajoutez du texte, des stickers et des dessins, personnalisez la couverture et feuilletez votre carnet dans l'aperçu.">Use the generator to create photo frames and other elements, then arrange them in a notebook in Album Studio. You can add text, stickers and drawings, personalise the cover, and browse your notebook in the preview.</p>
+    </details>
+    <details>
+     <summary data-en="Do I need an account?" data-fr="Faut-il un compte ?">Do I need an account?</summary>
+     <p data-en="You can start with the free generator without signing in. Sign in to save elements and notebooks to your account and find them again later." data-fr="Vous pouvez commencer avec le générateur gratuit sans vous connecter. Connectez-vous pour sauvegarder vos éléments et carnets dans votre compte.">You can start with the free generator without signing in. Sign in to save elements and notebooks to your account and find them again later.</p>
+    </details>
+    <details>
+     <summary data-en="How do I share a notebook?" data-fr="Comment partager un carnet ?">How do I share a notebook?</summary>
+     <p data-en="Use Share in the notebook preview, then Create link. Anyone with the link can view the shared copy for 30 days, including on a phone." data-fr="Dans l'aperçu du carnet, choisissez Partager puis Créer le lien. Toute personne disposant du lien peut consulter la copie partagée pendant 30 jours, y compris sur téléphone.">Use Share in the notebook preview, then Create link. Anyone with the link can view the shared copy for 30 days, including on a phone.</p>
+    </details>
+    <details>
+     <summary data-en="Can I buy Premium or order a printed notebook?" data-fr="Peut-on acheter Premium ou commander un carnet imprimé ?">Can I buy Premium or order a printed notebook?</summary>
+     <p data-en="Real payments and physical orders are not available yet. The shop is under construction." data-fr="Les paiements réels et les commandes physiques ne sont pas encore disponibles. La boutique est en construction.">Real payments and physical orders are not available yet. The shop is under construction.</p>
+    </details>
+   </div>
+  </section>
+
+  <section class="final papier" style="margin:0 64px 72px">
+   <svg class="obj" width="58" height="58" viewBox="0 0 86 86" style="position:absolute;left:8%;top:60px;transform:rotate(-10deg)" aria-hidden="true"><polygon points="43,6 50,32 78,32 55,48 63,76 43,59 23,76 31,48 8,32 36,32" fill="#C55650"/></svg>
+   <svg class="obj" width="64" height="64" viewBox="0 0 64 64" style="position:absolute;right:9%;top:80px;transform:rotate(7deg)" aria-hidden="true"><polygon points="32,4 40,20 60,8 48,26 62,34 46,38 52,58 34,44 20,60 24,40 4,36 22,28" fill="#77A25E"/></svg>
+   <span data-cut="NOËL" data-cut-size="44"></span>
+   <h2 data-en="Take the time to make them this notebook" data-fr="Prenez le temps de leur faire ce carnet">Take the time to make them this notebook</h2>
+   <p data-en="Start by getting inspired. What you took the time to make, they will keep." data-fr="Commencez par vous inspirer. Ce que vous avez pris le temps de faire, ils le garderont.">Start by getting inspired. What you took the time to make, they will keep.</p>
+   <div class="row">
+    <a class="btnp rouge" href="#" onclick="return false" data-en="Start free" data-fr="Commencer gratuitement">Start free</a>
+    <a class="btnp kraft" href="#" onclick="return false" data-en="Get inspired" data-fr="Trouver l'inspiration">Get inspired</a>
+   </div>
+  </section>
+
+  <footer class="home-foot">
+   <span class="flogo">InstaFrame</span>
+   <span class="home-sp"></span>
+   <a href="#" onclick="return false">Get Inspired</a>
+   <a href="#" onclick="return false">Generator</a>
+   <a href="#" onclick="return false">Album Studio</a>
+   <a href="#" onclick="return false">Shop</a>
+   <a href="#" onclick="return false">FAQ</a>
+   <a href="#" onclick="return false">contact@instaframe.fr</a>
+  </footer>
+ </div>
+
+ <h2 class="nl-h2" id="composants">2 · Les composants</h2>
+ <p class="nl-sub">Les pièces du système papier collage, telles qu'utilisées dans la page ci-dessus et réutilisables ailleurs dans la maquette : palette, typo, lettres découpées, boutons, cadres, étiquettes, tickets, rubans, post-it journal, objets découpés.</p>
+ <div class="board">
+  <h3 class="nl-h3" style="margin-top:0">Palette — tirée du moodboard</h3>
+  <div class="swatches papier">
+   <div class="sw light" style="background:#77A25E"><b>vert papier</b><span>#77A25E</span></div>
+   <div class="sw light" style="background:#C55650"><b>rouge papier</b><span>#C55650</span></div>
+   <div class="sw" style="background:#BEB28E"><b>journal vieilli</b><span>#BEB28E</span></div>
+   <div class="sw" style="background:#B08F56"><b>kraft</b><span>#B08F56</span></div>
+   <div class="sw light" style="background:#232629"><b>encre</b><span>#232629</span></div>
+  </div>
+
+  <h3 class="nl-h3">Typographie — grotesque + lettres découpées</h3>
+  <div class="bgrid">
+   <div class="bcell">
+    <div style="font:400 30px 'Archivo Black';max-width:420px;background:var(--blanc);padding:18px 22px" class="papier">Archivo Black porte tout le texte courant.</div>
+    <span class="bcap">Texte courant : une seule grotesque noire, lisible.</span>
+   </div>
+   <div class="bcell">
+    <span class="demo-word" data-cut="JOYEUX" data-cut-size="44"></span>
+    <span class="bcap">Mot-clé en lettres découpées : chaque lettre sa police, son papier, rotation ±3°, ombre 2 px. Un seul mot mélangé par composition.</span>
+   </div>
+  </div>
+
+  <h3 class="nl-h3">Boutons</h3>
+  <div class="bgrid" style="align-items:center">
+   <a class="btnp rouge" href="#" onclick="return false">Start free</a>
+   <a class="btnp" href="#" onclick="return false">Open the app</a>
+   <a class="btnp kraft" href="#" onclick="return false">Get inspired</a>
+   <a class="btnp ghost" href="#" onclick="return false">30-second tour</a>
+   <span class="bcap">Aplats unis de la palette, bords droits (le papier ne s'arrondit pas), ombre 2 px.</span>
+  </div>
+
+  <h3 class="nl-h3">Cadres — bords découpés et crantés</h3>
+  <div class="bgrid">
+   <div class="bcell">
+    <div class="framep papier" style="width:190px;transform:rotate(-2deg)">
+     <img src="demo-couples/summer-2026.webp" alt="Cadre Instax, photo aux ciseaux" style="clip-path:polygon(2% 1%,97% 0,99% 96%,1% 99%)">
+     <span class="cap">summer 2026</span>
+     <span class="tape v" style="top:-12px;left:50%;transform:translateX(-50%) rotate(-3deg)"></span>
+    </div>
+    <span class="bcap">Cadre Instax, photo détourée aux ciseaux (contour irrégulier), ruban adhésif.</span>
+   </div>
+   <div class="bcell">
+    <div class="framep pola papier" style="width:190px;transform:rotate(1.6deg)">
+     <img src="demo-couples/trip-polaroid.webp" alt="Cadre Polaroid au bord cranté" class="pinked-img">
+     <span class="cap">road trip</span>
+    </div>
+    <span class="bcap">Cadre Polaroid, photo au bord cranté (ciseaux cranteurs).</span>
+   </div>
+   <div class="bcell">
+    <div class="etiquette"><b>To / From</b>merry everything<br>— m.</div>
+    <span class="bcap">Étiquette cadeau, écriture à la main (Kalam).</span>
+   </div>
+   <div class="bcell">
+    <span class="ticket"><small>ticket</small> NOËL 2026 <small>n°24·12</small></span>
+    <span class="bcap">Ticket de journal, pour dates et légendes.</span>
+   </div>
+  </div>
+
+  <h3 class="nl-h3">Rubans et post-it</h3>
+  <div class="bgrid" style="align-items:center">
+   <div class="bcell" style="flex-direction:row;gap:14px;align-items:center">
+    <span style="position:relative;display:inline-block;width:92px;height:26px" class="tape"></span>
+    <span style="position:relative;display:inline-block;width:92px;height:26px" class="tape v"></span>
+    <span style="position:relative;display:inline-block;width:92px;height:26px" class="tape r"></span>
+   </div>
+   <span class="bcap">Ruban adhésif journal, vert et rouge, bouts crantés.</span>
+   <div class="bcell">
+    <div style="width:170px;background:var(--journal);box-shadow:var(--ombre);padding:16px;font:400 15px 'Kalam';color:#3d3317;transform:rotate(-2deg)">don't forget the mulled wine recipe</div>
+    <span class="bcap">Post-it papier journal.</span>
+   </div>
+  </div>
+
+  <h3 class="nl-h3">Mini objets découpés</h3>
+  <div class="objrow">
+   <svg class="obj" width="96" height="110" viewBox="0 0 96 110" aria-label="Sapin"><polygon points="48,4 70,34 26,34" fill="#77A25E"/><polygon points="48,24 78,60 18,60" fill="#77A25E"/><polygon points="48,46 86,88 10,88" fill="#77A25E"/><rect x="42" y="88" width="12" height="16" fill="#B08F56"/></svg>
+   <svg class="obj" width="88" height="88" viewBox="0 0 86 86" aria-label="Étoile"><polygon points="43,6 50,32 78,32 55,48 63,76 43,59 23,76 31,48 8,32 36,32" fill="#C55650"/></svg>
+   <svg class="obj" width="88" height="88" viewBox="0 0 64 64" aria-label="Cadeau"><rect x="8" y="22" width="48" height="36" fill="#C55650"/><rect x="28" y="22" width="8" height="36" fill="#F6F1E5"/><rect x="4" y="14" width="56" height="10" fill="#77A25E"/><rect x="28" y="14" width="8" height="10" fill="#F6F1E5"/></svg>
+   <svg class="obj" width="88" height="88" viewBox="0 0 88 88" aria-label="Flocon"><g stroke="#232629" stroke-width="7" stroke-linecap="square"><line x1="44" y1="6" x2="44" y2="82"/><line x1="11" y1="25" x2="77" y2="63"/><line x1="11" y1="63" x2="77" y2="25"/></g></svg>
+   <span class="bcap">Une forme par papier, une couleur de la palette, ombre portée 2 px. Pas de dégradé, pas de contour.</span>
+  </div>
+
+  <h3 class="nl-h3">Couverture de carnet</h3>
+  <div class="bgrid">
+   <div class="couverture papier">
+    <span class="spine"></span>
+    <div style="text-align:center;padding:0 24px">
+     <span data-cut="NOËL" data-cut-size="42"></span>
+     <div style="font:400 15px 'Kalam';color:#4a3f28;margin-top:12px">2026</div>
+    </div>
+    <span class="tape r" style="top:-12px;left:44px;transform:rotate(-4deg)"></span>
+    <span class="tag" style="position:absolute;bottom:26px;right:-18px;transform:rotate(3deg)">to: you</span>
+   </div>
+   <span class="bcap">Couverture kraft, titre en lettres découpées, tranche plus sombre, étiquette et ruban. Base de la future couverture de Noël du Studio.</span>
+  </div>
+ </div>
+
+ <h2 class="nl-h2" id="logos">3 · Mini logos</h2>
+ <p class="nl-sub">Le mot-signature en tuiles de papier découpées. Trois tailles : en-tête de page, pied de page, pastille compacte. Sur fond clair et sur encre.</p>
+ <div class="logos">
+  <div class="logorow">
+   <span data-cut="InstaFrame" data-cut-size="26"></span>
+   <span data-cut="InstaFrame" data-cut-size="17"></span>
+   <span style="display:inline-grid;place-items:center;width:52px;height:52px;background:var(--rouge);color:#F6F1E5;box-shadow:var(--ombre);transform:rotate(-2deg)"><span data-cut="iF" data-cut-size="20" data-cut-plain></span></span>
+  </div>
+  <div class="logorow dark">
+   <span data-cut="InstaFrame" data-cut-size="26"></span>
+   <span data-cut="InstaFrame" data-cut-size="17"></span>
+   <span style="display:inline-grid;place-items:center;width:52px;height:52px;background:var(--kraft-l);color:#232629;box-shadow:var(--ombre);transform:rotate(2deg)"><span data-cut="iF" data-cut-size="20" data-cut-plain></span></span>
+  </div>
+ </div>
+ <p class="nl-note" style="margin-top:34px">Maquette de direction : aucun de ces composants n'est branché sur le site réel. Références du moodboard : Schwitters (collage de papiers trouvés), Jamie Reid (texte découpé), Studio Misprint (cartes aux ciseaux cranteurs).</p>
+</div>
+<script>
+(function(){
+ // --- lettres découpées ---
+ var FONTS=["Archivo Black","Kalam","Silkscreen","Poppins","Arimo","Georgia","Courier New","DM Sans"];
+ var PAPERS=[["#D9C6A5",0],["#BEB28E",0],["#77A25E",0],["#C55650",1],["#FDFBF6",0],["#EAE3D3",0],["#232629",1]];
+ document.querySelectorAll('[data-cut]').forEach(function(elm){
+  var word=elm.getAttribute('data-cut'),size=+(elm.getAttribute('data-cut-size')||20),plain=elm.hasAttribute('data-cut-plain');
+  var w=document.createElement('span');w.className='cutword'+(plain?' plain':'');w.setAttribute('aria-label',word);
+  for(var i=0;i<word.length;i++){
+   var ch=word[i],s=document.createElement('span');s.className='cutl';s.setAttribute('aria-hidden','true');
+   if(ch===' '){s.style.cssText='background:none;box-shadow:none;width:.35em';s.innerHTML='&nbsp;';w.appendChild(s);continue}
+   var p=PAPERS[(i*3+word.length)%PAPERS.length];
+   var rot=((i*37+word.length*13)%7)-3;
+   s.textContent=ch;
+   s.style.fontFamily='"'+FONTS[(i*5+1)%FONTS.length]+'"';
+   s.style.fontSize=size+'px';
+   s.style.background=p[0];
+   if(p[1])s.classList.add('inv');
+   s.style.transform='rotate('+rot+'deg)';
+   w.appendChild(s);
+  }
+  elm.replaceWith(w);
+ });
+ // --- bords crantés (ciseaux cranteurs) ---
+ function zig(elm,amp,step){
+  var w=elm.offsetWidth||200,h=elm.offsetHeight||200,pts=[],x,y;
+  for(x=0;x<=w;x+=step)pts.push(x+'px '+((x/step)%2?amp:0)+'px');
+  for(y=step;y<=h;y+=step)pts.push((w-((y/step)%2?amp:0))+'px '+y+'px');
+  for(x=w-step;x>=0;x-=step)pts.push(x+'px '+(h-((x/step)%2?amp:0))+'px');
+  for(y=h-step;y>0;y-=step)pts.push(((y/step)%2?amp:0)+'px '+y+'px');
+  elm.style.clipPath='polygon('+pts.join(',')+')';
+ }
+ function pinkAll(){document.querySelectorAll('.pinked-img').forEach(function(e){zig(e,7,9)});document.querySelectorAll('.pinked').forEach(function(e){zig(e,6,8)})}
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(pinkAll);window.addEventListener('load',pinkAll);
+ // --- bandeau défilant ---
+ var TICK={en:['Christmas Eve','Family dinner','First snow','Just because','Handmade','Black pages'],fr:['Réveillon','Dîner en famille','Première neige','Sans raison','Fait main','Pages noires']};
+ function buildTicker(lang){var t=document.getElementById('tickerTrack');if(!t)return;t.replaceChildren();for(var d=0;d<2;d++)TICK[lang].forEach(function(p){var s=document.createElement('span');s.innerHTML='<i>✂</i> '+p;t.appendChild(s)})}
+ buildTicker('en');
+ // --- cartes du générateur ---
+ var CARDS=[
+  {n:'Frames',d:'Instax Mini and Polaroid, hand-cut edges.',img:'demo-couples/trip-polaroid.webp',cap:'road trip'},
+  {n:'Post-its',d:'Write straight onto the note.',postit:'you & me'},
+  {n:'Audio',d:'A voice message that plays when you tap it.',audio:true},
+  {n:'Music',d:'A music card with its cover and a code to the song.',img:'demo-couples/just-because.webp',cap:'our song'},
+  {n:'Stamps',d:'Your photo with a perforated stamp edge.',img:'demo-couples/summer-2026.webp',cap:'summer 2026',pink:true},
+  {n:'Stickers',d:'A paper shape cut out, ready to place.',star:true},
+  {n:'Video',d:'A clip in its own frame, played inside the notebook.',video:true}
+ ];
+ function card(c){
+  var el=document.createElement('div');el.className='showcard';
+  var art=document.createElement('div');art.className='art';
+  if(c.img){var f=document.createElement('div');f.className='framep papier';f.style.cssText='width:120px;padding:6px 6px 20px;transform:rotate(-2deg)';var im=new Image();im.src=c.img;im.alt='';if(c.pink)im.className='pinked-img';var cap=document.createElement('span');cap.className='cap';cap.style.cssText='font-size:10px;bottom:4px';cap.textContent=c.cap;f.append(im,cap);art.appendChild(f)}
+  else if(c.postit){var p=document.createElement('div');p.style.cssText="width:110px;height:96px;background:var(--journal);box-shadow:var(--ombre);display:grid;place-items:center;font:400 14px 'Kalam';color:#3d3317;transform:rotate(2deg);padding:10px;text-align:center";p.textContent=c.postit;art.appendChild(p)}
+  else if(c.audio){var a=document.createElement('div');a.style.cssText="width:120px;height:80px;background:var(--encre);box-shadow:var(--ombre);display:grid;place-items:center;color:var(--creme);font:400 12px 'Silkscreen'";a.textContent='▶ 0:42';art.appendChild(a)}
+  else if(c.star){art.innerHTML='<svg class="obj" width="92" height="92" viewBox="0 0 86 86"><polygon points="43,6 50,32 78,32 55,48 63,76 43,59 23,76 31,48 8,32 36,32" fill="#C55650"/></svg>'}
+  else if(c.video){var v=document.createElement('div');v.style.cssText='width:128px;height:80px;background:var(--encre);box-shadow:var(--ombre);display:grid;place-items:center';v.innerHTML='<span style="width:0;height:0;border-left:22px solid var(--creme);border-top:13px solid transparent;border-bottom:13px solid transparent"></span>';art.appendChild(v)}
+  var b=document.createElement('b');b.textContent=c.n;
+  var p2=document.createElement('p');p2.textContent=c.d;
+  var t=document.createElement('a');t.className='try';t.href='#';t.textContent='Try it →';t.onclick=function(){return false};
+  el.append(art,b,p2,t);return el;
+ }
+ var track=document.getElementById('showTrack');
+ if(track){for(var r=0;r<2;r++)CARDS.forEach(function(c){track.appendChild(card(c))})}
+ // --- bascule EN / FR ---
+ var home=document.getElementById('home');
+ function setLang(lang){
+   home.querySelectorAll('.langt button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===lang))});
+   home.setAttribute('lang',lang);
+   home.querySelectorAll('[data-en]').forEach(function(n){n.textContent=n.getAttribute('data-'+lang)});
+   buildTicker(lang);
+ }
+ home.querySelectorAll('.langt button').forEach(function(btn){
+  btn.addEventListener('click',function(){setLang(btn.getAttribute('data-lang'))});
+ });
+ var wantLang=new URLSearchParams(location.search).get('lang');
+ if(wantLang==='fr'||wantLang==='en')setLang(wantLang);
+})();
+</script>
+</body>
+</html>
