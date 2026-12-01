@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coheld · Refonte du site</title>
+<link rel="stylesheet" href="refonte.css">
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="refonte-accueil.html"><svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="18" rx="6" stroke="#1b1b19" stroke-width="2"/><rect x="11" y="11" width="18" height="18" rx="6" stroke="#1b1b19" stroke-width="2"/><path d="M17 11H21V17A6 6 0 0 1 15 23H11V17A6 6 0 0 1 17 11Z" fill="#1b1b19"/></svg>Coheld</a>
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="refonte-accueil.html">Depuis votre visite<span class="b">3</span></a>
+    <a class="on" href="refonte-memoire.html">Projets</a>
+    <a href="refonte-acces.html">Équipe et accès</a>
+    <a href="#">Réglages</a>
+  </nav>
+  <span class="av" style="background:#3b3a37">KB</span>
+</div></header>
+
+<div class="wrap">
+  <main>
+    <div class="eyebrow"><a href="#" style="color:inherit">Projets</a> / <svg width="18" height="15" viewBox="0 0 48 40" aria-hidden="true"><path d="M4 7.5A3.5 3.5 0 0 1 7.5 4h11.2c1 0 1.9.4 2.6 1.1L24 8h16.5A3.5 3.5 0 0 1 44 11.5V33a3.5 3.5 0 0 1-3.5 3.5h-33A3.5 3.5 0 0 1 4 33z" fill="#2f6fe4"/></svg> Équipe Atelier</div>
+    <h1 class="title">Refonte du site</h1>
+    <p class="lede">Ce que l'équipe et ses agents savent de ce projet, du plus stable au plus récent. Chaque ligne dit d'où elle vient.</p>
+    <div class="say" style="margin-top:18px"><span class="lab">Pour reprendre dans votre agent</span><q>/ctx refonte</q><button type="button">Copier</button></div>
+
+    <section class="sec" aria-labelledby="h-brief">
+      <div class="sec-h"><h2 id="h-brief">Le brief</h2><span class="aside">v5 · publié hier par Camille via Claude</span></div>
+      <div class="brief">
+        <h3>Objectif</h3>
+        <p style="margin:0 0 14px;font-size:17px">Moderniser l'accueil et clarifier la promesse en une phrase, sans survendre.</p>
+        <h3>Ce qui est exclu</h3>
+        <p style="margin:0 0 14px">Le blog et l'espace client restent tels quels jusqu'en janvier.</p>
+        <h3>Réussi si</h3>
+        <p style="margin:0">Un visiteur comprend en dix secondes ce que fait Coheld, et sait comment brancher son agent.</p>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="h-regles">
+      <div class="sec-h"><h2 id="h-regles">Les règles</h2><span class="aside">Lues par chaque agent connecté</span></div>
+      <ul class="feed">
+        <li><span class="st"><span class="s val"></span></span><div>On vouvoie les visiteurs. Pas de superlatifs (« le meilleur », « révolutionnaire »).</div></li>
+        <li><span class="st"><span class="s val"></span></span><div>Les statuts s'écrivent en mots : Validé, En cours, À valider, Périmé.</div></li>
+        <li><span class="st"><span class="s val"></span></span><div>On ne cite pas Mistral ni Le Chat.</div></li>
+      </ul>
+    </section>
+
+    <section class="sec" aria-labelledby="h-faits">
+      <div class="sec-h"><h2 id="h-faits">Les faits de référence</h2><span class="aside">Repris tels quels par les agents</span></div>
+      <div class="facts">
+        <div><span class="muted">Prix</span><b>25 $ / membre / mois</b><span class="st" style="margin-top:6px"><span class="s avalider"></span>À valider</span></div>
+        <div><span class="muted">Mise en ligne</span><b>15 décembre</b><span class="st" style="margin-top:6px"><span class="s val"></span>Validé</span></div>
+        <div><span class="muted">Hébergeur</span><b>Hébergeur B</b><span class="st" style="margin-top:6px"><span class="s val"></span>Validé</span></div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="h-decisions">
+      <div class="sec-h"><h2 id="h-decisions">Les décisions</h2><span class="aside">Avec leur pourquoi</span></div>
+      <div class="timeline">
+        <div class="tl"><h4>Démo en vidéo plutôt qu'en quatre étapes</h4><p>Une animation de 15 secondes montre la transmission mieux qu'une suite d'écrans.</p><div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><span class="st"><span class="s avalider"></span>À valider</span><span class="prov"><img src="site-assets/agents/chatgpt.svg" alt="" width="14" height="14">Camille via ChatGPT · 30 nov.</span></div></div>
+        <div class="tl"><h4>Une seule promesse sur l'accueil</h4><p>Pourquoi : les tests montrent que trois promesses se diluent ; on garde « le contexte de l'équipe reste ».</p><div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><span class="st"><span class="s val"></span>Validé</span><span class="prov"><img src="site-assets/agents/claude.svg" alt="" width="14" height="14">Karim via Claude · 26 nov.</span></div></div>
+        <div class="tl"><h4>Hébergeur B retenu</h4><p>Pourquoi : coût et région. Remplace la décision du 12 novembre.</p><div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><span class="st"><span class="s val"></span>Validé</span><span class="prov">Camille · 24 nov.</span></div></div>
+        <div class="tl past" style="padding-bottom:0"><h4>Hébergeur A retenu</h4><p>Remplacée le 24 novembre.</p><span class="st" style="color:var(--quiet)"><span class="s perime"></span>Périmé</span></div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="h-docs">
+      <div class="sec-h"><h2 id="h-docs">Les documents</h2><span class="aside">12 · <a href="#">tout voir</a></span></div>
+      <div class="shelf">
+        <a class="doc" href="refonte-document.html"><span class="ribbon st revoir"><span class="s revoir"></span>À revoir</span><svg class="file" viewBox="0 0 28 34" aria-hidden="true"><path d="M2 3a3 3 0 0 1 3-3h13l8 8v23a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#fff" stroke="rgba(27,27,25,.2)"/><rect x="0" y="19" width="22" height="11" rx="2.5" fill="#1b1b19"/><text x="11" y="27.3" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="7" font-weight="700" fill="#fff">MD</text></svg><b class="mono" style="font-size:14px">plan-accueil.md</b><span class="muted">v2 · tiré du brief v4</span></a>
+        <a class="doc" href="#"><svg class="file" viewBox="0 0 28 34" aria-hidden="true"><path d="M2 3a3 3 0 0 1 3-3h13l8 8v23a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#fff" stroke="rgba(27,27,25,.2)"/><rect x="0" y="19" width="22" height="11" rx="2.5" fill="#1b1b19"/><text x="11" y="27.3" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="7" font-weight="700" fill="#fff">MD</text></svg><b class="mono" style="font-size:14px">partie-2.md</b><span class="muted">v1 · Sam · tiré du brief v5</span></a>
+        <a class="doc" href="#"><svg class="file" viewBox="0 0 28 34" aria-hidden="true"><path d="M2 3a3 3 0 0 1 3-3h13l8 8v23a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#fff" stroke="rgba(27,27,25,.2)"/><rect x="0" y="19" width="22" height="11" rx="2.5" fill="#1f7a4d"/><text x="11" y="27.3" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="7" font-weight="700" fill="#fff">CSV</text></svg><b class="mono" style="font-size:14px">trafic.csv</b><span class="muted">v2 · Sam via Perplexity</span></a>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="h-taches">
+      <div class="sec-h"><h2 id="h-taches">Les tâches</h2><span class="aside">3 ouvertes</span></div>
+      <div>
+        <div class="task"><span class="check"></span><div style="flex:1"><b>Relire la partie II</b><div class="muted">Confiée à Sam par Karim · prévue le 28 nov.</div></div><span class="st revoir">En retard</span></div>
+        <div class="task"><span class="check"></span><div style="flex:1"><b>Mettre à jour le plan de l'accueil</b><div class="muted">Confiée à Karim par Camille · vendredi 4</div></div><span class="muted">À faire</span></div>
+        <div class="task"><span class="check"></span><div style="flex:1"><b>Valider les textes des tarifs</b><div class="muted">Karim, pour lui-même · dimanche 6</div></div><span class="muted">À faire</span></div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="side" aria-label="Contexte du projet">
+    <div class="box">
+      <h3>Qui écrit dans cette mémoire</h3>
+      <div class="agent"><span class="av" style="background:#c4713a">CM</span><div style="flex:1"><b>Camille</b><div class="muted">Claude, ChatGPT</div></div><span class="pill">Propriétaire</span></div>
+      <div class="agent"><span class="av" style="background:#3b3a37">KB</span><div style="flex:1"><b>Karim</b><div class="muted">Claude</div></div><span class="pill">Éditeur</span></div>
+      <div class="agent"><span class="av" style="background:#767f81">SD</span><div style="flex:1"><b>Sam</b><div class="muted">Perplexity</div></div><span class="pill">Éditeur</span></div>
+    </div>
+    <div class="box">
+      <h3>Fiabilité</h3>
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:14px">
+        <div style="display:flex;justify-content:space-between"><span class="st"><span class="s val"></span>Validé</span><b>14</b></div>
+        <div style="display:flex;justify-content:space-between"><span class="st"><span class="s cours"></span>En cours</span><b>6</b></div>
+        <div style="display:flex;justify-content:space-between"><span class="st"><span class="s avalider"></span>À valider</span><b>2</b></div>
+        <div style="display:flex;justify-content:space-between"><span class="st revoir"><span class="s revoir"></span>À revoir</span><b>1</b></div>
+      </div>
+    </div>
+    <div class="box">
+      <h3>Ce projet</h3>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button class="btn ghost sm" type="button">Exporter tout le projet</button>
+        <button class="btn ghost sm" type="button">Archiver</button>
+      </div>
+    </div>
+  </aside>
+</div>
+</body>
+</html>

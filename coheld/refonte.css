@@ -1,0 +1,134 @@
+/* Coheld — refonte de l'app, proposition « La mémoire » (maquette visuelle).
+   Idée : le site n'est pas un outil de travail quotidien, c'est l'endroit où l'on RELIT la mémoire
+   que les agents ont écrite, où l'on DÉCIDE (valider, retirer un accès) et d'où l'on REPART vers le chat.
+   Donc : une colonne de lecture, des phrases plutôt que des tableaux, la provenance partout
+   (quel agent, quelle conversation, quelle source), et l'action « dites à votre agent » plutôt que des formulaires. */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap');
+:root{--ink:#1b1b19;--ink2:#3b3a37;--muted:#6d6c67;--quiet:#8a8983;--line:rgba(27,27,25,.09);--line2:rgba(27,27,25,.16);--paper:#fbfaf8;--panel:#fff;--soft:#f3f2ef;--red:#be2d28;--red-bg:#fbe3e1;--orange:#c4713a;--orange-bg:#fbefe3;--blue:#2f6fe4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.55 'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif;letter-spacing:-.035em;margin:0}
+code,.mono{font-family:ui-monospace,'SF Mono',Menlo,monospace}
+
+/* Barre du haut : légère, le site est un endroit où l'on passe */
+.top{position:sticky;top:0;z-index:5;background:rgba(251,250,248,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:9px;font:600 19px 'Space Grotesk',sans-serif;letter-spacing:-.03em;text-decoration:none}
+.nav{display:flex;gap:4px;flex:1;min-width:0;overflow-x:auto}
+.nav a{padding:7px 12px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:500;white-space:nowrap;position:relative}
+.nav a.on{background:var(--ink);color:#fff}
+.nav a .b{display:inline-grid;place-items:center;min-width:18px;height:18px;margin-left:6px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;font-weight:600;padding:0 5px}
+.nav a.on .b{background:#fff;color:var(--ink)}
+.av{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-size:11.5px;font-weight:600;flex:none}
+
+/* Mise en page : une colonne de lecture + une marge de contexte */
+.wrap{max-width:1180px;margin:0 auto;padding:40px 24px 96px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;align-items:start}
+.wrap.one{grid-template-columns:minmax(0,760px);justify-content:center}
+.side{position:sticky;top:84px;display:flex;flex-direction:column;gap:16px}
+@media(max-width:980px){.wrap{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:24px}.side{position:static}}
+
+.eyebrow{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin-bottom:10px}
+.title{font-size:44px;font-weight:600;line-height:1.05;letter-spacing:-.045em}
+.lede{font-size:18px;color:var(--ink2);margin:12px 0 0;max-width:62ch}
+.sec{margin-top:44px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+.sec-h h2{font-size:22px;font-weight:600}
+.sec-h .aside{margin-left:auto;font-size:14px;color:var(--muted)}
+.muted{color:var(--muted);font-size:13.5px}
+
+/* La phrase à dire à son agent : le geste signature de Coheld */
+.say{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;border-radius:14px;background:var(--panel);box-shadow:0 0 0 1px var(--line)}
+.say .lab{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.say q{flex:1;min-width:0;quotes:"« " " »";font-weight:500;color:var(--ink)}
+.say button{border:0;height:32px;padding:0 12px;border-radius:9px;background:var(--soft);font:600 13px 'Instrument Sans',sans-serif;cursor:pointer}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:10px;border:0;font:600 14px 'Instrument Sans',sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.ink{background:var(--ink);color:#fff}
+.btn.ghost{background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.btn.sm{height:32px;padding:0 11px;font-size:13px;border-radius:9px}
+
+/* Statut : symbole + mot */
+.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;white-space:nowrap}
+.st .s{width:9px;height:9px;flex:none}
+.s.val{background:var(--ink);border-radius:50%}
+.s.cours{border-radius:50%;background:linear-gradient(90deg,var(--ink) 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.s.avalider{border:1.6px solid var(--ink);transform:rotate(45deg);border-radius:2px;width:8px;height:8px}
+.s.perime{border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--quiet)}
+.st.revoir{color:#9c201c}.s.revoir{background:var(--red);border-radius:2px}
+
+/* Provenance : d'où ça vient (agent + conversation) */
+.prov{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.prov svg{width:14px;height:14px}
+.lens{display:inline-block;width:12px;height:13px;vertical-align:-1px}
+
+/* Fichier */
+.file{width:30px;height:36px;flex:none}
+
+/* Cartes à décider */
+.decide{background:var(--panel);border-radius:18px;box-shadow:0 0 0 1px var(--line),0 14px 30px -22px rgba(27,27,25,.4);padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.decide + .decide{margin-top:12px}
+.decide blockquote{margin:0;padding:12px 14px;border-radius:12px;background:var(--soft);color:var(--ink2)}
+.decide .act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* Fil « ce qui a bougé », écrit en phrases */
+.feed{list-style:none;margin:0;padding:0}
+.feed li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.feed li:first-child{border-top:0}
+.feed .when{margin-left:auto;font-size:13px;color:var(--quiet);white-space:nowrap}
+
+/* Marge de contexte */
+.box{background:var(--panel);border-radius:18px;box-shadow:0 0 0 1px var(--line);padding:16px 18px}
+.box h3{font-size:15px;font-weight:600;margin-bottom:10px;letter-spacing:-.015em}
+.agent{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.agent:first-of-type{border-top:0}
+.pill{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;background:var(--soft);font-size:12.5px;font-weight:500;color:var(--ink2);white-space:nowrap}
+
+/* La mémoire du projet : des strates */
+.brief{background:var(--panel);border-radius:20px;box-shadow:0 0 0 1px var(--line);padding:26px 30px}
+.brief h3{font-size:13px;font-family:'Instrument Sans',sans-serif;letter-spacing:0;color:var(--muted);font-weight:600;margin-bottom:8px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.facts div{background:var(--panel);padding:14px 16px}
+.facts b{display:block;font:600 20px 'Space Grotesk',sans-serif;letter-spacing:-.02em}
+@media(max-width:640px){.facts{grid-template-columns:1fr}}
+.timeline{position:relative;padding-left:26px}
+.timeline:before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line2)}
+.tl{position:relative;padding:0 0 22px}
+.tl:before{content:'';position:absolute;left:-26px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 2px var(--ink)}
+.tl.past:before{box-shadow:inset 0 0 0 2px var(--quiet)}
+.tl.past h4{color:var(--quiet);text-decoration:line-through}
+.tl h4{margin:0;font:600 17px 'Space Grotesk',sans-serif;letter-spacing:-.02em}
+.tl p{margin:4px 0 6px;color:var(--ink2)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.doc{position:relative;background:var(--panel);border-radius:16px;box-shadow:0 0 0 1px var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:8px;text-decoration:none}
+.doc .ribbon{position:absolute;top:12px;right:12px}
+.task{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.task:first-child{border-top:0}
+.check{width:18px;height:18px;border-radius:6px;box-shadow:inset 0 0 0 1.6px var(--ink2);flex:none}
+
+/* Lecteur de document */
+.reader{background:var(--panel);border-radius:20px;box-shadow:0 0 0 1px var(--line);padding:36px 44px;font-size:16px;line-height:1.7}
+.reader h2{font-size:28px;margin:0 0 14px}
+.reader h3{font-size:19px;margin:24px 0 8px}
+.alert{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:16px;background:var(--red-bg);box-shadow:inset 0 0 0 1px rgba(190,45,40,.2);margin-bottom:18px}
+.vers{list-style:none;margin:0;padding:0}
+.vers li{display:flex;gap:10px;padding:9px 10px;border-radius:10px}
+.vers li.on{background:var(--soft)}
+.vers .n{font:600 12px ui-monospace,Menlo,monospace;padding:2px 6px;border-radius:6px;box-shadow:inset 0 0 0 1px var(--line2);height:fit-content}
+.chain{display:flex;flex-direction:column;gap:8px}
+.chain .node{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;box-shadow:0 0 0 1px var(--line);background:var(--panel)}
+.chain .arrow{align-self:center;color:var(--quiet);font-size:13px}
+
+/* Accès : personnes et leurs agents */
+.person{background:var(--panel);border-radius:18px;box-shadow:0 0 0 1px var(--line);padding:16px 18px;margin-bottom:12px}
+.person-h{display:flex;align-items:center;gap:12px}
+.agents{display:flex;flex-direction:column;gap:0;margin-top:12px;border-top:1px solid var(--line)}
+.agents .row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.agents .row:first-child{border-top:0}
+.seg{display:inline-flex;padding:2px;border-radius:999px;background:rgba(27,27,25,.06)}
+.seg span{padding:4px 10px;border-radius:999px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.seg span.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(27,27,25,.15)}
+@media(max-width:640px){.title{font-size:34px}.reader{padding:24px 20px}.say{flex-wrap:wrap}.say q{flex-basis:100%}}
+.feed .prov,.vers .prov,.decide .prov{display:flex;margin-top:2px}
+@media(max-width:640px){.agents .row{flex-wrap:wrap}.agents .row > div{flex-basis:calc(100% - 40px)}.agents .row .seg{margin-left:30px}.sec-h{flex-wrap:wrap}.sec-h .aside{margin-left:0}}

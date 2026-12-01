@@ -3,7 +3,7 @@
 (function(){
  const tabbar=document.getElementById('tabbar');if(!tabbar)return;
  const groups=[
-  ['Refonte de l’app (proposition)',[['Fiche projet · vue d’ensemble','refonte-projet'],['Fiche projet · documents','refonte-documents'],['Fiche projet · calendrier','refonte-calendrier'],['Boîte de réception','refonte-reception']]],
+  ['Refonte de l’app · « La mémoire »',[['Depuis votre dernière visite','refonte-accueil'],['Un projet : sa mémoire','refonte-memoire'],['Un document : version et provenance','refonte-document'],['Équipe et accès','refonte-acces']]],
   ['Propositions',[['Accueil · « L’intersection »','accueil-intersection'],['Accueil · couleurs « Loft »','accueil-loft']]],
   ['Présentation',[["Page d'accueil",'home'],['Connexion','login'],['Direction artistique','marque']]],
   ["Application",[['Tableau de bord','dashboard'],['Mes projets (grille)','projects'],['Mes projets (liste)','projects-list'],['Mon équipe','team'],['Ma mémoire','memory'],['Mes connexions IA','connections'],['Boîte de réception','inbox'],['Partages et transferts','shares'],['Partagés avec moi','shares-with-me'],['Recherche globale','search'],['Exports et sauvegardes','exports'],['Paramètres','settings']]],
@@ -12,7 +12,7 @@
  ];
  const base=new URL('./',document.currentScript?document.currentScript.src:location.href).href;
  let language='fr';
- let shell,frame,stage,title,current='refonte-projet',viewport=1440,actual=false,open=false;
+ let shell,frame,stage,title,current='refonte-accueil',viewport=1440,actual=false,open=false;
  const make=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
  const label=id=>{for(const[,items]of groups)for(const i of items)if(i[1]===id)return i[0];return id};
  function resize(){if(!shell||shell.hidden)return;const area=shell.querySelector('.ch-stage'),scale=actual?1:Math.min(1,(area.clientWidth-32)/viewport);frame.style.width=viewport+'px';frame.style.height=Math.max(600,area.clientHeight-80)/Math.max(.1,scale)+'px';frame.style.transform='scale('+Math.max(.1,scale)+')';const sp=shell.querySelector('.ch-space');sp.style.width=viewport*Math.max(.1,scale)+'px';sp.style.height=parseFloat(frame.style.height)*Math.max(.1,scale)+'px'}
