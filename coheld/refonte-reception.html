@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Boîte de réception</title>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#1b1b19}
+a{color:#1b1b19}a:hover{color:#000}
+.app{min-height:980px;display:flex;flex-wrap:wrap;gap:10px;padding:10px;box-sizing:border-box;background:#1b1b19;font-family:'Instrument Sans',system-ui,sans-serif;color:#1b1b19;font-size:15px;line-height:1.5}
+.rail{width:76px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0}
+.rail a{width:68px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 0;border-radius:12px;color:#a8a7a1;text-decoration:none;font-size:11.5px;font-weight:500;position:relative}
+.rail a.on{color:#fff;background:rgba(255,255,255,.08)}
+.rail a:hover{color:#fff}
+.rail svg{width:20px;height:20px}
+.badge{position:absolute;top:6px;right:14px;min-width:16px;height:16px;border-radius:8px;background:#be2d28;color:#fff;font-size:10.5px;font-weight:600;display:grid;place-items:center;padding:0 4px;box-sizing:border-box}
+.panel{width:264px;flex:none;background:#fff;border-radius:18px;padding:16px 12px;box-sizing:border-box;display:flex;flex-direction:column;gap:4px}
+.sheet{flex:999 1 560px;min-width:0;background:#fff;border-radius:18px;padding:28px 36px;box-sizing:border-box}
+.navi{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;color:#3b3a37;text-decoration:none;font-size:14.5px}
+.navi.on{background:#f1f1f0;color:#1b1b19;font-weight:600}
+.navi .n{margin-left:auto;font-size:13px;color:#6d6c67;font-weight:500}
+.navi svg{width:17px;height:17px;flex:none}
+.grp{font-size:13px;font-weight:600;color:#6d6c67;padding:16px 10px 6px}
+.btn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:10px;border:0;font:600 14px 'Instrument Sans',system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:#fff;color:#1b1b19;box-shadow:inset 0 0 0 1px rgba(27,27,25,.14)}
+.btn.red{background:linear-gradient(180deg,#d9463e,#be2d28 52%,#9c201c);color:#fff}
+.card{background:#fff;border-radius:18px;box-shadow:0 0 0 1px rgba(27,27,25,.07),0 1px 2px rgba(27,27,25,.05);padding:20px 22px;box-sizing:border-box;min-width:0}
+.card h3{margin:0 0 12px;font:600 16px/1.2 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.015em;display:flex;align-items:center;gap:8px}
+.card h3 .more{margin-left:auto;font:500 13px 'Instrument Sans',sans-serif;color:#6d6c67;text-decoration:underline;text-underline-offset:3px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid rgba(27,27,25,.07)}
+.row:first-of-type{border-top:0}
+.muted{color:#6d6c67;font-size:13px}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:#3b3a37;white-space:nowrap}
+.st i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:600;color:#fff;flex:none}
+.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:999px;background:#f1f1f0;font-size:13px;font-weight:500;color:#3b3a37;white-space:nowrap}
+.file{width:28px;height:34px;flex:none;position:relative}
+.it{display:flex;align-items:flex-start;gap:12px;width:100%;padding:12px;border:0;border-radius:14px;background:none;font:inherit;color:inherit;cursor:pointer;margin-bottom:2px}.it.on{background:#f1f1f0}.it:hover{background:#f6f5f2}
+.it .av{width:34px;height:34px;font-size:12px}.prev{display:block;font-size:13.5px;color:#3b3a37;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;text-align:left}
+.tag{font-size:12px;font-weight:500;padding:1px 8px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px rgba(27,27,25,.12);color:#3b3a37;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:#be2d28;margin-top:14px;flex:none}
+.bub{max-width:78%;align-self:flex-end;padding:12px 16px;border-radius:18px 18px 6px 18px;background:#f1f0ed}.bub.them{align-self:flex-start;border-radius:18px 18px 18px 6px;background:#fff;box-shadow:0 0 0 1px rgba(27,27,25,.08)}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="rail" aria-label="Navigation principale">
+    <svg style="width:30px;height:30px;margin:4px 0 14px" viewBox="0 0 32 32" fill="none" role="img" aria-label="Coheld"><rect x="3" y="5" width="18" height="18" rx="6" stroke="#fff" stroke-width="2"/><rect x="11" y="11" width="18" height="18" rx="6" stroke="#fff" stroke-width="2"/><path d="M17 11H21V17A6 6 0 0 1 15 23H11V17A6 6 0 0 1 17 11Z" fill="#fff"/></svg>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+    <a href="refonte-projet.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Projets</a>
+    <a href="refonte-reception.html" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></svg>Réception<span class="badge">3</span></a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Équipe</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>Réglages</a>
+    <div style="flex:1"></div>
+    <span class="av" style="width:34px;height:34px;background:#3b3a37;font-size:13px">KB</span>
+  </nav>
+
+  <aside class="panel" aria-label="Boîte de réception">
+    <div style="padding:12px 10px 10px;font:600 18px/1.2 'Space Grotesk',sans-serif;letter-spacing:-.02em">Boîte de réception</div>
+    <a class="navi on" href="#">Tout<span class="n">7</span></a>
+    <a class="navi" href="#">Messages<span class="n">3</span></a>
+    <a class="navi" href="#">Documents reçus<span class="n">2</span></a>
+    <a class="navi" href="#">Tâches pour moi<span class="n">1</span></a>
+    <a class="navi" href="#">Mises à jour<span class="n">1</span></a>
+    <div class="grp">Ce que j'ai envoyé</div>
+    <a class="navi" href="#">Envois et réponses<span class="n">4</span></a>
+    <a class="navi" href="#">Partages de fichiers</a>
+    <div style="flex:1"></div>
+    <div style="margin:12px 4px 0;padding:12px 14px;border-radius:14px;background:#f8f8f7;font-size:13px;color:#3b3a37">Votre agent vous annonce tout ça au début de chaque conversation. Tapez <b style="font-family:ui-monospace,Menlo,monospace">/lk</b> pour le lui demander.</div>
+  </aside>
+
+  <main class="sheet" style="padding:0;display:flex;flex-wrap:wrap;overflow:hidden">
+    <div style="flex:1 1 380px;min-width:0;border-right:1px solid rgba(27,27,25,.08);padding:22px 16px">
+      <div style="display:flex;align-items:center;gap:8px;padding:0 8px 14px"><h1 style="margin:0;font:600 24px/1.1 'Space Grotesk',sans-serif;letter-spacing:-.03em;flex:1">Tout</h1><span class="muted">3 nouveaux</span></div>
+      <button class="it on" type="button"><span class="av" style="background:#c4713a">CM</span><span style="flex:1;min-width:0;text-align:left"><span style="display:flex;gap:8px;align-items:baseline"><b>Camille</b><span class="tag">Message</span><span class="muted" style="margin-left:auto">il y a 20 min</span></span><span class="prev">La partie II est prête, tu peux relire quand tu veux.</span></span><i class=dot></i></button><button class="it" type="button"><span class="av" style="background:#767f81">SD</span><span style="flex:1;min-width:0;text-align:left"><span style="display:flex;gap:8px;align-items:baseline"><b>Sam</b><span class="tag">Documents reçus</span><span class="muted" style="margin-left:auto">il y a 1 h</span></span><span class="prev">Hunter x Hunter : résumé tomes 22 à 32 · v2</span></span><i class=dot></i></button><button class="it" type="button"><span class="av" style="background:#3b3a37">KB</span><span style="flex:1;min-width:0;text-align:left"><span style="display:flex;gap:8px;align-items:baseline"><b>Karim</b><span class="tag">Tâche pour moi</span><span class="muted" style="margin-left:auto">hier</span></span><span class="prev">Valider les textes des tarifs · pour le 6 déc.</span></span><i class=dot></i></button><button class="it" type="button"><span class="av" style="background:#c4713a">CM</span><span style="flex:1;min-width:0;text-align:left"><span style="display:flex;gap:8px;align-items:baseline"><b>Camille</b><span class="tag">Mise à jour</span><span class="muted" style="margin-left:auto">hier</span></span><span class="prev">brief.md est passé en v5 chez Camille</span></span></button><button class="it" type="button"><span class="av" style="background:#767f81">SD</span><span style="flex:1;min-width:0;text-align:left"><span style="display:flex;gap:8px;align-items:baseline"><b>Sam</b><span class="tag">Message</span><span class="muted" style="margin-left:auto">lundi</span></span><span class="prev">Merci, je relis ce soir.</span></span></button>
+    </div>
+    <div style="flex:999 1 460px;min-width:0;padding:26px 32px;display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;align-items:center;gap:12px"><span class="av" style="background:#c4713a;width:40px;height:40px;font-size:14px">CM</span><div><div style="font-weight:600;font-size:16px">Camille Martin</div><div class="muted">Projet Refonte du site · à propos de partie-2.md</div></div></div>
+      <div class="bub">Je t'ai laissé un mot dans Coheld hier.<div class="muted" style="margin-top:4px">Vous · lundi</div></div>
+      <div class="bub them">La partie II est prête, tu peux relire quand tu veux. J'ai suivi le plan validé et cité le brief v5.<div class="muted" style="margin-top:4px">Camille · via ChatGPT · il y a 20 min</div></div>
+      <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;box-shadow:0 0 0 1px rgba(27,27,25,.08)">
+        <svg class="file" viewBox="0 0 28 34" aria-hidden="true"><path d="M2 3a3 3 0 0 1 3-3h13l8 8v23a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#fff" stroke="rgba(27,27,25,.2)"/><rect x="0" y="19" width="22" height="11" rx="2.5" fill="#1b1b19"/><text x="11" y="27.3" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="7" font-weight="700" fill="#fff">MD</text></svg>
+        <div style="flex:1;min-width:0"><div style="font-weight:600">partie-2.md</div><div class="muted">v1 · construit à partir de brief.md v5</div></div>
+        <a class="btn ghost" href="refonte-documents.html">Ouvrir</a>
+      </div>
+      <div style="flex:1"></div>
+      <div style="padding:14px 16px;border-radius:14px;background:#f8f8f7">
+        <div style="font-size:13px;color:#6d6c67;margin-bottom:6px">Pour répondre, dites-le à votre agent :</div>
+        <div style="display:flex;align-items:center;gap:10px"><code style="flex:1;font:500 14px ui-monospace,Menlo,monospace">« Réponds à Camille que je relis ce soir. »</code><button class="btn ghost" type="button">Copier</button></div>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>
