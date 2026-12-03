@@ -3,16 +3,17 @@
 (function(){
  const tabbar=document.getElementById('tabbar');if(!tabbar)return;
  const groups=[
-  ['Refonte de l’app · « La mémoire »',[['Depuis votre dernière visite','refonte-accueil'],['Un projet : sa mémoire','refonte-memoire'],['Un document : version et provenance','refonte-document'],['Équipe et accès','refonte-acces']]],
-  ['Propositions',[['Accueil · « L’intersection »','accueil-intersection'],['Accueil · couleurs « Loft »','accueil-loft']]],
-  ['Présentation',[["Page d'accueil",'home'],['Connexion','login'],['Direction artistique','marque'],['FAQ','faq'],['Guide de démarrage','guide'],['Vos données','your-data'],['Ce qu’on entend','research'],['Mentions légales','legal'],['Confidentialité','privacy']]],
-  ["Application",[['Tableau de bord','dashboard'],['Projets (grille)','projects'],['Projets (liste)','projects-list'],['Équipe et accès','team'],['Gérer l’équipe','team-manage'],['Ma mémoire','memory'],['Connexions IA','connections'],['Boîte de réception','inbox'],['Partages et transferts','shares'],['Partagés avec moi','shares-with-me'],['Recherche globale','search'],['Exports et sauvegardes','exports'],['Importer','importer'],['Corbeille','trash'],['Paramètres','settings'],['Indicateurs','metrics']]],
-  ['Projet : Refonte du site',[['Mémoire du projet','project'],['Fichiers du projet','project-files'],['Fichiers · brief','project-brief'],['Fichiers · décisions','project-decisions'],['Fichiers · documents','project-docs'],['Un document','artifact']]],
-  ['Fenêtres',[['Connecter un agent','connections-add'],['Proposer des documents','propose'],['Accès au projet (inviter)','project-access'],['Importer du contexte (Ajouter)','project-add']]]
+  ['Site public',[['Accueil','home'],['Ce qu’on entend','research'],['FAQ','faq'],['Guide de démarrage','guide'],['Vos données','your-data'],['Mentions légales','legal'],['Confidentialité','privacy'],['Direction artistique','marque']]],
+  ['Connecter un agent',[['Connexion au site','login'],['Connexions IA','connections'],['Fenêtre « Connecter un agent »','connections-add'],['Connecteur : accueil','mcp-home'],['Connecteur : se connecter','mcp-login'],['Connecteur : mot de passe incorrect','mcp-login-error'],['Connecteur : comptes de démo','mcp-demo-login'],['Autoriser Claude','mcp-consent-claude'],['Autoriser ChatGPT (lecture seule demandée)','mcp-consent-chatgpt'],['Autoriser une application locale','mcp-consent-local']]],
+  ['Au quotidien',[['Depuis votre visite (tableau de bord)','dashboard'],['Boîte de réception','inbox'],['Recherche','search']]],
+  ['Projets',[['Projets (grille)','projects'],['Projets (liste)','projects-list'],['Mémoire du projet','project'],['Fichiers du projet','project-files'],['Fichiers : brief','project-brief'],['Fichiers : décisions','project-decisions'],['Fichiers : documents','project-docs'],['Un document','artifact'],['Importer','importer'],['Fenêtre « Importer du contexte »','project-add']]],
+  ['Équipe et partage',[['Équipe et accès','team'],['Gérer l’équipe','team-manage'],['Fenêtre « Inviter sur le projet »','project-access'],['Partages et transferts','shares'],['Partagés avec moi','shares-with-me'],['Fenêtre « Proposer des documents »','propose']]],
+  ['Mémoire et réglages',[['Ma mémoire','memory'],['Exports et sauvegardes','exports'],['Corbeille','trash'],['Paramètres','settings'],['Indicateurs','metrics']]],
+  ['Propositions de design',[['Refonte « La mémoire » : depuis votre visite','refonte-accueil'],['Refonte : un projet','refonte-memoire'],['Refonte : un document','refonte-document'],['Refonte : équipe et accès','refonte-acces'],['Accueil « L’intersection »','accueil-intersection'],['Accueil couleurs « Loft »','accueil-loft']]]
  ];
  const base=new URL('./',document.currentScript?document.currentScript.src:location.href).href;
  let language='fr';
- let shell,frame,stage,title,current='refonte-accueil',viewport=1440,actual=false,open=false;
+ let shell,frame,stage,title,current='home',viewport=1440,actual=false,open=false;
  const make=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
  const label=id=>{for(const[,items]of groups)for(const i of items)if(i[1]===id)return i[0];return id};
  function resize(){if(!shell||shell.hidden)return;const area=shell.querySelector('.ch-stage'),scale=actual?1:Math.min(1,(area.clientWidth-32)/viewport);frame.style.width=viewport+'px';frame.style.height=Math.max(600,area.clientHeight-80)/Math.max(.1,scale)+'px';frame.style.transform='scale('+Math.max(.1,scale)+')';const sp=shell.querySelector('.ch-space');sp.style.width=viewport*Math.max(.1,scale)+'px';sp.style.height=parseFloat(frame.style.height)*Math.max(.1,scale)+'px'}
@@ -26,7 +27,7 @@
   for(const[t,id]of [['PLANCHE HX','tab-hx'],['InstaFrame','tab-insta'],['InstaFrame - copie','tab-insta-copy'],['InstaFrame mobile','tab-insta-mobile'],['Coheld','']]){const b=make('button','',t);if(id)b.onclick=()=>leave(id);else b.disabled=true;top.append(b)}
   shell.append(top);
   const nav=make('nav');nav.setAttribute('aria-label','Pages Coheld');
-  for(const[g,items]of groups){nav.append(make('h2','',g));for(const it of items){const b=make('button','ch-page',it[0]);b.dataset.page=it[1];b.onclick=()=>show(it[1]);nav.append(b)}}
+  for(const[g,items]of groups){nav.append(make('h2','',g+' · '+items.length));for(const it of items){const b=make('button','ch-page',it[0]);b.dataset.page=it[1];b.onclick=()=>show(it[1]);nav.append(b)}}
   stage=make('main','ch-stage');const tools=make('header','ch-tools');title=make('span','ch-title');tools.append(title);
   for(const[t,fn]of [['1440',()=>{viewport=1440;actual=false;resize()}],['iPad 768',()=>{viewport=768;actual=false;resize()}],['390',()=>{viewport=390;actual=false;resize()}],['Ajuster',()=>{actual=false;resize()}],['100 %',()=>{actual=true;resize()}]]){const b=make('button','',t);b.onclick=fn;tools.append(b)}
   const ext=make('a','','Ouvrir la page seule');ext.target='_blank';ext.rel='noopener';tools.append(ext);
