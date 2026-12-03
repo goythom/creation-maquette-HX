@@ -5,10 +5,10 @@
  const groups=[
   ['Refonte de l’app · « La mémoire »',[['Depuis votre dernière visite','refonte-accueil'],['Un projet : sa mémoire','refonte-memoire'],['Un document : version et provenance','refonte-document'],['Équipe et accès','refonte-acces']]],
   ['Propositions',[['Accueil · « L’intersection »','accueil-intersection'],['Accueil · couleurs « Loft »','accueil-loft']]],
-  ['Présentation',[["Page d'accueil",'home'],['Connexion','login'],['Direction artistique','marque']]],
-  ["Application",[['Tableau de bord','dashboard'],['Mes projets (grille)','projects'],['Mes projets (liste)','projects-list'],['Mon équipe','team'],['Ma mémoire','memory'],['Mes connexions IA','connections'],['Boîte de réception','inbox'],['Partages et transferts','shares'],['Partagés avec moi','shares-with-me'],['Recherche globale','search'],['Exports et sauvegardes','exports'],['Paramètres','settings']]],
-  ['Projet : Refonte du site',[["Vue d'ensemble",'project'],['Brief','project-brief'],['Décisions','project-decisions'],['Documents','project-docs'],['Un document','artifact']]],
-  ['Fenêtres',[['Connecter un agent','connections-add'],['Proposer des documents','propose'],['Importer','import']]]
+  ['Présentation',[["Page d'accueil",'home'],['Connexion','login'],['Direction artistique','marque'],['FAQ','faq'],['Guide de démarrage','guide'],['Vos données','your-data'],['Ce qu’on entend','research'],['Mentions légales','legal'],['Confidentialité','privacy']]],
+  ["Application",[['Tableau de bord','dashboard'],['Projets (grille)','projects'],['Projets (liste)','projects-list'],['Équipe et accès','team'],['Gérer l’équipe','team-manage'],['Ma mémoire','memory'],['Connexions IA','connections'],['Boîte de réception','inbox'],['Partages et transferts','shares'],['Partagés avec moi','shares-with-me'],['Recherche globale','search'],['Exports et sauvegardes','exports'],['Importer','importer'],['Corbeille','trash'],['Paramètres','settings'],['Indicateurs','metrics']]],
+  ['Projet : Refonte du site',[['Mémoire du projet','project'],['Fichiers du projet','project-files'],['Fichiers · brief','project-brief'],['Fichiers · décisions','project-decisions'],['Fichiers · documents','project-docs'],['Un document','artifact']]],
+  ['Fenêtres',[['Connecter un agent','connections-add'],['Proposer des documents','propose'],['Accès au projet (inviter)','project-access'],['Importer du contexte (Ajouter)','project-add']]]
  ];
  const base=new URL('./',document.currentScript?document.currentScript.src:location.href).href;
  let language='fr';
