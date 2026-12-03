@@ -4,10 +4,11 @@ Les pages de ce dossier sont **générées depuis l'application Coheld** (dépô
 avec ses données de démonstration : même HTML, mêmes styles, mêmes polices, mêmes icônes que le site.
 Elles servent à travailler une direction artistique homogène entre les pages.
 
-- `*.html` : une page par écran (et par fenêtre : `connections-add`, `propose`, `project-access`, `project-add`).
-- `site-assets/` : les feuilles de style, polices, logos, illustrations, captures de recherche et vidéo du site.
+- `*.html` : une page par écran (et par fenêtre : `connections-add`, `propose`, `project-access`, `project-add`), ainsi que les pages du connecteur (`mcp-*.html`).
+- `site-assets/` : les feuilles de style, polices, logos, illustrations, captures de recherche et vidéo du site, et `site-assets/connecteur/` les polices/icônes du connecteur MCP.
 - `board.js` : la planche (onglet « Coheld » de la maquette), avec la liste des pages.
 - `maquette-copie.cjs` : le script de copie, à exécuter avec le serveur de démonstration sur le port 4179.
+- `maquette-connecteur.mjs` : le script qui génère les pages figées du connecteur MCP.
 
 Pages copiées :
 
@@ -15,6 +16,20 @@ Pages copiées :
 - Application : `dashboard`, `projects` (grille), `projects-list` (liste), `team` (équipe et accès), `team-manage` (gérer l’équipe), `memory`, `connections`, `inbox`, `shares`, `shares-with-me`, `search`, `exports`, `importer`, `trash`, `settings`, `metrics`.
 - Projet « Refonte du site » : `project` (mémoire du projet), `project-files` (fichiers), `project-brief`, `project-decisions`, `project-docs` (vues `?view=…`), `artifact` (un document).
 - Fenêtres : `connections-add` (connecter un agent), `propose` (proposer des documents), `project-access` (inviter sur un projet), `project-add` (importer du contexte).
+
+Pages du connecteur (serveur MCP), générées depuis `/home/user/coheld/mcp/src/pages.js` (code **lecture seule** du connecteur) :
+
+- `mcp-home.html` : accueil du connecteur, adresse MCP à copier.
+- `mcp-login.html` / `mcp-login-error.html` : connexion au site pour autoriser son agent (mot de passe incorrect).
+- `mcp-demo-login.html` : connexion de l’instance de démonstration (comptes fictifs).
+- `mcp-consent-claude.html` / `mcp-consent-chatgpt.html` / `mcp-consent-local.html` : pages d’autorisation (Claude, ChatGPT en lecture seule, application locale en loopback).
+
+Elles sont figées : mêmes styles inline et mêmes polices que le connecteur, formulaires inertes (`action="#"`, `onsubmit="return false"`), liens réécrits vers `home.html`, `connections.html`, `privacy.html` et `legal.html`.
+
+```bash
+# Régénérer les pages du connecteur (polices et icônes décodées dans site-assets/connecteur/).
+npx tsx coheld/maquette-connecteur.mjs
+```
 
 Les propositions faites à la main (`refonte-*.html`, `refonte.css`, `accueil-intersection.html`, `accueil-loft.html`) ne sont pas régénérées.
 
