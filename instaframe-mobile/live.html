@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InstaFrame mobile - live capture</title>
+<style>
+  html, body { margin: 0; background: #f6f3ee; }
+  img { display: block; width: 100%; height: auto; }
+  p { font: 13px Arial, sans-serif; color: #555; padding: 16px; }
+</style>
+</head>
+<body>
+<img id="shot" alt="">
+<script>
+  // Static capture of instaframe.fr at 390px (iPhone 13), taken from the live site.
+  const k = (new URLSearchParams(location.search).get('shot') || 'home').replace(/[^a-z-]/g, '');
+  const img = document.getElementById('shot');
+  img.src = 'live/' + k + '.webp';
+  img.alt = 'instaframe.fr on mobile: ' + k;
+  img.onerror = () => { document.body.innerHTML = '<p>No capture for ' + k + '.</p>'; };
+</script>
+</body>
+</html>
