@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coheld · Couleurs, textes et composants</title>
+<link rel="stylesheet" href="ds/ui.css">
+<script src="ds/kit.js" defer></script>
+</head>
+<body data-shell="app">
+<main class="page">
+<div class="page-head"><div><h1>Système de design</h1><p>Toutes les pages de la maquette utilisent ces jetons (ds/tokens.css) et ces composants (ds/ui.css). Changer une couleur ou un rayon ici la change partout.</p></div><div class="row"></div></div>
+<div class="stack s6">
+<section class="stack"><div class="section-title"><h2>Couleurs</h2></div>
+<div class="grid g4"><div class="swatch"><div style="background:var(--c-page)"></div><p><b>Fond</b><br><span class="mono">--c-page</span></p></div><div class="swatch"><div style="background:var(--c-paper)"></div><p><b>Carte</b><br><span class="mono">--c-paper</span></p></div><div class="swatch"><div style="background:var(--c-sunk)"></div><p><b>Creux</b><br><span class="mono">--c-sunk</span></p></div><div class="swatch"><div style="background:var(--c-night)"></div><p><b>Nuit</b><br><span class="mono">--c-night</span></p></div><div class="swatch"><div style="background:var(--c-ink)"></div><p><b>Texte</b><br><span class="mono">--c-ink</span></p></div><div class="swatch"><div style="background:var(--c-muted)"></div><p><b>Texte discret</b><br><span class="mono">--c-muted</span></p></div><div class="swatch"><div style="background:var(--c-accent)"></div><p><b>Accent</b><br><span class="mono">--c-accent</span></p></div><div class="swatch"><div style="background:var(--c-primary)"></div><p><b>Bouton principal</b><br><span class="mono">--c-primary</span></p></div></div>
+<div class="grid g4"><div class="swatch"><div style="background:var(--c-ok)"></div><p><b>Validé</b><br><span class="mono">--c-ok</span></p></div><div class="swatch"><div style="background:var(--c-warn)"></div><p><b>À vérifier</b><br><span class="mono">--c-warn</span></p></div><div class="swatch"><div style="background:var(--c-danger)"></div><p><b>Danger</b><br><span class="mono">--c-danger</span></p></div><div class="swatch"><div style="background:var(--c-info)"></div><p><b>Info</b><br><span class="mono">--c-info</span></p></div></div></section>
+<section class="stack"><div class="section-title"><h2>Types de documents</h2></div>
+<div class="row"><div class="row s2"><span class="ftype brief " data-t="BRIEF"></span><span class="small">Brief</span></div><div class="row s2"><span class="ftype decision " data-t="DÉC"></span><span class="small">Décision</span></div><div class="row s2"><span class="ftype fact " data-t="FAIT"></span><span class="small">Fait</span></div><div class="row s2"><span class="ftype lesson " data-t="LEÇON"></span><span class="small">Leçon</span></div><div class="row s2"><span class="ftype instruction " data-t="CONS"></span><span class="small">Consigne</span></div><div class="row s2"><span class="ftype question " data-t="Q"></span><span class="small">Question</span></div><div class="row s2"><span class="ftype task " data-t="TÂCHE"></span><span class="small">Tâche</span></div><div class="row s2"><span class="ftype document " data-t="DOC"></span><span class="small">Document</span></div></div></section>
+<section class="grid g2">
+<div class="card stack"><span class="eyebrow">Textes</span><h1 class="hero-title">Titre héros</h1><h1>Titre de page</h1><h2>Titre de section</h2><h3>Titre de carte</h3><p class="lead">Texte d’introduction.</p><p>Texte courant de l’application.</p><p class="small muted">Texte discret, métadonnées.</p><p class="mono">conversation:Claude:2026-12-09</p></div>
+<div class="card stack"><span class="eyebrow">Boutons et étiquettes</span>
+<div class="row"><span class="btn primary"><i data-i="plus"></i>Nouveau projet</span><span class="btn accent">Commencer</span><span class="btn">Secondaire</span><span class="btn ghost">Discret</span><span class="btn danger">Supprimer</span></div>
+<div class="row"><span class="btn sm">Petit</span><span class="btn primary lg">Grand</span><span class="btn off">Désactivé</span></div>
+<div class="row"><span class="tag ">Neutre</span><span class="tag ok"><i data-i="check"></i>Validé</span><span class="tag warn">À vérifier</span><span class="tag danger">En retard</span><span class="tag info">Info</span><span class="tag dark">Équipe</span><span class="count">12</span></div>
+<div class="row"><span class="seg"><span class="on">Lecture et écriture</span><span>Lecture seule</span></span><span class="switch on"></span><span class="switch"></span></div>
+<div class="pills"><span class="on">Tout</span><span>Décisions</span><span>Faits</span></div></div>
+</section>
+<section class="grid g2">
+<div class="card stack"><span class="eyebrow">Champs</span><div class="field"><span class="label">E-mail</span><div class="input ">camille@exemple.fr</div></div><div class="field"><span class="label">Mot de passe</span><div class="input focus">••••••••••</div></div><div class="field"><span class="label">Titre</span><div class="input ph">Ex. : Refonte du site</div></div><div class="field"><span class="label">Mot de passe</span><div class="input error">••••</div><span class="hint error">Mot de passe incorrect.</span></div><div class="check"><span class="box on"></span>Case cochée</div></div>
+<div class="stack"><div class="list"><div class="item"><span class="avatar ">CM</span><div class="grow"><div>Camille Martin</div><div class="meta">camille@exemple.fr · Propriétaire</div></div><span class="tag ">Vous</span></div><div class="item"><span class="agent sm"><img src="ds/agents/claude.svg" alt=""></span><div class="grow"><div>Claude</div><div class="meta">Connecté il y a 8 min</div></div><span class="dot"></span></div><div class="item"><span class="ftype decision " data-t="DÉC"></span><div class="grow"><div>Hébergeur retenu</div><div class="meta">Décision · validée</div></div><span class="tag ok">Validé</span></div></div>
+<div class="callout info"><i data-i="alert"></i>Encadré d’information.</div><div class="callout warn"><i data-i="alert"></i>Encadré d’alerte.</div><div class="callout danger"><i data-i="alert"></i>Encadré d’erreur.</div></div>
+</section>
+</div></main>
+</body>
+</html>
