@@ -1,0 +1,81 @@
+/* ============================================================
+   Coheld · maquette visuelle · JETONS DU SYSTÈME DE DESIGN
+   Une seule source pour les couleurs, formes, polices et espacements.
+   Changer une valeur ici change TOUTES les pages de la maquette.
+   ============================================================ */
+@font-face { font-family: 'Instrument Sans'; font-weight: 400; src: url(fonts/instrument-sans-latin-400-normal.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Instrument Sans'; font-weight: 500; src: url(fonts/instrument-sans-latin-500-normal.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Instrument Sans'; font-weight: 600; src: url(fonts/instrument-sans-latin-600-normal.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Space Grotesk'; font-weight: 300 700; src: url(fonts/space-grotesk-latin-wght-normal.woff2) format('woff2'); font-display: swap; }
+
+:root {
+  /* Couleurs de fond */
+  --c-page: #f8f8f7;          /* fond des pages de l'application */
+  --c-paper: #ffffff;         /* cartes, panneaux, fenêtres */
+  --c-sunk: #f1f1f0;          /* zones en creux (encadrés, champs désactivés) */
+  --c-night: #1b1b19;         /* blocs sombres (panneau de connexion, pied de page) */
+
+  /* Texte */
+  --c-ink: #1b1b19;
+  --c-ink-2: #3b3a37;
+  --c-muted: #6d6c67;
+  --c-on-dark: #f4f3ef;
+
+  /* Lignes */
+  --c-line: rgba(27, 27, 25, 0.08);
+  --c-line-strong: rgba(27, 27, 25, 0.16);
+  --c-fill: rgba(27, 27, 25, 0.05);
+
+  /* Accent de marque (boutons d'action principale du site, pastilles « à faire ») */
+  --c-accent: #c8312a;
+  --c-accent-ink: #ffffff;
+  --c-accent-soft: #fbe3e1;
+
+  /* Bouton principal de l'application */
+  --c-primary: #1b1b19;
+  --c-primary-ink: #ffffff;
+
+  /* Statuts (toujours avec un mot ou un symbole, jamais la couleur seule) */
+  --c-ok: #2b7a4b;     --c-ok-soft: #e4f3ea;
+  --c-warn: #a35f00;   --c-warn-soft: #fbf0dc;
+  --c-danger: #b42318; --c-danger-soft: #fde8e6;
+  --c-info: #2f5ea8;   --c-info-soft: #e6eefb;
+
+  /* Couleurs des types de documents (pastilles des fichiers) */
+  --t-brief: #2f5ea8;
+  --t-decision: #2b7a4b;
+  --t-fact: #a35f00;
+  --t-lesson: #7a4bb0;
+  --t-instruction: #0f7c86;
+  --t-question: #c8312a;
+  --t-document: #5b5a55;
+  --t-task: #9a3e7a;
+
+  /* Formes */
+  --r-sm: 8px;
+  --r: 12px;
+  --r-lg: 18px;
+  --r-pill: 999px;
+  --border: 1px solid var(--c-line);
+  --shadow: 0 0 0 1px rgba(27, 27, 25, 0.06), 0 1px 2px rgba(27, 27, 25, 0.05);
+  --shadow-float: 0 0 0 1px rgba(27, 27, 25, 0.06), 0 2px 6px rgba(27, 27, 25, 0.06), 0 24px 48px -20px rgba(27, 27, 25, 0.3);
+
+  /* Polices */
+  --f-display: 'Space Grotesk', system-ui, sans-serif;
+  --f-body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --fs-xs: 12px;
+  --fs-sm: 13.5px;
+  --fs: 15px;
+  --fs-lg: 17px;
+  --fs-h3: 18px;
+  --fs-h2: 24px;
+  --fs-h1: 34px;
+  --fs-hero: 56px;
+  --ls-display: -0.03em;
+
+  /* Espacements */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px;
+  --container: 1180px;
+  --gutter: clamp(16px, 4vw, 48px);
+}

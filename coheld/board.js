@@ -1,19 +1,25 @@
-/* Planche Coheld : copie 1:1 du vrai site (pages générées depuis l'application, voir coheld/README.md). */
+/* Planche Coheld : maquette visuelle de toutes les pages (système de design dans coheld/ds/, voir coheld/README.md). */
 /* Coheld dans le board : onglet projet + sélection des pages sur le côté. Aucun autre projet n'est modifié. */
 (function(){
  const tabbar=document.getElementById('tabbar');if(!tabbar)return;
+ /* Menu de gauche : [groupe, [[titre, fichier sans .html], …]]. Ajouter une page = une ligne ici + un fichier .html. */
  const groups=[
-  ['Site public',[['Accueil','home'],['Ce qu’on entend','research'],['FAQ','faq'],['Guide de démarrage','guide'],['Vos données','your-data'],['Mentions légales','legal'],['Confidentialité','privacy'],['Direction artistique','marque']]],
-  ['Connecter un agent',[['Connexion au site','login'],['Connexions IA','connections'],['Fenêtre « Connecter un agent »','connections-add'],['Connecteur : accueil','mcp-home'],['Connecteur : se connecter','mcp-login'],['Connecteur : mot de passe incorrect','mcp-login-error'],['Connecteur : comptes de démo','mcp-demo-login'],['Autoriser Claude','mcp-consent-claude'],['Autoriser ChatGPT (lecture seule demandée)','mcp-consent-chatgpt'],['Autoriser une application locale','mcp-consent-local']]],
-  ['Au quotidien',[['Depuis votre visite (tableau de bord)','dashboard'],['Boîte de réception','inbox'],['Recherche','search']]],
-  ['Projets',[['Projets (grille)','projects'],['Projets (liste)','projects-list'],['Mémoire du projet','project'],['Fichiers du projet','project-files'],['Fichiers : brief','project-brief'],['Fichiers : décisions','project-decisions'],['Fichiers : documents','project-docs'],['Un document','artifact'],['Importer','importer'],['Fenêtre « Importer du contexte »','project-add']]],
-  ['Équipe et partage',[['Équipe et accès','team'],['Gérer l’équipe','team-manage'],['Fenêtre « Inviter sur le projet »','project-access'],['Partages et transferts','shares'],['Partagés avec moi','shares-with-me'],['Fenêtre « Proposer des documents »','propose']]],
-  ['Mémoire et réglages',[['Ma mémoire','memory'],['Exports et sauvegardes','exports'],['Corbeille','trash'],['Paramètres','settings'],['Indicateurs','metrics']]],
-  ['Propositions de design',[['Refonte « La mémoire » : depuis votre visite','refonte-accueil'],['Refonte : un projet','refonte-memoire'],['Refonte : un document','refonte-document'],['Refonte : équipe et accès','refonte-acces'],['Accueil « L’intersection »','accueil-intersection'],['Accueil couleurs « Loft »','accueil-loft']]]
+  ["1 · Système de design", [["Couleurs, textes et composants", "ds-overview"]]],
+  ["2 · Site public", [["Accueil", "home"], ["Guide de démarrage", "guide"], ["FAQ", "faq"], ["Vos données", "your-data"], ["Ce qu’on entend", "research"], ["Direction artistique", "brand"]]],
+  ["3 · Pages légales", [["Mentions légales", "legal"], ["Politique de confidentialité", "privacy"], ["Conditions générales d’utilisation et de vente", "terms"], ["Sous-traitants", "subprocessors"], ["Accord de traitement des données", "dpa"]]],
+  ["4 · Compte et connexion", [["Connexion : e-mail", "login"], ["Connexion : mot de passe", "login-password"], ["Connexion : mot de passe incorrect", "login-wrong"], ["Créer un compte", "signup"], ["Après inscription : vérifiez votre boîte", "signup-sent"], ["Mot de passe oublié", "forgot"], ["Mot de passe oublié : lien envoyé", "forgot-sent"], ["Choisir un nouveau mot de passe", "reset"]]],
+  ["5 · Au quotidien", [["Depuis votre visite (tableau de bord)", "dashboard"], ["Premiers pas (nouveau compte)", "first-steps"], ["Boîte de réception", "inbox"], ["Partages et transferts", "shares"], ["Recherche", "search"], ["Mémoire", "memory"]]],
+  ["6 · Projets", [["Projets (grille)", "projects"], ["Projet : vue d’ensemble", "project"], ["Projet : fichiers", "project-files"], ["Projet : décisions", "project-decisions"], ["Projet : tâches", "project-tasks"], ["Projet vu par un invité (lecture seule)", "project-guest"]]],
+  ["7 · Documents", [["Hébergeur retenu", "doc-decision"], ["Brief (2 versions)", "doc-brief"], ["Coût de l’hébergement", "doc-fact-nosource"], ["Plan de lancement.md (à relire)", "doc-review"], ["Devis photographe.pdf", "doc-pdf"], ["Marges confidentielles.md (privé)", "doc-private"]]],
+  ["8 · Équipe et agents", [["Équipe et accès", "team"], ["Gérer l’équipe", "team-manage"], ["Mes connexions IA", "connections"], ["Mes connexions IA (aucun agent)", "connections-empty"]]],
+  ["9 · Réglages et compte", [["Réglages", "settings"], ["Abonnement", "billing"], ["Exports et sauvegardes", "exports"], ["Importer", "import"], ["Corbeille", "trash"], ["Indicateurs d’usage (propriétaire)", "metrics"], ["Administration (propriétaire)", "admin"]]],
+  ["10 · Fenêtres", [["Nouveau projet", "dlg-new-project"], ["Ajouter du contexte (texte ou fichier)", "dlg-add-context"], ["Qui a accès au projet, inviter", "dlg-access"], ["Connecter un agent", "dlg-connect-agent"], ["Proposer à un collègue", "dlg-propose"], ["Supprimer mon compte", "dlg-delete-account"]]],
+  ["11 · Connecteur MCP", [["Connecteur : accueil", "mcp-home"], ["Connecteur : se connecter (e-mail)", "mcp-login"], ["Connecteur : mot de passe", "mcp-password"], ["Connecteur : mot de passe incorrect", "mcp-wrong"], ["Connecteur : autoriser l’agent", "mcp-consent"], ["Erreur : connexion à refaire", "mcp-err-reconnect"], ["Erreur : lien invalide", "mcp-err-link"], ["Erreur : page introuvable", "mcp-err-404"], ["Erreur : trop d’essais", "mcp-err-rate"]]],
+  ["12 · États", [["Écran d’erreur après une mise à jour", "error-update"], ["Page introuvable (site)", "not-found"]]]
  ];
  const base=new URL('./',document.currentScript?document.currentScript.src:location.href).href;
  let language='fr';
- let shell,frame,stage,title,current='home',viewport=1440,actual=false,open=false;
+ let shell,frame,stage,title,current='dashboard',viewport=1440,actual=false,open=false;
  const make=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
  const label=id=>{for(const[,items]of groups)for(const i of items)if(i[1]===id)return i[0];return id};
  function resize(){if(!shell||shell.hidden)return;const area=shell.querySelector('.ch-stage'),scale=actual?1:Math.min(1,(area.clientWidth-32)/viewport);frame.style.width=viewport+'px';frame.style.height=Math.max(600,area.clientHeight-80)/Math.max(.1,scale)+'px';frame.style.transform='scale('+Math.max(.1,scale)+')';const sp=shell.querySelector('.ch-space');sp.style.width=viewport*Math.max(.1,scale)+'px';sp.style.height=parseFloat(frame.style.height)*Math.max(.1,scale)+'px'}
