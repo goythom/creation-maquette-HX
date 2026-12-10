@@ -1,0 +1,228 @@
+/* ============================================================
+   Coheld — design tokens (copie de app/src/design/tokens.css,
+   complétée par toutes les couleurs utilisées par les pages)
+   Noir et blanc strict (aucun accent coloré), profondeur par
+   ombres « anneau + chute » à la place des bordures, une seule
+   courbe d'animation. Les statuts ne sont jamais distingués par
+   la couleur seule (texte + symbole).
+   ============================================================ */
+:root {
+  /* ---- Palette : la valeur de chaque couleur, écrite une seule fois. ----
+     Toutes les feuilles (ds/css/*.css, connecteur.css) et les pages
+     utilisent ces jetons --c-* : changer une ligne ici change cette couleur partout. */
+  --c-white: #ffffff; /* blanc (cartes, champs, fenêtres, texte sur encre) */
+  --c-ink: #1b1b19; /* encre : texte principal, boutons noirs */
+  --c-ink-2: #3b3a37; /* encre secondaire */
+  --c-muted: #6d6c67; /* texte discret */
+  --c-faint: #6f6e69; /* texte très discret */
+  --c-surface: #f8f8f7; /* fond gris très clair */
+  --c-surface-2: #f1f1f0; /* fond gris clair */
+  --c-black: #000000; /* noir pur (survol des boutons encre) */
+  --c-red: #be2d28; /* rouge Coheld (logo, alertes) */
+  --c-orange: #c4713a; /* orange Coheld (logo, illustrations) */
+  /* Retirées de la palette principale (v4, 2026-12-10) : gardées seulement parce que
+     des logos et des états du site réel les utilisent encore. Ne pas en faire des couleurs Coheld. */
+  --c-blue: #2f6fe4; /* bleu (logos, sélection) */
+  --c-green: #2b9a66; /* vert (logos, connecté) */
+  --c-violet: #7c4ddb; /* violet (logos) */
+  --c-amber-ink: #7a5200; /* texte ambre (à vérifier, en attente) */
+
+  /* ---- Palette industrielle (v4) : matière, jamais de grand aplat plat.
+     Au plus un rouge métal ou verre par vue, toujours avec le mot du statut. ---- */
+  --c-red-metal: #870b13; /* rouge métallique : boutons décision, titres en dégradé */
+  --c-red-glass: #930d0b; /* rouge verrier : panneaux, bandes, dossier d’équipe */
+  --c-orange-glass: #d01004; /* orange verrier : prix, accents « À valider » */
+  --c-anthracite: #454546; /* gris anthracite : dos des dossiers */
+  --red-metal-gradient: linear-gradient(115deg, #4d0709 0%, var(--c-red-metal) 32%, #c81e2b 50%, var(--c-red-metal) 68%, #5a070d 100%);
+  --red-glass-gradient: linear-gradient(180deg, #b3121f 0%, var(--c-red-glass) 55%, #6e0908 100%);
+  --orange-glass-gradient: linear-gradient(180deg, #ff5a47 0%, var(--c-orange-glass) 55%, #8a1012 100%);
+  /* Verre = dégradé + reflet en diagonale (même rendu que les dossiers, voir ds/icons.js « glass-* ») */
+  --glass-black-gradient: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.22) 48%, rgba(255,255,255,.05) 55%, transparent 70%), linear-gradient(180deg, #1c1c1a, var(--c-black));
+  --glass-red-gradient: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.45) 48%, rgba(255,255,255,.08) 55%, transparent 70%), var(--red-glass-gradient);
+  --glass-orange-gradient: linear-gradient(105deg, transparent 25%, rgba(255,179,122,.55) 46%, rgba(242,166,108,.15) 56%, transparent 72%), var(--orange-glass-gradient);
+  --price: var(--orange-glass-gradient); /* prix (accueil) : texte en orange verrier, classe .price-grad */
+
+  /* Nuances secondaires (états, illustrations, logos), nommées famille-luminosité */
+  --c-amber-50: #fbbc05;
+  --c-amber-53: #fbb315;
+  --c-amber-88: #fff3c4;
+  --c-amber-92: #fef3d6;
+  --c-blue-28: #12357d;
+  --c-blue-42: #1d4fb8;
+  --c-blue-45: #1f56c4;
+  --c-blue-61: #4285f4;
+  --c-blue-65: #5a8ff0;
+  --c-blue-66: #5b5bf7;
+  --c-blue-95: #e8f0fe;
+  --c-gray-10: #18181b;
+  --c-gray-14: #262523;
+  --c-gray-16: #2b2a27;
+  --c-gray-26: #3f3f46;
+  --c-gray-32: #4d5557;
+  --c-gray-35: #5c5b57;
+  --c-gray-39: #5f686a;
+  --c-gray-43: #6b6b70;
+  --c-gray-46: #71717a;
+  --c-gray-48: #767f81;
+  --c-gray-53: #8a8983;
+  --c-gray-57: #8e8e93;
+  --c-gray-61: #9e9d98;
+  --c-gray-63: #a3a29d;
+  --c-gray-64: #a1a1a6;
+  --c-gray-71: #b9b8b3;
+  --c-gray-75: #bec3c3;
+  --c-gray-78: #c9c8c3;
+  --c-gray-79: #c7c7cc;
+  --c-gray-80: #cfcdc7;
+  --c-gray-80a: #cfcec9;
+  --c-gray-84: #d9d7d1;
+  --c-gray-86: #dddcd8;
+  --c-gray-90: #e9e8e4;
+  --c-gray-90a: #e7e6e3;
+  --c-gray-91: #eee6e4;
+  --c-gray-92: #e9ecec;
+  --c-gray-92a: #efede8;
+  --c-gray-92b: #eeede9;
+  --c-gray-93: #efeeea;
+  --c-gray-93a: #efeeeb;
+  --c-gray-94: #eef0f0;
+  --c-gray-94a: #f1f0ed;
+  --c-gray-94b: #f1f0ec;
+  --c-gray-95: #f3f2ef;
+  --c-gray-95a: #f4f4f3;
+  --c-gray-95b: #f4f3f0;
+  --c-gray-96: #f4f4f5;
+  --c-gray-96a: #f6f6f5;
+  --c-gray-96b: #f6f5f2;
+  --c-gray-96c: #fdf0ef;
+  --c-gray-98: #fbfaf8;
+  --c-gray-98a: #fafafa;
+  --c-gray-98b: #fbfbfa;
+  --c-gray-98c: #fafaf9;
+  --c-gray-99: #fdfcfa;
+  --c-green-30: #1d7a50;
+  --c-green-30a: #1f7a4d;
+  --c-green-36: #0aac23;
+  --c-green-43: #34a853;
+  --c-green-93: #e6f6ec;
+  --c-green-93a: #e3f6e6;
+  --c-orange-27: #7a4b12;
+  --c-orange-29: #7a4418;
+  --c-orange-32: #a15c00;
+  --c-orange-38: #9c5226;
+  --c-orange-38a: #9a5526;
+  --c-orange-41: #a5592a;
+  --c-orange-44: #b3602b;
+  --c-orange-45: #b8622c;
+  --c-orange-48: #e8590c;
+  --c-orange-54: #d67c3f;
+  --c-orange-60: #d97757;
+  --c-orange-61: #e9914f;
+  --c-orange-69: #f2a66c;
+  --c-orange-92: #fbe9dc;
+  --c-orange-94: #fbefe3;
+  --c-orange-95: #fbf1e8;
+  --c-orange-95a: #fff6e5;
+  --c-orange-96: #fff7ea;
+  --c-red-9: #2a0405;
+  --c-red-11: #330506;
+  --c-red-16: #4d0709;
+  --c-red-30: #8a1012;
+  --c-red-30a: #693130;
+  --c-red-32: #8a1c18;
+  --c-red-33: #8f1d19;
+  --c-red-33a: #912018;
+  --c-red-36: #9c201c;
+  --c-red-38: #a3261f;
+  --c-red-40: #b42318;
+  --c-red-41: #ad2722;
+  --c-red-41a: #b02822;
+  --c-red-50: #c93d35;
+  --c-red-51: #d8322a;
+  --c-red-51a: #cf3d35;
+  --c-red-55: #d9463e;
+  --c-red-55a: #dc3c3d;
+  --c-red-56: #ea4335;
+  --c-red-59: #e5484d;
+  --c-red-64: #ff5a47;
+  --c-red-73: #ff8a74;
+  --c-red-91: #f4dcdc;
+  --c-red-93: #fbe3e1;
+  --c-red-94: #fbe3e3;
+  --c-red-95: #fbe9e7;
+  --c-teal-35: #10a37f;
+  --c-teal-46: #1fb8cd;
+  --c-violet-58: #8e75b2;
+  --c-violet-96: #f1ebfd;
+
+  /* ---- Alias des pages du connecteur (mcp-*.html, ds/connecteur.css) ---- */
+  --cn-ink: var(--c-ink); --cn-ink2: var(--c-ink-2); --cn-muted: var(--c-muted);
+  --cn-line: color-mix(in srgb, var(--c-ink) 10%, transparent);
+  --cn-paper: var(--c-gray-98); --cn-panel: var(--c-white); --cn-soft: var(--c-gray-95);
+  --cn-red: var(--c-red); --cn-ok: var(--c-green-30a);
+
+  /* ---- Jetons d’usage du site réel (app/src/design/tokens.css) ---- */
+  /* Surfaces */
+  --paper: var(--c-white);
+  --surface: var(--c-surface);
+  --surface-2: var(--c-surface-2);
+  --panel: var(--c-white);
+
+  /* Encres */
+  --ink: var(--c-ink);
+  --ink-2: var(--c-ink-2);
+  --muted: var(--c-muted);
+  --faint: var(--c-faint);
+
+  /* Filets */
+  --hairline: color-mix(in srgb, var(--c-ink) 8%, transparent);
+  --hairline-strong: color-mix(in srgb, var(--c-ink) 14%, transparent);
+
+  /* Remplissage (survols, fonds discrets) */
+  --fill: color-mix(in srgb, var(--c-ink) 4.5%, transparent);
+
+  /* Accent laiton retiré de l'interface (noir et blanc strict) :
+     les variables restent définies, alignées sur l'encre et le
+     remplissage, pour ne rien casser. */
+  --accent: var(--c-ink);
+  --accent-ink: var(--c-ink-2);
+  --accent-soft: color-mix(in srgb, var(--c-ink) 4.5%, transparent);
+
+  /* Profondeur */
+  --shadow-panel: 0 0 0 1px color-mix(in srgb, var(--c-ink) 6%, transparent), 0 1px 2px color-mix(in srgb, var(--c-ink) 5%, transparent);
+  --shadow-float: 0 0 0 1px color-mix(in srgb, var(--c-ink) 6%, transparent), 0 1px 2px color-mix(in srgb, var(--c-ink) 5%, transparent), 0 16px 32px -16px color-mix(in srgb, var(--c-ink) 22%, transparent);
+  --shadow-deep: 0 0 0 1px color-mix(in srgb, var(--c-ink) 7%, transparent), 0 2px 6px color-mix(in srgb, var(--c-ink) 6%, transparent), 0 28px 56px -20px color-mix(in srgb, var(--c-ink) 32%, transparent);
+
+  /* Rayons */
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Typographie */
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Mouvement — une seule courbe */
+  --ease-out: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-fast: 140ms;
+  --dur: 220ms;
+  --dur-slow: 320ms;
+
+  /* Échelle d'espacement */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 40px;
+
+  /* Layout */
+  --container: 1200px;
+  --gutter: clamp(20px, 4vw, 56px);
+
+  color-scheme: light;
+}

@@ -1,0 +1,55 @@
+/* Copie de app/src/pages/outils/admin.css (site Coheld). Couleurs remplacées par les jetons de ../tokens.css. */
+/* Administration (/admin). Préfixe .ad-. Couleurs d'état réservées (jamais pour autre chose),
+   toujours accompagnées d'une icône et d'un libellé : vert = rien à faire, jaune = à surveiller,
+   rouge = passer à l'offre supérieure, gris = non mesuré. */
+.ad-page { --ad-ok: var(--c-green-36); --ad-ok-bg: var(--c-green-93a); --ad-watch: var(--c-amber-53); --ad-watch-bg: var(--c-amber-92); --ad-up: var(--c-red-55a); --ad-up-bg: var(--c-red-94); --ad-unk: var(--c-gray-63); --ad-unk-bg: var(--c-gray-93a); }
+
+.ad-page .ol-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.ad-page .ol-head .sub a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.ad-mode { flex: none; font-size: 12.5px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line, color-mix(in srgb, var(--c-ink) 10%, transparent)); }
+.ad-mode-test { background: var(--ad-watch-bg); }
+.ad-note-inline { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--muted); }
+
+.ad-state { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; color: var(--ink); white-space: nowrap; }
+.ad-state > span { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; font-size: 10.5px; font-weight: 700; color: var(--c-white); }
+.ad-ok > span { background: var(--ad-ok); }
+.ad-watch > span { background: var(--ad-watch); color: var(--c-ink); }
+.ad-upgrade > span { background: var(--ad-up); }
+.ad-unknown > span { background: var(--ad-unk); }
+
+.ad-advice { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.ad-advice-card { display: flex; flex-direction: column; gap: 8px; border-left: 3px solid var(--ad-unk); }
+.ad-edge-ok { border-left-color: var(--ad-ok); }
+.ad-edge-watch { border-left-color: var(--ad-watch); }
+.ad-edge-upgrade { border-left-color: var(--ad-up); }
+.ad-advice-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.ad-service { font-size: 12.5px; color: var(--muted); }
+.ad-advice-card h2 { margin: 0; font-size: 15.5px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+.ad-advice-card p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-2, var(--c-ink-2)); }
+
+.ad-hint { font-size: 11.5px; color: var(--muted); opacity: .9; }
+
+/* Les montants et les nombres ne passent jamais à la ligne : la tuile s'élargit, ou le chiffre rapetisse. */
+.ad-page .mt-tile b { white-space: nowrap; overflow-wrap: normal; }
+.ad-page .mt-grid.ad-money { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-bottom: 10px; }
+.ad-page .ad-money .mt-tile b { font-size: clamp(20px, 2.6vw, 30px); }
+.ad-page .mt-grid + .mt-note { margin-top: 14px; }
+
+.ad-meters { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px 24px; }
+.ad-meter { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.ad-meter-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ad-meter-label { font-size: 13.5px; font-weight: 500; color: var(--ink); min-width: 0; }
+.ad-track { height: 8px; border-radius: 4px; background: var(--ad-unk-bg); overflow: hidden; }
+.ad-track > span { display: block; height: 100%; border-radius: 4px; background: var(--ad-unk); }
+.ad-track.ad-ok { background: var(--ad-ok-bg); } .ad-track.ad-ok > span { background: var(--ad-ok); }
+.ad-track.ad-watch { background: var(--ad-watch-bg); } .ad-track.ad-watch > span { background: var(--ad-watch); }
+.ad-track.ad-upgrade { background: var(--ad-up-bg); } .ad-track.ad-upgrade > span { background: var(--ad-up); }
+.ad-meter-foot { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ad-meter-foot b { color: var(--ink); font-weight: 600; }
+
+.ad-table-wrap { overflow-x: auto; margin-top: 16px; }
+.ad-table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.ad-table caption { text-align: left; font-size: 12.5px; color: var(--muted); padding-bottom: 8px; }
+.ad-table th { text-align: left; font-weight: 500; color: var(--muted); padding: 6px 10px 6px 0; border-bottom: 1px solid var(--line, color-mix(in srgb, var(--c-ink) 10%, transparent)); }
+.ad-table td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line, color-mix(in srgb, var(--c-ink) 6%, transparent)); color: var(--ink); }
+.ad-table td.ad-over { color: var(--c-red-38); font-weight: 600; }

@@ -1,0 +1,272 @@
+/* Copie de app/src/design/memory.css (site Coheld). Couleurs remplacées par les jetons de ../tokens.css. */
+/* « La mémoire » : refonte de l'app (maquette : creation-maquette-hx/coheld/refonte-*.html). Tout est sous .mm.
+   Le site n'est pas un outil quotidien : on y relit la mémoire écrite par les agents, on y décide, et on repart vers le chat. */
+.mm{--ink:var(--c-ink);--ink2:var(--c-ink-2);--muted:var(--c-muted);--quiet:var(--c-gray-53);--line:color-mix(in srgb, var(--c-ink) 9%, transparent);--line2:color-mix(in srgb, var(--c-ink) 16%, transparent);--paper:var(--c-gray-98);--panel:var(--c-white);--soft:var(--c-gray-95);--red:var(--c-red);--red-bg:var(--c-red-93);--orange:var(--c-orange);--orange-bg:var(--c-orange-94);--blue:var(--c-blue)}
+.mm *{box-sizing:border-box}
+.mm{background:var(--paper);color:var(--ink);font:400 15px/1.55 var(--font-body,'Instrument Sans'),system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+.mm a{color:inherit}
+.mm h1,.mm h2,.mm h3{font-family:var(--font-display),'Space Grotesk',system-ui,sans-serif;letter-spacing:-.035em;margin:0}
+.mm code,.mm .mm-mono{font-family:ui-monospace,'SF Mono',Menlo,monospace}
+
+/* Barre du haut : légère, le site est un endroit où l'on passe */
+.mm .mm-top{position:sticky;top:0;z-index:5;background:color-mix(in srgb, var(--c-gray-98) 90%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.mm .mm-top-in{max-width:1180px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;gap:22px}
+.mm .mm-brand{display:flex;align-items:center;gap:9px;font:600 19px var(--font-display),'Space Grotesk',sans-serif;letter-spacing:-.03em;text-decoration:none}
+.mm .mm-nav{display:flex;gap:4px;flex:1;min-width:0;overflow-x:auto}
+.mm .mm-nav a{padding:7px 12px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:500;white-space:nowrap;position:relative}
+.mm .mm-nav a.mm-on{background:var(--ink);color:var(--c-white)}
+.mm .mm-nav a .mm-b{display:inline-grid;place-items:center;min-width:18px;height:18px;margin-left:6px;border-radius:9px;background:var(--red);color:var(--c-white);font-size:11px;font-weight:600;padding:0 5px}
+.mm .mm-nav a.mm-on .mm-b{background:var(--c-white);color:var(--ink)}
+.mm .mm-av{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;color:var(--c-white);font-size:11.5px;font-weight:600;flex:none}
+
+/* Mise en page : une colonne de lecture + une marge de contexte */
+.mm .mm-wrap{max-width:1180px;margin:0 auto;padding:40px 24px 96px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;align-items:start}
+.mm .mm-wrap.mm-one{grid-template-columns:minmax(0,760px);justify-content:center}
+.mm .mm-side{position:sticky;top:84px;display:flex;flex-direction:column;gap:16px}
+@media(max-width:980px){.mm .mm-wrap{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:24px}.mm .mm-side{position:static}}
+
+.mm .mm-eyebrow{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin-bottom:10px}
+.mm .mm-title{font-size:44px;font-weight:600;line-height:1.05;letter-spacing:-.045em}
+.mm .mm-lede{font-size:18px;color:var(--ink2);margin:12px 0 0;max-width:62ch}
+.mm .mm-sec{margin-top:44px}
+.mm .mm-sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+.mm .mm-sec-h h2{font-size:22px;font-weight:600}
+.mm .mm-sec-h .mm-aside{margin-left:auto;font-size:14px;color:var(--muted)}
+.mm .mm-muted{color:var(--muted);font-size:13.5px}
+
+/* La phrase à dire à son agent : le geste signature de Coheld */
+.mm .mm-say{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;border-radius:14px;background:var(--panel);box-shadow:0 0 0 1px var(--line)}
+.mm .mm-say .mm-lab{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.mm .mm-say q{flex:1;min-width:0;quotes:"« " " »";font-weight:500;color:var(--ink)}
+.mm .mm-say button{border:0;height:32px;padding:0 12px;border-radius:9px;background:var(--soft);font:600 13px var(--font-body),sans-serif;cursor:pointer}
+
+/* Boutons */
+.mm .mm-btn{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:10px;border:0;font:600 14px var(--font-body),sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.mm .mm-btn.mm-ink{background:var(--ink);color:var(--c-white)}
+.mm .mm-btn.mm-ghost{background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.mm .mm-btn.mm-sm{height:32px;padding:0 11px;font-size:13px;border-radius:9px}
+
+/* Statut : symbole + mot */
+.mm .mm-st{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;white-space:nowrap}
+.mm .mm-st .mm-s{width:9px;height:9px;flex:none}
+.mm .mm-s.mm-val{background:var(--ink);border-radius:50%}
+.mm .mm-s.mm-cours{border-radius:50%;background:linear-gradient(90deg,var(--ink) 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.mm .mm-s.mm-avalider{border:1.6px solid var(--ink);transform:rotate(45deg);border-radius:2px;width:8px;height:8px}
+.mm .mm-s.mm-perime{border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--quiet)}
+.mm .mm-st.mm-revoir{color:var(--c-red-36)}.mm .mm-s.mm-revoir{background:var(--red);border-radius:2px}
+
+/* Provenance : d'où ça vient (agent + conversation) */
+.mm .mm-prov{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.mm .mm-prov svg{width:14px;height:14px}
+.mm .mm-lens{display:inline-block;width:12px;height:13px;vertical-align:-1px}
+
+/* Fichier */
+.mm .mm-file{width:30px;height:36px;flex:none}
+
+/* Cartes à décider */
+.mm .mm-decide{background:var(--panel);border-radius:18px;box-shadow:0 0 0 1px var(--line),0 14px 30px -22px color-mix(in srgb, var(--c-ink) 40%, transparent);padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.mm .mm-decide + .mm-decide{margin-top:12px}
+.mm .mm-decide blockquote{margin:0;padding:12px 14px;border-radius:12px;background:var(--soft);color:var(--ink2)}
+.mm .mm-decide .mm-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* Fil « ce qui a bougé », écrit en phrases */
+.mm .mm-feed{list-style:none;margin:0;padding:0}
+.mm .mm-feed li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.mm .mm-feed li:first-child{border-top:0}
+.mm .mm-feed .mm-when{margin-left:auto;font-size:13px;color:var(--quiet);white-space:nowrap}
+
+/* Marge de contexte */
+.mm .mm-box{background:var(--panel);border-radius:18px;box-shadow:0 0 0 1px var(--line);padding:16px 18px}
+.mm .mm-box h3{font-size:15px;font-weight:600;margin-bottom:10px;letter-spacing:-.015em}
+.mm .mm-agent{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.mm .mm-agent:first-of-type{border-top:0}
+.mm .mm-pill{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;background:var(--soft);font-size:12.5px;font-weight:500;color:var(--ink2);white-space:nowrap}
+
+/* La mémoire du projet : des strates */
+.mm .mm-brief{background:var(--panel);border-radius:20px;box-shadow:0 0 0 1px var(--line);padding:26px 30px}
+.mm .mm-brief h3{font-size:13px;font-family:var(--font-body),sans-serif;letter-spacing:0;color:var(--muted);font-weight:600;margin-bottom:8px}
+.mm .mm-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.mm .mm-facts div{background:var(--panel);padding:14px 16px}
+.mm .mm-facts b{display:block;font:600 20px var(--font-display),'Space Grotesk',sans-serif;letter-spacing:-.02em}
+@media(max-width:640px){.mm .mm-facts{grid-template-columns:1fr}}
+.mm .mm-timeline{position:relative;padding-left:26px}
+.mm .mm-timeline:before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line2)}
+.mm .mm-tl{position:relative;padding:0 0 22px}
+.mm .mm-tl:before{content:'';position:absolute;left:-26px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 2px var(--ink)}
+.mm .mm-tl.past:before{box-shadow:inset 0 0 0 2px var(--quiet)}
+.mm .mm-tl.past h4{color:var(--quiet);text-decoration:line-through}
+.mm .mm-tl h4{margin:0;font:600 17px var(--font-display),'Space Grotesk',sans-serif;letter-spacing:-.02em}
+.mm .mm-tl p{margin:4px 0 6px;color:var(--ink2)}
+.mm .mm-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.mm .mm-doc{position:relative;background:var(--panel);border-radius:16px;box-shadow:0 0 0 1px var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:8px;text-decoration:none}
+.mm .mm-doc .mm-ribbon{position:absolute;top:12px;right:12px}
+.mm .mm-task{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.mm .mm-task:first-child{border-top:0}
+.mm .mm-check{width:18px;height:18px;border-radius:6px;box-shadow:inset 0 0 0 1.6px var(--ink2);flex:none}
+
+/* Lecteur de document */
+.mm .mm-reader{background:var(--panel);border-radius:20px;box-shadow:0 0 0 1px var(--line);padding:36px 44px;font-size:16px;line-height:1.7}
+.mm .mm-reader h2{font-size:28px;margin:0 0 14px}
+.mm .mm-reader h3{font-size:19px;margin:24px 0 8px}
+.mm .mm-alert{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:16px;background:var(--red-bg);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--c-red) 20%, transparent);margin-bottom:18px}
+.mm .mm-vers{list-style:none;margin:0;padding:0}
+.mm .mm-vers li{display:flex;gap:10px;padding:9px 10px;border-radius:10px}
+.mm .mm-vers li.mm-on{background:var(--soft)}
+.mm .mm-vers .mm-n{font:600 12px ui-monospace,Menlo,monospace;padding:2px 6px;border-radius:6px;box-shadow:inset 0 0 0 1px var(--line2);height:fit-content}
+.mm .mm-chain{display:flex;flex-direction:column;gap:8px}
+.mm .mm-chain .mm-node{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;box-shadow:0 0 0 1px var(--line);background:var(--panel)}
+.mm .mm-chain .mm-arrow{align-self:center;color:var(--quiet);font-size:13px}
+
+/* Accès : personnes et leurs agents */
+.mm .mm-person{background:var(--panel);border-radius:18px;box-shadow:0 0 0 1px var(--line);padding:16px 18px;margin-bottom:12px}
+.mm .mm-person-h{display:flex;align-items:center;gap:12px}
+.mm .mm-agents{display:flex;flex-direction:column;gap:0;margin-top:12px;border-top:1px solid var(--line)}
+.mm .mm-agents .mm-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.mm .mm-agents .mm-row:first-child{border-top:0}
+.mm .mm-seg{display:inline-flex;padding:2px;border-radius:999px;background:color-mix(in srgb, var(--c-ink) 6%, transparent)}
+.mm .mm-seg span{padding:4px 10px;border-radius:999px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.mm .mm-seg span.mm-on{background:var(--c-white);color:var(--ink);font-weight:600;box-shadow:0 1px 2px color-mix(in srgb, var(--c-ink) 15%, transparent)}
+@media(max-width:640px){.mm .mm-title{font-size:34px}.mm .mm-reader{padding:24px 20px}.mm .mm-say{flex-wrap:wrap}.mm .mm-say q{flex-basis:100%}}
+.mm .mm-feed .mm-prov,.mm .mm-vers .mm-prov,.mm .mm-decide .mm-prov{display:flex;margin-top:2px}
+@media(max-width:640px){.mm .mm-agents .mm-row{flex-wrap:wrap}.mm .mm-agents .mm-row > div{flex-basis:calc(100% - 40px)}.mm .mm-agents .mm-row .mm-seg{margin-left:30px}.mm .mm-sec-h{flex-wrap:wrap}.mm .mm-sec-h .mm-aside{margin-left:0}}
+
+/* Cadre de l'app */
+.mm .mm-iconbtn{width:38px;height:38px;border:0;border-radius:10px;background:none;color:var(--ink2);display:grid;place-items:center;cursor:pointer}
+.mm .mm-iconbtn:hover{background:var(--soft)}
+.mm .app-topbar-account{border:0;background:none;padding:0;cursor:pointer}
+.mm .mm-main{min-height:calc(100vh - 61px)}
+.mm .mm-legacy{max-width:1180px;margin:0 auto;padding:32px 24px 80px}
+.mm .mm-nav::-webkit-scrollbar{display:none}
+@media(max-width:640px){.mm .mm-top-in{gap:10px;padding:0 14px}.mm .mm-brand span{display:none}.mm .mm-nav a{padding:7px 10px;font-size:14px}.mm .mm-legacy{padding:20px 16px 60px}}
+/* Petits éléments communs aux écrans */
+.mm .mm-empty{padding:22px;border-radius:18px;background:var(--panel);box-shadow:0 0 0 1px var(--line);color:var(--muted)}
+.mm .mm-h3sub{font-size:15px;color:var(--muted);font-family:var(--font-body),sans-serif;letter-spacing:0;margin:18px 0 4px;font-weight:600}
+.mm button.mm-btn:disabled{opacity:.5;cursor:default}
+.mm .mm-seg button{border:0;background:none;padding:4px 10px;border-radius:999px;font:inherit;font-size:12.5px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.mm .mm-seg button.mm-on{background:var(--c-white);color:var(--ink);font-weight:600;box-shadow:0 1px 2px color-mix(in srgb, var(--c-ink) 15%, transparent)}
+.mm .mm-btn.mm-ink:hover{background:var(--c-black)}
+.mm .mm-btn.mm-ghost:hover{background:var(--soft)}
+.mm .mm-short{display:none}
+@media(max-width:640px){.mm .mm-long{display:none}.mm .mm-short{display:inline}.mm .mm-nav a.mm-wide-only{display:none}}
+
+/* ------------------------------------------------------------------
+   Ajustements du 2 déc. : fond neutre (plus de beige), textes plus petits,
+   polices d'interface. L'app est un outil : Geist pour tout le texte (lisible
+   en petites tailles, chiffres nets), Geist Mono pour les noms de fichiers,
+   versions et commandes. Le site public garde Space Grotesk + Instrument Sans.
+   ------------------------------------------------------------------ */
+.mm{--paper:var(--c-white);--panel:var(--c-white);--soft:var(--c-gray-96);--line:color-mix(in srgb, var(--c-gray-10) 9%, transparent);--line2:color-mix(in srgb, var(--c-gray-10) 15%, transparent);--muted:var(--c-gray-43);--quiet:var(--c-gray-57);--ink2:var(--c-gray-26);
+  --font-ui:'Geist Variable','Geist',system-ui,-apple-system,'Segoe UI',sans-serif;--font-code:'Geist Mono Variable','Geist Mono',ui-monospace,Menlo,monospace;
+  font:400 14px/1.55 var(--font-ui);background:var(--c-gray-98a)}
+.mm .mm-top{background:color-mix(in srgb, var(--c-white) 90%, transparent)}
+.mm h1,.mm h2,.mm h3,.mm .mm-tl h4,.mm .mm-brand,.mm .mm-facts b,.mm .mm-decide h3{font-family:var(--font-ui);letter-spacing:-.02em}
+.mm code,.mm .mm-mono,.mm .mm-say q,.mm .mm-vers .mm-n{font-family:var(--font-code)}
+.mm .mm-say q{font-size:13px;font-weight:500}
+.mm .mm-brand{font-size:17px;font-weight:600}
+.mm .mm-nav a{font-size:13.5px;padding:6px 11px}
+.mm .mm-title{font-size:28px;font-weight:600;line-height:1.2;letter-spacing:-.025em}
+.mm .mm-lede{font-size:15px;margin-top:8px;color:var(--muted)}
+.mm .mm-eyebrow{font-size:13px;margin-bottom:6px}
+.mm .mm-sec{margin-top:36px}
+.mm .mm-sec-h{margin-bottom:12px}
+.mm .mm-sec-h h2{font-size:16px;font-weight:600}
+.mm .mm-sec-h .mm-aside,.mm .mm-muted,.mm .mm-prov,.mm .mm-when{font-size:12.5px}
+.mm .mm-decide{padding:16px 18px;border-radius:14px;gap:8px;box-shadow:0 0 0 1px var(--line),0 1px 2px color-mix(in srgb, var(--c-gray-10) 4%, transparent)}
+.mm .mm-decide h3{font-size:15px !important;font-weight:600}
+.mm .mm-decide blockquote{font-size:13.5px;padding:10px 12px;border-radius:10px}
+.mm .mm-box{border-radius:14px;padding:14px 16px}
+.mm .mm-box h3{font-size:13.5px}
+.mm .mm-brief{border-radius:14px;padding:20px 22px;font-size:14px}
+.mm .mm-brief h3{font-size:12px}
+.mm .mm-facts{border-radius:12px}
+.mm .mm-facts b{font-size:15px;font-weight:600}
+.mm .mm-tl h4{font-size:14.5px;font-weight:600}
+.mm .mm-tl p{font-size:13.5px}
+.mm .mm-doc{border-radius:12px;padding:12px 14px}
+.mm .mm-doc .mm-mono{font-size:13px !important}
+.mm .mm-person{border-radius:14px;padding:14px 16px}
+.mm .mm-feed li{padding:10px 0;font-size:14px}
+.mm .mm-av{font-family:var(--font-ui)}
+.mm .mm-btn{font-family:var(--font-ui);font-size:13px;height:34px}
+.mm .mm-btn.mm-sm{height:30px;font-size:12.5px}
+.mm .mm-pill{font-size:12px;height:22px}
+.mm .mm-st{font-size:12.5px}
+.mm .mm-reader{font-size:15px}
+.mm .mm-legacy{font-family:var(--font-ui)}
+@media(max-width:640px){.mm .mm-title{font-size:23px}.mm .mm-lede{font-size:14px}}
+/* Les autres pages de l'app (boîte de réception, exports, corbeille, réglages…) suivent les mêmes polices et le même fond neutre. */
+.mm{--font-display:var(--font-ui);--font-body:var(--font-ui);--font-mono:var(--font-code);--surface:var(--c-gray-98a);--surface-2:var(--c-gray-96);--faint:var(--c-gray-46);--fill:color-mix(in srgb, var(--c-gray-10) 4.5%, transparent)}
+.mm .mm-say q{font-family:var(--font-ui);font-size:13.5px}
+.mm .mm-legacy h1{font-size:28px !important;line-height:1.2 !important;letter-spacing:-.025em !important;font-weight:600 !important}
+.mm .mm-legacy h2{letter-spacing:-.015em}
+@media(max-width:640px){.mm .mm-legacy h1{font-size:23px !important}}
+
+/* ------------------------------------------------------------------
+   Palette du site (« Loft ») dans l'app, là où elle a un sens :
+   rouge brique = l'action humaine qui compte (valider, connecter) et ce qui est à revoir ;
+   orange verrière = ce qui attend une validation, et l'accent des titres comme sur l'accueil ;
+   acier et béton = pastilles, compteurs, ce qui est en cours.
+   ------------------------------------------------------------------ */
+.mm{--brick:var(--c-red);--brick-deep:var(--c-red-36);--oxblood:var(--c-red-30);--verriere:var(--c-orange);--verriere-bg:var(--c-orange-95);--steel:var(--c-gray-48);--beton:var(--c-gray-75);--beton-l:var(--c-gray-94)}
+.mm .mm-accent{background:linear-gradient(100deg,var(--c-orange-41) 0%,var(--c-orange-61) 22%,var(--c-orange) 42%,var(--c-orange-69) 58%,var(--c-orange) 76%,var(--c-orange-38) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+/* Boutons : l'action humaine en rouge brique, comme « Commencer » sur le site */
+.mm .mm-btn.mm-ink{background:linear-gradient(180deg,var(--c-red-55) 0%,var(--brick) 52%,var(--brick-deep) 100%);color:var(--c-white);box-shadow:inset 0 1px 0 color-mix(in srgb, var(--c-white) 35%, transparent),inset 0 -1px 0 color-mix(in srgb, var(--c-black) 18%, transparent)}
+.mm .mm-btn.mm-ink:hover{background:linear-gradient(180deg,var(--c-red-50) 0%,var(--c-red-41) 52%,var(--c-red-32) 100%)}
+.mm .mm-btn.mm-ghost{box-shadow:inset 0 0 0 1px var(--beton)}
+/* Navigation : onglet actif à l'encre, compteur en rouge brique */
+.mm .mm-nav a .mm-b{background:var(--brick)}
+/* Statuts */
+.mm .mm-s.mm-avalider{border-color:var(--verriere);background:var(--verriere-bg)}
+.mm .mm-st:has(.mm-avalider){color:var(--c-orange-38a)}
+.mm .mm-s.mm-cours{background:linear-gradient(90deg,var(--steel) 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px var(--steel)}
+.mm .mm-st.mm-revoir{color:var(--brick-deep)}
+.mm .mm-s.mm-revoir{background:var(--brick)}
+/* Pastilles et éléments calmes : béton et acier */
+.mm .mm-pill{background:var(--beton-l);color:var(--c-gray-32)}
+.mm .mm-say{background:var(--verriere-bg);box-shadow:0 0 0 1px color-mix(in srgb, var(--c-orange) 22%, transparent)}
+.mm .mm-say .mm-lab{color:var(--c-orange-38a);font-weight:600}
+.mm .mm-say button{background:var(--c-white);box-shadow:0 0 0 1px color-mix(in srgb, var(--c-orange) 30%, transparent);color:var(--c-orange-29)}
+/* Cartes « à vous de décider » : un liseré du statut en haut, discret */
+.mm .mm-decide{position:relative;overflow:hidden}
+.mm .mm-decide:has(.mm-avalider):before,.mm .mm-decide:has(.mm-s.mm-revoir):before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:var(--verriere)}
+.mm .mm-decide:has(.mm-s.mm-revoir):before{background:var(--brick)}
+.mm .mm-alert{background:var(--c-red-95);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--c-red) 22%, transparent)}
+/* Frise des décisions : point orange tant qu'elle n'est pas validée */
+.mm .mm-tl:has(.mm-avalider):before{box-shadow:inset 0 0 0 2px var(--verriere);background:var(--verriere-bg)}
+.mm .mm-tl:has(.mm-val):not(.past):before{background:var(--ink)}
+/* Faits : la valeur en oxblood, comme une donnée de référence */
+.mm .mm-facts b{color:var(--oxblood)}
+
+/* Par petites touches (comme Trendtrack) : la couleur se voit seulement sur les petits éléments
+   (compteur, bouton d'action, pastille de statut, logo d'agent). Les grandes surfaces restent neutres. */
+.mm .mm-accent{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink);-webkit-text-fill-color:currentColor}
+.mm .mm-decide:has(.mm-avalider):before,.mm .mm-decide:has(.mm-s.mm-revoir):before{display:none}
+.mm .mm-say{background:var(--panel);box-shadow:0 0 0 1px var(--line)}
+.mm .mm-say .mm-lab{color:var(--muted);font-weight:500}
+.mm .mm-say .mm-lab:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--verriere);margin-right:7px;vertical-align:1px}
+.mm .mm-say button{background:var(--soft);box-shadow:none;color:var(--ink)}
+.mm .mm-alert{background:var(--panel);box-shadow:0 0 0 1px var(--line)}
+.mm .mm-facts b{color:var(--ink)}
+.mm .mm-st:has(.mm-avalider){color:var(--ink2)}
+.mm .mm-tl:has(.mm-avalider):before{background:var(--paper)}
+.mm .mm-pill{background:var(--soft);color:var(--ink2)}
+
+/* Premiers pas (FirstSteps) */
+.mm .fs .mm-sec-h{align-items:center}
+.mm .fs-hide{margin-left:12px;background:none;border:0;padding:4px 6px;font:inherit;font-size:13px;color:var(--muted);cursor:pointer;border-radius:8px}
+.mm .fs-hide:hover{color:var(--ink);background:var(--soft)}
+.mm .fs-bar{height:4px;border-radius:4px;background:var(--soft);overflow:hidden;margin:2px 0 14px}
+.mm .fs-bar span{display:block;height:100%;background:var(--ink);border-radius:4px;transition:width .3s ease}
+.mm .fs-list{list-style:none;margin:0;padding:0}
+.mm .fs-step{flex-direction:row;align-items:flex-start;gap:14px}
+.mm .fs-step h3{margin:0;font-size:15.5px}
+.mm .fs-step.is-done{box-shadow:0 0 0 1px var(--line);background:transparent}
+.mm .fs-step.is-done h3{color:var(--muted);font-weight:500}
+.mm .fs-num{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;background:var(--soft);color:var(--ink2)}
+.mm .fs-step.is-next .fs-num{background:var(--ink);color:var(--panel,var(--c-white))}
+.mm .fs-step.is-done .fs-num{background:transparent;box-shadow:0 0 0 1px var(--line)}
+.mm .fs-body{display:flex;flex-direction:column;gap:8px;min-width:0;flex:1}
+.mm .fs-ok{font-weight:400}
+@media (prefers-reduced-motion:reduce){.mm .fs-bar span{transition:none}}
+/* Barre du haut sur petit téléphone : trois onglets sans défilement (après la règle de taille du 2 déc.). */
+@media(max-width:380px){.mm .mm-nav{gap:2px}.mm .mm-nav a{padding:6px 8px}.mm .mm-nav a .mm-b{margin-left:4px}.mm .mm-top-in{gap:6px;padding:0 10px}}
