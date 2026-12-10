@@ -60,11 +60,11 @@
   .sp-atelier .s-l, .sp-atelier .s-n { font-family: 'JetBrains Mono Variable', monospace; }
   .sp-atelier .s-p b { font: 800 40px/1 'Archivo Variable', sans-serif; font-stretch: 70%; }
 
-  .sp-signaletique .s-h { font: 800 60px/1 'Big Shoulders Variable', sans-serif; }
+  .sp-signaletique .s-h { font: 800 44px/1 'Big Shoulders Variable', sans-serif; }
   .sp-signaletique .s-t { font-family: 'Instrument Sans', sans-serif; }
-  .sp-signaletique .s-l, .sp-signaletique .s-n { font-family: 'Martian Mono Variable', monospace; font-stretch: 85%; font-size: 11px; }
+  .sp-signaletique .s-l, .sp-signaletique .s-n { font-family: 'Martian Mono Variable', monospace; font-stretch: 85%; }
   .sp-signaletique .s-n { font-size: 12px; }
-  .sp-signaletique .s-p b { font: 800 46px/1 'Big Shoulders Variable', sans-serif; }
+  .sp-signaletique .s-p b { font: 800 38px/1 'Big Shoulders Variable', sans-serif; }
   .sp-signaletique .s-num { font: 800 34px/1 'Big Shoulders Stencil Variable', sans-serif; background: var(--red-metal-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
 
   .sp-plaque .s-h { font: 800 36px/1.06 'Archivo Variable', sans-serif; font-stretch: 125%; letter-spacing: -0.02em; }
@@ -83,7 +83,7 @@
     .shots img + img { max-width: 260px; }
     .au h1 { font-size: 32px; }
     .sp-atelier .s-h { font-size: 40px; }
-    .sp-signaletique .s-h { font-size: 46px; }
+    .sp-signaletique .s-h { font-size: 36px; }
     .sp-plaque .s-h { font-size: 26px; }
     .sp-gravure .s-h { font-size: 22px; }
   }
@@ -91,9 +91,9 @@
 </head>
 <body>
 <main class="au">
-  <p class="muted">Coheld · proposition — itération 2, police de l’accueil · 2026-12-10</p>
+  <p class="muted">Coheld · proposition — itération 2, police de l’accueil · 2026-12-10 · <b>choix : B · Signalétique d’usine, appliqué</b></p>
   <h1>Une police plus brute, plus industrielle</h1>
-  <p>Quatre styles de police essayés sur la vraie page d’accueil, d’après votre décor : béton brut, acier noir, verrières. Seuls les titres, les prix et les petites étiquettes changent. Le texte courant reste très lisible, le logo Coheld ne bouge pas, et la page normale reste telle quelle tant que vous n’avez pas choisi.</p>
+  <p>Quatre styles de police essayés sur la vraie page d’accueil, d’après votre décor : béton brut, acier noir, verrières. Seuls les titres, les prix et les petites étiquettes changent. Le texte courant reste très lisible, le logo Coheld ne bouge pas, et votre choix (B) est maintenant la police de l’accueil, en français et en anglais.</p>
 
   <div class="brief">
     <p><b>Le décor.</b> Bureaux bruts dans un ancien bâtiment industriel : murs en béton et briques, sols en béton ciré, gaines et tuyaux visibles, grandes verrières d’acier noir. Ambiance crue et minérale, réchauffée par du bois et des plantes.</p>
@@ -109,12 +109,12 @@
   </div>
 
   <h2>Les quatre styles</h2>
-  <p class="muted">Chaque bouton ouvre la vraie page d’accueil dans ce style. Toutes les polices sont libres (licence SIL OFL), hébergées avec la maquette.</p>
+  <p class="muted">Chaque bouton ouvre la vraie page d’accueil dans ce style (les styles A, C et D restent visibles pour comparer). Toutes les polices sont libres (licence SIL OFL), hébergées avec la maquette.</p>
 
   <div class="opts">
 
     <article class="opt" id="atelier">
-      <div class="opt-top"><h3>A · Atelier</h3><span class="tag">Recommandé</span></div>
+      <div class="opt-top"><h3>A · Atelier</h3><span class="muted" style="font-size:13px">Ma recommandation de départ</span></div>
       <div class="opt-body">
         <div class="spec sp-atelier">
           <span class="s-l">Agents compatibles</span>
@@ -138,7 +138,7 @@
     </article>
 
     <article class="opt" id="signaletique">
-      <div class="opt-top"><h3>B · Signalétique d’usine</h3></div>
+      <div class="opt-top"><h3>B · Signalétique d’usine</h3><span class="tag">Votre choix · appliqué à l’accueil</span></div>
       <div class="opt-body">
         <div class="spec sp-signaletique">
           <span class="s-l">Agents compatibles</span>
@@ -154,13 +154,14 @@
             <div><dt>Numéros</dt><dd>Big Shoulders Stencil, au pochoir, en rouge métallique</dd></div>
             <div><dt>Texte</dt><dd>Instrument Sans (celle d’aujourd’hui)</dd></div>
             <div><dt>Étiquettes</dt><dd>Martian Mono</dd></div>
-            <div><dt>L’effet</dt><dd>Le plus « usine » des quatre, façon affiche. Très visible, mais les titres prennent plus de hauteur.</dd></div>
-            <div><dt>Mesures</dt><dd>Titre sur 2 lignes à 1440 px, 4 sur téléphone. Page : +353 px sur ordinateur, +280 px sur téléphone.</dd></div>
+            <div><dt>L’effet</dt><dd>Le plus « usine » des quatre, façon affiche.</dd></div>
+            <div><dt>Ajusté</dt><dd>À votre demande : titre sur 3 lignes, lettres de la taille de Plaque d’acier (56 px sur ordinateur, 30 px sur téléphone), titres de section à 38 px.</dd></div>
+            <div><dt>Mesures</dt><dd>Titre sur 3 lignes partout. Page de 4 519 px sur ordinateur (+8 px) et 6 285 px sur téléphone (−23 px).</dd></div>
           </dl>
-          <div class="btns"><a class="btn ink" href="home.html?police=signaletique">Voir l’accueil en Signalétique</a><a class="btn line" href="home-en.html?police=signaletique">En anglais</a></div>
+          <div class="btns"><a class="btn ink" href="home.html">Voir l’accueil</a><a class="btn line" href="home-en.html">En anglais</a></div>
         </div>
       </div>
-      <div class="shots"><img src="iter/p2-signaletique-1440.jpg" alt="Premier écran de l’accueil en style Signalétique d’usine, sur ordinateur" loading="lazy" width="1120" height="498"><img src="iter/p2-signaletique-390.jpg" alt="Premier écran en style Signalétique d’usine, sur téléphone" loading="lazy" width="390" height="560"></div>
+      <div class="shots"><img src="iter/p2-signaletique-1440.jpg" alt="Premier écran de l’accueil en style Signalétique d’usine ajusté, sur ordinateur" loading="lazy" width="1120" height="498"><img src="iter/p2-signaletique-390.jpg" alt="Premier écran en style Signalétique d’usine, sur téléphone" loading="lazy" width="390" height="560"></div>
     </article>
 
     <article class="opt" id="plaque">
@@ -212,11 +213,11 @@
     </article>
   </div>
 
-  <h2>Pour comparer : la police d’aujourd’hui</h2>
-  <p class="muted">Space Grotesk pour les titres, Instrument Sans pour le texte. Titre sur 2 lignes à 1440 px, 3 sur téléphone.</p>
+  <h2>Pour comparer : la police d’avant</h2>
+  <p class="muted">Space Grotesk pour les titres, Instrument Sans pour le texte. Titre sur 2 lignes à 1440 px, 3 sur téléphone. Toujours visible sur <a class="lk" href="home.html?police=avant">home.html?police=avant</a>.</p>
   <div class="shots"><img src="iter/p2-actuelle-1440.jpg" alt="Premier écran de l’accueil avec la police d’aujourd’hui, sur ordinateur" loading="lazy" width="1120" height="498"><img src="iter/p2-actuelle-390.jpg" alt="Premier écran avec la police d’aujourd’hui, sur téléphone" loading="lazy" width="390" height="560"></div>
 
-  <h2>Ma recommandation : A · Atelier</h2>
+  <h2>Comparaison</h2>
   <div class="card">
     <table>
       <thead><tr><th>Critère</th><th>Atelier</th><th>Signalétique</th><th>Plaque d’acier</th><th>Gravure</th></tr></thead>
@@ -229,7 +230,7 @@
       </tbody>
     </table>
   </div>
-  <p style="margin-top:14px">Atelier donne l’effet béton et acier sans sacrifier la lecture, garde la page presque aussi courte qu’aujourd’hui et n’utilise qu’une famille pour tout le texte. Si vous voulez plus de caractère, Signalétique est l’option la plus « usine ». On peut aussi mélanger : les titres d’Atelier avec les numéros au pochoir de Signalétique.</p>
+  <p style="margin-top:14px">Tableau fait avant votre choix, avec les tailles de départ. Une fois ajusté (titre sur 3 lignes, taille de Plaque d’acier), Signalétique n’ajoute plus de hauteur à la page.</p>
 
   <h2>Références utilisées</h2>
   <p class="muted">Liens seulement, les captures restent chez regards.design.</p>
@@ -239,14 +240,14 @@
     <div><b><a class="lk" href="https://www.regards.design/sections/archer/00">Archer · accueil</a></b>Capitales très larges et espacées, façon plaque gravée : la base de Gravure.</div>
   </div>
 
-  <h2>À trancher par vous</h2>
+  <h2>Décisions</h2>
   <div class="card">
     <table>
       <thead><tr><th>Question</th><th>Proposition</th></tr></thead>
       <tbody>
-        <tr><td class="b">Quel style ?</td><td>A · Atelier, ou un mélange (Atelier + numéros au pochoir).</td></tr>
-        <tr><td class="b">Où l’appliquer ?</td><td>D’abord l’accueil (FR et EN). Ensuite, si ça vous plaît, les autres pages de la proposition.</td></tr>
-        <tr><td class="b">Les boutons ?</td><td>Je les ai laissés tels quels (arrondis, police du texte). Pour aller plus loin dans le brut, ils peuvent passer en angles droits avec le texte en capitales.</td></tr>
+        <tr><td class="b">Quel style ?</td><td><b>B · Signalétique d’usine</b>, titre sur 3 lignes à la taille de Plaque d’acier. Appliqué.</td></tr>
+        <tr><td class="b">Où ?</td><td>L’accueil, en français et en anglais. Les autres pages de la proposition gardent leur police tant que vous ne demandez pas autre chose.</td></tr>
+        <tr><td class="b">Les boutons ?</td><td>Encore à trancher : laissés tels quels (arrondis, police du texte). Pour aller plus loin dans le brut, ils peuvent passer en angles droits avec le texte en capitales.</td></tr>
       </tbody>
     </table>
   </div>

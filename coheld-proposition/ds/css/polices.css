@@ -1,6 +1,7 @@
-/* Polices industrielles à l'essai sur l'accueil : home.html?police=atelier | signaletique | plaque | gravure.
-   Toutes sous licence libre SIL OFL 1.1, copiées de @fontsource (sous-ensembles latin et latin étendu).
-   Chargé seulement quand l'adresse contient ?police=…, la page normale ne change pas. */
+/* Polices de l'accueil (home.html, home-en.html). Style retenu le 2026-12-10 : B · Signalétique d'usine,
+   posé par défaut avec <html data-police="signaletique">. Les autres styles restent visibles pour comparer :
+   ?police=atelier | plaque | gravure, et ?police=avant pour la police d'avant.
+   Toutes sous licence libre SIL OFL 1.1, copiées de @fontsource (sous-ensembles latin et latin étendu). */
 @font-face{font-family:'Archivo Variable';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(../fonts/archivo-latin-ext-standard-normal.woff2) format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Archivo Variable';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(../fonts/archivo-latin-standard-normal.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Big Shoulders Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url(../fonts/big-shoulders-latin-ext-opsz-normal.woff2) format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -43,14 +44,19 @@ html[data-police="signaletique"] {
   --font-display: 'Big Shoulders Variable', system-ui, sans-serif;
   --font-mono: 'Martian Mono Variable', ui-monospace, monospace;
 }
-html[data-police="signaletique"] .ld { --ld-h1: clamp(46px, 6.4vw, 92px); --ld-h2: clamp(38px, 4.6vw, 64px); }
+html[data-police="signaletique"] .ld { --ld-h1: clamp(30px, 4vw, 56px); --ld-h2: clamp(24px, 2.8vw, 38px); }
+/* Titre de l’accueil sur 3 lignes, à la taille de Plaque d’acier (retour du 2026-12-10). */
+html[data-police="signaletique"] .ld-hero h1 { max-width: 9.2em; }
+/* Martian Mono est large : l’adresse MCP se resserre pour tenir sur les petits téléphones. */
+html[data-police="signaletique"] .ld-copy code { font-stretch: 80%; }
+@media (max-width: 400px) { html[data-police="signaletique"] .ld-copy code { font-stretch: 75%; font-size: 13px; } }
 html[data-police="signaletique"] .ld h1,
 html[data-police="signaletique"] .ld h2,
 html[data-police="signaletique"] .ld-price strong { font-weight: 800; text-transform: uppercase; letter-spacing: 0; line-height: 1; }
 html[data-police="signaletique"] .ld h3 { font-weight: 800; text-transform: uppercase; letter-spacing: .02em; font-size: 22px; line-height: 1.1; }
 html[data-police="signaletique"] .ld-label,
 html[data-police="signaletique"] .ld-step-n,
-html[data-police="signaletique"] .ld-relay-verb { font-stretch: 85%; font-size: 11px; }
+html[data-police="signaletique"] .ld-relay-verb { font-stretch: 85%; }
 html[data-police="signaletique"] .ld-step-n { font-family: 'Big Shoulders Stencil Variable', system-ui, sans-serif; font-size: 28px; font-weight: 800; letter-spacing: 0; }
 
 /* C · Plaque d'acier : Archivo large et lourd (titres), Archivo (texte), IBM Plex Mono (étiquettes). */
@@ -79,3 +85,6 @@ html[data-police="gravure"] .ld h3 { font-family: var(--font-body); font-stretch
 html[data-police="gravure"] .ld-label,
 html[data-police="gravure"] .ld-step-n,
 html[data-police="gravure"] .ld-relay-verb { font-stretch: 85%; font-size: 11px; }
+
+/* Pied de page : petites capitales sans gras forcé (la police du texte s'arrête au demi-gras). */
+html[data-police] .ld-foot h2 { font-weight: 600; letter-spacing: .06em; line-height: 1.3; }
