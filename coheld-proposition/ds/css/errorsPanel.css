@@ -1,0 +1,31 @@
+/* Copie de app/src/components/errorsPanel.css (site Coheld). Couleurs remplacées par les jetons de ../tokens.css. */
+/* Journal d'erreurs (ErrorsPanel) pour la page administrateur. */
+.ep { background: var(--panel, var(--c-white)); border-radius: 16px; box-shadow: var(--shadow-panel, 0 0 0 1px color-mix(in srgb, var(--c-ink) 9%, transparent)); padding: 18px 20px; }
+.ep h2 { margin: 0; font-size: 16px; color: var(--ink, var(--c-ink)); }
+.ep-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.ep-total { font-size: 13px; font-weight: 600; color: var(--c-red); }
+.ep-total.is-ok { color: var(--muted, var(--c-muted)); font-weight: 500; }
+.ep-muted { margin: 0; font-size: 13.5px; color: var(--muted, var(--c-muted)); }
+.ep-chart { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; height: 120px; align-items: end; }
+.ep-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
+.ep-n { font-size: 11.5px; color: var(--ink-2, var(--c-ink-2)); height: 16px; font-variant-numeric: tabular-nums; }
+.ep-bar { width: 100%; max-width: 34px; min-height: 2px; display: flex; flex-direction: column-reverse; border-radius: 6px 6px 2px 2px; overflow: hidden; background: var(--surface-2, var(--c-surface-2)); }
+.ep-seg { display: block; min-height: 3px; }
+.ep-day { margin-top: 6px; font-size: 11px; color: var(--muted, var(--c-muted)); white-space: nowrap; }
+.ep-api { background: var(--c-red); }
+.ep-web { background: var(--c-orange); }
+.ep-mcp { background: var(--c-blue); }
+.ep-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; list-style: none; margin: 12px 0 14px; padding: 0; font-size: 12.5px; color: var(--ink-2, var(--c-ink-2)); }
+.ep-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.ep-dot { display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%; }
+.ep-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hairline, color-mix(in srgb, var(--c-ink) 8%, transparent)); }
+.ep-list li { border-bottom: 1px solid var(--hairline, color-mix(in srgb, var(--c-ink) 8%, transparent)); }
+.ep-row { width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 2px; background: none; border: 0; font: inherit; font-size: 13px; color: var(--ink, var(--c-ink)); text-align: left; cursor: pointer; }
+.ep-row:hover { background: var(--surface, var(--c-surface)); }
+.ep-route { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-mono, ui-monospace, monospace); font-size: 12.5px; }
+.ep-status { flex: none; font-size: 12px; font-weight: 600; color: var(--c-red); }
+.ep-when { flex: none; font-size: 12px; color: var(--muted, var(--c-muted)); }
+.ep-detail { padding: 2px 2px 12px 20px; font-size: 12.5px; color: var(--ink-2, var(--c-ink-2)); display: flex; flex-direction: column; gap: 6px; }
+.ep-detail code { white-space: pre-wrap; word-break: break-word; font-size: 12px; background: var(--surface, var(--c-surface)); padding: 8px 10px; border-radius: 8px; }
+.ep-note { margin-top: 12px; font-size: 12px; }
+@media (max-width: 520px) { .ep-when { display: none; } .ep-chart { gap: 4px; } }

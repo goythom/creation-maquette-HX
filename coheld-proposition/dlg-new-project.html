@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coheld</title>
+<!-- Maquette visuelle : copie 1:1 de « New project (dialog) » (/projects). Couleurs : ds/tokens.css. Icônes : ds/icons.js. -->
+<link rel="stylesheet" href="ds/app.css">
+<link rel="stylesheet" href="ds/css/espace.css">
+<link rel="stylesheet" href="ds/css/visual.css">
+<style>.with-scroll-bars-hidden {
+   overflow: hidden !important;
+   padding-right: 0px !important;
+  }
+  body[data-scroll-locked] {
+    overflow: hidden !important;
+    overscroll-behavior: contain;
+    position: relative !important;
+    padding-left: 0px;
+    padding-top: 0px;
+    padding-right: 0px;
+    margin-left:0;
+    margin-top:0;
+    margin-right: 0px !important;
+    
+  }
+  
+  .right-scroll-bar-position {
+    right: 0px !important;
+  }
+  
+  .width-before-scroll-bar {
+    margin-right: 0px !important;
+  }
+  
+  .right-scroll-bar-position .right-scroll-bar-position {
+    right: 0 !important;
+  }
+  
+  .width-before-scroll-bar .width-before-scroll-bar {
+    margin-right: 0 !important;
+  }
+  
+  body[data-scroll-locked] {
+    --removed-body-scroll-bar-size: 0px;
+  }</style>
+<script src="ds/icons.js" defer></script>
+<script src="ds/kit.js" defer></script>
+</head>
+<body data-scroll-locked="1" style="pointer-events: none;">
+<!--page--><span style="outline: none; opacity: 0; position: fixed; pointer-events: none;"></span>
+<div><div class="mm"><header class="mm-top" data-avatar="C" data-badge="12" data-on="/projects" data-part="app-top"></header><main class="mm-main"><div class="page-wrap mm-legacy"><div class="es-page"><div class="es-head"><div class="es-head-main"><h1 class="es-title">Projets</h1><p class="es-sub">Le contexte de chaque projet, groupé et consultable.</p></div><div class="es-head-actions"><button class="btn primary">Nouveau projet</button></div></div><div class="es-toolbar"><label class="es-search"><svg data-i="es-search" height="15" width="15"></svg><input placeholder="Rechercher un projet…" value=""/></label><select class="es-select"><option selected="" value="updated">Mise à jour récente</option><option value="title">Titre (A → Z)</option><option value="created">Création récente</option><option value="count">Nombre d’éléments</option></select><div class="es-chips"><button class="es-chip on">Tous <span class="n">4</span></button><button class="es-chip">Actifs <span class="n">3</span></button><button class="es-chip">Archivés <span class="n">1</span></button></div><div class="es-view-toggle"><button aria-pressed="false" class="es-iconbtn"><svg class="lucide lucide-list" data-i="list" height="16" width="16"></svg></button><button aria-pressed="true" class="es-iconbtn on"><svg class="lucide lucide-layout-grid" data-i="layout-grid" height="16" width="16"></svg></button></div></div><div class="vf-grid"><a class="vf-tile" href="project.html"><span class="vf-tile-art"><svg class="vf-folder" data-i="vf-folder-2" height="62.31999999999999" width="76"></svg></span><span class="vf-tile-title">Refonte du site</span><span class="vf-tile-meta">17 éléments · il y a 50 minutes</span><span class="vf-chip is-team">Atelier Lumen</span></a><a class="vf-tile" href="project-team.html"><span class="vf-tile-art"><svg class="vf-folder" data-i="vf-folder-2" height="62.31999999999999" width="76"></svg></span><span class="vf-tile-title">Salon de mars</span><span class="vf-tile-meta">2 éléments · il y a 50 minutes</span><span class="vf-chip is-team">Atelier Lumen</span></a><a class="vf-tile" href="project-personal.html"><span class="vf-tile-art"><svg class="vf-folder" data-i="vf-folder" height="62.31999999999999" width="76"></svg></span><span class="vf-tile-title">Lancement produit</span><span class="vf-tile-meta">5 éléments · il y a 50 minutes</span><span class="vf-chip is-personal">Personnel</span></a><a class="vf-tile" href="#"><span class="vf-tile-art"><svg class="vf-folder" data-i="vf-folder-3" height="62.31999999999999" width="76"></svg></span><span class="vf-tile-title">Catalogue 2025</span><span class="vf-tile-meta">1 élément · il y a 50 minutes</span><span class="vf-chip is-archived">Archivé</span></a></div></div></div></main></div><ul class="toast-viewport"></ul></div>
+<div class="dialog-overlay" data-state="open" style="pointer-events: auto;"></div><div class="dialog-content es-dialog" data-state="open" style="pointer-events: auto;"><h2 class="dialog-title">Nouveau projet</h2><p class="dialog-description">Regroupez ici les documents, décisions et tâches d’un même travail.</p><label class="field es-field">Titre<input autofocus="" maxlength="200" placeholder="Ex. Refonte du site" value=""/></label><label class="field es-field">Description (facultatif)<textarea maxlength="2000" rows="3"></textarea></label><div class="es-dialog-actions"><button class="btn o">Annuler</button><button class="btn primary" disabled="">Créer le projet</button></div></div><span style="outline: none; opacity: 0; position: fixed; pointer-events: none;"></span><!--/page-->
+</body>
+</html>

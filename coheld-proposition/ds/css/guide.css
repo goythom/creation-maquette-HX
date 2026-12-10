@@ -1,0 +1,48 @@
+/* Copie de app/src/pages/guide.css (site Coheld). Couleurs remplacées par les jetons de ../tokens.css. */
+/* Guide de démarrage */
+.gd-time { color: var(--muted, var(--c-muted)); white-space: nowrap; }
+.gd-step { display: grid; grid-template-columns: 36px 1fr; gap: 16px; padding: 28px 0; border-top: 1px solid color-mix(in srgb, var(--c-ink) 8%, transparent); }
+.gd-step:first-of-type { margin-top: 18px; }
+.gd-n { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--c-ink); color: var(--c-white); font: 600 14px/1 var(--font-body); margin-top: 2px; }
+.gd-body h2 { margin: 2px 0 8px !important; }
+.gd-body p { margin: 0 0 12px; }
+.gd-cta { margin-top: 4px; }
+.gd-url { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 14px; border-radius: 14px; background: var(--c-white); box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-ink) 12%, transparent); margin: 4px 0 16px; }
+.gd-url code { flex: 1; min-width: 0; font: 500 14px ui-monospace, Menlo, monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--c-ink); }
+.gd-url button { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border: 0; border-radius: 10px; background: var(--c-ink); color: var(--c-white); font: 600 14px var(--font-body); cursor: pointer; flex: none; }
+.gd-agents { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.gd-agent { padding: 14px 16px; border-radius: 14px; background: var(--c-white); box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-ink) 8%, transparent); font-size: 14.5px; }
+.gd-agent-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; color: var(--c-ink); }
+.gd-agent ol { margin: 0; padding-left: 18px; color: var(--c-ink-2); }
+.gd-agent li + li { margin-top: 4px; }
+.gd-agent code { font: 500 12.5px ui-monospace, Menlo, monospace; word-break: break-all; background: var(--c-gray-95); padding: 1px 5px; border-radius: 5px; }
+.gd-fine { margin-top: 12px !important; font-size: 14px; color: var(--muted, var(--c-muted)); }
+.gd-quotes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.gd-quotes li { align-self: flex-start; padding: 9px 14px; border-radius: 16px 16px 16px 6px; background: var(--c-gray-94a); color: var(--c-ink); }
+.gd-short { margin: 0; display: flex; flex-direction: column; border-radius: 14px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-ink) 8%, transparent); background: var(--c-white); }
+.gd-short div { display: grid; grid-template-columns: 170px 1fr; gap: 12px; padding: 11px 16px; }
+.gd-short div + div { border-top: 1px solid color-mix(in srgb, var(--c-ink) 7%, transparent); }
+.gd-short dt { font-weight: 600; color: var(--c-ink); }
+.gd-short dt code { font: 600 14px ui-monospace, Menlo, monospace; }
+.gd-short dd { margin: 0; color: var(--c-ink-2); }
+.gd-help { margin-top: 12px; padding: 20px 22px; border-radius: 16px; background: var(--c-gray-96b); }
+.gd-help h2 { margin: 0 0 8px !important; }
+.gd-help ul { margin: 0; padding-left: 18px; }
+@media (max-width: 640px) {
+  .gd-agents { grid-template-columns: 1fr; }
+  .gd-step { grid-template-columns: 1fr; gap: 10px; }
+  .gd-short div { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* FAQ */
+.fq-group { margin-top: 28px; }
+.fq-group h2 { margin: 0 0 10px !important; font-size: 14px !important; text-transform: none; letter-spacing: 0 !important; color: var(--muted, var(--c-muted)) !important; }
+.fq-item { border-top: 1px solid color-mix(in srgb, var(--c-ink) 9%, transparent); }
+.fq-item:last-child { border-bottom: 1px solid color-mix(in srgb, var(--c-ink) 9%, transparent); }
+.fq-item summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 2px; cursor: pointer; font-weight: 600; color: var(--c-ink); font-size: 17px; }
+.fq-item summary::-webkit-details-marker { display: none; }
+.fq-item summary::after { content: '+'; flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--c-gray-94a); font-weight: 500; font-size: 18px; transition: transform .2s; }
+.fq-item[open] summary::after { transform: rotate(45deg); }
+.fq-item p { margin: -4px 0 18px; padding-right: 44px; color: var(--c-ink-2); }
+.gd-body { min-width: 0; }
+.gd-help a { color: var(--c-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }

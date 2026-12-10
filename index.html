@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>if(location.hash==='#coheld')document.documentElement.classList.add('coheld-start');</script><style>html.coheld-start #viewport{display:none!important}</style><script>if(['#instaframe-pages','#ux-design-figma-pages','#ux-design-figma','#instaframe','#instaframe-copy','#instaframe-mobile'].includes(location.hash))document.documentElement.classList.add('instaframe-loading');</script><style>html.instaframe-loading body{visibility:hidden!important}html.instaframe-loading::after{content:'Chargement InstaFrame...';position:fixed;inset:0;display:grid;place-items:center;background:#efefed;color:#222;font:14px Arial,sans-serif;z-index:2147483647}</style>
+<head><script>if(location.hash==='#coheld'||location.hash==='#coheld-proposition')document.documentElement.classList.add('coheld-start');</script><style>html.coheld-start #viewport{display:none!important}</style><script>if(['#instaframe-pages','#ux-design-figma-pages','#ux-design-figma','#instaframe','#instaframe-copy','#instaframe-mobile'].includes(location.hash))document.documentElement.classList.add('instaframe-loading');</script><style>html.instaframe-loading body{visibility:hidden!important}html.instaframe-loading::after{content:'Chargement InstaFrame...';position:fixed;inset:0;display:grid;place-items:center;background:#efefed;color:#222;font:14px Arial,sans-serif;z-index:2147483647}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>RARE EARTH DATA - UX Board</title>
@@ -6942,7 +6942,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sync);
 })();
 </script>
 </div>
-<div id="tabbar"><button id="tab-hx" class="on" onclick="showTab('hx')">PLANCHE HX</button><button id="tab-insta" onclick="showInsta()" style="border-left:2px solid #000">InstaFrame</button><button id="tab-coheld" onclick="location.href='coheld/dashboard.html'" style="border-left:2px solid #000">Coheld</button></div>
+<div id="tabbar"><button id="tab-hx" class="on" onclick="showTab('hx')">PLANCHE HX</button><button id="tab-insta" onclick="showInsta()" style="border-left:2px solid #000">InstaFrame</button><button id="tab-coheld" onclick="location.href='coheld/dashboard.html'" style="border-left:2px solid #000">Coheld</button><button id="tab-coheld-proposition" style="border-left:2px solid #000">Coheld · proposition</button></div>
 <div id="hxsub"><button id="sub-hx" class="on" onclick="showTab('hx')">Planche HX</button><button id="tab-pappers" onclick="showTab('pappers')">Pappers</button><button id="tab-remap" onclick="showTab('remap')">REMAP</button></div>
 <div id="subbar"><button id="sub-insta" onclick="showTab('insta')">DA 3 pistes</button><button id="sub-instab" onclick="showTab('instab')">Choix B</button><button id="sub-ibp" onclick="showTab('ibp')">Choix B parcours utilisateur</button><button id="sub-ibd" onclick="showTab('ibd')">Choix B parcours détaillés</button><button id="sub-ilave" onclick="showTab('ilave')">Choix B · Accueil lave</button><button id="sub-iux" onclick="showTab('iux')">UX Design Figma</button><button id="sub-iuy" onclick="showTab('iuy')">Design UX Figma simplifié</button></div>
 <div id="hud" style="position:fixed;left:16px;bottom:16px;background:#000;color:#fff;font:700 13px Helvetica;padding:10px 16px;letter-spacing:.05em;z-index:10"><span id="hudlabel">RARE EARTH DATA &middot; UX BOARD</span> &middot; <span id="zoompct">100%</span></div>
@@ -7027,6 +7027,6 @@ document.documentElement.removeAttribute('data-start');
 <script>
 window.maquetteCOS=CodeOnScreenOS.mount({language:'fr', appName:'Maquette InstaFrame - test local', storageKey:'maquette-cos-test',enabled:true,canUseAdmin:false,dockBottom:20,privacyNotice:'Test local : aucun envoi externe configuré. Les notes restent sur cet appareil.',onDesignRequest:function(){window.__cosDesign.activate()}});
 </script>
-<script src="instaframe-pages.js"></script><script src="coheld/board.js"></script>
+<script src="instaframe-pages.js"></script><script src="coheld/board.js"></script><script src="coheld-proposition/board.js"></script>
 </body>
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 </html>

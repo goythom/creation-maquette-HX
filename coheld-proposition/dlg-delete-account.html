@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coheld</title>
+<!-- Maquette visuelle : copie 1:1 de « Delete my account (dialog) » (/settings). Couleurs : ds/tokens.css. Icônes : ds/icons.js. -->
+<link rel="stylesheet" href="ds/app.css">
+<link rel="stylesheet" href="ds/css/outils.css">
+<style>.with-scroll-bars-hidden {
+   overflow: hidden !important;
+   padding-right: 0px !important;
+  }
+  body[data-scroll-locked] {
+    overflow: hidden !important;
+    overscroll-behavior: contain;
+    position: relative !important;
+    padding-left: 0px;
+    padding-top: 0px;
+    padding-right: 0px;
+    margin-left:0;
+    margin-top:0;
+    margin-right: 0px !important;
+    
+  }
+  
+  .right-scroll-bar-position {
+    right: 0px !important;
+  }
+  
+  .width-before-scroll-bar {
+    margin-right: 0px !important;
+  }
+  
+  .right-scroll-bar-position .right-scroll-bar-position {
+    right: 0 !important;
+  }
+  
+  .width-before-scroll-bar .width-before-scroll-bar {
+    margin-right: 0 !important;
+  }
+  
+  body[data-scroll-locked] {
+    --removed-body-scroll-bar-size: 0px;
+  }</style>
+<script src="ds/icons.js" defer></script>
+<script src="ds/kit.js" defer></script>
+</head>
+<body data-scroll-locked="1" style="pointer-events: none;" data-scroll="699">
+<!--page--><span style="outline: none; opacity: 0; position: fixed; pointer-events: none;"></span>
+<div><div class="mm"><header class="mm-top" data-avatar="C" data-badge="12" data-on="/settings" data-part="app-top"></header><main class="mm-main"><div class="page-wrap mm-legacy"><div class="ol-page"><div class="ol-head"><div><h1>Paramètres</h1><div class="sub">Votre compte, vos données et la sécurité.</div></div></div><div class="ol-section"><div class="ol-section-label">Compte</div><div class="ol-card"><div class="ol-setting"><div class="ol-setting-main"><div class="ol-setting-title">Camille Martin</div><div class="ol-setting-desc">camille@exemple.fr · Connexion Google</div></div><span class="ol-avatar">C</span></div></div></div><div class="ol-section"><div class="ol-section-label">Votre profil, pour tous vos agents</div><div class="ol-card"><div class="ol-setting" style="display: block;"><div class="ol-setting-desc" style="margin-bottom: 10px;">Vos préférences (ton, langue, façon de travailler) : chaque agent connecté les reçoit, quel que soit l’outil. Votre équipe ne les voit pas.</div><p class="ol-setting-desc" style="margin: 0px 0px 12px;">Pas encore de profil.</p><div class="mm-say"><span class="mm-lab">Dites à votre agent</span><q>Écris mon profil Coheld avec moi</q><button type="button">Copier</button></div></div></div></div><div class="ol-section"><div class="ol-section-label">Abonnement</div><div class="ol-card"><div class="ol-setting ol-setting--stack"><div class="ol-setting-main"><div class="ol-setting-title">Votre formule</div><div class="ol-setting-desc">Solo ou Équipe, paiement mensuel par Dodo Payments.</div></div><a class="btn btn--secondary btn--sm" href="billing.html"><svg data-i="btn-sm" height="14" width="14"></svg>Gérer l’abonnement</a></div></div></div><div class="ol-section"><div class="ol-section-label">Données</div><div class="ol-card"><div class="ol-setting"><div class="ol-setting-main"><div class="ol-setting-title">Confidentialité des projets</div><div class="ol-setting-desc">Vos projets personnels ne sont visibles que par vous et les personnes que vous invitez. Les projets d’équipe sont ouverts aux membres de l’équipe. Un fichier privé reste visible par vous seul.</div></div><span class="ol-value"><svg data-i="ol-value" height="13" width="13"></svg>Sous votre contrôle</span></div><div class="ol-setting ol-setting--stack"><div class="ol-setting-main"><div class="ol-setting-title">Télécharger vos données</div><div class="ol-setting-desc">Un .zip complet (fichiers d’origine, toutes les versions, texte lisible par tout agent), ou JSON et Markdown.</div></div><a class="btn btn--secondary btn--sm" href="exports.html"><svg data-i="btn-sm" height="14" width="14"></svg>Ouvrir les exports</a></div></div></div><div class="ol-section"><div class="ol-section-label">Accessibilité</div><div class="ol-card"><div class="ol-setting"><div class="ol-setting-main"><div class="ol-setting-title">Réduire les animations</div><div class="ol-setting-desc">Désactive les transitions et micro-animations de l’interface sur cet appareil.</div></div><button aria-checked="false" class="ol-toggle" data-checked="false" type="button"><span class="ol-toggle-thumb"></span></button></div></div></div><div class="ol-section"><div class="ol-section-label">Sécurité et session</div><div class="ol-card"><div class="ol-setting"><div class="ol-setting-main"><div class="ol-setting-title">Session active</div><div class="ol-setting-desc">Connexion via Google. La session reste active sur cet appareil.</div></div><span class="ol-value"><svg data-i="ol-section-label" height="13" width="13"></svg>Active</span></div><div class="ol-setting"><div class="ol-setting-main"><div class="ol-setting-title">Se déconnecter</div><div class="ol-setting-desc">Ferme la session en cours sur cet appareil.</div></div><button class="btn btn--secondary btn--sm"><svg class="lucide lucide-log-out" data-i="log-out" height="14" width="14"></svg>Se déconnecter</button></div></div></div><div class="ol-section"><div class="ol-section-label">Suppression</div><div class="ol-card"><div class="ol-setting ol-setting--stack"><div class="ol-setting-main"><div class="ol-setting-title">Supprimer le compte</div><div class="ol-setting-desc">Action irréversible : votre compte et vos projets sont supprimés. Les documents que vos collègues ont déjà ajoutés à leurs propres projets restent chez eux. Pensez à exporter avant.</div></div><button class="ol-btn-danger"><svg class="lucide lucide-trash lucide-trash-2" data-i="trash" height="16" width="16"></svg>Supprimer…</button></div></div></div><div class="ol-section"><div class="ol-section-label">Informations légales</div><div class="ol-card"><a class="ol-setting" href="legal.html"><div class="ol-setting-main"><div class="ol-setting-title">Mentions légales</div><div class="ol-setting-desc">Éditeur, hébergement, propriété du site et marques citées.</div></div><svg data-i="btn-sm" height="14" width="14"></svg></a><a class="ol-setting" href="your-data.html"><div class="ol-setting-main"><div class="ol-setting-title">Vos données, en clair</div><div class="ol-setting-desc">Ce qui est gardé, combien de temps, qui peut le lire, comment le reprendre ou l’effacer.</div></div><svg data-i="btn-sm" height="14" width="14"></svg></a><a class="ol-setting" href="privacy.html"><div class="ol-setting-main"><div class="ol-setting-title">Politique de confidentialité</div><div class="ol-setting-desc">Données traitées, durée de conservation et vos droits.</div></div><svg data-i="btn-sm" height="14" width="14"></svg></a></div></div></div></div></main></div><ul class="toast-viewport"></ul></div>
+<div class="dialog-overlay" data-state="open" style="pointer-events: auto;"></div><div class="dialog-content" data-state="open" style="pointer-events: auto;"><h2 class="dialog-title">Supprimer le compte</h2><p class="dialog-description">Cette action est irréversible. Tapez le mot demandé pour confirmer.</p><div class="ol-field" style="margin-top: 16px;"><label>Tapez <span class="mono">SUPPRIMER</span></label><input autofocus="" value=""/><span class="ol-hint">Votre espace et ses projets seront supprimés définitivement.</span></div><div class="ol-actions" style="justify-content: flex-end;"><button class="btn btn--secondary">Annuler</button><button class="ol-btn-danger" disabled="">Supprimer définitivement</button></div></div><span style="outline: none; opacity: 0; position: fixed; pointer-events: none;"></span><!--/page-->
+</body>
+</html>
