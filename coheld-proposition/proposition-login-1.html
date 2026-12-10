@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Itération 3 · Proposition pour la connexion</title>
+<!-- Workflow Drive « v4 - Claude / 04 » : étapes B (références) et C (construire, capturer, revérifier). Compare coheld/login*.html (avant) et coheld-proposition/login*.html (après). -->
+<link rel="stylesheet" href="ds/app.css">
+<style>
+  body { background: var(--c-surface); }
+  .au { max-width: 1120px; margin: 0 auto; padding: 48px var(--gutter) 96px; color: var(--ink); font-family: var(--font-body); }
+  .au h1 { font: 600 40px/1.1 var(--font-display); letter-spacing: -0.03em; margin: 0 0 10px; }
+  .au h2 { font: 600 24px/1.2 var(--font-display); letter-spacing: -0.02em; margin: 64px 0 6px; }
+  .au p { margin: 0 0 14px; line-height: 1.55; max-width: 760px; }
+  .au .muted { color: var(--muted); }
+  .au a.lk { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--hairline-strong); }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 8px; }
+  .btn { display: inline-flex; align-items: center; height: 42px; padding: 0 18px; border-radius: 999px; font-weight: 600; font-size: 14.5px; }
+  .btn.ink { background: var(--ink); color: var(--c-white); }
+  .btn.line { background: var(--c-white); color: var(--ink); box-shadow: inset 0 0 0 1px var(--hairline-strong); }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 28px 0 8px; }
+  .kpi { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 16px 18px; }
+  .kpi b { display: block; font: 600 30px/1.1 var(--font-display); letter-spacing: -0.02em; }
+  .kpi s { color: var(--muted); font-size: 15px; text-decoration-thickness: 1px; margin-left: 6px; font-family: var(--font-body); font-weight: 500; }
+  .kpi span { color: var(--muted); font-size: 13.5px; }
+  .card { background: var(--c-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-panel); padding: 22px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--hairline); vertical-align: top; line-height: 1.5; }
+  th { font-weight: 600; color: var(--muted); font-size: 13px; }
+  td.n { font: 600 15px var(--font-mono); white-space: nowrap; }
+  td.b { font-weight: 600; white-space: nowrap; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; align-items: start; }
+  .pair.mob { grid-template-columns: repeat(2, minmax(0, 300px)); }
+  .pair figure { margin: 0; display: grid; gap: 8px; }
+  .pair img { width: 100%; height: auto; display: block; border-radius: var(--radius); box-shadow: var(--shadow-panel); background: var(--c-white); }
+  .pair figcaption { font-size: 13px; color: var(--muted); }
+  .pair figcaption b { color: var(--ink); }
+  .refs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .refs div { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 14px 16px; font-size: 14px; line-height: 1.5; }
+  .refs b { display: block; margin-bottom: 2px; }
+  .refs .muted { font-size: 13px; }
+  ol.log { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  ol.log li { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 12px 16px; font-size: 14.5px; line-height: 1.5; }
+  ol.log b { font-family: var(--font-mono); margin-right: 8px; }
+  @media (max-width: 760px) { .pair, .pair.mob { grid-template-columns: 1fr; } .au h1 { font-size: 32px; } }
+</style>
+</head>
+<body>
+<main class="au">
+  <p class="muted">Coheld · proposition — itération 3, étapes B et C (références, construction, revérification) · 2026-12-10</p>
+  <h1>Proposition pour la connexion</h1>
+  <p>La connexion reprend la direction et la police de l’accueil : une colonne centrée, noir et blanc, une touche de rouge métallique, titre en Big Shoulders, étiquettes en Martian Mono, bouton principal encre. Trois états refaits : e-mail, mot de passe, mot de passe faux. Revérifiés contre l’audit à 1440, 768 et 390 px.</p>
+  <div class="btns">
+    <a class="btn ink" href="login.html">Voir la nouvelle connexion</a>
+    <a class="btn line" href="login-password.html">Étape mot de passe</a>
+    <a class="btn line" href="login-wrong.html">Mot de passe faux</a>
+    <a class="btn line" href="../coheld/login.html">Voir l’ancienne</a>
+    <a class="btn line" href="audit-login-1.html">Relire l’audit</a>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><b>13 / 14<s>6 / 14</s></b><span>grille de la connexion, sur 7 points</span></div>
+    <div class="kpi"><b>49<s>158</s></b><span>mots à 1440 px (67 dans l’état « erreur », avant 188)</span></div>
+    <div class="kpi"><b>2 sur 2<s>0</s></b><span>champs reliés à leur étiquette, avec pré-remplissage</span></div>
+    <div class="kpi"><b>1 écran<s>1 370 px</s></b><span>à 768 px, comme à 1440 et 390 px</span></div>
+    <div class="kpi"><b>0<s>3</s></b><span>filet, 0 panneau sombre</span></div>
+  </div>
+  <p class="muted">Mesures faites avec le même script avant et après : aucune erreur dans la console, 0 px de débordement de 320 à 1440 px, titre sur une ligne partout.</p>
+
+  <h2>Avant, après</h2>
+  <div class="pair">
+    <figure><img src="iter/a2-login-1440.jpg" alt="Ancienne connexion à 1440 px" loading="lazy"><figcaption><b>Avant.</b> Deux colonnes : le panneau sombre (48 px, dégradé orange) prend le regard ; le formulaire est calé à gauche.</figcaption></figure>
+    <figure><img src="iter/p3-apres-1440.jpg" alt="Nouvelle connexion à 1440 px" loading="lazy"><figcaption><b>Après.</b> Une colonne centrée : le titre, Google, l’e-mail, une action encre. La phrase de confiance reste, en pied de page.</figcaption></figure>
+  </div>
+
+  <h2>Mot de passe faux, sur téléphone</h2>
+  <div class="pair mob">
+    <figure><img src="iter/p3-avant-erreur-390.jpg" alt="Ancien message d’erreur sur téléphone" loading="lazy"><figcaption><b>Avant.</b> Une boîte grise, comme un champ désactivé ; aide de 2 lignes.</figcaption></figure>
+    <figure><img src="iter/p3-apres-erreur-390.jpg" alt="Nouveau message d’erreur sur téléphone" loading="lazy"><figcaption><b>Après.</b> Le champ est cerclé de rouge métallique, le message a une icône et des mots, l’aide tient en une ligne avec son lien.</figcaption></figure>
+  </div>
+
+  <h2>Grille de la connexion, revérifiée</h2>
+  <div class="card">
+    <table>
+      <tr><th>Point</th><th>Avant</th><th>Après</th><th>Pourquoi</th></tr>
+      <tr><td>Clarté : où suis-je, que faire</td><td class="n">1</td><td class="n">2</td><td>Un seul titre (52 px), plus rien en face pour concurrencer le formulaire.</td></tr>
+      <tr><td>Friction</td><td class="n">2</td><td class="n">2</td><td>Google d’abord, puis une question à la fois ; l’e-mail saisi est rappelé avec « Modifier ».</td></tr>
+      <tr><td>Erreurs</td><td class="n">0</td><td class="n">2</td><td>Champ fautif marqué, icône et mots, aide d’une ligne avec le lien Google, message annoncé (<code>role="alert"</code>) et relié au champ.</td></tr>
+      <tr><td>Accessibilité</td><td class="n">0</td><td class="n">2</td><td>Étiquettes reliées, <code>autocomplete</code> (e-mail, identifiant, mot de passe actuel), lien d’évitement vers une vraie cible, contour de focus visible.</td></tr>
+      <tr><td>Téléphone</td><td class="n">2</td><td class="n">2</td><td>Un écran, sans défilement, même dans l’état « erreur » à 390 px.</td></tr>
+      <tr><td>Tablette</td><td class="n">1</td><td class="n">2</td><td>Un écran à 768 px (avant 1 370 px).</td></tr>
+      <tr><td>Cohérence avec l’accueil</td><td class="n">0</td><td class="n">1</td><td>Même police, mêmes boutons, même blanc. Mais « Créer un compte » mène encore à l’inscription dans l’ancien style.</td></tr>
+      <tr><td><b>Total</b></td><td class="n">6 / 14</td><td class="n">13 / 14</td><td></td></tr>
+    </table>
+  </div>
+
+  <h2>Chaque changement, avec son hypothèse</h2>
+  <div class="card">
+    <table>
+      <tr><th>Zone</th><th>Constat de l’audit</th><th>Changement</th><th>Hypothèse et mesure</th></tr>
+      <tr><td class="b">Mise en page</td><td>Deux colonnes, trois fonds, logo centré mais formulaire à gauche.</td><td>Une colonne de 360 px centrée sur fond blanc, logo au-dessus, pied en bas.</td><td>L’œil va droit au formulaire. Mesure : part des visites de la connexion qui finissent connectées.</td></tr>
+      <tr><td class="b">Panneau sombre</td><td>≈ 105 mots, citations inventées non étiquetées, orange décoratif.</td><td>Retiré à toutes les largeurs.</td><td>Rien à lire avant d’entrer. Mesure : temps jusqu’au premier clic.</td></tr>
+      <tr><td class="b">Police et boutons</td><td>Space Grotesk, bouton brique à halo orange.</td><td>Big Shoulders pour le titre, Martian Mono pour les étiquettes, bouton encre en pilule, Google en contour, plaque de rouge métallique devant « Connexion ».</td><td>On reste sur le même site en passant de l’accueil à la connexion. À juger à l’œil, avec vous.</td></tr>
+      <tr><td class="b">Champs</td><td>Étiquettes non reliées, pas de pré-remplissage.</td><td>Étiquettes reliées, <code>autocomplete</code>, e-mail de l’étape 2 posé comme une plaque avec « Modifier ».</td><td>Les gestionnaires de mots de passe remplissent seuls. Mesure : part des « mot de passe incorrect ».</td></tr>
+      <tr><td class="b">Erreur</td><td>Boîte grise, champ non marqué, aide de 2 lignes.</td><td>Contour rouge métallique sur le champ, message avec icône, une ligne d’aide et son lien.</td><td>On sait quoi corriger. Mesure : part des erreurs suivies d’une connexion réussie.</td></tr>
+      <tr><td class="b">Texte</td><td>158 mots ; accroche de 2 lignes ; filets.</td><td>49 mots, accroche d’une ligne, 0 filet. La phrase de confiance reste, avec un cadenas.</td><td>Lu en un coup d’œil.</td></tr>
+    </table>
+  </div>
+
+  <h2>Tablette</h2>
+  <div class="pair mob">
+    <figure><img src="iter/a2-login-768.jpg" alt="Ancienne connexion à 768 px" loading="lazy"><figcaption><b>Avant</b> · 768 px · 1 370 px de haut.</figcaption></figure>
+    <figure><img src="iter/p3-apres-768.jpg" alt="Nouvelle connexion à 768 px" loading="lazy"><figcaption><b>Après</b> · 768 px · un écran.</figcaption></figure>
+  </div>
+
+  <h2>Références utilisées</h2>
+  <p class="muted">Écrans de connexion réels de Screenrove. Liens seulement : les captures restent privées. Inspo et regards.design n’ont que des sites vitrines, sans vrai écran de connexion.</p>
+  <div class="refs">
+    <div><b>Linear</b>Logo, une question, un champ, un bouton : rien d’autre. <a class="lk" href="https://screenrove.com/linear/flows">Screenrove</a></div>
+    <div><b>Chronicle</b>Logo au-dessus du titre, Google d’abord, puis l’e-mail, colonne centrée. <a class="lk" href="https://screenrove.com/chronicle/flows">Screenrove</a></div>
+    <div><b>Vercel</b>Erreur rouge dans le formulaire, avec un lien pour s’en sortir ; bouton noir. <a class="lk" href="https://screenrove.com/vercel/flows">Screenrove</a></div>
+    <div><b>Boords</b>Message sous le champ fautif, bouton principal noir. <a class="lk" href="https://screenrove.com/boords/flows">Screenrove</a></div>
+    <div><b>Ideogram (écarté)</b>Photo sur la moitié de l’écran : à l’opposé de la direction Coheld. <a class="lk" href="https://screenrove.com/ideogram/flows">Screenrove</a></div>
+  </div>
+
+  <h2>À trancher par vous</h2>
+  <div class="card">
+    <table>
+      <tr><th>Question</th><th>Choix fait dans la proposition</th></tr>
+      <tr><td>Le message « pour tous vos agents »</td><td>Retiré avec le panneau sombre. Si vous voulez le garder, une rangée de logos d’agents en couleur peut aller sous le formulaire, sans texte.</td></tr>
+      <tr><td>Inscription, mot de passe oublié, nouveau mot de passe</td><td>Encore dans l’ancien style. Ils partagent la même mise en page : à refaire dans la même direction si la connexion vous va.</td></tr>
+      <tr><td>Anglais</td><td>Pas de connexion en anglais dans la maquette : « EN » renvoie encore à la page française.</td></tr>
+      <tr><td>Le vrai site</td><td>Rien n’est changé sur le site : cette page reste une proposition dans la maquette.</td></tr>
+    </table>
+  </div>
+</main>
+</body>
+</html>
