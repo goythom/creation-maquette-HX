@@ -5,7 +5,7 @@
  const tabbar=document.getElementById('tabbar');if(!tabbar)return;
  /* Menu de gauche : [groupe, [[titre, fichier sans .html], …]]. Ajouter une page = une ligne ici + un fichier .html. */
  const groups=[
-  ["0 · Itérations (audit, références, propositions)", [["Itération 1 · Audit de l’accueil", "audit-accueil-1"], ["Itération 1 · Proposition pour l’accueil", "proposition-accueil-1"]]],
+  ["0 · Itérations (audit, références, propositions)", [["Itération 1 · Audit de l’accueil", "audit-accueil-1"], ["Itération 1 · Proposition pour l’accueil", "proposition-accueil-1"], ["Itération 1 · Accueil en anglais", "home-en"]]],
   ["1 · Système de design", [["Jetons et composants", "ds-overview"]]],
   ["2 · Site public", [["Accueil du site", "home"], ["Direction artistique", "brand"], ["Guide de démarrage", "guide"], ["FAQ", "faq"], ["Vos données", "your-data"], ["Ce qu’on entend", "research"]]],
   ["3 · Pages légales", [["Mentions légales", "legal"], ["Confidentialité", "privacy"], ["Conditions", "terms"], ["Sous-traitants", "subprocessors"], ["Traitement des données", "dpa"]]],

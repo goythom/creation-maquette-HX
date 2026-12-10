@@ -209,3 +209,84 @@
 .ld-lang a { padding: 3px 10px; border-radius: var(--radius-pill); }
 .ld-lang a[aria-current] { background: var(--paper); color: var(--ink); box-shadow: var(--shadow-panel); }
 @media (max-width: 820px) { .ld-foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ld-foot-brand { grid-column: 1 / -1; } }
+
+/* ---------- v4 · Mise en page centrée (retour de Louis : « le texte est à gauche ») ----------
+   Titres, chapeaux et appels à l'action au centre. Les listes, tableaux, document et cartes de prix
+   gardent leur texte aligné à gauche à l'intérieur de leur bloc, pour rester faciles à lire. */
+.ld-hero { text-align: center; }
+.ld-hero h1 { margin-inline: auto; max-width: 17em; }
+.ld-hero-row { grid-template-columns: 1fr; justify-items: center; gap: var(--sp-6); }
+.ld-hero .ld-lede { margin-inline: auto; }
+.ld-hero-act { justify-items: center; }
+.ld-ctas { justify-content: center; }
+.ld-trust { justify-content: center; }
+.ld-agents { justify-content: center; }
+.ld-head { margin-inline: auto; text-align: center; justify-items: center; }
+.ld-step-txt { justify-items: center; text-align: center; }
+.ld-scenario { text-align: center; }
+.ld-plan-notes { justify-content: center; }
+.ld-faq { grid-template-columns: 1fr; max-width: 760px; margin-inline: auto; }
+.ld-faq .ld-head { margin-bottom: var(--sp-2); }
+.ld-final { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+
+/* ---------- v4 · Sans filets (retour de Louis : « trop de lignes ») ----------
+   Plus de traits de séparation : l'espace, les fonds doux et les cartes séparent les blocs. */
+.ld-nav { border-bottom: 0; }
+.ld-agents { border-top: 0; padding-top: 0; margin-top: clamp(32px, 4vw, 48px); }
+.ld-band + .ld-band:not(.is-tint) { border-top: 0; }
+.ld-step-vis { border: 0 !important; }
+.ld-doc-top, .ld-doc-meta, .ld-doc-foot { border: 0; }
+.ld-doc-foot { background: var(--surface); }
+.ld-doc-top .ld-v { box-shadow: none; background: var(--surface); }
+.ld-facts { gap: var(--sp-2); }
+.ld-fact { border: 0 !important; padding: 14px 18px; border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow-panel); align-items: center; }
+.ld-chip { box-shadow: none; }
+.ld-list { gap: var(--sp-5); }
+.ld-li { border: 0 !important; padding: 0; }
+.ld-li-n { box-shadow: none; }
+.ld-copy { box-shadow: none; }
+.ld-table-box { padding: var(--sp-3) var(--sp-5); border-radius: var(--radius-lg); background: var(--surface); }
+.ld-table th, .ld-table td { border: 0 !important; padding: 10px 0; }
+.ld-table caption { padding: var(--sp-3) 0 var(--sp-2); }
+.ld-checks { border-top: 0; padding-top: 0; }
+.ld-faq details { border: 0 !important; margin-bottom: var(--sp-2); padding: 0 20px; border-radius: var(--radius); background: var(--surface); }
+.ld-faq summary { padding: 16px 0; }
+.ld-faq details p { margin-top: -4px; padding-bottom: 16px; }
+.ld-faq .ld-more { margin-top: var(--sp-3); }
+.ld-final { box-shadow: none; }
+.ld-foot { border-top: 0; background: var(--surface); }
+.ld-foot-end { border-top: 0; padding-top: 0; }
+.ld-lang { box-shadow: none; background: var(--paper); }
+
+/* ---------- v4 · Noir et blanc seulement (retour de Louis : « que du blanc ou du noir ») ----------
+   Plus de rouge ni d'orange sur cette page : boutons, prix et icônes en noir, logos d'agents en noir. */
+.ld-band.is-tint { background: var(--paper); }
+.ld .ld-agent img, .ld .ld-agent svg, .ld .ld-who img, .ld .ld-who svg, .ld .ld-row img, .ld .ld-row svg, .ld .ld-doc-foot img { filter: grayscale(1) brightness(0); }
+.ld-crumb { color: var(--ink-2); }
+.ld-price strong { color: var(--ink); }
+.ld-final { background: var(--c-black); color: var(--c-white); }
+.ld-final h2 { color: var(--c-white); }
+.ld-final .ld-head p { color: color-mix(in srgb, var(--c-white) 72%, transparent); }
+.ld-btn.is-white { color: var(--c-black); background: var(--c-white); }
+.ld-btn.is-white:hover { background: color-mix(in srgb, var(--c-white) 88%, var(--c-black)); }
+.ld-btn.is-ghost { color: var(--c-white); background: transparent; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-white) 35%, transparent); }
+.ld-btn.is-ghost:hover { box-shadow: inset 0 0 0 1px var(--c-white); }
+.ld .lp-skip { background: var(--c-black); }
+
+/* ---------- v4 · Relais d'agents (l'idée « X transmet à Y » de l'accueil d'origine, refaite) ----------
+   Deux agents toujours différents ; le document passe visiblement de l'un à l'autre. Noir et blanc. */
+.ld-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ld-relay { position: relative; display: flex; justify-content: center; align-items: center; gap: var(--sp-4); margin-top: clamp(40px, 5vw, 56px); padding-top: 40px; }
+.ld-relay-agent { display: inline-flex; justify-content: center; align-items: center; width: 9.2em; height: 52px; border-radius: var(--radius-pill); background: var(--paper); box-shadow: var(--shadow-float); overflow: hidden; font-size: var(--ld-text); font-weight: 600; color: var(--ink); }
+.ld-relay-slot { display: inline-flex; align-items: center; gap: var(--sp-2); white-space: nowrap; }
+.ld-relay-slot img, .ld-relay-slot svg { width: 20px; height: 20px; }
+.ld-relay-verb { font-family: var(--font-mono); font-size: var(--ld-label); color: var(--muted); white-space: nowrap; }
+.ld-relay-doc { position: absolute; top: 0; left: 0; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: var(--radius-pill); background: var(--c-black); color: var(--c-white); font-family: var(--font-mono); font-size: 12px; white-space: nowrap; opacity: 0; will-change: transform, opacity; }
+.ld-relay.is-still .ld-relay-doc { opacity: 1; left: 50%; transform: translateX(-50%); }
+.ld-relay-logos { display: none; }
+@media (max-width: 480px) {
+  .ld-relay { gap: var(--sp-2); }
+  .ld-relay-agent { width: 8.4em; height: 46px; font-size: 15px; }
+  .ld-relay-slot img, .ld-relay-slot svg { width: 18px; height: 18px; }
+  .ld-relay-verb { font-size: 12px; }
+}
