@@ -49,13 +49,14 @@
 <main class="au">
   <p class="muted">Coheld · proposition — itération 3, étapes B et C (références, construction, revérification) · 2026-12-10</p>
   <h1>Proposition pour la connexion</h1>
-  <p>La connexion reprend la direction et la police de l’accueil : une colonne centrée, noir et blanc, une touche de rouge métallique, titre en Big Shoulders, étiquettes en Martian Mono, bouton principal encre. v1 : les trois états de la connexion (e-mail, mot de passe, mot de passe faux). v2 : toute la famille dans le même style (inscription, e-mail envoyé, mot de passe oublié, lien envoyé, nouveau mot de passe). Revérifiés à 1440, 768 et 390 px.</p>
+  <p>La connexion reprend la direction et la police de l’accueil : une colonne centrée, noir et blanc, une touche de rouge métallique, titre en Big Shoulders, étiquettes en Martian Mono, bouton principal encre. v1 : les trois états de la connexion (e-mail, mot de passe, mot de passe faux). v2 : toute la famille dans le même style (inscription, e-mail envoyé, mot de passe oublié, lien envoyé, nouveau mot de passe). v3 : les 9 écrans du connecteur pour agents IA. Revérifiés à 1440, 768 et 390 px.</p>
   <div class="btns">
     <a class="btn ink" href="login.html">Voir la nouvelle connexion</a>
     <a class="btn line" href="login-password.html">Étape mot de passe</a>
     <a class="btn line" href="login-wrong.html">Mot de passe faux</a>
     <a class="btn line" href="signup.html">Inscription</a>
     <a class="btn line" href="forgot.html">Mot de passe oublié</a>
+    <a class="btn line" href="mcp-consent.html">Connecteur : autoriser l’agent</a>
     <a class="btn line" href="../coheld/login.html">Voir l’ancienne</a>
     <a class="btn line" href="audit-login-1.html">Relire l’audit</a>
   </div>
@@ -66,7 +67,7 @@
     <div class="kpi"><b>2 sur 2<s>0</s></b><span>champs reliés à leur étiquette, avec pré-remplissage</span></div>
     <div class="kpi"><b>1 écran<s>1 370 px</s></b><span>à 768 px, comme à 1440 et 390 px</span></div>
     <div class="kpi"><b>0<s>3</s></b><span>filet, 0 panneau sombre</span></div>
-    <div class="kpi"><b>8 pages</b><span>dans le même style, titre sur une ligne de 320 à 1440 px</span></div>
+    <div class="kpi"><b>17 pages</b><span>dans le même style (8 du site, 9 du connecteur), titre sur une ligne de 320 à 1440 px</span></div>
   </div>
   <p class="muted">Mesures faites avec le même script avant et après : aucune erreur dans la console, 0 px de débordement de 320 à 1440 px, chaque page tient dans un écran, titre sur une ligne partout.</p>
 
@@ -96,6 +97,22 @@
       <tr><td class="b">Mot de passe oublié</td><td>Bouton brique à halo ; « Retour à la connexion » est un bouton qui ne mène nulle part dans la maquette.</td><td>Un champ e-mail, un bouton encre, « Retour à la connexion » en lien avec une flèche.</td></tr>
       <tr><td class="b">Lien envoyé</td><td>Paragraphe gris de 3 lignes sous le titre « Mot de passe oublié », comme si rien ne s’était passé.</td><td>Même forme que l’inscription : enveloppe, adresse, faits (valable 1 heure). On ne dit toujours pas si le compte existe.</td></tr>
       <tr><td class="b">Nouveau mot de passe</td><td>Règle dans l’étiquette, pas de pré-remplissage.</td><td>Règle sous le champ, <code>autocomplete="new-password"</code> pour que le gestionnaire propose un mot de passe solide.</td></tr>
+    </table>
+  </div>
+
+  <h2>v3 · Connecteur pour agents IA</h2>
+  <p>Les écrans que voit quelqu’un qui branche son agent : accueil du connecteur, connexion en trois états, autorisation, quatre erreurs. Avant, un deuxième style (carte blanche sur fond gris, Space Grotesk) ; maintenant les mêmes pièces que la connexion du site. Premiers écrans sur téléphone, 390 px.</p>
+  <div class="pair" style="grid-template-columns:1fr">
+    <figure><img src="iter/p3-connecteur-avant-390.jpg" alt="Anciens écrans du connecteur sur téléphone" loading="lazy"><figcaption><b>Avant.</b> Accueil, mot de passe faux, autorisation, connexion à refaire, page introuvable.</figcaption></figure>
+    <figure><img src="iter/p3-connecteur-apres-390.jpg" alt="Nouveaux écrans du connecteur sur téléphone" loading="lazy"><figcaption><b>Après.</b> Les mêmes écrans. « Autoriser » tient dans le premier écran (bas du bouton à 753 px, avant 1 055 px).</figcaption></figure>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <table>
+      <tr><th>Écran</th><th>Constat</th><th>Changement</th></tr>
+      <tr><td class="b">Accueil du connecteur</td><td>Adresse locale de développement (<code>http://127.0.0.1:8787/mcp</code>), coupée sur téléphone ; 77 mots en un paragraphe ; « Découvrir Coheld » renvoie à la même page.</td><td>La vraie adresse, comme sur l’accueil, en entier avec « Copier » ; agents en couleur ; 3 étapes numérotées au pochoir rouge métallique ; « Découvrir Coheld » mène à l’accueil.</td></tr>
+      <tr><td class="b">Se connecter (3 états)</td><td>Étiquettes non reliées, pas de pré-remplissage ; l’erreur est en haut, loin du champ, qui n’est pas marqué.</td><td>Mêmes champs que la connexion du site ; erreur sous le champ marqué, avec icône, annoncée.</td></tr>
+      <tr><td class="b">Autoriser l’agent</td><td>119 mots ; « Autoriser » sous le premier écran sur téléphone ; « Inclus » écrit en vert seul ; avertissement en rose sans icône.</td><td>Claude et Coheld reliés par trois points ; accroche d’une ligne ; droits avec une coche « Inclus » ; avertissement avec icône, juste avant les boutons ; la suite en petit après les boutons.</td></tr>
+      <tr><td class="b">Quatre erreurs</td><td>Un paragraphe et un code gris de 12 px ; l’adresse à recopier à la main ; aucune action.</td><td>Pastille d’erreur avec icône et le mot « Erreur » ; quoi faire en étapes ou en une ligne ; l’adresse à copier quand elle sert ; le code en petit, en bas.</td></tr>
     </table>
   </div>
 
@@ -148,8 +165,8 @@
     <table>
       <tr><th>Question</th><th>Choix fait dans la proposition</th></tr>
       <tr><td>Le message « pour tous vos agents »</td><td>Retiré avec le panneau sombre. Si vous voulez le garder, une rangée de logos d’agents en couleur peut aller sous le formulaire, sans texte.</td></tr>
-      <tr><td>Connexion depuis un agent (connecteur)</td><td>Les écrans du connecteur (se connecter, autoriser l’agent, erreurs) ont leur propre mise en page en carte. Pas touchés : à refaire dans la même direction si vous le voulez.</td></tr>
-      <tr><td>Anglais</td><td>Pas de connexion en anglais dans la maquette : « EN » renvoie encore à la page française.</td></tr>
+      <tr><td>Textes du connecteur</td><td>« Assistant IA » devient « agent IA », comme sur le reste du site ; « Lien de connexion invalide » devient « Lien invalide » pour tenir sur une ligne. Les textes de sécurité (avertissement, droits) sont gardés mot pour mot.</td></tr>
+      <tr><td>Anglais</td><td>Rien à ce stade dans la maquette (« EN » renvoie à la page française). À traduire pour le site en ligne.</td></tr>
       <tr><td>Le vrai site</td><td>Rien n’est changé sur le site : cette page reste une proposition dans la maquette.</td></tr>
     </table>
   </div>
