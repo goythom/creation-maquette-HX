@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Itération 1 · Audit de l’accueil</title>
+<!-- Workflow Drive « v4 - Claude / 04 » : étape A (auditer, sans solution). Captures de coheld-proposition/home.html. -->
+<link rel="stylesheet" href="ds/app.css">
+<style>
+  body { background: var(--c-surface); }
+  .au { max-width: 1120px; margin: 0 auto; padding: 48px var(--gutter) 96px; color: var(--ink); font-family: var(--font-body); }
+  .au h1 { font: 600 40px/1.1 var(--font-display); letter-spacing: -0.03em; margin: 0 0 10px; }
+  .au h2 { font: 600 24px/1.2 var(--font-display); letter-spacing: -0.02em; margin: 64px 0 6px; }
+  .au h3 { font: 600 16px/1.3 var(--font-display); margin: 0 0 10px; }
+  .au p { margin: 0 0 14px; line-height: 1.55; max-width: 760px; }
+  .au .muted { color: var(--muted); }
+  .au code { font-family: var(--font-mono); font-size: 13px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 28px 0 8px; }
+  .kpi { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 16px 18px; }
+  .kpi b { display: block; font: 600 30px/1.1 var(--font-display); letter-spacing: -0.02em; }
+  .kpi span { color: var(--muted); font-size: 13.5px; }
+  .card { background: var(--c-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-panel); padding: 22px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); font-size: 13px; }
+  td.n { font: 600 15px var(--font-mono); white-space: nowrap; }
+  .sec { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 18px; }
+  .sec figure { margin: 0; display: grid; gap: 10px; }
+  .sec img { width: 100%; height: auto; display: block; border-radius: var(--radius); box-shadow: var(--shadow-panel); background: var(--c-white); }
+  .sec .mob { max-width: 240px; }
+  .sec figcaption { font-size: 12.5px; color: var(--muted); }
+  ul.f { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  ul.f li { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 12px 14px; line-height: 1.5; font-size: 14.5px; }
+  .t { display: inline-block; font: 600 11.5px/1 var(--font-body); padding: 4px 7px; border-radius: 999px; margin-right: 6px; vertical-align: 1px; background: var(--c-surface-2); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--hairline); }
+  .t.r1 { background: var(--c-ink); color: var(--c-white); box-shadow: none; }
+  .t.r2 { background: var(--c-white); color: var(--c-ink); box-shadow: inset 0 0 0 1.5px var(--c-ink); }
+  .t.r3 { background: var(--c-anthracite); color: var(--c-white); box-shadow: none; }
+  .keep { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .keep div { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 14px 16px; font-size: 14.5px; line-height: 1.5; }
+  .keep b { display: block; margin-bottom: 4px; }
+  .next { margin-top: 64px; }
+  @media (max-width: 860px) { .sec { grid-template-columns: 1fr; } .au h1 { font-size: 32px; } }
+</style>
+</head>
+<body>
+<main class="au">
+  <p class="muted">Coheld · proposition — itération 1, étape A (audit) · 2026-12-10</p>
+  <h1>Audit de la page d’accueil</h1>
+  <p>Ce qui ne va pas, et où exactement. Pas de solution à ce stade : l’étape suivante compare avec des références, puis une mise en page vous est proposée avant de construire. Page auditée : l’accueil actuel (identique au site), capturé à 1440, 768 et 390 px.</p>
+  <p class="muted">Grilles utilisées (Drive, v4 - Claude) : vos trois règles — <span class="t r1">R1 Texte</span> textes courts, <span class="t r2">R2 Espace</span> espacement, alignement, respiration, <span class="t r3">R3 Forme</span> la meilleure forme pour chaque information — plus la grille Merit AI en 7 points, le test des 5 questions et l’ordre de page des fiches 1.2 et 4.2.</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>11</b><span>bandes, de la barre au pied de page</span></div>
+    <div class="kpi"><b>≈ 720</b><span>mots sur la page</span></div>
+    <div class="kpi"><b>7 écrans</b><span>à 1440 px (6 206 px de haut)</span></div>
+    <div class="kpi"><b>10 écrans</b><span>sur téléphone, 390 px (8 678 px)</span></div>
+    <div class="kpi"><b>11 tailles</b><span>de texte, de 11 à 64 px</span></div>
+  </div>
+
+  <h2>Grille Merit AI (0 à 2 par point)</h2>
+  <div class="card">
+    <table>
+      <tr><th>Point</th><th>Note</th><th>Pourquoi</th></tr>
+      <tr><td>Clarté du titre en 5 secondes</td><td class="n">0</td><td>Le titre ne dit ni ce qu’est Coheld (une mémoire partagée), ni pour qui. « ChatGPT transmet à ChatGPT » change de nom en boucle ; quand les deux noms sont identiques, la phrase perd son sens.</td></tr>
+      <tr><td>Offre</td><td class="n">1</td><td>Les deux prix sont clairs. Mais « Commencer » ne dit pas ce qui se passe ensuite, aucun exemple chiffré pour une équipe, et le mode test de la facturation n’est écrit nulle part.</td></tr>
+      <tr><td>Preuve</td><td class="n">1</td><td>Vraie preuve de fonctionnement (documents, adresse MCP, export), mais dispersée sur 4 bandes, adresse MCP coupée, une carte document en double, et pas d’étiquette « Scénario illustré · noms fictifs ».</td></tr>
+      <tr><td>Friction</td><td class="n">2</td><td>Compte Google en un clic, aucun formulaire long.</td></tr>
+      <tr><td>Téléphone</td><td class="n">0</td><td>Titre sur 5 lignes, 10 écrans à faire défiler, adresse MCP coupée, pied de page de 490 px, « Commencer » absent de la barre du haut.</td></tr>
+      <tr><td>Correspondance avec le lien d’arrivée</td><td class="n">—</td><td>Non évalué : pas de campagne ni de lien d’arrivée connu.</td></tr>
+      <tr><td>Vitesse</td><td class="n">—</td><td>Non mesurée sur le vrai site (la vidéo est en préchargement automatique : à mesurer).</td></tr>
+      <tr><td><b>Total</b></td><td class="n">4 / 10</td><td>Sur les 5 points évalués.</td></tr>
+    </table>
+  </div>
+
+  <h2>Ce qui marche, à garder</h2>
+  <div class="keep">
+    <div><b>La vidéo en section 2</b>Le produit réel, pas une illustration (règle du Drive : ne pas la déplacer).</div>
+    <div><b>Les vrais documents</b>Preuve de fonctionnement sans témoignage inventé : formats, versions, source.</div>
+    <div><b>Les mini-écrans</b>Versions, statuts et export montrés comme dans le produit, statuts en mots.</div>
+    <div><b>Deux prix visibles</b>Solo et Équipe, prix écrits sur chaque carte, une action par carte.</div>
+    <div><b>Une action brique par vue</b>Le reste en boutons discrets.</div>
+  </div>
+
+  <h2>Section par section</h2>
+
+  <h3 style="margin-top:28px">1 · Barre du haut</h3>
+  <div class="sec">
+    <figure><img src="iter/a1-nav-1440.jpg" alt="Barre du haut à 1440 px" loading="lazy"></figure>
+    <ul class="f">
+      <li><span class="t r3">R3 Forme</span>7 liens et 2 boutons. « Ce qu’on entend » ne dit pas ce qu’on y trouve.</li>
+      <li><span class="t">Téléphone</span>À 390 px, seul « Se connecter » reste : l’action principale « Commencer » disparaît du haut de la page.</li>
+    </ul>
+  </div>
+
+  <h3 style="margin-top:40px">2 · Titre et accroche</h3>
+  <div class="sec">
+    <figure><img src="iter/a1-hero-1440.jpg" alt="Titre à 1440 px" loading="lazy"><img class="mob" src="iter/a1-hero-390.jpg" alt="Titre à 390 px" loading="lazy"><figcaption>1440 px, puis 390 px.</figcaption></figure>
+    <ul class="f">
+      <li><span class="t">Clarté</span>Le titre ne nomme ni la catégorie (mémoire partagée) ni l’acheteur. Les noms d’agents tournent ; « ChatGPT transmet à ChatGPT » n’a pas de sens.</li>
+      <li><span class="t">Téléphone</span>Titre sur <b>5 lignes</b> à 390 px (3 + 2). Règle : 2 lignes au plus.</li>
+      <li><span class="t r1">R1 Texte</span>Accroche de 240 caractères : 4 lignes à 1440 et 768 px, 5 à 390 px. Règle : 2 lignes.</li>
+      <li><span class="t r1">R1 Texte</span>Trois textes empilés avant l’action (pastille, titre en deux parties, accroche) ; la pastille répète l’accroche (« avec tous vos agents IA »).</li>
+      <li><span class="t r3">R3 Forme</span>Halo orange flou sous le bouton brique (aussi sous les « Commencer » des prix et de la fin) : il se lit comme une tache, pas comme une matière v4.</li>
+      <li><span class="t">Preuve</span>Rien sous les boutons ne lève un doute (prix, données, compte Google).</li>
+    </ul>
+  </div>
+
+  <h3 style="margin-top:40px">3 · Vidéo</h3>
+  <div class="sec">
+    <figure><img src="iter/a1-video-1440.jpg" alt="Vidéo à 1440 px" loading="lazy"></figure>
+    <ul class="f">
+      <li><span class="t">À garder</span>Bonne place et bon contenu. Seul point : aucune légende ne dit ce qu’on regarde.</li>
+    </ul>
+  </div>
+
+  <h3 style="margin-top:40px">4 · Manifeste</h3>
+  <div class="sec">
+    <figure><img src="iter/a1-manifeste-1440.jpg" alt="Manifeste à 1440 px" loading="lazy"></figure>
+    <ul class="f">
+      <li><span class="t r3">R3 Forme</span>4 phrases en 48 à 64 px occupent 805 px, presque un écran entier, sans structure : une phrase après l’autre.</li>
+      <li><span class="t r2">R2 Espace</span>Lignes coupées au milieu des groupes de sens : « fait / foi », « celui / de votre collègue », « commun et / gardé ».</li>
+      <li><span class="t r3">R3 Forme</span>5 pastilles de couleur dans le même écran ; « commun » et « gardé » ont la même couleur, « validé » et « gardé » la même icône : la couleur ne porte pas de sens constant. La v4 dit : couleur rare et à dessein.</li>
+      <li><span class="t r1">R1 Texte</span>Répète le titre (transmet, reprend) et annonce les formats montrés deux bandes plus bas.</li>
+    </ul>
+  </div>
+
+  <h3 style="margin-top:40px">5 · Prêt en 2 minutes</h3>
+  <div class="sec">
+    <figure><img src="iter/a1-etapes-1440.jpg" alt="Trois étapes à 1440 px" loading="lazy"><img class="mob" src="iter/a1-etapes-390.jpg" alt="Trois étapes à 390 px" loading="lazy"></figure>
+    <ul class="f">
+      <li><span class="t r3">R3 Forme</span>L’adresse MCP, l’information clé de l’étape 2, est <b>coupée</b> (« https://mcp.coheld.te… ») à 1440 et à 390 px.</li>
+      <li><span class="t r2">R2 Espace</span>Cartes inégales : l’étape 1 tient en deux lignes courtes dans une carte aussi haute que l’étape 2, qui est serrée (texte + champ + bouton).</li>
+      <li><span class="t">Ordre</span>Comment l’installer arrive avant d’avoir montré ce que fait Coheld (ordre conseillé : titre, problème, solution, fonctions, preuve, objections, prix, action).</li>
+    </ul>
+  </div>
+
+  <h3 style="margin-top:40px">6 · Formats</h3>
+  <div class="sec">
+    <figure><img src="iter/a1-formats-1440.jpg" alt="Formats à 1440 px" loading="lazy"><img class="mob" src="iter/a1-formats-390.jpg" alt="Formats à 390 px" loading="lazy"></figure>
+    <ul class="f">
+      <li><span class="t r1">R1 Texte</span>Bande la plus chargée : 141 mots, 6 cartes de fichiers. À 390 px, 1 500 px de défilement (près de 2 écrans) pour une seule idée.</li>
+      <li><span class="t">Preuve</span>« questions.md » montre exactement le même contenu que « brief.md » : la preuve a l’air copiée-collée.</li>
+      <li><span class="t">Preuve</span>Documents de Camille, Karim et Inès sans l’étiquette « Scénario illustré · noms fictifs » demandée par le Drive.</li>
+      <li><span class="t r3">R3 Forme</span>« contexte commun » sur 4 cartes sur 6, sans explication ; les chips au-dessus répètent les extensions déjà écrites sur les cartes.</li>
+    </ul>
+  </div>
+
+  <h3 style="margin-top:40px">7 · Pas d’outil maison</h3>
+  <div class="sec">
+    <figure><img src="iter/a1-piliers-1440.jpg" alt="Garder, travailler, sortir à 1440 px" loading="lazy"></figure>
+    <ul class="f">
+      <li><span class="t r2">R2 Espace</span>Les vignettes (220 px au plus) ne remplissent pas leur colonne (≈ 350 px) : bloc gris calé à gauche, vide à droite, alors que le texte dessous prend toute la largeur.</li>
+      <li><span class="t r1">R1 Texte</span>Garder, Travailler à plusieurs, Sortir : 3 à 4 lignes chacun, et décrits par le mécanisme plutôt que par le résultat. Règle : 2 lignes courtes.</li>
+      <li><span class="t r3">R3 Forme</span>Encadré « Indépendant des fournisseurs » : un paragraphe de 4 lignes en 13 px gris énumère des offres (ChatGPT Business, Perplexity Pro ou Enterprise, Grok payant…) — une information de tableau écrite en texte.</li>
+      <li><span class="t r3">R3 Forme</span>Le titre (« outil maison ») ne correspond à aucun des trois blocs dessous.</li>
+    </ul>
+  </div>
+
+  <h3 style="margin-top:40px">8 · Ce que Coheld fait</h3>
+  <div class="sec">
+    <figure><img src="iter/a1-fonctions-1440.jpg" alt="Fonctions à 1440 px" loading="lazy"></figure>
+    <ul class="f">
+      <li><span class="t r3">R3 Forme</span>Deuxième bande de suite au même gabarit (3 colonnes, image puis texte) : l’œil ne distingue plus les deux sections.</li>
+      <li><span class="t r1">R1 Texte</span>« Un export complet » redit « Sortir » de la bande précédente. Textes de 3 à 4 lignes sous chaque carte.</li>
+    </ul>
+  </div>
+
+  <h3 style="margin-top:40px">9 · Prix</h3>
+  <div class="sec">
+    <figure><img src="iter/a1-prix-1440.jpg" alt="Prix à 1440 px" loading="lazy"><img class="mob" src="iter/a1-prix-390.jpg" alt="Prix à 390 px" loading="lazy"></figure>
+    <ul class="f">
+      <li><span class="t r1">R1 Texte</span>Le prix est écrit 3 fois dans le même écran (titre + 2 cartes).</li>
+      <li><span class="t r3">R3 Forme</span>Le titre en orange verrier ressemble aux sous-titres orange des 5 autres bandes : le prix ne ressort plus.</li>
+      <li><span class="t">Offre</span>« 25 $ par membre et par mois » sans exemple pour une équipe : le visiteur doit calculer. Le mode test de la facturation n’est pas écrit.</li>
+      <li><span class="t">Preuve</span>La vraie différence (« Coheld ne facture pas l’IA ») est en 13 px gris sous les cartes, tout en bas.</li>
+      <li><span class="t">Téléphone</span>À 390 px, les deux cartes empilées font 1 200 px ; plusieurs points de liste passent sur 2 lignes.</li>
+    </ul>
+  </div>
+
+  <h3 style="margin-top:40px">10 · Fin de page</h3>
+  <div class="sec">
+    <figure><img src="iter/a1-final-1440.jpg" alt="Fin de page à 1440 px" loading="lazy"></figure>
+    <ul class="f">
+      <li><span class="t r1">R1 Texte</span>« Sans outil maison » une deuxième fois ; le panneau reparle d’export (4ᵉ fois sur la page) avec les mêmes chips de formats (2ᵉ fois).</li>
+      <li><span class="t r2">R2 Espace</span>Bouton final détaché sous le panneau ; panneau de 760 px alors que la plupart des bandes font 1 128 px.</li>
+    </ul>
+  </div>
+
+  <h3 style="margin-top:40px">11 · Pied de page</h3>
+  <div class="sec">
+    <figure><img src="iter/a1-pied-1440.jpg" alt="Pied de page à 1440 px" loading="lazy"><img class="mob" src="iter/a1-pied-390.jpg" alt="Pied de page à 390 px" loading="lazy"></figure>
+    <ul class="f">
+      <li><span class="t r2">R2 Espace</span>À 1440 px, 12 éléments sur une ligne, la moitié coupée sur 2 lignes (« Une marque ASAS SEED X », « Guide de démarrage », « Mentions légales », « Ce qu’on entend »).</li>
+      <li><span class="t">Téléphone</span>À 390 px, une seule colonne de 11 liens : 490 px.</li>
+    </ul>
+  </div>
+
+  <h2>Sur toute la page</h2>
+  <ul class="f" style="margin-top:14px">
+    <li><span class="t r1">R1 Texte</span>Le même message revient : l’export et les formats 4 fois (Formats, « Sortir », « Un export complet », panneau final), « outil maison » 2 fois, les chips de formats 2 fois.</li>
+    <li><span class="t r2">R2 Espace</span>Largeurs de blocs différentes d’une bande à l’autre à 1440 px : 1 176 (manifeste), 1 128 (formats, piliers, fonctions), 1 040 (étapes), 940 (vidéo, prix), 760 (fin) : les bords ne s’alignent pas d’une bande à la suivante.</li>
+    <li><span class="t r3">R3 Forme</span>Les 6 titres de section ont la même forme (ligne noire + ligne orange) : aucune hiérarchie entre les bandes, et l’orange décoratif concurrence le prix.</li>
+    <li><span class="t r2">R2 Espace</span>11 tailles de texte (11 à 64 px) et beaucoup de petits textes gris de 11 à 13 px (notes, encadré agents, note des prix). Les fiches conseillent environ 3 tailles.</li>
+  </ul>
+
+  <h2>Test des 5 questions, bande par bande</h2>
+  <p class="muted">Chaque bande doit répondre à une question du visiteur : qu’est-ce que ça fait ? est-ce pour moi ? puis-je lui faire confiance ? combien ? que se passe-t-il si je m’inscris ?</p>
+  <div class="card">
+    <table>
+      <tr><th>Bande</th><th>Question à laquelle elle répond</th></tr>
+      <tr><td>Titre et accroche</td><td>Qu’est-ce que ça fait ? — en partie</td></tr>
+      <tr><td>Vidéo</td><td>Qu’est-ce que ça fait ?</td></tr>
+      <tr><td>Manifeste</td><td><b>Aucune nouvelle</b> (redit le titre)</td></tr>
+      <tr><td>Prêt en 2 minutes</td><td>Que se passe-t-il si je m’inscris ?</td></tr>
+      <tr><td>Formats</td><td>Puis-je lui faire confiance ?</td></tr>
+      <tr><td>Pas d’outil maison</td><td>Est-ce pour moi ? — en partie (petites équipes, agents)</td></tr>
+      <tr><td>Ce que Coheld fait</td><td>Qu’est-ce que ça fait ? — 3ᵉ fois</td></tr>
+      <tr><td>Prix</td><td>Combien ?</td></tr>
+      <tr><td>Fin de page</td><td><b>Aucune nouvelle</b> (redit l’export)</td></tr>
+    </table>
+  </div>
+
+  <div class="next">
+    <h2>Étape suivante : B, les références</h2>
+    <p>3 à 5 références par élément, regardées avant toute modification, avec les images : titre et accroche, preuve (documents et formats), prix, fin et pied de page. Sources : regards.design (sections de sites), Inspo (sites entiers), Screenrove. Puis une proposition de mise en page vous est montrée <b>avant</b> de construire.</p>
+  </div>
+</main>
+</body>
+</html>
