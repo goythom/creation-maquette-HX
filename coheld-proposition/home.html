@@ -40,7 +40,7 @@
       <p class="ld-lede">Arrêtez de réexpliquer votre projet à chaque IA. Coheld garde son contexte et le donne à tous vos agents.</p>
       <div class="ld-hero-act">
         <div class="ld-ctas">
-          <a class="ld-btn is-brick" href="signup.html">Créer mon espace</a>
+          <a class="ld-btn is-ink" href="signup.html">Créer mon espace</a>
           <a class="ld-btn is-line" href="guide.html">Guide pas à pas</a>
         </div>
         <ul class="ld-trust">
@@ -50,15 +50,22 @@
         </ul>
       </div>
     </div>
-    <div class="ld-agents">
-      <span class="ld-label">Avec vos agents</span>
-      <span class="ld-agent"><svg data-i="agent-claude"></svg>Claude</span>
-      <span class="ld-agent"><img alt="" src="ds/img/agents/chatgpt.svg">ChatGPT</span>
-      <span class="ld-agent"><img alt="" src="ds/img/agents/codex.svg">Codex</span>
-      <span class="ld-agent"><svg data-i="agent-gemini"></svg>Gemini</span>
-      <span class="ld-agent"><img alt="" src="ds/img/agents/grok.svg">Grok</span>
-      <span class="ld-agent"><svg data-i="agent-perplexity"></svg>Perplexity</span>
+    <div class="ld-relay" aria-hidden="true">
+      <span class="ld-relay-doc"><svg data-i="file-text" width="13" height="13"></svg><span>brief.md</span></span>
+      <span class="ld-relay-agent is-from"><span class="ld-relay-slot ld-agent"><svg data-i="agent-claude"></svg>Claude</span></span>
+      <span class="ld-relay-verb">transmet à</span>
+      <span class="ld-relay-agent is-to"><span class="ld-relay-slot ld-agent"><img alt="" src="ds/img/agents/chatgpt.svg">ChatGPT</span></span>
     </div>
+    <p class="ld-sr">Exemple : Claude transmet un brief à ChatGPT. Coheld fonctionne avec Claude, ChatGPT, Codex, Gemini, Grok et Perplexity.</p>
+    <div class="ld-relay-logos" hidden>
+      <span data-a="claude"><svg data-i="agent-claude"></svg>Claude</span>
+      <span data-a="chatgpt"><img alt="" src="ds/img/agents/chatgpt.svg">ChatGPT</span>
+      <span data-a="gemini"><svg data-i="agent-gemini"></svg>Gemini</span>
+      <span data-a="codex"><img alt="" src="ds/img/agents/codex.svg">Codex</span>
+      <span data-a="perplexity"><svg data-i="agent-perplexity"></svg>Perplexity</span>
+      <span data-a="grok"><img alt="" src="ds/img/agents/grok.svg">Grok</span>
+    </div
+>
   </section>
 
   <!-- 2 · Démonstration (même balisage, même vidéo) -->
@@ -76,7 +83,7 @@
           <div class="ld-step-vis" aria-hidden="true">
             <span class="ld-who"><svg data-i="agent-claude"></svg>Camille · Claude</span>
             <span class="ld-bubble">Garde ce brief dans le projet Refonte.</span>
-            <span class="ld-crumb"><svg data-i="vf-folder-2"></svg>Refonte</span>
+            <span class="ld-crumb"><svg data-i="folder" width="15" height="15"></svg>Refonte</span>
             <span class="ld-row"><svg data-i="file-text" width="14" height="14"></svg><span class="ld-name">brief.md</span><span class="es-status es-status--provisoire"><svg data-i="es-status-provisoire" width="12" height="12"></svg><span>En cours</span></span></span>
           </div>
           <div class="ld-step-txt">
@@ -166,7 +173,7 @@
             <div class="ld-copy"><code>https://mcp.coheld.team/mcp</code><button type="button" aria-label="Copier l’adresse" data-copy="https://mcp.coheld.team/mcp"><svg data-i="copy" width="14" height="14"></svg><span>Copier</span></button></div></div></li>
           <li class="ld-li"><span class="ld-li-n">3</span><div class="ld-li-txt"><h3>Parlez-lui normalement</h3><p class="ld-quote">« Garde ce brief dans le projet Refonte et envoie-le à Sam. »</p></div></li>
         </ol>
-        <div>
+        <div class="ld-table-box">
           <table class="ld-table">
             <caption class="ld-label">Agents compatibles</caption>
             <tbody>
@@ -194,7 +201,7 @@
       <div class="ld-plans">
         <article class="ld-plan">
           <div class="ld-plan-top"><h3>Solo</h3><p>Pour une personne et tous ses agents.</p></div>
-          <div class="ld-price"><strong class="price-grad">4,99 $</strong><span>par mois</span></div>
+          <div class="ld-price"><strong>4,99 $</strong><span>par mois</span></div>
           <ul class="ld-checks">
             <li><svg data-i="check" width="14" height="14"></svg>Une mémoire pour tous vos agents</li>
             <li><svg data-i="check" width="14" height="14"></svg>Import de votre AGENTS.md ou de vos notes</li>
@@ -205,7 +212,7 @@
         </article>
         <article class="ld-plan">
           <div class="ld-plan-top"><h3>Équipe</h3><p>Pour une équipe qui partage ses projets.</p></div>
-          <div class="ld-price"><strong class="price-grad">25 $</strong><span>par membre et par mois</span><span class="ld-example">Exemple : 3 personnes = 75 $ par mois</span></div>
+          <div class="ld-price"><strong>25 $</strong><span>par membre et par mois</span><span class="ld-example">Exemple : 3 personnes = 75 $ par mois</span></div>
           <ul class="ld-checks">
             <li><svg data-i="check" width="14" height="14"></svg>Tout le Solo, pour chaque membre</li>
             <li><svg data-i="check" width="14" height="14"></svg>Projets et règles de l’équipe</li>
@@ -224,7 +231,6 @@
     <div class="ld-wrap ld-faq">
       <div class="ld-head">
         <h2 id="t-questions">Questions</h2>
-        <a class="ld-more" href="faq.html">Toutes les questions<svg data-i="arrow-right" width="14" height="14"></svg></a>
       </div>
       <div>
         <details open><summary>Mes collègues utilisent un autre agent. Ça marche ?<svg data-i="plus" width="16" height="16"></svg></summary><p>Oui. Vous dans Claude, un collègue dans ChatGPT : vous partagez la même mémoire.</p></details>
@@ -232,6 +238,7 @@
         <details><summary>Qui peut voir mes documents ?<svg data-i="plus" width="16" height="16"></svg></summary><p>Les membres de l’équipe voient ses projets. Vos projets personnels restent privés.</p></details>
         <details><summary>Mon agent se souvient d’autre chose. Qui a raison ?<svg data-i="plus" width="16" height="16"></svg></summary><p>Ce qui est Validé dans Coheld fait foi. En cas de doute, l’agent vous demande.</p></details>
         <details><summary>Comment retirer l’accès à un agent ?<svg data-i="plus" width="16" height="16"></svg></summary><p>Sur le site, dans Mes connexions IA. L’agent ne lit plus rien, tout de suite.</p></details>
+        <p style="text-align:center"><a class="ld-more" href="faq.html">Toutes les questions<svg data-i="arrow-right" width="14" height="14"></svg></a></p>
       </div>
     </div>
   </section>
@@ -244,8 +251,8 @@
         <p>Votre prochain agent saura déjà où en est le projet.</p>
       </div>
       <div class="ld-ctas">
-        <a class="ld-btn is-brick" href="signup.html">Créer mon espace</a>
-        <a class="ld-btn is-line" href="guide.html">Guide pas à pas</a>
+        <a class="ld-btn is-white" href="signup.html">Créer mon espace</a>
+        <a class="ld-btn is-ghost" href="guide.html">Guide pas à pas</a>
       </div>
     </div>
   </section>
@@ -264,7 +271,7 @@
     </div>
     <div class="ld-foot-end">
       <span>© 2026 ASAS SEED X</span>
-      <nav class="ld-lang" aria-label="Langue"><a aria-current="true" href="home.html" lang="fr">FR</a><a href="home.html" lang="en">EN</a></nav>
+      <nav class="ld-lang" aria-label="Langue"><a aria-current="true" href="home.html" lang="fr">FR</a><a href="home-en.html" lang="en">EN</a></nav>
     </div>
   </div>
 </footer>
@@ -281,6 +288,46 @@ document.querySelectorAll('[data-copy]').forEach(function (b) {
     }).catch(function () {});
   });
 });
+</script>
+<script>
+/* Relais d'agents : deux agents toujours différents, un document qui passe de l'un à l'autre.
+   Noir et blanc, s'arrête hors écran, immobile si l'utilisateur réduit les animations. */
+(function () {
+  var relay = document.querySelector('.ld-relay'); if (!relay) return;
+  var pairs = [['claude', 'chatgpt', 'brief.md'], ['chatgpt', 'gemini', 'decision.json'], ['gemini', 'codex', 'trafic.csv'],
+               ['codex', 'perplexity', 'questions.md'], ['perplexity', 'grok', 'modele.tex'], ['grok', 'claude', 'compte-rendu.txt']];
+  var from = relay.querySelector('.is-from .ld-relay-slot'), to = relay.querySelector('.is-to .ld-relay-slot');
+  var doc = relay.querySelector('.ld-relay-doc'), docName = doc.querySelector('span');
+  var logo = function (a) { var n = document.querySelector('.ld-relay-logos [data-a="' + a + '"]'); return n ? n.innerHTML : a; };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !relay.animate) { relay.classList.add('is-still'); return; }
+  var i = 0, visible = true, ease = 'cubic-bezier(0.32, 0.72, 0, 1)';
+  new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(relay);
+  function swap(el, html, delay) {
+    return el.animate([{ opacity: 1, transform: 'none', filter: 'blur(0)' }, { opacity: 0, transform: 'translateY(-55%)', filter: 'blur(4px)' }], { duration: 220, delay: delay, easing: 'ease-in', fill: 'forwards' })
+      .finished.then(function () { el.innerHTML = html; return el.animate([{ opacity: 0, transform: 'translateY(55%)', filter: 'blur(4px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 380, easing: ease, fill: 'forwards' }).finished; });
+  }
+  function travel() {
+    var r = relay.getBoundingClientRect(), a = from.parentNode.getBoundingClientRect(), b = to.parentNode.getBoundingClientRect(), w = doc.offsetWidth;
+    var x0 = a.left + a.width / 2 - r.left - w / 2, x1 = b.left + b.width / 2 - r.left - w / 2;
+    return doc.animate([
+      { opacity: 0, transform: 'translateX(' + x0 + 'px) translateY(10px) scale(.9)' },
+      { opacity: 1, transform: 'translateX(' + x0 + 'px) translateY(0) scale(1)', offset: 0.18 },
+      { opacity: 1, transform: 'translateX(' + x1 + 'px) translateY(0) scale(1)', offset: 0.82 },
+      { opacity: 0, transform: 'translateX(' + x1 + 'px) translateY(10px) scale(.9)' }
+    ], { duration: 1900, easing: 'ease-in-out', fill: 'forwards' }).finished;
+  }
+  function pulse() { to.parentNode.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.05)' }, { transform: 'scale(1)' }], { duration: 420, easing: ease }); }
+  function cycle() {
+    if (!visible || document.hidden) { setTimeout(cycle, 600); return; }
+    var p = pairs[i % pairs.length]; docName.textContent = p[2];
+    var t = travel(); setTimeout(pulse, 1500);
+    t.then(function () {
+      i++; var n = pairs[i % pairs.length];
+      return Promise.all([swap(from, logo(n[0]), 300), swap(to, logo(n[1]), 420)]);
+    }).then(function () { setTimeout(cycle, 350); });
+  }
+  setTimeout(cycle, 900);
+})();
 </script>
 <!--/page-->
 </body>
