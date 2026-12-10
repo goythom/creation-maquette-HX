@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Itération 1 · Proposition pour l’accueil</title>
+<!-- Workflow Drive « v4 - Claude / 04 » : étapes B (références) et C (construire, capturer, revérifier). Compare coheld/home.html (avant) et coheld-proposition/home.html (après). -->
+<link rel="stylesheet" href="ds/app.css">
+<style>
+  body { background: var(--c-surface); }
+  .au { max-width: 1120px; margin: 0 auto; padding: 48px var(--gutter) 96px; color: var(--ink); font-family: var(--font-body); }
+  .au h1 { font: 600 40px/1.1 var(--font-display); letter-spacing: -0.03em; margin: 0 0 10px; }
+  .au h2 { font: 600 24px/1.2 var(--font-display); letter-spacing: -0.02em; margin: 64px 0 6px; }
+  .au p { margin: 0 0 14px; line-height: 1.55; max-width: 760px; }
+  .au .muted { color: var(--muted); }
+  .au a.lk { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--hairline-strong); }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 8px; }
+  .btn { display: inline-flex; align-items: center; height: 42px; padding: 0 18px; border-radius: 999px; font-weight: 600; font-size: 14.5px; }
+  .btn.ink { background: var(--ink); color: var(--c-white); }
+  .btn.line { background: var(--c-white); color: var(--ink); box-shadow: inset 0 0 0 1px var(--hairline-strong); }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 28px 0 8px; }
+  .kpi { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 16px 18px; }
+  .kpi b { display: block; font: 600 30px/1.1 var(--font-display); letter-spacing: -0.02em; }
+  .kpi s { color: var(--muted); font-size: 15px; text-decoration-thickness: 1px; margin-left: 6px; font-family: var(--font-body); font-weight: 500; }
+  .kpi span { color: var(--muted); font-size: 13.5px; }
+  .card { background: var(--c-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-panel); padding: 22px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--hairline); vertical-align: top; line-height: 1.5; }
+  th { font-weight: 600; color: var(--muted); font-size: 13px; }
+  td.n { font: 600 15px var(--font-mono); white-space: nowrap; }
+  td.b { font-weight: 600; white-space: nowrap; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; align-items: start; }
+  .pair.mob { grid-template-columns: repeat(2, minmax(0, 300px)); }
+  .pair figure { margin: 0; display: grid; gap: 8px; }
+  .pair img { width: 100%; height: auto; display: block; border-radius: var(--radius); box-shadow: var(--shadow-panel); background: var(--c-white); }
+  .pair figcaption { font-size: 13px; color: var(--muted); }
+  .pair figcaption b { color: var(--ink); }
+  .refs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .refs div { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 14px 16px; font-size: 14px; line-height: 1.5; }
+  .refs b { display: block; margin-bottom: 2px; }
+  .refs .muted { font-size: 13px; }
+  ol.log { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  ol.log li { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 12px 16px; font-size: 14.5px; line-height: 1.5; }
+  ol.log b { font-family: var(--font-mono); margin-right: 8px; }
+  @media (max-width: 760px) { .pair, .pair.mob { grid-template-columns: 1fr; } .au h1 { font-size: 32px; } }
+</style>
+</head>
+<body>
+<main class="au">
+  <p class="muted">Coheld · proposition — itération 1, étapes B et C (références, construction, revérification) · 2026-12-10</p>
+  <h1>Proposition pour la page d’accueil</h1>
+  <p>Une nouvelle page d’accueil, construite à partir de l’audit et de huit références réelles, puis revérifiée contre l’audit à 1440, 768 et 390 px. La maquette d’origine ne change pas.</p>
+  <div class="btns">
+    <a class="btn ink" href="home.html">Voir la nouvelle page</a>
+    <a class="btn line" href="../coheld/home.html">Voir l’ancienne page</a>
+    <a class="btn line" href="audit-accueil-1.html">Relire l’audit</a>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><b>9 / 10<s>4 / 10</s></b><span>grille Merit AI, sur 5 points</span></div>
+    <div class="kpi"><b>3 lignes<s>5</s></b><span>pour le titre sur téléphone (2 à 1440 px)</span></div>
+    <div class="kpi"><b>≈ 570<s>≈ 720</s></b><span>mots sur la page</span></div>
+    <div class="kpi"><b>8 écrans<s>10</s></b><span>sur téléphone (7 174 px, avant 8 678)</span></div>
+    <div class="kpi"><b>1 largeur<s>5</s></b><span>de contenu pour toutes les bandes (1 120 px)</span></div>
+    <div class="kpi"><b>7 tailles<s>15</s></b><span>de texte, mêmes règles de comptage</span></div>
+  </div>
+  <p class="muted">Mesures faites avec le même script sur les deux pages : aucune erreur dans la console, 0 px de débordement à 390 px, adresse MCP jamais coupée, vidéo toujours en section 2 (même balisage, même fichier).</p>
+
+  <h2>Avant, après : le premier écran</h2>
+  <div class="pair">
+    <figure><img src="iter/p1-avant-ecran1-1440.jpg" alt="Ancienne page d’accueil, premier écran à 1440 px" loading="lazy"><figcaption><b>Avant.</b> Le titre ne dit ni ce qu’est Coheld ni pour qui ; le nom d’agent change en boucle.</figcaption></figure>
+    <figure><img src="iter/p1-apres-ecran1-1440.jpg" alt="Nouvelle page d’accueil, premier écran à 1440 px" loading="lazy"><figcaption><b>Après.</b> Ce que c’est, pour qui, une action, puis la ligne de confiance et les agents compatibles.</figcaption></figure>
+  </div>
+
+  <h2>Grille Merit AI, revérifiée</h2>
+  <div class="card">
+    <table>
+      <tr><th>Point</th><th>Avant</th><th>Après</th><th>Pourquoi</th></tr>
+      <tr><td>Clarté du titre en 5 secondes</td><td class="n">0</td><td class="n">2</td><td>« La mémoire partagée de votre équipe, pour tous vos agents. » nomme la catégorie et l’acheteur, en 10 mots.</td></tr>
+      <tr><td>Offre</td><td class="n">1</td><td class="n">2</td><td>« Créer mon espace » dit ce qui se passe. Les deux prix, pour qui, un exemple (3 personnes = 75 $ par mois) et le mode test écrit.</td></tr>
+      <tr><td>Preuve</td><td class="n">1</td><td class="n">1</td><td>Preuve de fonctionnement regroupée : un document exemple étiqueté « Scénario illustré · noms fictifs », les faits en tableau, l’adresse MCP en entier. Pas de témoignage ni de chiffre : on n’en invente pas.</td></tr>
+      <tr><td>Friction</td><td class="n">2</td><td class="n">2</td><td>Compte Google en un clic, écrit dès le premier écran.</td></tr>
+      <tr><td>Téléphone</td><td class="n">0</td><td class="n">2</td><td>Titre sur 3 lignes, « Créer mon espace » dans la barre du haut, 8 écrans au lieu de 10, pied de page en 2 colonnes.</td></tr>
+      <tr><td><b>Total</b></td><td class="n">4</td><td class="n">9 / 10</td><td>Correspondance avec le lien d’arrivée et vitesse : toujours non évaluées (pas de campagne, pas de mesure sur le vrai site).</td></tr>
+    </table>
+  </div>
+
+  <h2>Le test des 5 questions</h2>
+  <div class="card">
+    <table>
+      <tr><th>Question du visiteur</th><th>Où la page répond</th></tr>
+      <tr><td>Qu’est-ce que ça fait ?</td><td>Titre et chapeau, puis la vidéo en section 2.</td></tr>
+      <tr><td>Est-ce pour moi ?</td><td>Les agents compatibles sous le titre ; « Pour une personne » et « Pour une équipe » dans les tarifs.</td></tr>
+      <tr><td>Puis-je avoir confiance ?</td><td>« Coheld n’a pas d’IA à lui » dès le premier écran ; le document exemple et ses faits (versions, partage, export, hébergement).</td></tr>
+      <tr><td>Combien ça coûte ?</td><td>« Dès 4,99 $ par mois » sous les boutons ; les deux offres avec un exemple d’équipe.</td></tr>
+      <tr><td>Que se passe-t-il si je m’inscris ?</td><td>« Prêt en trois étapes » : compte Google, adresse à copier, phrase à dire à son agent.</td></tr>
+    </table>
+  </div>
+
+  <h2>Chaque changement, avec son hypothèse</h2>
+  <p class="muted">Écrit comme le demande la fiche 05 : si on change ceci, on attend cela, et voici ce qu’on mesurera une fois en ligne.</p>
+  <div class="card">
+    <table>
+      <tr><th>Bande</th><th>Constat de l’audit</th><th>Changement</th><th>Hypothèse et mesure</th></tr>
+      <tr><td class="b">Barre du haut</td><td>Sur téléphone, seul « Se connecter » reste ; 7 liens.</td><td>3 liens, « Se connecter » et « Créer mon espace » gardés partout.</td><td>Plus d’inscriptions depuis le téléphone. Mesure : clics sur « Créer mon espace » dans la barre, par taille d’écran.</td></tr>
+      <tr><td class="b">Accueil</td><td>Titre sans catégorie ni acheteur, chapeau de 240 signes, pastille qui répète, halo orange.</td><td>Titre de 10 mots, chapeau validé de 105 signes, deux chemins (« Créer mon espace », « Guide pas à pas »), ligne de confiance, agents compatibles.</td><td>Le visiteur comprend en 5 secondes. Mesure : part des visiteurs qui défilent jusqu’à la vidéo et clics sur le bouton principal.</td></tr>
+      <tr><td class="b">Manifeste, piliers, fonctions</td><td>805 px de texte géant, puis deux grilles au même gabarit, textes de 3 à 4 lignes.</td><td>Une seule bande : Garder, valider, reprendre. 3 cartes égales, un petit écran du produit et une ligne chacune. Statuts en mot et en forme.</td><td>Le geste du produit se lit sans paragraphe. Mesure : temps passé sur la bande et clics vers le guide.</td></tr>
+      <tr><td class="b">Formats et données</td><td>141 mots, un fichier en double, pas d’étiquette « noms fictifs », export dit 4 fois.</td><td>Un document exemple étiqueté, à côté d’un tableau de 5 faits. Export dit 2 fois.</td><td>Moins de doutes sur les données. Mesure : questions reçues sur le format et l’export.</td></tr>
+      <tr><td class="b">Installer</td><td>Adresse MCP coupée à 1440 et 390 px ; agents dans un paragraphe gris de 13 px.</td><td>3 étapes numérotées, adresse en entier avec « Copier », tableau des agents et de l’offre nécessaire.</td><td>Moins d’abandons à la connexion. Mesure : clics sur « Copier » puis premières connexions MCP.</td></tr>
+      <tr><td class="b">Tarifs</td><td>Prix répété 3 fois, titre orange, pas d’exemple, mode test absent, différence en 13 px gris.</td><td>Un titre sans prix, deux cartes alignées, prix une fois chacun en orange verrier, exemple d’équipe, mode test écrit.</td><td>Choix d’offre plus rapide. Mesure : part Solo et Équipe à l’inscription.</td></tr>
+      <tr><td class="b">Questions</td><td>Aucune réponse aux objections sur la page.</td><td>5 questions venant de la vraie FAQ, réponses de 2 lignes au plus, lien vers toutes les questions.</td><td>Les objections tombent avant l’inscription. Mesure : questions ouvertes, clics vers la FAQ.</td></tr>
+      <tr><td class="b">Fin et pied de page</td><td>Bouton détaché, panneau de 760 px ; pied de page de 12 éléments sur une ligne.</td><td>Un panneau à la largeur de la page ; pied en colonnes (Produit, Vos données, Coheld), langue à part.</td><td>Les liens légaux se trouvent sans chercher. Mesure : clics par colonne.</td></tr>
+    </table>
+  </div>
+
+  <h2>Page entière, avant et après</h2>
+  <div class="pair">
+    <figure><img src="iter/p1-avant-1440.jpg" alt="Ancienne page d’accueil entière à 1440 px" loading="lazy"><figcaption><b>Avant</b> · 1440 px · 6 206 px de haut.</figcaption></figure>
+    <figure><img src="iter/p1-apres-1440.jpg" alt="Nouvelle page d’accueil entière à 1440 px" loading="lazy"><figcaption><b>Après</b> · 1440 px · 5 556 px de haut.</figcaption></figure>
+  </div>
+  <div class="pair mob">
+    <figure><img src="iter/p1-avant-390.jpg" alt="Ancienne page d’accueil sur téléphone, deux premiers écrans" loading="lazy"><figcaption><b>Avant</b> · téléphone, deux premiers écrans.</figcaption></figure>
+    <figure><img src="iter/p1-apres-390.jpg" alt="Nouvelle page d’accueil sur téléphone, deux premiers écrans" loading="lazy"><figcaption><b>Après</b> · téléphone, deux premiers écrans.</figcaption></figure>
+  </div>
+
+  <h2>Les versions de l’itération</h2>
+  <ol class="log">
+    <li><b>v1</b>Construction : 8 bandes, une largeur, jetons uniquement (<code>ds/css/landing.css</code>).</li>
+    <li><b>v2</b>Statuts remis sur une ligne (symbole et mot), cartes de prix alignées ligne à ligne, adresse MCP sur une seule ligne au téléphone, pied du document qui passe à la ligne.</li>
+    <li><b>v3</b>Barre du haut sur une ligne à 768 px ; phrase du pied de page qui répétait le titre retirée.</li>
+  </ol>
+
+  <h2>Références utilisées</h2>
+  <p class="muted">Liens seulement : les captures restent privées, comme le demande le workflow.</p>
+  <div class="refs">
+    <div><b>Accueil · Agentwork</b>Titre à gauche sur deux lignes, boutons à droite, produit dessous. <a class="lk" href="https://www.regards.design/sections/agentwork/01">regards.design</a> · <a class="lk" href="https://agentwork.com/">site</a></div>
+    <div><b>Ligne de confiance · Resurf</b>Une ligne courte sous les boutons. <a class="lk" href="https://www.regards.design/sections/resurf/01">regards.design</a> · <a class="lk" href="https://resurf.so/">site</a></div>
+    <div><b>Trois étapes · Visitors</b>Trois cartes égales, un petit écran au-dessus d’un trait, une ligne dessous. <a class="lk" href="https://www.regards.design/sections/visitors/04">regards.design</a> · <a class="lk" href="https://visitors.now/">site</a></div>
+    <div><b>Preuve · Infisical</b>Un objet du produit à côté d’une liste de faits. <a class="lk" href="https://www.regards.design/sections/infisical/04">regards.design</a> · <a class="lk" href="https://infisical.com/">site</a></div>
+    <div><b>Tarifs · Spiral</b>Deux offres égales « Personnel / Équipe », prix en grand. <a class="lk" href="https://www.regards.design/sections/spiral/01">regards.design</a> · <a class="lk" href="https://writewithspiral.com/">site</a></div>
+    <div><b>Tarifs · Daybridge</b>Cartes blanches calmes sur fond presque blanc. <a class="lk" href="https://www.regards.design/sections/daybridge/06">regards.design</a> · <a class="lk" href="https://daybridge.com/">site</a></div>
+    <div><b>Questions · Kelo</b>Titre seul à gauche, questions à filets à droite. <a class="lk" href="https://www.regards.design/sections/kelo/07">regards.design</a> · <a class="lk" href="https://trykelo.app/">site</a></div>
+    <div><b>Pied de page · Norma</b>Marque à gauche, quelques colonnes, un filet, la ligne légale. <a class="lk" href="https://www.regards.design/sections/norma/13">regards.design</a> · <a class="lk" href="https://nor.ma/">site</a></div>
+  </div>
+
+  <h2>À trancher par vous</h2>
+  <div class="card">
+    <table>
+      <tr><th>Question</th><th>Choix fait dans la proposition</th></tr>
+      <tr><td>Couleur du bouton principal</td><td>Verre rouge pour l’action principale (une par écran), encre pour la barre du haut, contour pour le reste.</td></tr>
+      <tr><td>Version anglaise</td><td>Pas encore faite : la page est en français d’abord.</td></tr>
+      <tr><td>Le vrai site</td><td>Rien n’est changé sur le site : cette page reste une proposition dans la maquette.</td></tr>
+    </table>
+  </div>
+</main>
+</body>
+</html>
