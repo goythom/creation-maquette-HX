@@ -1,0 +1,13 @@
+/* Feuille commune à toutes les pages du site, dans l’ordre du site réel.
+   Les pages ajoutent ensuite leurs feuilles propres (ds/css/…). */
+@import 'fonts.css';
+@import 'tokens.css';
+@import 'css/base.css';
+@import 'css/components.css';
+@import 'css/styles.css';
+@import 'css/shell.css';
+@import 'css/memory.css';
+@import 'css/home.css';
+@import 'css/brand.css';
+@import 'css/login.css';
+@import 'css/errorBoundary.css';

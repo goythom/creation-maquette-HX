@@ -3,11 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coheld · Connecteur : accueil</title>
-<link rel="stylesheet" href="ds/ui.css">
+<title>Connecteur Coheld</title>
+<!-- Maquette visuelle : copie 1:1 de « Connector home (production) » (/). Couleurs : ds/tokens.css. Icônes : ds/icons.js. -->
+<link rel="stylesheet" href="ds/fonts.css">
+<link rel="stylesheet" href="ds/tokens.css">
+<link rel="stylesheet" href="ds/connecteur.css">
+<script src="ds/icons.js" defer></script>
 <script src="ds/kit.js" defer></script>
 </head>
-<body data-shell="mcp">
-<span class="agent lg"><span data-logo style="width:30px;display:block"></span></span><h1>Connecteur Coheld</h1><p class="small muted">Ajoutez cette adresse comme connecteur (MCP) dans votre agent : il pourra lire et garder le contexte de vos projets.</p><div class="input mono">https://mcp.coheld.team/mcp<span class="grow"></span><span class="btn sm">Copier</span></div><div class="row"><span class="tag"><span class="agent sm"><img src="ds/agents/claude.svg" alt=""></span> Claude</span><span class="tag"><span class="agent sm"><img src="ds/agents/chatgpt.svg" alt=""></span> ChatGPT</span><span class="tag"><span class="agent sm"><img src="ds/agents/perplexity.svg" alt=""></span> Perplexity</span><span class="tag"><span class="agent sm"><img src="ds/agents/grok.svg" alt=""></span> Grok</span></div><span class="btn block">Découvrir Coheld</span>
+<body>
+<!--page-->
+<header class="top"><a class="brand" href="mcp-home.html"><svg data-i="logo" height="24" width="24"></svg>Coheld</a></header>
+<main><div class="card wide">
+<div class="pair" style="justify-content:flex-start"><div class="tile ink"><svg data-i="tile" height="36" width="36"></svg></div></div>
+<h1>Connecteur Coheld</h1>
+<p class="sub">Ajoutez cette adresse comme connecteur (MCP) dans votre agent IA. Il pourra lire vos projets, garder ce qui compte et transmettre le contexte à vos collègues, depuis la conversation.</p>
+<div class="url"><code>http://127.0.0.1:8787/mcp</code><button type="button">Copier</button></div>
+<div class="agents"><span><svg data-i="agent-claude" height="16" width="16"></svg>Claude</span><span><img alt="" height="16" src="ds/img/agents/chatgpt.svg" width="16"/>ChatGPT</span><span><svg data-i="agent-perplexity" height="16" width="16"></svg>Perplexity</span><span><img alt="" height="16" src="ds/img/agents/grok.svg" width="16"/>Grok</span><span><svg data-i="agent-cursor" height="16" width="16"></svg>Cursor</span></div>
+<p class="note"><svg data-i="note" height="18" style="flex:none;margin-top:1px" width="18"></svg><span>Votre agent vous demandera de vous connecter puis d'autoriser l'accès. Vous pouvez le retirer à tout moment dans <a href="#">Mes connexions IA</a>.</span></p>
+<div class="actions"><a class="btn ghost" href="mcp-home.html" style="display:grid;place-items:center;text-decoration:none">Découvrir Coheld</a></div></div></main>
+<footer>Coheld · la mémoire de travail partagée de votre équipe · <a href="#">Confidentialité</a> · <a href="#">Mentions légales</a></footer>
+<!--/page-->
 </body>
 </html>

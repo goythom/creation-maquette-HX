@@ -1,0 +1,125 @@
+/* Copie de app/src/styles.css (site Coheld). Couleurs remplacées par les jetons de ../tokens.css. */
+/* ============================================================
+   Coheld — feuille principale
+   Importe le design system (tokens, base, composants) puis
+   déclare : utilitaires partagés, variantes de boutons héritées,
+   commutateur de langue, conteneur de page unique, erreur de
+   formulaire et écran de chargement.
+   ============================================================ */
+/* ============================================================
+   Utilitaires partagés
+   ============================================================ */
+.mono { font-family: var(--font-mono); font-size: 12px; word-break: break-all; }
+
+/* ============================================================
+   Boutons — variantes héritées (.primary/.o/.ghost/.small)
+   Les pages « espace » réutilisent ces variantes ; les pages
+   « outils » et la vitrine utilisent .btn--* de components.css.
+   ============================================================ */
+.btn.primary {
+  background: var(--ink);
+  color: var(--c-white);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--c-ink) 20%, transparent), inset 0 1px 0 color-mix(in srgb, var(--c-white) 8%, transparent);
+}
+.btn.primary:hover { background: var(--c-black); }
+.btn.o {
+  background: var(--panel);
+  color: var(--ink);
+  border: 0;
+  box-shadow: var(--shadow-panel);
+}
+.btn.o:hover { background: var(--surface); }
+.btn.ghost {
+  background: transparent;
+  color: var(--ink-2);
+  border: 0;
+}
+.btn.ghost:hover { background: var(--fill); color: var(--ink); }
+.btn.small { height: 32px; padding: 0 12px; font-size: 13px; }
+
+/* ============================================================
+   Langue (switch FR / EN)
+   ============================================================ */
+.coheld-language {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--fill);
+}
+.coheld-language a {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.coheld-language a:hover { color: var(--ink); }
+.coheld-language a[aria-current='true'] {
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: var(--shadow-panel);
+}
+
+/* ============================================================
+   Conteneur de page unique (toutes les pages applicatives)
+   Largeur maximale et marges identiques d'une page à l'autre.
+   ============================================================ */
+.page-wrap {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 34px 36px 88px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* ============================================================
+   Erreur de formulaire partagée
+   ============================================================ */
+.form-error {
+  color: var(--ink);
+  border-radius: var(--radius-sm);
+  padding: 9px 13px;
+  font-size: 13.5px;
+  background: var(--panel);
+  box-shadow: 0 0 0 1px var(--ink);
+  margin-bottom: 12px;
+}
+
+/* ============================================================
+   Écran de chargement
+   ============================================================ */
+.boot { min-height: 100vh; display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--ink-2); }
+.boot-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ink); animation: pulse 1s infinite alternate; }
+@keyframes pulse { from { opacity: 0.25; transform: scale(0.8); } to { opacity: 1; transform: scale(1.1); } }
+
+/* ============================================================
+   Responsive du conteneur de page
+   (96px en bas = place de la barre inférieure mobile)
+   ============================================================ */
+@media (max-width: 1024px) {
+  .page-wrap { padding: 26px 24px 96px; }
+}
+
+@media (max-width: 640px) {
+  .page-wrap { padding: 20px 16px 96px; }
+}
+
+/* Phrase à dire à l'agent (le site est un compagnon) */
+.ask-agent { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--radius); background: var(--c-blue-95); color: var(--c-blue-42); }
+.ask-agent > svg { flex: none; }
+.ask-agent-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ask-agent-main span { font-size: 12.5px; color: var(--c-blue); }
+.ask-agent-main q { font-size: 14.5px; font-weight: 500; color: var(--c-blue-28); quotes: "« " " »"; }
+.ask-agent .btn { flex: none; display: inline-flex; align-items: center; gap: 6px; background: var(--c-white); }
+@media (max-width: 640px) { .ask-agent { flex-wrap: wrap; } .ask-agent .btn { margin-left: 32px; } }
+
+.dialog-fine { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }

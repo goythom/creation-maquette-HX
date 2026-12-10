@@ -3,15 +3,53 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coheld · Connecter un agent</title>
-<link rel="stylesheet" href="ds/ui.css">
+<title>Coheld</title>
+<!-- Maquette visuelle : copie 1:1 de « Connect an agent (dialog) » (/connections). Couleurs : ds/tokens.css. Icônes : ds/icons.js. -->
+<link rel="stylesheet" href="ds/app.css">
+<link rel="stylesheet" href="ds/css/outils.css">
+<link rel="stylesheet" href="ds/css/connections.css">
+<style>.with-scroll-bars-hidden {
+   overflow: hidden !important;
+   padding-right: 0px !important;
+  }
+  body[data-scroll-locked] {
+    overflow: hidden !important;
+    overscroll-behavior: contain;
+    position: relative !important;
+    padding-left: 0px;
+    padding-top: 0px;
+    padding-right: 0px;
+    margin-left:0;
+    margin-top:0;
+    margin-right: 0px !important;
+    
+  }
+  
+  .right-scroll-bar-position {
+    right: 0px !important;
+  }
+  
+  .width-before-scroll-bar {
+    margin-right: 0px !important;
+  }
+  
+  .right-scroll-bar-position .right-scroll-bar-position {
+    right: 0 !important;
+  }
+  
+  .width-before-scroll-bar .width-before-scroll-bar {
+    margin-right: 0 !important;
+  }
+  
+  body[data-scroll-locked] {
+    --removed-body-scroll-bar-size: 0px;
+  }</style>
+<script src="ds/icons.js" defer></script>
 <script src="ds/kit.js" defer></script>
 </head>
-<body data-shell="app" data-nav="team">
-<div class="ghost-page"><main class="page"><div class="page-head"><div><h1>Mes connexions IA</h1><p>Les agents IA connectés à votre compte.</p></div><div class="row"></div></div><div class="grid g3"><div class="card stack s3"><div class="row"><span class="agent "><img src="ds/agents/claude.svg" alt=""></span><div><b>Claude</b><p class="xs muted row s2"><span class="dot"></span>Connecté · il y a 8 min</p></div></div>
-<div class="card flat tight stack s3"><div><p class="xs muted">Accès</p><span class="seg"><span class="on">Lecture et écriture</span><span>Lecture seule</span></span></div><div class="grid g2"><div><p class="xs muted">Projets</p><b class="small">Tous les vôtres</b></div><div><p class="xs muted">Activité</p><b class="small">14 lectures · 17 ajouts</b></div></div></div>
-<div class="spread xs muted">Depuis le 09/12/2026 · 2 connexions<span class="btn sm"><i data-i="unplug"></i>Déconnecter</span></div></div></div></main></div>
-<div class="scrim"><div class="dialog wide"><h3>Connecter un agent</h3><p class="small muted">Trois étapes, dans les réglages de votre agent.</p>
-<div class="row" style="align-items:flex-start"><span class="avatar sm">1</span><div class="grow stack s2"><b class="small">Ouvrez les connecteurs de votre agent</b><div class="pills"><span class="on">Claude</span><span>ChatGPT</span><span>Gemini</span><span>Perplexity</span><span>Autre</span></div><p class="xs muted">Claude : Réglages › Connecteurs › Ajouter un connecteur personnalisé.</p></div></div><div class="row" style="align-items:flex-start"><span class="avatar sm">2</span><div class="grow stack s2"><b class="small">Ajoutez Coheld avec cette adresse</b><div class="input mono">https://mcp.coheld.team/mcp<span class="grow"></span><span class="btn sm"><i data-i="copy"></i>Copier</span></div></div></div><div class="row" style="align-items:flex-start"><span class="avatar sm">3</span><div class="grow stack s2"><b class="small">Connectez-vous avec votre compte Coheld</b><p class="xs muted">Votre agent ouvre une page Coheld : acceptez, c’est fait.</p></div></div><div class="dialog-foot"><span class="btn primary">Terminé</span></div></div></div>
+<body data-scroll-locked="1" style="pointer-events: none;">
+<!--page--><span style="outline: none; opacity: 0; position: fixed; pointer-events: none;"></span>
+<div><div class="mm"><header class="mm-top" data-avatar="C" data-badge="12" data-on="/team" data-part="app-top"></header><main class="mm-main"><div class="page-wrap mm-legacy"><div class="ol-page"><div class="ol-head cx-head"><div><h1>Mes connexions IA</h1><div class="sub">Les agents IA connectés à votre compte Coheld, et ce qu’ils peuvent y faire.</div></div><button class="btn primary"><svg class="lucide lucide-plus" data-i="plus" height="15" width="15"></svg>Connecter un agent</button></div><div class="cx-summary"><svg data-i="lp-pop" height="12" width="12"></svg><span><b>1</b> agent connecté</span><span class="cx-dot">·</span><span>dernier accès il y a 51 min</span></div><ul class="cxg"><li class="cxg-card"><div class="cxg-top"><span class="cxg-logo"><svg class="ag-logo" data-i="agent-claude" height="26" width="26"></svg></span><div class="cxg-id"><b>Claude</b><span class="cxg-state"><i></i>Connecté · il y a 51 min</span></div></div><dl class="cxg-facts"><div><dt>Accès</dt><dd><span class="cxg-seg"><button aria-pressed="true" class="on" type="button">Lecture et écriture</button><button aria-pressed="false" class="" type="button">Lecture seule</button></span></dd></div><div><dt>Projets</dt><dd>Tous les vôtres</dd></div><div><dt>Activité</dt><dd>14 lectures · 17 ajouts</dd></div></dl><div class="cxg-foot"><span>Depuis le 09/12/2026 · 2 connexions</span><button class="btn o cx-off"><svg class="lucide lucide-unplug" data-i="unplug" height="14" stroke-width="1.8" width="14"></svg><span>Déconnecter</span></button></div></li></ul><div class="cx-others"><span>Connecter aussi</span><button class="cx-chip"><img alt="" class="ag-logo" src="ds/img/agents/chatgpt.svg" style="width: 16px; height: 16px;"/>ChatGPT Business</button><button class="cx-chip"><img alt="" class="ag-logo" src="ds/img/agents/codex.svg" style="width: 16px; height: 16px;"/>Codex</button><button class="cx-chip"><svg class="ag-logo" data-i="agent-gemini" height="16" width="16"></svg>Gemini</button><button class="cx-chip"><svg class="ag-logo" data-i="agent-perplexity" height="16" width="16"></svg>Perplexity</button><button class="cx-chip"><img alt="" class="ag-logo" src="ds/img/agents/grok.svg" style="width: 16px; height: 16px;"/>Grokbot</button></div></div></div></main></div><ul class="toast-viewport"></ul></div>
+<div class="dialog-overlay" data-state="open" style="pointer-events: auto;"></div><div class="dialog-content" data-state="open" style="pointer-events: auto;"><h2 class="dialog-title">Connecter un agent</h2><p class="dialog-description">Trois étapes, depuis votre agent habituel.</p><ol class="cx-steps"><li><b>Ouvrez les connecteurs de votre agent.</b><span>Dans Claude, ChatGPT Business, Codex, Gemini, Perplexity, Grokbot… la rubrique s’appelle souvent « Connecteurs » ou « Intégrations ».</span></li><li><b>Ajoutez Coheld avec cette adresse.</b><div class="cx-address"><code>https://mcp.coheld.team/mcp</code><button class="btn o"><svg class="lucide lucide-copy" data-i="copy" height="14" stroke-width="1.8" width="14"></svg>Copier</button></div></li><li><b>Connectez-vous avec votre compte Coheld.</b><span>Autorisez la lecture, et l’écriture si l’agent doit enregistrer ou envoyer des documents. Il retrouve alors les projets de votre équipe.</span></li></ol><p class="cx-note">Perplexity : Plugins, puis « Add custom », et collez l’adresse ci-dessus (offres Pro ou Enterprise ; dans une organisation, un administrateur doit d’abord l’autoriser).</p><p class="cx-note">Grok : sur grok.com/connectors, « New Connector », puis « Custom », collez l’adresse ci-dessus et connectez-vous (offres payantes ; en Business, un administrateur l’ajoute d’abord pour l’équipe). Grok Bot : demandez-lui simplement dans la conversation d’ajouter ce serveur MCP, avec l’adresse.</p><p class="cx-note">ChatGPT : le connecteur personnalisé (lecture et écriture) est disponible avec l’offre ChatGPT Business, pour les équipes ; un administrateur l’active une fois pour l’équipe. Les autres offres ne le permettent pas, ou seulement en lecture.</p><div class="cx-dialog-actions"><button class="btn primary">Terminé</button></div></div><span style="outline: none; opacity: 0; position: fixed; pointer-events: none;"></span><!--/page-->
 </body>
 </html>
