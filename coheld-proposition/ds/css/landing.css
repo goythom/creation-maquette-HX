@@ -312,3 +312,24 @@
 .ld { --ld-band: clamp(56px, 5.6vw, 80px); }
 .ld .lp-demo.lp-wrap { padding-bottom: var(--ld-band); }
 .ld-foot { padding-top: var(--ld-band); }
+
+/* ---------- v7 · Plus compact (retour de Louis : « trop d'espace, surtout du haut jusqu'au titre ») ----------
+   Haut de page → titre au minimum ; accueil resserré ; 128 px entre deux parties sur ordinateur, 96 px sur téléphone. */
+.ld { --ld-band: clamp(48px, 4.4vw, 64px); }
+.ld-hero { padding-top: clamp(20px, 2.2vw, 32px); }
+.ld-hero-row { margin-top: clamp(16px, 1.6vw, 22px); gap: var(--sp-5); }
+.ld-relay { margin-top: clamp(24px, 2.4vw, 32px); padding-top: 36px; }
+.ld .lp-demo.lp-wrap { padding-top: clamp(24px, 2.4vw, 32px); }
+.ld-head { margin-bottom: clamp(24px, 2.8vw, 40px); }
+/* v7 (suite) · « juste un peu d'espace » : 64 px entre deux parties sur ordinateur, 48 px sur téléphone */
+.ld { --ld-band: clamp(24px, 2.2vw, 32px); }
+.ld-head { margin-bottom: clamp(20px, 2vw, 28px); }
+.ld-foot { padding-bottom: var(--sp-5); }
+.ld-foot-end { margin-top: var(--sp-6); }
+/* v7 (suite) · pied de page : peu d'espace entre le haut du rectangle gris et son contenu ; panneau noir moins haut */
+.ld-foot { padding-top: clamp(20px, 2vw, 28px); }
+.ld-foot-grid { row-gap: var(--sp-5); }
+.ld-foot h2 { margin-bottom: var(--sp-2); }
+.ld-foot ul { gap: 6px; }
+.ld-final { padding: clamp(24px, 3vw, 40px); gap: var(--sp-4); }
+.ld-final .ld-head { margin-bottom: 0; }
