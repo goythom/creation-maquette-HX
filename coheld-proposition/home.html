@@ -8,6 +8,9 @@
      La vidéo garde le même balisage et le même fichier que la maquette d'origine (coheld/home.html). -->
 <link rel="stylesheet" href="ds/app.css">
 <link rel="stylesheet" href="ds/css/landing.css">
+<script>/* Essai de polices industrielles : ?police=atelier | signaletique | plaque | gravure (sans paramètre, la page ne change pas). */
+(function () { var p = new URLSearchParams(location.search).get('police'); if (!/^(atelier|signaletique|plaque|gravure)$/.test(p || '')) return;
+  document.documentElement.setAttribute('data-police', p); var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'ds/css/polices.css'; document.head.appendChild(l); })();</script>
 <script src="ds/icons.js" defer></script>
 <script src="ds/kit.js" defer></script>
 </head>
