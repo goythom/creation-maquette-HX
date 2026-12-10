@@ -25,6 +25,25 @@
   .dsx .ic div { display: grid; justify-items: center; gap: 8px; padding: 14px 6px 10px; border-radius: var(--radius-sm); box-shadow: var(--shadow-panel); background: var(--panel); font-size: 11.5px; color: var(--muted); text-align: center; word-break: break-all; }
   .dsx .ic svg { width: 28px; height: 28px; color: var(--ink); }
   .dsx .type p { margin: 0 0 10px; }
+  .dsx h3 { font: 600 16px/1.3 var(--font-display); letter-spacing: -0.01em; margin: 26px 0 10px; color: var(--ink); }
+  .dsx .removed-note { margin-top: -8px; }
+  .dsx .ind { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .dsx .ind-card { border-radius: var(--radius); box-shadow: var(--shadow-panel); overflow: hidden; background: var(--panel); display: flex; flex-direction: column; }
+  .dsx .ind-hero { height: 118px; position: relative; display: flex; align-items: flex-end; padding: 12px 14px; }
+  .dsx .ind-hero span { color: var(--c-white); font: 600 15px/1.2 var(--font-display); letter-spacing: -0.01em; text-shadow: 0 1px 6px rgba(0,0,0,.35); }
+  .dsx .ind-hero.mat-metal::after { content: ''; position: absolute; left: 0; right: 0; top: 12px; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent); }
+  .dsx .ind-meta { padding: 12px 14px 4px; font-size: 13px; line-height: 1.45; }
+  .dsx .ind-meta b { display: block; font-family: var(--font-mono); font-weight: 500; font-size: 13px; color: var(--ink); }
+  .dsx .ind-meta span { color: var(--ink-2); }
+  .dsx .ind-meta p { color: var(--muted); margin: 8px 0 0; font-size: 13px; line-height: 1.5; }
+  .dsx .ind-specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 12px 14px 14px; margin-top: auto; }
+  .dsx .ind-spec i { display: block; height: 44px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--hairline); }
+  .dsx .ind-spec em { display: block; font-style: normal; font-weight: 600; font-size: 12.5px; margin-top: 6px; color: var(--ink); }
+  .dsx .ind-spec small { display: block; font-size: 12px; line-height: 1.4; color: var(--ink-2); margin-top: 2px; }
+  .dsx .ind-rules { margin-top: 16px; }
+  .dsx .comp { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-end; }
+  .dsx .comp figure { margin: 0; display: grid; justify-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); }
+  .dsx .comp .price { font: 600 44px/1 var(--font-display); letter-spacing: -0.02em; }
 </style>
 <script src="ds/icons.js" defer></script>
 <script src="ds/kit.js" defer></script>
@@ -34,19 +53,35 @@
   <h1>Système de design de la maquette</h1>
   <p class="lead">Les pages de la maquette reprennent les vraies feuilles de style du site Coheld (<code>ds/css/</code>). Toutes leurs couleurs passent par la palette de <code>ds/tokens.css</code> : changer une valeur ici la change sur toutes les pages. Les icônes viennent de <code>ds/icons.js</code>.</p>
 
-  <h2>Palette principale</h2>
+  <h2>1 · Palette principale</h2>
   <p class="note">Jetons <code>--c-*</code> de <code>ds/tokens.css</code>.</p>
   <div class="grid" id="pal-main"></div>
+  <p class="note removed-note" style="margin-top: 14px">Retirés le 2026-12-10 : bleu, vert, violet, ambre — remplacés par la palette industrielle ci-dessous. Ils restent définis dans <code>ds/tokens.css</code> seulement pour les logos et quelques états du site réel.</p>
 
-  <h2>Nuances secondaires</h2>
+  <h2>2 · Palette — Industrielle</h2>
+  <p class="note">Variantes matière des rouges et de l’orange Coheld : le rendu compte autant que la teinte. Pour les grands aplats, les boutons décision et les panneaux de statut — toujours avec le mot du statut à côté, jamais la couleur seule. Chaque carte lit son jeton et sa valeur en direct dans <code>ds/tokens.css</code> ; les rendus viennent de <code>ds/css/materials.css</code>.</p>
+  <div class="ind" id="pal-ind"></div>
+  <p class="note ind-rules">Règles d’usage : jamais ces rouges/oranges en texte courant petit ; jamais en grand aplat plat sans reflet ; jamais plus d’un élément rouge métallique ou verrier par vue ; toujours avec le mot du statut à côté, jamais la couleur seule.</p>
+
+  <h3>Composants qui en dépendent</h3>
+  <p class="note">Les dossiers (pages Projets, Projet, fenêtres) et le prix de l’accueil utilisent ces jetons : les changer ici les change partout.</p>
+  <div class="comp">
+    <figure><svg data-i="vf-folder" width="72" height="60"></svg><figcaption>Dossier personnel · verre noir</figcaption></figure>
+    <figure><svg data-i="vf-folder-2" width="72" height="60"></svg><figcaption>Dossier d’équipe · verre rouge</figcaption></figure>
+    <figure><svg data-i="vf-folder-3" width="72" height="60"></svg><figcaption>Dossier archivé · verre orange</figcaption></figure>
+    <figure><span class="price price-grad">4,99 $</span><figcaption>Prix · <code>--price</code>, classe <code>.price-grad</code></figcaption></figure>
+  </div>
+
+  <h2>3 · Nuances secondaires</h2>
   <p class="note">États, illustrations, logos. Nommées famille et luminosité (<code>--c-red-93</code> : rouge, 93 % de luminosité).</p>
-  <div class="grid" id="pal-more"></div>
+  <p class="note removed-note" style="margin-top: 0">Retirées le 2026-12-10 : ambre, bleu, vert, violet — comme dans la palette principale, remplacées par la palette industrielle (toujours définies pour les logos, non affichées ici).</p>
+  <div id="pal-more"></div>
 
-  <h2>Jetons d’usage</h2>
+  <h2>4 · Jetons d’usage</h2>
   <p class="note">Les noms utilisés par les feuilles du site (fond, encre, filets…), qui pointent vers la palette.</p>
   <div class="grid" id="pal-use"></div>
 
-  <h2>Typographie</h2>
+  <h2>5 · Typographie</h2>
   <div class="type">
     <p style="font: 600 34px/1.1 var(--font-display); letter-spacing: -0.03em">Space Grotesk : titres</p>
     <p style="font: 400 17px/1.5 var(--font-body)">Instrument Sans : texte courant du site public et des pages de connexion.</p>
@@ -54,7 +89,7 @@
     <p style="font: 400 13px/1.5 var(--font-code)">Geist Mono : noms de fichiers, commandes /ctx /sv /send</p>
   </div>
 
-  <h2>Formes et profondeur</h2>
+  <h2>6 · Formes et profondeur</h2>
   <div class="row">
     <div class="box" style="border-radius: var(--radius-sm); box-shadow: var(--shadow-panel)">--radius-sm</div>
     <div class="box" style="border-radius: var(--radius); box-shadow: var(--shadow-float)">--radius<br>--shadow-float</div>
@@ -62,7 +97,7 @@
     <div class="box" style="width: 160px; height: 44px; border-radius: var(--radius-pill); box-shadow: var(--shadow-panel)">--radius-pill</div>
   </div>
 
-  <h2>Boutons</h2>
+  <h2>7 · Boutons</h2>
   <div class="row">
     <a class="btn btn--primary" href="#">Principal</a>
     <a class="btn btn--secondary" href="#">Secondaire</a>
@@ -71,7 +106,7 @@
     <span class="chip">Pastille</span>
   </div>
 
-  <h2>Icônes et dessins</h2>
+  <h2>8 · Icônes et dessins</h2>
   <p class="note">Une page écrit <code>&lt;svg data-i="nom"&gt;&lt;/svg&gt;</code> ; le dessin vient de <code>ds/icons.js</code>.</p>
   <div class="ic" id="icons"></div>
 </main>
@@ -93,19 +128,56 @@
       }
     }
     for (var s = 0; s < document.styleSheets.length; s++) { try { walk(document.styleSheets[s].cssRules); } catch (e) {} }
-    var main = ['white', 'ink', 'ink-2', 'muted', 'faint', 'surface', 'surface-2', 'black', 'red', 'orange', 'blue', 'green', 'violet', 'amber-ink'];
+    var main = ['white', 'ink', 'ink-2', 'muted', 'faint', 'surface', 'surface-2', 'black', 'red', 'orange'];
+    var removed = ['blue', 'green', 'violet', 'amber', 'amber-ink'];
+    var IND = [
+      ['Rouge métallique', '--c-red-metal', 'mat-metal', 'Métal brossé. Grands aplats, boutons décision et titres en dégradé — jamais en aplat plat.', 'mat-metal', 'mat-glass-red'],
+      ['Rouge verrier', '--c-red-glass', 'mat-glass-red', 'Verre translucide, profond. Panneaux, bandes et carrés de statut, avec bande de lumière et ombre interne douce.', 'mat-metal', 'mat-glass-red'],
+      ['Orange verrier', '--c-orange-glass', 'mat-glass-orange', 'Verre orange vif, reflet chaud. Accents « À valider » et petits éléments chauds, avec un léger halo.', 'mat-orange-grad', 'mat-glass-orange'],
+      ['Noir', '--c-black', 'mat-black', 'Aplat mat. Fonds, encres fortes et éléments pleins, sans reflet.', 'mat-black-grad', 'mat-black-glass'],
+      ['Gris anthracite', '--c-anthracite', 'mat-anth-grad', 'Aplat mat, très légère texture brossée verticale. Surfaces sombres secondaires et badges neutres.', 'mat-anth-grad', 'mat-anth-glass']
+    ];
+    var indNames = IND.map(function (x) { return x[1]; });
+    var root = getComputedStyle(document.documentElement);
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
     function swatch(target, name, value, color) {
-      var d = document.createElement('div'); d.className = 'sw';
-      var i = document.createElement('i'); i.style.background = color; d.appendChild(i);
-      var t = document.createElement('div');
-      var b = document.createElement('b'); b.textContent = name; t.appendChild(b);
-      var sp = document.createElement('span'); sp.textContent = value; t.appendChild(sp);
-      d.appendChild(t); document.getElementById(target).appendChild(d);
+      var d = el('div', 'sw');
+      var i = el('i'); i.style.background = color; d.appendChild(i);
+      var t = el('div');
+      t.appendChild(el('b', '', name));
+      t.appendChild(el('span', '', value));
+      d.appendChild(t); target.appendChild(d);
     }
+    var more = {};
     vars.forEach(function (v) {
       var n = v[0], val = v[1];
-      if (n.indexOf('--c-') === 0) swatch(main.indexOf(n.slice(4)) > -1 ? 'pal-main' : 'pal-more', n, val, 'var(' + n + ')');
-      else if (/^(#|var\(--c-|color-mix)/.test(val) && !/shadow/.test(n)) swatch('pal-use', n, val, 'var(' + n + ')');
+      if (n.indexOf('--c-') === 0) {
+        var key = n.slice(4), fam = key.split('-')[0];
+        if (indNames.indexOf(n) > -1 && main.indexOf(key) < 0) return;
+        if (main.indexOf(key) > -1) return swatch(document.getElementById('pal-main'), n, val, 'var(' + n + ')');
+        if (removed.indexOf(key) > -1 || removed.indexOf(fam) > -1) return;
+        (more[fam] = more[fam] || []).push(v);
+      } else if (/^(#|var\(--c-|color-mix)/.test(val) && !/shadow/.test(n)) swatch(document.getElementById('pal-use'), n, val, 'var(' + n + ')');
+    });
+    var FAM = { gray: 'Gris', orange: 'Orange', red: 'Rouge', teal: 'Teal' };
+    var pm = document.getElementById('pal-more');
+    Object.keys(more).forEach(function (f) {
+      pm.appendChild(el('h3', '', (FAM[f] || f) + ' · ' + more[f].length));
+      var g = el('div', 'grid'); pm.appendChild(g);
+      more[f].forEach(function (v) { swatch(g, v[0], v[1], 'var(' + v[0] + ')'); });
+    });
+    var ind = document.getElementById('pal-ind');
+    IND.forEach(function (x) {
+      var c = el('article', 'ind-card');
+      var h = el('div', 'ind-hero ' + x[2]); h.appendChild(el('span', '', x[0])); c.appendChild(h);
+      var m = el('div', 'ind-meta'); m.appendChild(el('b', '', x[1])); m.appendChild(el('span', '', root.getPropertyValue(x[1]).trim())); m.appendChild(el('p', '', x[3])); c.appendChild(m);
+      var sp = el('div', 'ind-specs');
+      [['Plat', 'Hex brut — petit texte, petits éléments', ''], ['Dégradé / métal', 'Grand aplat, bouton décision', x[4]], ['Verre', 'Panneau / bande, avec reflet', x[5]]].forEach(function (r) {
+        var d = el('div', 'ind-spec'), i = el('i', r[2]);
+        if (!r[2]) i.style.background = 'var(' + x[1] + ')';
+        d.appendChild(i); d.appendChild(el('em', '', r[0])); d.appendChild(el('small', '', r[1])); sp.appendChild(d);
+      });
+      c.appendChild(sp); ind.appendChild(c);
     });
     var box = document.getElementById('icons');
     Object.keys(window.COHELD_ICONS || {}).forEach(function (k) {

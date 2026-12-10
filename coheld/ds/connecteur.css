@@ -1,5 +1,4 @@
 /* Copie du style du connecteur (mcp/src/pages.js). Ses couleurs pointent vers les jetons de tokens.css. */
-:root{--cn-ink:var(--c-ink);--cn-ink2:var(--c-ink-2);--cn-muted:var(--c-muted);--cn-line:color-mix(in srgb, var(--c-ink) 10%, transparent);--cn-paper:var(--c-gray-98);--cn-panel:var(--c-white);--cn-soft:var(--c-gray-95);--cn-red:var(--c-red);--cn-ok:var(--c-green-30a)}
 *{box-sizing:border-box}html,body{margin:0}
 body{min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(1200px 600px at 50% -10%,var(--c-white) 0%,var(--cn-paper) 55%,var(--c-gray-94b) 100%);color:var(--cn-ink);font:400 16px/1.5 IS,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}

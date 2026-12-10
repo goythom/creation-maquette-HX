@@ -5,7 +5,8 @@
       data-on : onglet actif (/app, /projects, /team, /settings) ; data-badge : pastille de l'accueil ;
       data-avatar : initiale du compte ; data-who : karim, lea ou sacha (liens vers leurs pages).
    3. <body data-scroll="699"> : la page s'ouvre déjà défilée (fenêtre ouverte en bas de page).
-   4. La maquette est inerte : aucun formulaire ne s'envoie, les liens « # » ne bougent pas. */
+   4. La maquette est inerte : aucun formulaire ne s'envoie, les liens « # » ne bougent pas.
+   5. Dégradés partagés des dossiers en verre (window.COHELD_DEFS de ds/icons.js), posés une fois par page. */
 (function () {
   var ICONS = window.COHELD_ICONS || {};
   var LUCIDE = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
@@ -46,6 +47,16 @@
       }
       s.innerHTML = h;
     });
+  }
+
+  /* Dégradés partagés (dossiers en verre) : un seul bloc <defs> caché par page. */
+  if (window.COHELD_DEFS && !document.getElementById('coheld-defs')) {
+    var defs = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    defs.id = 'coheld-defs';
+    defs.setAttribute('width', '0'); defs.setAttribute('height', '0'); defs.setAttribute('aria-hidden', 'true');
+    defs.setAttribute('focusable', 'false'); defs.style.position = 'absolute';
+    defs.innerHTML = window.COHELD_DEFS;
+    document.body.insertBefore(defs, document.body.firstChild);
   }
 
   window.COHELD_DRAW = draw; /* pour une page qui ajoute des icônes après coup (ds-overview.html) */
