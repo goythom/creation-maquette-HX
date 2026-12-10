@@ -261,9 +261,7 @@
 /* ---------- v4 · Noir et blanc seulement (retour de Louis : « que du blanc ou du noir ») ----------
    Plus de rouge ni d'orange sur cette page : boutons, prix et icônes en noir, logos d'agents en noir. */
 .ld-band.is-tint { background: var(--paper); }
-.ld .ld-agent img, .ld .ld-agent svg, .ld .ld-who img, .ld .ld-who svg, .ld .ld-row img, .ld .ld-row svg, .ld .ld-doc-foot img { filter: grayscale(1) brightness(0); }
 .ld-crumb { color: var(--ink-2); }
-.ld-price strong { color: var(--ink); }
 .ld-final { background: var(--c-black); color: var(--c-white); }
 .ld-final h2 { color: var(--c-white); }
 .ld-final .ld-head p { color: color-mix(in srgb, var(--c-white) 72%, transparent); }
@@ -290,3 +288,20 @@
   .ld-relay-slot img, .ld-relay-slot svg { width: 18px; height: 18px; }
   .ld-relay-verb { font-size: 12px; }
 }
+
+/* ---------- v5 · Retours de Louis : logos d'agents en couleurs, touches de rouge métallique, liens centrés ----------
+   Le noir et blanc reste la base ; le rouge métallique (jetons --red-metal-gradient, --c-red-metal)
+   ne marque que quelques repères : le document qui passe d'un agent à l'autre, les numéros d'étapes, les prix. */
+.ld-nav-in { display: grid; grid-template-columns: 1fr auto 1fr; }
+.ld-links { margin-inline: 0; }
+.ld-nav-end { justify-self: end; margin-left: 0; }
+@media (max-width: 900px) { .ld-nav-in { grid-template-columns: 1fr auto; } }
+.ld-metal-text, .ld-price strong, .ld-step-n { background: var(--red-metal-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.ld-step-n { font-weight: 600; }
+.ld-relay-doc, .ld-li-n { background: linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,0) 35%), var(--red-metal-gradient); color: var(--c-white); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(0,0,0,.35), 0 6px 14px -8px color-mix(in srgb, var(--c-red-metal) 60%, transparent); }
+.ld-li-n { font-weight: 600; }
+.ld-crumb svg { width: 20px; height: 17px; }
+/* Barre du haut : 4 liens centrés sur le milieu de la page ; resserrés puis masqués quand la place manque */
+@media (max-width: 1240px) { .ld-links { gap: var(--sp-5); font-size: 14px; } .ld-nav-end { gap: var(--sp-3); font-size: 14px; } }
+@media (max-width: 1060px) { .ld-links { display: none; } .ld-nav-in { grid-template-columns: 1fr auto; } }
+.ld-nav .ld-brand { justify-self: start; }
