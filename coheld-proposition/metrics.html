@@ -1,19 +1,114 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-police="signaletique">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coheld</title>
-<!-- Maquette visuelle : copie 1:1 de « Usage metrics (owner only) » (/metrics). Couleurs : ds/tokens.css. Icônes : ds/icons.js. -->
+<title>Indicateurs d’usage · Coheld</title>
+<!-- Proposition, itération 4 (2026-12-10) : indicateurs d'usage du propriétaire. Avant : copie 1:1 de « Usage metrics (owner only) » (voir ../coheld/metrics.html). -->
+<!-- Mêmes chiffres que la copie d'origine. Polices de l'accueil (ds/css/polices.css). Mise en page : ds/css/pilotage.css. -->
 <link rel="stylesheet" href="ds/app.css">
-<link rel="stylesheet" href="ds/css/outils.css">
-<link rel="stylesheet" href="ds/css/metrics.css">
+<link rel="preload" href="ds/fonts/big-shoulders-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="ds/css/polices.css">
+<link rel="stylesheet" href="ds/css/pilotage.css">
 <script src="ds/icons.js" defer></script>
 <script src="ds/kit.js" defer></script>
 </head>
 <body>
-<!--page-->
-<div><div class="mm"><header class="mm-top" data-avatar="C" data-badge="12" data-on="" data-part="app-top"></header><main class="mm-main"><div class="page-wrap mm-legacy"><div class="ol-page"><div class="ol-head"><div><h1>Indicateurs d’usage</h1><div class="sub">Quelques chiffres pour suivre l’adoption du service. Réservé au propriétaire : aucun contenu n’est remonté, seulement des nombres.</div></div></div><div class="ol-section"><div class="ol-section-label">Sur la période</div><div class="mt-periods"><section class="ol-card ol-card--pad mt-period"><h2 class="mt-period-title">7 derniers jours</h2><div class="mt-grid"><div class="mt-tile"><b>4</b><span>Comptes créés</span></div><div class="mt-tile"><b>1</b><span>Équipes créées</span></div><div class="mt-tile"><b>1</b><span>Équipes avec au moins 2 agents</span></div><div class="mt-tile"><b>16</b><span>Lectures par les agents</span></div><div class="mt-tile"><b>21</b><span>Ajouts par les agents</span></div><div class="mt-tile"><b>2</b><span>Comptes actifs via un agent</span></div><div class="mt-tile"><b>3</b><span>Captures</span></div><div class="mt-tile"><b>5</b><span>Validations</span></div><div class="mt-tile"><b>2</b><span>Documents transmis</span></div><div class="mt-tile"><b>0</b><span>Transmissions acceptées</span></div><div class="mt-tile"><b>0</b><span>Transmissions refusées</span></div></div><p class="mt-note">Lectures et ajouts : compteurs cumulés depuis la connexion de chaque agent (pas d’historique par jour).</p></section><section class="ol-card ol-card--pad mt-period"><h2 class="mt-period-title">30 derniers jours</h2><div class="mt-grid"><div class="mt-tile"><b>4</b><span>Comptes créés</span></div><div class="mt-tile"><b>1</b><span>Équipes créées</span></div><div class="mt-tile"><b>1</b><span>Équipes avec au moins 2 agents</span></div><div class="mt-tile"><b>16</b><span>Lectures par les agents</span></div><div class="mt-tile"><b>21</b><span>Ajouts par les agents</span></div><div class="mt-tile"><b>2</b><span>Comptes actifs via un agent</span></div><div class="mt-tile"><b>3</b><span>Captures</span></div><div class="mt-tile"><b>5</b><span>Validations</span></div><div class="mt-tile"><b>2</b><span>Documents transmis</span></div><div class="mt-tile"><b>0</b><span>Transmissions acceptées</span></div><div class="mt-tile"><b>0</b><span>Transmissions refusées</span></div></div><p class="mt-note">Lectures et ajouts : compteurs cumulés depuis la connexion de chaque agent (pas d’historique par jour).</p></section></div></div><div class="ol-section"><div class="ol-section-label">Rétention</div><div class="ol-card ol-card--pad"><div class="mt-grid"><div class="mt-tile"><b>—</b><span>Semaine 1 · actifs via un agent (0/0)</span></div><div class="mt-tile"><b>—</b><span>Semaine 2 · actifs via un agent (0/0)</span></div><div class="mt-tile"><b>—</b><span>Semaine 4 · actifs via un agent (0/0)</span></div></div><p class="mt-note">Part des comptes créés depuis assez longtemps qui ont utilisé un agent pendant leur première, deuxième ou quatrième semaine.</p></div></div><div class="ol-section"><div class="ol-section-label">Non mesuré</div><div class="ol-card ol-card--pad"><div class="mt-tile"><b>non mesuré</b><span>Contextes récupérés</span></div><p class="mt-note">La lecture d’un contexte n’est pas encore enregistrée : ce chiffre n’est donc pas disponible, et aucune trace n’est ajoutée pour le mesurer.</p></div></div></div></div></main></div><ul class="toast-viewport"></ul></div>
-<!--/page-->
+<div class="mm">
+  <header class="mm-top" data-avatar="C" data-badge="12" data-on="" data-part="app-top"></header>
+  <main class="mm-main" id="contenu">
+    <div class="page-wrap pl">
+
+      <header class="pl-head">
+        <div>
+          <p class="pl-label">Propriétaire</p>
+          <h1>Indicateurs d’usage</h1>
+          <p class="pl-lead">L’adoption du service, en nombres. Aucun contenu n’est remonté.</p>
+        </div>
+      </header>
+      <div class="pl-bar">
+        <nav class="pl-tabs" aria-label="Pages du propriétaire">
+          <a href="admin.html">Administration</a>
+          <a href="metrics.html" aria-current="page">Indicateurs d’usage</a>
+        </nav>
+      </div>
+
+      <section class="pl-sec" aria-labelledby="t-essentiel">
+        <div class="pl-sec-head"><h2 id="t-essentiel">L’essentiel</h2><p class="pl-note">30 derniers jours</p></div>
+        <div class="pl-keys is-3">
+          <article class="pl-key">
+            <span class="pl-mono">Actifs via un agent</span>
+            <b class="pl-num">2</b>
+            <p>comptes ont utilisé un agent</p>
+            <p>4 comptes créés sur la période</p>
+          </article>
+          <article class="pl-key">
+            <span class="pl-mono">Équipes à plusieurs agents</span>
+            <b class="pl-num">1<small>/ 1</small></b>
+            <p>équipe avec au moins 2 agents</p>
+            <p>1 équipe créée sur la période</p>
+          </article>
+          <article class="pl-key">
+            <span class="pl-mono">Ajouts par les agents</span>
+            <b class="pl-num">21</b>
+            <p>et 16 lectures par les agents</p>
+            <p>compteurs cumulés depuis la connexion de chaque agent</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="pl-sec" aria-labelledby="t-detail">
+        <div class="pl-sec-head"><h2 id="t-detail">Le détail</h2></div>
+        <div class="pl-panel">
+          <table class="pl-table">
+            <thead><tr><th scope="col">Indicateur</th><th scope="col" class="n"><span class="pl-long">7 derniers jours</span><span class="pl-short">7&nbsp;j</span></th><th scope="col" class="n"><span class="pl-long">30 derniers jours</span><span class="pl-short">30&nbsp;j</span></th></tr></thead>
+            <tbody>
+              <tr class="is-group"><th scope="rowgroup" colspan="3">Comptes et équipes</th></tr>
+              <tr><td>Comptes créés</td><td class="n">4</td><td class="n">4</td></tr>
+              <tr><td>Équipes créées</td><td class="n">1</td><td class="n">1</td></tr>
+              <tr><td>Équipes avec au moins 2 agents</td><td class="n">1</td><td class="n">1</td></tr>
+              <tr class="is-group"><th scope="rowgroup" colspan="3">Agents</th></tr>
+              <tr><td>Comptes actifs via un agent</td><td class="n">2</td><td class="n">2</td></tr>
+              <tr><td>Lectures par les agents*</td><td class="n">16</td><td class="n">16</td></tr>
+              <tr><td>Ajouts par les agents*</td><td class="n">21</td><td class="n">21</td></tr>
+              <tr class="is-group"><th scope="rowgroup" colspan="3">Travail en commun</th></tr>
+              <tr><td>Captures</td><td class="n">3</td><td class="n">3</td></tr>
+              <tr><td>Validations</td><td class="n">5</td><td class="n">5</td></tr>
+              <tr><td>Documents transmis</td><td class="n">2</td><td class="n">2</td></tr>
+              <tr><td>Transmissions acceptées</td><td class="n">0</td><td class="n">0</td></tr>
+              <tr><td>Transmissions refusées</td><td class="n">0</td><td class="n">0</td></tr>
+            </tbody>
+          </table>
+          <p class="pl-note">* Compteurs cumulés depuis la connexion de chaque agent, sans historique par jour : la même valeur s’affiche sur 7 et 30&nbsp;jours.</p>
+        </div>
+      </section>
+
+      <section class="pl-sec" aria-labelledby="t-retention">
+        <div class="pl-sec-head"><h2 id="t-retention">Rétention</h2><p class="pl-note">comptes actifs via un agent</p></div>
+        <div class="pl-panel">
+          <div class="pl-steps">
+            <div class="pl-step"><span class="pl-mono">Semaine 1</span><b>—</b><span>aucun compte assez ancien (0/0)</span></div>
+            <div class="pl-step"><span class="pl-mono">Semaine 2</span><b>—</b><span>aucun compte assez ancien (0/0)</span></div>
+            <div class="pl-step"><span class="pl-mono">Semaine 4</span><b>—</b><span>aucun compte assez ancien (0/0)</span></div>
+          </div>
+          <p class="pl-note">Part des comptes créés depuis assez longtemps qui ont utilisé un agent pendant leur première, deuxième ou quatrième semaine.</p>
+        </div>
+      </section>
+
+      <section class="pl-sec" aria-labelledby="t-non">
+        <div class="pl-sec-head"><h2 id="t-non">Pas encore mesuré</h2></div>
+        <ul class="pl-todo">
+          <li>
+            <span class="pl-svc">Contextes récupérés</span>
+            <span class="pl-state is-unknown"><i><svg data-i="circle-question-mark" width="13" height="13" aria-hidden="true"></svg></i>Non mesuré</span>
+            <div><p style="margin:0">La lecture d’un contexte n’est pas encore enregistrée : ce chiffre n’existe pas, et aucune trace n’est ajoutée pour le mesurer.</p></div>
+          </li>
+        </ul>
+      </section>
+
+    </div>
+  </main>
+</div>
+<ul class="toast-viewport"></ul>
 </body>
 </html>

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Itération 4 · Proposition pour les pages du propriétaire</title>
+<!-- Workflow Drive « v4 - Claude / 04 » : étapes B et C (références, construction, revérification) pour admin.html et metrics.html. -->
+<link rel="stylesheet" href="ds/app.css">
+<link rel="stylesheet" href="ds/css/polices.css">
+<link rel="stylesheet" href="ds/css/pilotage.css">
+<script src="ds/icons.js" defer></script>
+<script src="ds/kit.js" defer></script>
+<style>
+  body { background: var(--c-surface); }
+  .au { max-width: 1120px; margin: 0 auto; padding: 48px var(--gutter) 96px; color: var(--ink); font-family: var(--font-body); }
+  .au h1 { font: 600 40px/1.1 var(--font-display); letter-spacing: -0.03em; margin: 0 0 10px; }
+  .au h2 { font: 600 24px/1.2 var(--font-display); letter-spacing: -0.02em; margin: 64px 0 6px; }
+  .au p { margin: 0 0 14px; line-height: 1.55; max-width: 760px; }
+  .au .muted { color: var(--muted); }
+  .au a.lk { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--hairline-strong); }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 8px; }
+  .btn { display: inline-flex; align-items: center; height: 42px; padding: 0 18px; border-radius: 999px; font-weight: 600; font-size: 14.5px; }
+  .btn.ink { background: var(--ink); color: var(--c-white); }
+  .btn.line { background: var(--c-white); color: var(--ink); box-shadow: inset 0 0 0 1px var(--hairline-strong); }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 28px 0 8px; }
+  .kpi { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 16px 18px; }
+  .kpi b { display: block; font: 600 30px/1.1 var(--font-display); letter-spacing: -0.02em; }
+  .kpi s { color: var(--muted); font-size: 15px; text-decoration-thickness: 1px; margin-left: 6px; font-family: var(--font-body); font-weight: 500; }
+  .kpi span { color: var(--muted); font-size: 13.5px; }
+  .card { background: var(--c-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-panel); padding: 22px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--hairline); vertical-align: top; line-height: 1.5; }
+  th { font-weight: 600; color: var(--muted); font-size: 13px; }
+  td.n { font: 600 15px var(--font-mono); white-space: nowrap; }
+  td.b { font-weight: 600; white-space: nowrap; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; align-items: start; }
+  .pair.mob { grid-template-columns: repeat(2, minmax(0, 300px)); }
+  .pair figure { margin: 0; display: grid; gap: 8px; }
+  .pair img { width: 100%; height: auto; display: block; border-radius: var(--radius); box-shadow: var(--shadow-panel); background: var(--c-white); }
+  .pair figcaption { font-size: 13px; color: var(--muted); }
+  .pair figcaption b { color: var(--ink); }
+  .refs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .refs div { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 14px 16px; font-size: 14px; line-height: 1.5; }
+  .refs b { display: block; margin-bottom: 2px; }
+  .refs .muted { font-size: 13px; }
+  ol.log { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  ol.log li { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 12px 16px; font-size: 14.5px; line-height: 1.5; }
+  ol.log b { font-family: var(--font-mono); margin-right: 8px; }
+  @media (max-width: 760px) { .pair, .pair.mob { grid-template-columns: 1fr; } .au h1 { font-size: 32px; } }
+  .ex { margin-top: 18px; padding: 20px; border-radius: var(--radius-lg); background: var(--c-white); box-shadow: var(--shadow-panel); }
+  .ex .pl-panel { box-shadow: none; padding: 0; }
+  .ex-tag { display: inline-block; margin-bottom: 14px; font: 600 11.5px/1 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; padding: 5px 8px; border-radius: 6px; background: var(--c-surface-2); }
+</style>
+</head>
+<body>
+<main class="au">
+  <p class="muted">Coheld · proposition — itération 4, étapes B et C (références, construction, revérification) · 2026-12-10</p>
+  <h1>Proposition pour les pages du propriétaire</h1>
+  <p>L’administration et les indicateurs d’usage reprennent la direction de l’accueil et de la connexion : titres et chiffres en Big Shoulders, étiquettes en Martian Mono, encre sur blanc, une touche de rouge métallique. Les quatre questions (utilisateurs, comptes payants, revenu, churn) passent en tête, et chaque limite gratuite devient une jauge avec ses seuils. Mêmes chiffres qu’avant : rien n’est inventé dans les pages.</p>
+  <div class="btns">
+    <a class="btn ink" href="admin.html">Voir l’administration</a>
+    <a class="btn line" href="metrics.html">Voir les indicateurs</a>
+    <a class="btn line" href="audit-admin-1.html">L’audit (étape A)</a>
+    <a class="btn line" href="../coheld/admin.html">Ancienne administration</a>
+    <a class="btn line" href="../coheld/metrics.html">Anciens indicateurs</a>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><b>4<s>20</s></b><span>blocs en tête : quatre chiffres clés au lieu de 20 tuiles égales</span></div>
+    <div class="kpi"><b>384&nbsp;px<s>670</s></b><span>le churn, à 1440 (751 au lieu de 1&nbsp;075 sur téléphone)</span></div>
+    <div class="kpi"><b>11<s>0</s></b><span>limites gratuites visibles, avec les seuils 50&nbsp;% et 80&nbsp;%</span></div>
+    <div class="kpi"><b>10<s>13</s></b><span>tailles de texte sur l’administration</span></div>
+    <div class="kpi"><b>15 / 16<s>4</s></b><span>à la grille du tableau de bord</span></div>
+  </div>
+
+  <h2>Avant, après : l’essentiel</h2>
+  <div class="pair">
+    <figure><img src="iter/p4-avant-essentiel-1440.jpg" alt="Haut de l’administration, avant" loading="lazy"><figcaption><b>Avant.</b> « Ce qu’il faut faire », puis 20 tuiles égales ; le churn est la 6<sup>e</sup> du 2<sup>e</sup> bloc.</figcaption></figure>
+    <figure><img src="iter/p4-apres-essentiel-1440.jpg" alt="Haut de l’administration, après" loading="lazy"><figcaption><b>Après.</b> Les quatre réponses en chiffres clés, juste sous le titre ; les onglets pour passer aux indicateurs.</figcaption></figure>
+  </div>
+
+  <h2>Les pages entières</h2>
+  <div class="pair">
+    <figure><img src="iter/a4-admin-1440.jpg" alt="Administration à 1440 px, avant" loading="lazy"><figcaption><b>Administration, avant.</b></figcaption></figure>
+    <figure><img src="iter/p4-apres-admin-1440.jpg" alt="Administration à 1440 px, après" loading="lazy"><figcaption><b>Après.</b> Chiffres clés, à faire, capacité des services, détail, erreurs.</figcaption></figure>
+  </div>
+  <div class="pair">
+    <figure><img src="iter/a4-metrics-1440.jpg" alt="Indicateurs à 1440 px, avant" loading="lazy"><figcaption><b>Indicateurs, avant.</b> Deux grilles de 11 tuiles.</figcaption></figure>
+    <figure><img src="iter/p4-apres-metrics-1440.jpg" alt="Indicateurs à 1440 px, après" loading="lazy"><figcaption><b>Après.</b> Trois chiffres clés, puis un tableau 7&nbsp;jours / 30&nbsp;jours.</figcaption></figure>
+  </div>
+
+  <h2>Sur téléphone</h2>
+  <div class="pair mob">
+    <figure><img src="iter/p4-apres-admin-390.jpg" alt="Administration à 390 px, après" loading="lazy"><figcaption><b>Administration</b>, 4&nbsp;307&nbsp;px (3&nbsp;060 avant).</figcaption></figure>
+    <figure><img src="iter/p4-apres-metrics-390.jpg" alt="Indicateurs à 390 px, après" loading="lazy"><figcaption><b>Indicateurs</b>, 2&nbsp;179&nbsp;px (2&nbsp;195 avant).</figcaption></figure>
+  </div>
+  <p class="muted" style="margin-top:14px">L’administration s’allonge sur téléphone : les 11 jauges prennent 1&nbsp;170&nbsp;px. Les quatre chiffres clés, eux, tiennent dans les 943 premiers pixels. Voir « À trancher ».</p>
+
+  <h2>Les jauges, une fois la mesure branchée</h2>
+  <p>Aujourd’hui rien n’est mesuré : les jauges sont hachurées. Voici les trois états qu’elles prendront, avec des chiffres fictifs. La couleur ne parle jamais seule : le pourcentage et le mot sont écrits à côté.</p>
+  <div class="ex pl">
+    <span class="ex-tag">Exemple · chiffres fictifs</span>
+    <ul class="pl-todo">
+      <li>
+        <span class="pl-svc">Cloudflare Workers</span>
+        <span class="pl-state is-up"><i><svg data-i="arrow-up" width="13" height="13" aria-hidden="true"></svg></i>Offre supérieure</span>
+        <div><h3>Passer à Workers Paid (5&nbsp;$ / mois)</h3><p>Au moins une limite gratuite est utilisée à 80&nbsp;% ou plus.</p></div>
+      </li>
+    </ul>
+    <div class="pl-panel" style="margin-top:16px"><div class="pl-cap">
+      <div class="pl-cap-group"><span class="pl-mono">Cloudflare · site et connecteurs</span>
+        <div class="pl-gauge is-ok"><div class="pl-gauge-name">Requêtes<span>tout le compte</span></div><div class="pl-track" role="meter" aria-label="Requêtes : 38&nbsp;200 sur 100&nbsp;000 par jour, rien à faire" style="--p:38%"><i></i></div><div class="pl-gauge-val"><b>38&nbsp;200</b> / 100&nbsp;000 par jour<em>38&nbsp;% · rien à faire</em></div></div>
+        <div class="pl-gauge is-watch"><div class="pl-gauge-name">Temps de calcul par requête<span>médiane du service le plus lent, 7&nbsp;jours</span></div><div class="pl-track" role="meter" aria-label="Temps de calcul par requête : 6&nbsp;ms sur 10&nbsp;ms, à surveiller" style="--p:60%"><i></i></div><div class="pl-gauge-val"><b>6&nbsp;ms</b> / 10&nbsp;ms<em>60&nbsp;% · à surveiller</em></div></div>
+      </div>
+      <div class="pl-cap-group"><span class="pl-mono">Cloudflare · base de données</span>
+        <div class="pl-gauge is-up"><div class="pl-gauge-name">Lignes écrites</div><div class="pl-track" role="meter" aria-label="Lignes écrites : 86&nbsp;000 sur 100&nbsp;000 par jour, offre supérieure" style="--p:86%"><i></i></div><div class="pl-gauge-val"><b>86&nbsp;000</b> / 100&nbsp;000 par jour<em>86&nbsp;% · offre supérieure</em></div></div>
+      </div>
+      <div class="pl-cap-group"><span class="pl-mono">Brevo · e-mails</span>
+        <div class="pl-gauge is-ok"><div class="pl-gauge-name">E-mails envoyés</div><div class="pl-track" role="meter" aria-label="E-mails envoyés : 45 sur 300 par jour, rien à faire" style="--p:15%"><i></i></div><div class="pl-gauge-val"><b>45</b> / 300 par jour<em>15&nbsp;% · rien à faire</em></div></div>
+      </div>
+    </div></div>
+  </div>
+
+  <h2>Grille du tableau de bord, revérifiée</h2>
+  <div class="card">
+    <table>
+      <tr><th>Point</th><th>Avant</th><th>Après</th><th>Pourquoi</th></tr>
+      <tr><td>Les quatre questions en premier</td><td class="n">0</td><td class="n">2</td><td>Quatre chiffres clés sous le titre ; le churn à 384&nbsp;px au lieu de 670.</td></tr>
+      <tr><td>Quand payer plus</td><td class="n">0</td><td class="n">2</td><td>Une jauge par limite gratuite (11), seuils 50&nbsp;% et 80&nbsp;% tracés sur chaque barre ; hachurée tant que rien n’est mesuré.</td></tr>
+      <tr><td>Ce qu’il faut faire</td><td class="n">1</td><td class="n">2</td><td>Une ligne par service : état (icône et mot), action en une phrase, noms des secrets en plaques. « brevo_401 » devient « Erreur 401 : la clé API n’est pas acceptée ».</td></tr>
+      <tr><td>Forme de chaque information</td><td class="n">0</td><td class="n">2</td><td>Chiffres clés, jauges, listes « libellé / valeur », barres d’une seule série, tableau 7&nbsp;jours / 30&nbsp;jours.</td></tr>
+      <tr><td>Texte</td><td class="n">1</td><td class="n">2</td><td>Plus d’abréviation (MRR écrit en clair), « Erreurs » une seule fois, une seule phrase d’introduction par page.</td></tr>
+      <tr><td>Accessibilité</td><td class="n">1</td><td class="n">2</td><td>Graphiques avec texte de remplacement et vue en tableau ; jauges avec leur valeur écrite ; états toujours icône et mot.</td></tr>
+      <tr><td>Téléphone</td><td class="n">1</td><td class="n">1</td><td>Les quatre réponses arrivent plus tôt (churn à 751&nbsp;px), rien ne déborde ; mais l’administration passe de 3&nbsp;060 à 4&nbsp;307&nbsp;px à cause des jauges.</td></tr>
+      <tr><td>Cohérence avec l’accueil et la connexion</td><td class="n">0</td><td class="n">2</td><td>Big Shoulders, Martian Mono, encre, rouge métallique en touche (le carré des étiquettes).</td></tr>
+      <tr><td><b>Total</b></td><td class="n">4 / 16</td><td class="n">15 / 16</td><td>Vérifié aussi : 0 débordement, 0 erreur de console, à 1440 et 390&nbsp;px, sur les deux pages.</td></tr>
+    </table>
+  </div>
+
+  <h2>Chaque changement, avec son hypothèse</h2>
+  <ol class="log">
+    <li><b>01</b>Quatre chiffres clés en tête. Vous ouvrez la page pour quatre réponses : elles doivent se lire sans défiler.</li>
+    <li><b>02</b>Une jauge « utilisé / limite » par limite gratuite, seuils 50&nbsp;% et 80&nbsp;% tracés. « Dois-je payer plus ? » se lit à la position de la barre par rapport aux deux traits, sans calcul.</li>
+    <li><b>03</b>Jauges hachurées tant que rien n’est mesuré. Vous voyez dès maintenant ce qui sera surveillé, et à quelle limite.</li>
+    <li><b>04</b>« À faire » en lignes, en français clair, secrets en plaques. Une action par ligne se suit comme une liste de tâches.</li>
+    <li><b>05</b>Le détail en listes « libellé / valeur ». Les compteurs secondaires restent là, sans concurrencer les chiffres clés.</li>
+    <li><b>06</b>Barres d’une seule série, en encre, pour les inscriptions et les erreurs. La tendance se lit d’un coup d’œil ; la source d’une erreur est écrite dans la liste plutôt que codée en couleur.</li>
+    <li><b>07</b>Un tableau 7&nbsp;jours / 30&nbsp;jours pour les indicateurs. Comparer deux périodes se fait sur une seule ligne.</li>
+    <li><b>08</b>Des onglets Administration / Indicateurs. On passe de l’une à l’autre dans les deux sens.</li>
+    <li><b>09</b>Les polices de l’accueil. Un seul langage visuel, de l’accueil jusqu’à l’administration.</li>
+  </ol>
+
+  <h2>Références utilisées</h2>
+  <p class="muted">Sections réelles de regards.design. Liens seulement : les captures restent privées.</p>
+  <div class="refs">
+    <div><b>supermemory · « In production »</b>Un chiffre énorme, une légende en chasse fixe, une petite barre de tendance dessous : repris pour les chiffres clés. <a class="lk" href="https://www.regards.design/sections/supermemory/04">regards.design</a></div>
+    <div><b>Tensorlake · banc d’essai</b>Une ligne par élément : libellé en capitales, barre horizontale, valeur à droite. Repris pour les jauges de capacité. <a class="lk" href="https://www.regards.design/sections/tensorlake/06">regards.design</a></div>
+  </div>
+
+  <h2>À trancher par vous</h2>
+  <div class="card">
+    <table>
+      <tr><th>Question</th><th>Proposé</th><th>Autre option</th></tr>
+      <tr><td>Montrer les 11 limites avant que Cloudflare soit mesuré ?</td><td class="b">Oui, hachurées</td><td>Les cacher jusqu’à la première mesure : page plus courte, mais on ne sait pas ce qui sera surveillé.</td></tr>
+      <tr><td>Sur téléphone, « Capacité des services » ?</td><td class="b">Tout visible</td><td>Replié par défaut : 1&nbsp;170&nbsp;px de moins, un appui pour ouvrir.</td></tr>
+      <tr><td>Police du texte courant</td><td class="b">Geist, comme le reste de l’app</td><td>Instrument Sans, comme l’accueil et la connexion.</td></tr>
+      <tr><td>Graphique des erreurs</td><td class="b">Une seule série</td><td>Garder la répartition par source en couleurs (à revérifier : rouge et orange trop proches aujourd’hui).</td></tr>
+      <tr><td>Sur le vrai site</td><td class="b">Maquette seulement pour l’instant</td><td>Reporter dans le code après votre choix. Brancher la mesure Cloudflare (deux secrets) se fait, elle, sur le vrai site.</td></tr>
+    </table>
+  </div>
+</main>
+</body>
+</html>

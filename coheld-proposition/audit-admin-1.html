@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Itération 4 · Audit des pages du propriétaire</title>
+<!-- Workflow Drive « v4 - Claude / 04 » : étape A (auditer, sans solution). Captures de coheld-proposition/admin.html et metrics.html avant refonte. -->
+<link rel="stylesheet" href="ds/app.css">
+<style>
+  body { background: var(--c-surface); }
+  .au { max-width: 1120px; margin: 0 auto; padding: 48px var(--gutter) 96px; color: var(--ink); font-family: var(--font-body); }
+  .au h1 { font: 600 40px/1.1 var(--font-display); letter-spacing: -0.03em; margin: 0 0 10px; }
+  .au h2 { font: 600 24px/1.2 var(--font-display); letter-spacing: -0.02em; margin: 64px 0 6px; }
+  .au h3 { font: 600 16px/1.3 var(--font-display); margin: 0 0 10px; }
+  .au p { margin: 0 0 14px; line-height: 1.55; max-width: 760px; }
+  .au .muted { color: var(--muted); }
+  .au code { font-family: var(--font-mono); font-size: 13px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 28px 0 8px; }
+  .kpi { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 16px 18px; }
+  .kpi b { display: block; font: 600 30px/1.1 var(--font-display); letter-spacing: -0.02em; }
+  .kpi span { color: var(--muted); font-size: 13.5px; }
+  .card { background: var(--c-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-panel); padding: 22px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); font-size: 13px; }
+  td.n { font: 600 15px var(--font-mono); white-space: nowrap; }
+  .sec { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 18px; }
+  .sec figure { margin: 0; display: grid; gap: 10px; }
+  .sec img { width: 100%; height: auto; display: block; border-radius: var(--radius); box-shadow: var(--shadow-panel); background: var(--c-white); }
+  .sec .mob { max-width: 240px; }
+  .sec figcaption { font-size: 12.5px; color: var(--muted); }
+  ul.f { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  ul.f li { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 12px 14px; line-height: 1.5; font-size: 14.5px; }
+  .t { display: inline-block; font: 600 11.5px/1 var(--font-body); padding: 4px 7px; border-radius: 999px; margin-right: 6px; vertical-align: 1px; background: var(--c-surface-2); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--hairline); }
+  .t.r1 { background: var(--c-ink); color: var(--c-white); box-shadow: none; }
+  .t.r2 { background: var(--c-white); color: var(--c-ink); box-shadow: inset 0 0 0 1.5px var(--c-ink); }
+  .t.r3 { background: var(--c-anthracite); color: var(--c-white); box-shadow: none; }
+  .keep { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .keep div { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 14px 16px; font-size: 14.5px; line-height: 1.5; }
+  .keep b { display: block; margin-bottom: 4px; }
+  .next { margin-top: 64px; }
+  @media (max-width: 860px) { .sec { grid-template-columns: 1fr; } .au h1 { font-size: 32px; } }
+</style>
+
+</head>
+<body>
+<main class="au">
+  <p class="muted">Coheld · proposition — itération 4, étape A (audit) · 2026-12-10</p>
+  <h1>Audit des pages du propriétaire</h1>
+  <p>Ce qui ne va pas, et où exactement, avant toute modification. Pages auditées : Administration et Indicateurs d’usage, identiques au site, capturées à 1440 et 390&nbsp;px.</p>
+  <p>Le besoin d’origine : connaître le nombre d’utilisateurs, les comptes payants, le revenu et le churn, et savoir quand passer à une offre payante chez Cloudflare, Brevo ou ailleurs, pour monter en coût progressivement.</p>
+  <p class="muted">Grilles : vos trois règles — <span class="t r1">R1 Texte</span> textes courts, <span class="t r2">R2 Espace</span> espacement, alignement, respiration, <span class="t r3">R3 Forme</span> la meilleure forme pour chaque information — plus une grille adaptée à un tableau de bord de propriétaire.</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>20 tuiles</b><span>de même taille sur l’administration (26 sur les indicateurs)</span></div>
+    <div class="kpi"><b>670&nbsp;px</b><span>où apparaît le churn à 1440 (1&nbsp;075&nbsp;px sur téléphone)</span></div>
+    <div class="kpi"><b>0 sur 11</b><span>limites gratuites affichées, alors que le code les connaît</span></div>
+    <div class="kpi"><b>15 zéros</b><span>sur 16 cases dans le tableau des 8 semaines (330&nbsp;px de haut)</span></div>
+    <div class="kpi"><b>13 tailles</b><span>de texte sur l’administration</span></div>
+  </div>
+
+  <h2>Grille du tableau de bord (0 à 2 par point)</h2>
+  <div class="card">
+    <table>
+      <tr><th>Point</th><th>Note</th><th>Pourquoi</th></tr>
+      <tr><td>Les quatre questions en premier</td><td class="n">0</td><td>Utilisateurs, comptes payants, revenu et churn sont 4 tuiles parmi 20, de la même taille que « Paiements en échec ». Le churn est la 6<sup>e</sup> tuile du 2<sup>e</sup> bloc, à 670&nbsp;px.</td></tr>
+      <tr><td>Quand payer plus</td><td class="n">0</td><td>« Aucune mesure disponible pour l’instant » : les 11 limites gratuites connues (requêtes, base de données, fichiers, e-mails…) n’apparaissent pas. Rien ne dit ce qui sera surveillé, ni à quel seuil.</td></tr>
+      <tr><td>Ce qu’il faut faire</td><td class="n">1</td><td>Les cartes disent quoi faire, service par service. Mais en codes (« Lecture impossible (brevo_401) ») et 3 cartes dans une grille de 4 : un trou à droite.</td></tr>
+      <tr><td>Forme de chaque information</td><td class="n">0</td><td>Tout est tuile : chiffres clés, compteurs secondaires, et même « non mesuré » écrit en 26&nbsp;px. 8 semaines de zéros en tableau. 3 couleurs (rouge, orange, bleu), dont deux trop proches, pour 2 erreurs.</td></tr>
+      <tr><td>Texte</td><td class="n">1</td><td>« 0 perdu(s), 0 $ de MRR », « MRR × 12 », « brevo_401 ». « Erreurs » écrit deux fois. Le lien vers les indicateurs est caché dans la phrase d’introduction.</td></tr>
+      <tr><td>Accessibilité</td><td class="n">1</td><td>États avec icône et mot, tableau légendé : bien. Graphique des erreurs sans texte de remplacement : le détail n’existe qu’au survol.</td></tr>
+      <tr><td>Téléphone</td><td class="n">1</td><td>Tout s’empile proprement, rien ne déborde. Mais les quatre réponses sont dispersées : le churn arrive à 1&nbsp;075&nbsp;px.</td></tr>
+      <tr><td>Cohérence avec l’accueil et la connexion</td><td class="n">0</td><td>Geist et tuiles grises. L’accueil et la connexion parlent en Big Shoulders, étiquettes en Martian Mono, touche de rouge métallique.</td></tr>
+      <tr><td><b>Total</b></td><td class="n">4 / 16</td><td>Sur les 8 points.</td></tr>
+    </table>
+  </div>
+
+  <h2>Ce qui marche, à garder</h2>
+  <div class="keep">
+    <div><b>Seulement des nombres</b>Aucun contenu de client ne remonte : c’est écrit en tête et c’est vrai.</div>
+    <div><b>Dire quoi faire</b>Une carte par service, avec ce qu’il faut faire : la bonne idée, à mieux écrire.</div>
+    <div><b>États lisibles sans couleur</b>Icône et mot (« Non mesuré », « Rien à faire ») à côté de la couleur.</div>
+    <div><b>Les définitions</b>Churn et « actif » sont définis sous les chiffres.</div>
+    <div><b>Le mode test</b>Signalé en haut : personne ne prend 0 $ pour un vrai revenu.</div>
+  </div>
+
+  <h2>Zone par zone</h2>
+
+  <h3 style="margin-top:28px">1 · L’administration, à 1440 px</h3>
+  <div class="sec">
+    <figure><img src="iter/a4-admin-1440.jpg" alt="Administration à 1440 px, avant" loading="lazy"><figcaption>admin.html à 1440&nbsp;px, tel qu’en ligne aujourd’hui.</figcaption></figure>
+    <ul class="f">
+      <li><span class="t r3">R3 Forme</span>20 tuiles grises identiques. Les réponses aux quatre questions n’ont pas plus de poids que « Résiliations programmées » : il faut tout lire pour trouver.</li>
+      <li><span class="t r2">R2 Espace</span>« Ce qu’il faut faire » : 3 cartes dans une grille de 4 colonnes, un quart de la largeur vide à droite. Les tuiles du bas passent de 4 à 6 puis 7 par ligne.</li>
+      <li><span class="t r3">R3 Forme</span>Huit semaines d’inscriptions en tableau : 330&nbsp;px pour 15 zéros et un 4. Une petite barre par semaine dirait la même chose en 40&nbsp;px.</li>
+    </ul>
+  </div>
+
+  <h3 style="margin-top:40px">2 · Consommation des services</h3>
+  <div class="sec">
+    <figure><img src="iter/a4-admin-1440.jpg" alt="Consommation des services, avant" loading="lazy" style="object-fit:cover;object-position:50% 74%;aspect-ratio:16/7"></figure>
+    <ul class="f">
+      <li><span class="t">Besoin</span>C’est la partie qui répond à « dois-je payer plus ? ». Elle tient en deux phrases : « Aucune mesure disponible », puis les seuils (50&nbsp;%, 80&nbsp;%) dans une note.</li>
+      <li><span class="t r3">R3 Forme</span>Les limites existent dans le code (100&nbsp;000 requêtes par jour, 500&nbsp;Mo de base, 300 e-mails par jour…). Une jauge par limite, vide tant que rien n’est mesuré, montrerait ce qui sera surveillé.</li>
+      <li><span class="t r1">R1 Texte</span>« Limites des offres gratuites relevées le 2026-12-08 » : date au format machine.</li>
+    </ul>
+  </div>
+
+  <h3 style="margin-top:40px">3 · Erreurs</h3>
+  <div class="sec">
+    <figure><img src="iter/a4-admin-1440.jpg" alt="Erreurs, avant" loading="lazy" style="object-fit:cover;object-position:50% 96%;aspect-ratio:16/8"></figure>
+    <ul class="f">
+      <li><span class="t r1">R1 Texte</span>« Erreurs » en étiquette, puis « Erreurs » en titre de la carte.</li>
+      <li><span class="t r3">R3 Forme</span>Trois couleurs pour la source (serveur rouge, navigateur orange, connecteur bleu) : rouge et orange sont trop proches, même avec une vue normale (écart 13,4, minimum 15 au contrôle des couleurs). Et la source est déjà écrite dans la liste.</li>
+      <li><span class="t">Accessibilité</span>Le nombre par jour n’est que dans un <code>title</code> au survol.</li>
+    </ul>
+  </div>
+
+  <h3 style="margin-top:40px">4 · Les indicateurs d’usage, à 1440 px</h3>
+  <div class="sec">
+    <figure><img src="iter/a4-metrics-1440.jpg" alt="Indicateurs d’usage à 1440 px, avant" loading="lazy"></figure>
+    <ul class="f">
+      <li><span class="t r3">R3 Forme</span>7 jours et 30 jours en deux grilles de 11 tuiles côte à côte : pour comparer une ligne, l’œil saute d’une grille à l’autre. Un tableau à deux colonnes le fait d’un coup d’œil.</li>
+      <li><span class="t r3">R3 Forme</span>« non mesuré » est le plus gros texte de la page (26&nbsp;px), plus gros que les vrais chiffres.</li>
+      <li><span class="t r1">R1 Texte</span>La note sur les compteurs cumulés est écrite deux fois, une sous chaque grille.</li>
+    </ul>
+  </div>
+
+  <h3 style="margin-top:40px">5 · Téléphone</h3>
+  <div class="sec">
+    <figure style="grid-template-columns:1fr 1fr;align-items:start"><img src="iter/a4-admin-390.jpg" alt="Administration à 390 px, avant" loading="lazy"><img src="iter/a4-metrics-390.jpg" alt="Indicateurs à 390 px, avant" loading="lazy"><figcaption style="grid-column:1/-1">Administration, puis indicateurs, à 390&nbsp;px.</figcaption></figure>
+    <ul class="f">
+      <li><span class="t">À garder</span>Rien ne déborde, les tuiles passent à 2 par ligne.</li>
+      <li><span class="t r2">R2 Espace</span>3&nbsp;060&nbsp;px pour l’administration. Les quatre réponses sont réparties entre 750 et 1&nbsp;100&nbsp;px, au milieu des compteurs secondaires.</li>
+    </ul>
+  </div>
+
+  <h2>Sur les deux pages</h2>
+  <ul class="f" style="margin-top:14px">
+    <li><span class="t">Navigation</span>On passe de l’une à l’autre par un lien dans la phrase d’introduction, et pas du tout dans l’autre sens.</li>
+    <li><span class="t r1">R1 Texte</span>« Réservé au propriétaire : uniquement des nombres » et « aucun contenu n’est remonté, seulement des nombres » : la même idée, écrite deux fois différemment.</li>
+  </ul>
+
+  <div class="next">
+    <h2>Étape suivante : B, les références</h2>
+    <p>Sections de tableaux de bord réels (regards.design) : chiffres clés avec petite barre, jauges « utilisé / limite », panneaux sobres et étiquettes en chasse fixe. Puis la refonte, dans la police et la direction de l’accueil et de la connexion.</p>
+  </div>
+</main>
+</body>
+</html>

@@ -1,21 +1,238 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-police="signaletique">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coheld</title>
-<!-- Maquette visuelle : copie 1:1 de « Administration (owner only) » (/admin). Couleurs : ds/tokens.css. Icônes : ds/icons.js. -->
+<title>Administration · Coheld</title>
+<!-- Proposition, itération 4 (2026-12-10) : administration du propriétaire. Avant : copie 1:1 de « Administration (owner only) » (voir ../coheld/admin.html). -->
+<!-- Mêmes chiffres que la copie d'origine. Polices de l'accueil (ds/css/polices.css). Mise en page : ds/css/pilotage.css. -->
 <link rel="stylesheet" href="ds/app.css">
-<link rel="stylesheet" href="ds/css/errorsPanel.css">
-<link rel="stylesheet" href="ds/css/admin.css">
-<link rel="stylesheet" href="ds/css/outils.css">
-<link rel="stylesheet" href="ds/css/metrics.css">
+<link rel="preload" href="ds/fonts/big-shoulders-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="ds/css/polices.css">
+<link rel="stylesheet" href="ds/css/pilotage.css">
 <script src="ds/icons.js" defer></script>
 <script src="ds/kit.js" defer></script>
+<script src="ds/pilotage.js" defer></script>
 </head>
 <body>
-<!--page-->
-<div><div class="mm"><header class="mm-top" data-avatar="C" data-badge="12" data-on="" data-part="app-top"></header><main class="mm-main"><div class="page-wrap mm-legacy"><div class="ol-page ad-page"><div class="ol-head"><div><h1>Administration</h1><div class="sub">Utilisateurs, abonnements, revenu, et consommation des services payants. Réservé au propriétaire : uniquement des nombres. <a href="metrics.html">Indicateurs d’usage</a></div></div><span class="ad-mode ad-mode-test">Paiement : mode test</span></div><div class="ol-section"><div class="ol-section-label">Ce qu’il faut faire</div><div class="ad-advice"><article class="ol-card ol-card--pad ad-advice-card ad-edge-unknown"><div class="ad-advice-top"><span class="ad-service">Cloudflare</span><span class="ad-state ad-unknown"><span>?</span>Non mesuré</span></div><h2>Consommation Cloudflare non mesurée</h2><p>Ajoutez les secrets CF_ANALYTICS_TOKEN (jeton en lecture seule « Account Analytics ») et CF_ACCOUNT_ID au projet Pages coheld.</p></article><article class="ol-card ol-card--pad ad-advice-card ad-edge-unknown"><div class="ad-advice-top"><span class="ad-service">Brevo</span><span class="ad-state ad-unknown"><span>?</span>Non mesuré</span></div><h2>Consommation Brevo non mesurée</h2><p>Lecture impossible (brevo_401).</p></article><article class="ol-card ol-card--pad ad-advice-card ad-edge-ok"><div class="ad-advice-top"><span class="ad-service">Dodo Payments</span><span class="ad-state ad-ok"><span>✓</span>Rien à faire</span></div><h2>Paiement en mode test</h2><p>Dodo ne facture pas d’abonnement : il prélève des frais sur chaque paiement. Rien n’est encaissé tant que le mode test est actif.</p></article></div></div><div class="ol-section"><div class="ol-section-label">Abonnements et revenu<span class="ad-note-inline"> · chiffres du mode test</span></div><div class="ol-card ol-card--pad"><div class="mt-grid ad-money"><div class="mt-tile"><b>0 $</b><span>Revenu mensuel récurrent (MRR)</span><span class="ad-hint">hors taxes, avant frais Dodo</span></div><div class="mt-tile"><b>0 $</b><span>Revenu annuel (MRR × 12)</span></div><div class="mt-tile"><b>—</b><span>Revenu moyen par compte payant</span></div><div class="mt-tile"><b>—</b><span>Encaissé sur 30 jours</span><span class="ad-hint">Dodo non disponible</span></div></div><div class="mt-grid"><div class="mt-tile"><b>0</b><span>Comptes payants</span><span class="ad-hint">0 Solo · 0 Équipe (0 places)</span></div><div class="mt-tile"><b>—</b><span>Churn sur 30 jours</span><span class="ad-hint">0 perdu(s), 0 $ de MRR</span></div><div class="mt-tile"><b>0</b><span>Nouveaux abonnements (30 j)</span></div><div class="mt-tile"><b>0 %</b><span>Comptes devenus payants</span></div><div class="mt-tile"><b>0</b><span>Résiliations programmées</span></div><div class="mt-tile"><b>0</b><span>Paiements en échec</span></div></div><p class="mt-note">Churn : part des abonnements en cours il y a 30 jours qui ont été résiliés ou ont expiré depuis.</p></div></div><div class="ol-section"><div class="ol-section-label">Utilisateurs</div><div class="ol-card ol-card--pad"><div class="mt-grid"><div class="mt-tile"><b>4</b><span>Comptes</span><span class="ad-hint">hors comptes de démo</span></div><div class="mt-tile"><b>4</b><span>Nouveaux (7 j)</span></div><div class="mt-tile"><b>4</b><span>Nouveaux (30 j)</span></div><div class="mt-tile"><b>2</b><span>Actifs (7 j)</span></div><div class="mt-tile"><b>2</b><span>Actifs (30 j)</span></div><div class="mt-tile"><b>2</b><span>Avec un agent connecté</span></div><div class="mt-tile"><b>0</b><span>Comptes supprimés (30 j)</span></div><div class="mt-tile"><b>1</b><span>Équipes</span></div><div class="mt-tile"><b>5</b><span>Projets</span></div><div class="mt-tile"><b>26</b><span>Documents</span></div></div><div class="ad-table-wrap"><table class="ad-table"><caption>Huit dernières semaines</caption><thead><tr><th>Semaine du</th><th>Inscriptions</th><th>Nouveaux abonnements</th></tr></thead><tbody><tr><td>14 oct.</td><td>0</td><td>0</td></tr><tr><td>21 oct.</td><td>0</td><td>0</td></tr><tr><td>28 oct.</td><td>0</td><td>0</td></tr><tr><td>4 nov.</td><td>0</td><td>0</td></tr><tr><td>11 nov.</td><td>0</td><td>0</td></tr><tr><td>18 nov.</td><td>0</td><td>0</td></tr><tr><td>25 nov.</td><td>0</td><td>0</td></tr><tr><td>2 déc.</td><td>4</td><td>0</td></tr></tbody></table></div><p class="mt-note">Actif : connexion au site ou agent utilisé pendant la période.</p></div></div><div class="ol-section"><div class="ol-section-label">Consommation des services</div><div class="ol-card ol-card--pad"><p class="ol-setting-desc">Aucune mesure disponible pour l’instant (voir « Ce qu’il faut faire »).</p><p class="mt-note">Les limites Cloudflare s’appliquent au compte entier, partagé avec vos autres projets. Limites des offres gratuites relevées le 2026-12-08. Seuils : à surveiller dès 50 %, passer à l’offre supérieure dès 80 %.</p></div></div><div class="ol-section"><div class="ol-section-label">Erreurs</div><section class="ep"><div class="ep-head"><h2>Erreurs</h2><span class="ep-total">2 ces 7 derniers jours</span></div><div class="ep-chart"><div class="ep-col" title="jeu. 3 : Site (serveur) 0, Site (navigateur) 0, Connecteur 0"><span class="ep-n"></span><div class="ep-bar" style="height: 0%;"></div><span class="ep-day">jeu. 3</span></div><div class="ep-col" title="ven. 4 : Site (serveur) 0, Site (navigateur) 0, Connecteur 0"><span class="ep-n"></span><div class="ep-bar" style="height: 0%;"></div><span class="ep-day">ven. 4</span></div><div class="ep-col" title="sam. 5 : Site (serveur) 0, Site (navigateur) 0, Connecteur 0"><span class="ep-n"></span><div class="ep-bar" style="height: 0%;"></div><span class="ep-day">sam. 5</span></div><div class="ep-col" title="dim. 6 : Site (serveur) 0, Site (navigateur) 0, Connecteur 0"><span class="ep-n"></span><div class="ep-bar" style="height: 0%;"></div><span class="ep-day">dim. 6</span></div><div class="ep-col" title="lun. 7 : Site (serveur) 0, Site (navigateur) 0, Connecteur 0"><span class="ep-n"></span><div class="ep-bar" style="height: 0%;"></div><span class="ep-day">lun. 7</span></div><div class="ep-col" title="mar. 8 : Site (serveur) 0, Site (navigateur) 0, Connecteur 0"><span class="ep-n"></span><div class="ep-bar" style="height: 0%;"></div><span class="ep-day">mar. 8</span></div><div class="ep-col" title="mer. 9 : Site (serveur) 0, Site (navigateur) 2, Connecteur 0"><span class="ep-n">2</span><div class="ep-bar" style="height: 100%;"><span class="ep-seg ep-web" style="flex-grow: 2;"></span></div><span class="ep-day">mer. 9</span></div></div><ul class="ep-legend"><li><span class="ep-dot ep-api"></span>Site (serveur)</li><li><span class="ep-dot ep-web"></span>Site (navigateur)</li><li><span class="ep-dot ep-mcp"></span>Connecteur</li></ul><ol class="ep-list"><li><button aria-expanded="false" class="ep-row" type="button"><span class="ep-dot ep-web"></span><span class="ep-route">/abonnement (at Lazy (&lt;anonymous&gt;))</span><span class="ep-when">09/12/2026 23:47:08</span></button></li><li><button aria-expanded="false" class="ep-row" type="button"><span class="ep-dot ep-web"></span><span class="ep-route">/abonnement (at Lazy (&lt;anonymous&gt;))</span><span class="ep-when">09/12/2026 23:10:59</span></button></li></ol><p class="ep-muted ep-note">Gardées 30 jours. Jamais de contenu : page, code et message technique seulement.</p></section></div></div></div></main></div><ul class="toast-viewport"></ul></div>
-<!--/page-->
+<div class="mm">
+  <header class="mm-top" data-avatar="C" data-badge="12" data-on="" data-part="app-top"></header>
+  <main class="mm-main" id="contenu">
+    <div class="page-wrap pl">
+
+      <header class="pl-head">
+        <div>
+          <p class="pl-label">Propriétaire</p>
+          <h1>Administration</h1>
+          <p class="pl-lead">Utilisateurs, revenu et coût des services. Seulement des nombres.</p>
+        </div>
+      </header>
+      <div class="pl-bar">
+        <nav class="pl-tabs" aria-label="Pages du propriétaire">
+          <a href="admin.html" aria-current="page">Administration</a>
+          <a href="metrics.html">Indicateurs d’usage</a>
+        </nav>
+        <span class="pl-mode"><svg data-i="circle-dashed" width="16" height="16" aria-hidden="true"></svg>Paiement en mode test</span>
+      </div>
+
+      <!-- 1. Les quatre questions du propriétaire, en premier. -->
+      <section class="pl-sec" aria-labelledby="t-essentiel">
+        <div class="pl-sec-head"><h2 id="t-essentiel">L’essentiel</h2><p class="pl-note">Abonnements, revenu et churn : chiffres du mode test</p></div>
+        <div class="pl-keys">
+          <article class="pl-key">
+            <span class="pl-mono">Utilisateurs</span>
+            <b class="pl-num">4</b>
+            <p>comptes, hors comptes de démo</p>
+            <p>+4 en 30&nbsp;jours · 2 actifs en 7&nbsp;jours</p>
+            <div class="pl-spark" role="img" aria-label="Inscriptions par semaine sur 8 semaines : 0 jusqu’au 25 novembre, puis 4 la semaine du 2 décembre.">
+              <span class="pl-spark-cap" aria-hidden="true">Inscriptions par semaine</span>
+              <div class="pl-bars" style="--bars-h:40px;--bar-w:12px" aria-hidden="true">
+                <span class="pl-col" style="--h:0%" data-tip="Semaine du 14 oct. : 0 inscription"><i></i></span>
+                <span class="pl-col" style="--h:0%" data-tip="Semaine du 21 oct. : 0 inscription"><i></i></span>
+                <span class="pl-col" style="--h:0%" data-tip="Semaine du 28 oct. : 0 inscription"><i></i></span>
+                <span class="pl-col" style="--h:0%" data-tip="Semaine du 4 nov. : 0 inscription"><i></i></span>
+                <span class="pl-col" style="--h:0%" data-tip="Semaine du 11 nov. : 0 inscription"><i></i></span>
+                <span class="pl-col" style="--h:0%" data-tip="Semaine du 18 nov. : 0 inscription"><i></i></span>
+                <span class="pl-col" style="--h:0%" data-tip="Semaine du 25 nov. : 0 inscription"><i></i></span>
+                <span class="pl-col" style="--h:100%" data-tip="Semaine du 2 déc. : 4 inscriptions"><i></i><b>4</b></span>
+              </div>
+              <div class="pl-axis is-ends" aria-hidden="true"><span>14 oct.</span><span>2 déc.</span></div>
+            </div>
+          </article>
+          <article class="pl-key">
+            <span class="pl-mono">Comptes payants</span>
+            <b class="pl-num">0</b>
+            <p>0 Solo · 0 Équipe (0&nbsp;place)</p>
+            <p>0&nbsp;% des comptes sont devenus payants</p>
+          </article>
+          <article class="pl-key">
+            <span class="pl-mono">Revenu mensuel</span>
+            <b class="pl-num">0&nbsp;$</b>
+            <p>revenu mensuel récurrent, hors taxes, avant frais Dodo</p>
+            <p>0&nbsp;$ par an</p>
+          </article>
+          <article class="pl-key">
+            <span class="pl-mono">Churn · 30 jours</span>
+            <b class="pl-num">—</b>
+            <p>Pas encore calculable : aucun abonnement il y a 30&nbsp;jours.</p>
+            <p>0 abonnement perdu, 0&nbsp;$ de revenu mensuel</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 2. Ce qu'il faut faire, service par service. -->
+      <section class="pl-sec" aria-labelledby="t-faire">
+        <div class="pl-sec-head"><h2 id="t-faire">À faire</h2><p class="pl-note">2 mesures à brancher</p></div>
+        <ul class="pl-todo">
+          <li>
+            <span class="pl-svc">Cloudflare</span>
+            <span class="pl-state is-unknown"><i><svg data-i="circle-question-mark" width="13" height="13" aria-hidden="true"></svg></i>Non mesuré</span>
+            <div>
+              <h3>Brancher la mesure de consommation</h3>
+              <p>Ajoutez deux secrets au projet Pages coheld : <code class="pl-code">CF_ANALYTICS_TOKEN</code> (jeton en lecture seule «&nbsp;Account Analytics&nbsp;») et <code class="pl-code">CF_ACCOUNT_ID</code>.</p>
+            </div>
+          </li>
+          <li>
+            <span class="pl-svc">Brevo</span>
+            <span class="pl-state is-unknown"><i><svg data-i="circle-question-mark" width="13" height="13" aria-hidden="true"></svg></i>Non mesuré</span>
+            <div>
+              <h3>Brevo refuse la lecture</h3>
+              <p>Erreur 401 : la clé API n’est pas acceptée, les envois d’e-mails ne peuvent pas être comptés.</p>
+            </div>
+          </li>
+          <li>
+            <span class="pl-svc">Dodo Payments</span>
+            <span class="pl-state is-ok"><i><svg data-i="check" width="13" height="13" aria-hidden="true"></svg></i>Rien à faire</span>
+            <div>
+              <h3>Paiement en mode test</h3>
+              <p>Rien n’est encaissé tant que le mode test est actif. Dodo ne facture pas d’abonnement : il prélève des frais sur chaque paiement.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 3. Quand payer plus : chaque limite gratuite, avec les seuils 50 % et 80 %. -->
+      <section class="pl-sec" aria-labelledby="t-capacite">
+        <div class="pl-sec-head">
+          <h2 id="t-capacite">Capacité des services</h2>
+          <p class="pl-scale"><span>50&nbsp;% : à surveiller</span><span>80&nbsp;% : passer à l’offre supérieure</span><span class="is-hatch">non mesuré</span></p>
+        </div>
+        <div class="pl-panel">
+          <div class="pl-cap">
+          <div class="pl-cap-group">
+            <span class="pl-mono">Cloudflare · site et connecteurs</span>
+            <div class="pl-gauge is-unknown"><div class="pl-gauge-name">Requêtes<span>tout le compte</span></div><div class="pl-track" role="meter" aria-label="Requêtes : non mesuré, limite 100 000 par jour"><i></i></div><div class="pl-gauge-val"><b>—</b> / 100&nbsp;000 par jour</div></div>
+            <div class="pl-gauge is-unknown"><div class="pl-gauge-name">Temps de calcul par requête<span>médiane du service le plus lent, 7&nbsp;jours</span></div><div class="pl-track" role="meter" aria-label="Temps de calcul : non mesuré, limite 10 ms"><i></i></div><div class="pl-gauge-val"><b>—</b> / 10&nbsp;ms</div></div>
+          </div>
+          <div class="pl-cap-group">
+            <span class="pl-mono">Cloudflare · base de données</span>
+            <div class="pl-gauge is-unknown"><div class="pl-gauge-name">Lignes lues</div><div class="pl-track" role="meter" aria-label="Lignes lues : non mesuré, limite 5 000 000 par jour"><i></i></div><div class="pl-gauge-val"><b>—</b> / 5&nbsp;000&nbsp;000 par jour</div></div>
+            <div class="pl-gauge is-unknown"><div class="pl-gauge-name">Lignes écrites</div><div class="pl-track" role="meter" aria-label="Lignes écrites : non mesuré, limite 100 000 par jour"><i></i></div><div class="pl-gauge-val"><b>—</b> / 100&nbsp;000 par jour</div></div>
+            <div class="pl-gauge is-unknown"><div class="pl-gauge-name">Taille de la base Coheld</div><div class="pl-track" role="meter" aria-label="Taille de la base : non mesuré, limite 500 Mo"><i></i></div><div class="pl-gauge-val"><b>—</b> / 500&nbsp;Mo par base</div></div>
+          </div>
+          <div class="pl-cap-group">
+            <span class="pl-mono">Cloudflare · connexions des agents</span>
+            <div class="pl-gauge is-unknown"><div class="pl-gauge-name">Écritures</div><div class="pl-track" role="meter" aria-label="Écritures des connexions : non mesuré, limite 1 000 par jour"><i></i></div><div class="pl-gauge-val"><b>—</b> / 1&nbsp;000 par jour</div></div>
+            <div class="pl-gauge is-unknown"><div class="pl-gauge-name">Lectures</div><div class="pl-track" role="meter" aria-label="Lectures des connexions : non mesuré, limite 100 000 par jour"><i></i></div><div class="pl-gauge-val"><b>—</b> / 100&nbsp;000 par jour</div></div>
+          </div>
+          <div class="pl-cap-group">
+            <span class="pl-mono">Cloudflare · fichiers</span>
+            <div class="pl-gauge is-unknown"><div class="pl-gauge-name">Stockage<span>tout le compte</span></div><div class="pl-track" role="meter" aria-label="Stockage des fichiers : non mesuré, limite 10 Go"><i></i></div><div class="pl-gauge-val"><b>—</b> / 10&nbsp;Go</div></div>
+            <div class="pl-gauge is-unknown"><div class="pl-gauge-name">Écritures (classe A)</div><div class="pl-track" role="meter" aria-label="Écritures de fichiers : non mesuré, limite 1 000 000 par mois"><i></i></div><div class="pl-gauge-val"><b>—</b> / 1&nbsp;000&nbsp;000 par mois</div></div>
+            <div class="pl-gauge is-unknown"><div class="pl-gauge-name">Lectures (classe B)</div><div class="pl-track" role="meter" aria-label="Lectures de fichiers : non mesuré, limite 10 000 000 par mois"><i></i></div><div class="pl-gauge-val"><b>—</b> / 10&nbsp;000&nbsp;000 par mois</div></div>
+          </div>
+          <div class="pl-cap-group">
+            <span class="pl-mono">Brevo · e-mails</span>
+            <div class="pl-gauge is-unknown"><div class="pl-gauge-name">E-mails envoyés</div><div class="pl-track" role="meter" aria-label="E-mails envoyés : non mesuré, limite 300 par jour"><i></i></div><div class="pl-gauge-val"><b>—</b> / 300 par jour</div></div>
+          </div>
+          </div>
+          <p class="pl-note"><b>Par jour</b> : le jour le plus chargé des 30 derniers jours. <b>Par mois</b> : depuis le 1<sup>er</sup> du mois. Offres gratuites, limites relevées le 8&nbsp;décembre 2026 ; celles de Cloudflare valent pour tout le compte, partagé avec vos autres projets.</p>
+        </div>
+      </section>
+
+      <!-- 4. Le détail, en listes label / valeur. -->
+      <section class="pl-sec" aria-label="Détail">
+        <div class="pl-two">
+          <div class="pl-panel">
+            <div class="pl-sec-head" style="margin:0"><h2>Abonnements</h2><span class="pl-tag">Mode test</span></div>
+            <dl class="pl-rows">
+              <div><dt>Nouveaux abonnements <span>(30&nbsp;j)</span></dt><dd>0</dd></div>
+              <div><dt>Comptes devenus payants</dt><dd>0&nbsp;%</dd></div>
+              <div><dt>Résiliations programmées</dt><dd>0</dd></div>
+              <div><dt>Paiements en échec</dt><dd>0</dd></div>
+              <div><dt>Abonnements perdus <span>(30&nbsp;j)</span></dt><dd>0</dd></div>
+              <div><dt>Revenu mensuel perdu <span>(30&nbsp;j)</span></dt><dd>0&nbsp;$</dd></div>
+              <div><dt>Revenu moyen par compte payant</dt><dd>—</dd></div>
+              <div><dt>Encaissé sur 30&nbsp;jours</dt><dd>—<span>Dodo non disponible</span></dd></div>
+            </dl>
+            <p class="pl-note">Churn : part des abonnements en cours il y a 30&nbsp;jours qui ont été résiliés ou ont expiré depuis.</p>
+          </div>
+          <div class="pl-panel">
+            <div class="pl-sec-head" style="margin:0"><h2>Utilisateurs</h2></div>
+            <dl class="pl-rows">
+              <div><dt>Nouveaux <span>(7&nbsp;j)</span></dt><dd>4</dd></div>
+              <div><dt>Actifs <span>(7&nbsp;j)</span></dt><dd>2</dd></div>
+              <div><dt>Actifs <span>(30&nbsp;j)</span></dt><dd>2</dd></div>
+              <div><dt>Avec un agent connecté</dt><dd>2</dd></div>
+              <div><dt>Comptes supprimés <span>(30&nbsp;j)</span></dt><dd>0</dd></div>
+              <div><dt>Équipes</dt><dd>1</dd></div>
+              <div><dt>Projets</dt><dd>5</dd></div>
+              <div><dt>Documents</dt><dd>26</dd></div>
+            </dl>
+            <p class="pl-note">Actif : connexion au site ou agent utilisé pendant la période.</p>
+            <details class="pl-tableview">
+              <summary>Huit dernières semaines, en tableau</summary>
+              <table class="pl-table">
+                <caption>Inscriptions et nouveaux abonnements par semaine</caption>
+                <thead><tr><th scope="col">Semaine du</th><th scope="col" class="n">Inscriptions</th><th scope="col" class="n">Abonnements</th></tr></thead>
+                <tbody>
+                  <tr><td>14 oct.</td><td class="n">0</td><td class="n">0</td></tr>
+                  <tr><td>21 oct.</td><td class="n">0</td><td class="n">0</td></tr>
+                  <tr><td>28 oct.</td><td class="n">0</td><td class="n">0</td></tr>
+                  <tr><td>4 nov.</td><td class="n">0</td><td class="n">0</td></tr>
+                  <tr><td>11 nov.</td><td class="n">0</td><td class="n">0</td></tr>
+                  <tr><td>18 nov.</td><td class="n">0</td><td class="n">0</td></tr>
+                  <tr><td>25 nov.</td><td class="n">0</td><td class="n">0</td></tr>
+                  <tr><td>2 déc.</td><td class="n">4</td><td class="n">0</td></tr>
+                </tbody>
+              </table>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Erreurs : une seule série (le total du jour), la source est écrite dans la liste. -->
+      <section class="pl-sec" aria-labelledby="t-erreurs">
+        <div class="pl-panel">
+          <div class="pl-err-head">
+            <div>
+              <h2 id="t-erreurs">Erreurs</h2>
+              <p class="pl-note" style="margin-top:6px">Gardées 30&nbsp;jours. Jamais de contenu : page, code et message technique seulement.</p>
+            </div>
+            <div class="pl-err-total"><b class="pl-num">2</b><span class="pl-note">ces 7 derniers jours</span></div>
+          </div>
+          <div style="margin-top:22px" role="img" aria-label="Erreurs par jour du jeudi 3 au mercredi 9 décembre : aucune jusqu’au mardi 8, puis 2 le mercredi 9.">
+            <div class="pl-bars" style="--bars-h:96px;--bar-w:28px" aria-hidden="true">
+              <span class="pl-col" style="--h:0%" data-tip="jeu. 3 : aucune erreur"><i></i></span>
+              <span class="pl-col" style="--h:0%" data-tip="ven. 4 : aucune erreur"><i></i></span>
+              <span class="pl-col" style="--h:0%" data-tip="sam. 5 : aucune erreur"><i></i></span>
+              <span class="pl-col" style="--h:0%" data-tip="dim. 6 : aucune erreur"><i></i></span>
+              <span class="pl-col" style="--h:0%" data-tip="lun. 7 : aucune erreur"><i></i></span>
+              <span class="pl-col" style="--h:0%" data-tip="mar. 8 : aucune erreur"><i></i></span>
+              <span class="pl-col" style="--h:100%" data-tip="mer. 9 : 2 erreurs, site (navigateur)"><i></i><b>2</b></span>
+            </div>
+            <div class="pl-axis is-days" aria-hidden="true"><span>jeu.<b>3</b></span><span>ven.<b>4</b></span><span>sam.<b>5</b></span><span>dim.<b>6</b></span><span>lun.<b>7</b></span><span>mar.<b>8</b></span><span>mer.<b>9</b></span></div>
+          </div>
+          <ol class="pl-errors">
+            <li><span><span class="pl-tag">Site · navigateur</span></span><div><code>/abonnement</code><span class="m">at Lazy (&lt;anonymous&gt;)</span></div><time datetime="2026-12-09T23:47:08">9 déc. · 23:47:08</time></li>
+            <li><span><span class="pl-tag">Site · navigateur</span></span><div><code>/abonnement</code><span class="m">at Lazy (&lt;anonymous&gt;)</span></div><time datetime="2026-12-09T23:10:59">9 déc. · 23:10:59</time></li>
+          </ol>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+<ul class="toast-viewport"></ul>
 </body>
 </html>
