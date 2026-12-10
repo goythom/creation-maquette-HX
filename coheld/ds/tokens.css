@@ -20,10 +20,27 @@
   --c-black: #000000; /* noir pur (survol des boutons encre) */
   --c-red: #be2d28; /* rouge Coheld (logo, alertes) */
   --c-orange: #c4713a; /* orange Coheld (logo, illustrations) */
-  --c-blue: #2f6fe4; /* bleu (sélection, projets d’équipe) */
-  --c-green: #2b9a66; /* vert (connecté, validé) */
-  --c-violet: #7c4ddb; /* violet (agents) */
+  /* Retirées de la palette principale (v4, 2026-12-10) : gardées seulement parce que
+     des logos et des états du site réel les utilisent encore. Ne pas en faire des couleurs Coheld. */
+  --c-blue: #2f6fe4; /* bleu (logos, sélection) */
+  --c-green: #2b9a66; /* vert (logos, connecté) */
+  --c-violet: #7c4ddb; /* violet (logos) */
   --c-amber-ink: #7a5200; /* texte ambre (à vérifier, en attente) */
+
+  /* ---- Palette industrielle (v4) : matière, jamais de grand aplat plat.
+     Au plus un rouge métal ou verre par vue, toujours avec le mot du statut. ---- */
+  --c-red-metal: #870b13; /* rouge métallique : boutons décision, titres en dégradé */
+  --c-red-glass: #930d0b; /* rouge verrier : panneaux, bandes, dossier d’équipe */
+  --c-orange-glass: #d01004; /* orange verrier : prix, accents « À valider » */
+  --c-anthracite: #454546; /* gris anthracite : dos des dossiers */
+  --red-metal-gradient: linear-gradient(115deg, #4d0709 0%, var(--c-red-metal) 32%, #c81e2b 50%, var(--c-red-metal) 68%, #5a070d 100%);
+  --red-glass-gradient: linear-gradient(180deg, #b3121f 0%, var(--c-red-glass) 55%, #6e0908 100%);
+  --orange-glass-gradient: linear-gradient(180deg, #ff5a47 0%, var(--c-orange-glass) 55%, #8a1012 100%);
+  /* Verre = dégradé + reflet en diagonale (même rendu que les dossiers, voir ds/icons.js « glass-* ») */
+  --glass-black-gradient: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.22) 48%, rgba(255,255,255,.05) 55%, transparent 70%), linear-gradient(180deg, #1c1c1a, var(--c-black));
+  --glass-red-gradient: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.45) 48%, rgba(255,255,255,.08) 55%, transparent 70%), var(--red-glass-gradient);
+  --glass-orange-gradient: linear-gradient(105deg, transparent 25%, rgba(255,179,122,.55) 46%, rgba(242,166,108,.15) 56%, transparent 72%), var(--orange-glass-gradient);
+  --price: var(--orange-glass-gradient); /* prix (accueil) : texte en orange verrier, classe .price-grad */
 
   /* Nuances secondaires (états, illustrations, logos), nommées famille-luminosité */
   --c-amber-50: #fbbc05;
@@ -137,6 +154,12 @@
   --c-teal-46: #1fb8cd;
   --c-violet-58: #8e75b2;
   --c-violet-96: #f1ebfd;
+
+  /* ---- Alias des pages du connecteur (mcp-*.html, ds/connecteur.css) ---- */
+  --cn-ink: var(--c-ink); --cn-ink2: var(--c-ink-2); --cn-muted: var(--c-muted);
+  --cn-line: color-mix(in srgb, var(--c-ink) 10%, transparent);
+  --cn-paper: var(--c-gray-98); --cn-panel: var(--c-white); --cn-soft: var(--c-gray-95);
+  --cn-red: var(--c-red); --cn-ok: var(--c-green-30a);
 
   /* ---- Jetons d’usage du site réel (app/src/design/tokens.css) ---- */
   /* Surfaces */

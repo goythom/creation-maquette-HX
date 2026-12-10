@@ -11,18 +11,28 @@ Le menu de gauche de la planche est dans `board.js` (`const groups = [...]`).
 | une couleur | `ds/tokens.css`, palette `--c-*` | toutes les pages : les 23 feuilles et les styles écrits dans les pages n'utilisent que ces jetons |
 | fonds, encres, filets, ombres, arrondis, espacements, polices | `ds/tokens.css`, jetons d'usage (`--paper`, `--ink`, `--radius`, `--shadow-panel`…) | toutes les pages |
 | le style d'un composant | `ds/css/<feuille>.css` (copies de `app/src` du site) | toutes les pages qui chargent cette feuille |
+| la palette industrielle (rouge métal, rouge et orange verriers, anthracite), les dégradés métal/verre, le prix | `ds/tokens.css` (`--c-red-metal`, `--c-red-glass`, `--c-orange-glass`, `--c-anthracite`, `--*-gradient`, `--price`) | dossiers en verre de toutes les pages, prix de l'accueil, rendus `.mat-*` |
 | une icône ou un petit dessin | `ds/icons.js` | partout où `<svg data-i="nom">` l'utilise |
 | la barre du haut de l'application | `ds/kit.js` (`TOP`) | toutes les pages de l'application |
 | le connecteur pour agents IA | `ds/connecteur.css` | les 9 pages `mcp-*` |
 
-`ds-overview.html` montre la palette, les jetons, les polices, les formes et toutes les icônes, lus en direct dans ces fichiers.
+`ds-overview.html` (« Jetons et composants ») montre la palette, la palette industrielle, les jetons, les polices, les formes et toutes les icônes, lus en direct dans ces fichiers.
+
+### Système de design v4 (Drive « Coheld Design System », dossiers v4 - Maquette et v4 - Claude)
+
+- Palette principale réduite à 10 jetons. Bleu, vert, violet et ambre sont retirés comme couleurs Coheld ; ils restent définis seulement pour les logos et quelques états du site réel.
+- Palette industrielle : matière, jamais de grand aplat plat, au plus un rouge métal ou verre par vue, toujours avec le mot du statut.
+- Dossiers : verre noir (personnel), verre rouge (équipe), verre orange (archivé), dos anthracite. Leurs dégradés sont partagés (`window.COHELD_DEFS` dans `ds/icons.js`, posés une fois par `ds/kit.js`).
+- Prix de l'accueil en orange verrier : jeton `--price`, classe `.price-grad` (`ds/css/materials.css`).
+- Icônes redessinées : `cb-file-src`, `dessin`, `es-status-deduite`, `lp-panel-icon`, `lp-pop`, `unplug`, nouvelle icône `file` ; fichiers `vf-file-4/6/8` recolorés sans bleu, vert ni violet.
 
 ## Fichiers
 
 - `ds/app.css` : feuille commune, dans l'ordre du site (polices, jetons, puis `base`, `components`, `styles`, `shell`, `memory`, `home`, `brand`, `login`, `errorBoundary`). Chaque page ajoute ensuite ses feuilles propres, comme le site.
 - `ds/fonts.css`, `ds/fonts/` : Space Grotesk, Instrument Sans, Geist, Geist Mono.
 - `ds/img/` : logos des agents, images de la page « Ce qu'on entend », vidéo de démonstration.
-- `ds/kit.js` : dessine les icônes, construit la barre du haut (`<header data-part="app-top" data-on="/projects" data-badge="12" data-avatar="C">`), ouvre une page déjà défilée (`<body data-scroll>`), rend la maquette inerte.
+- `ds/css/materials.css` : rendus métal et verre (`.mat-*`) et prix (`.price-grad`), à partir des jetons.
+- `ds/kit.js` : dessine les icônes, pose les dégradés partagés des dossiers, construit la barre du haut (`<header data-part="app-top" data-on="/projects" data-badge="12" data-avatar="C">`), ouvre une page déjà défilée (`<body data-scroll>`), rend la maquette inerte.
 
 ## Vérification
 
