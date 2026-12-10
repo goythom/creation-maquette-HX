@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Itération 3 · Audit de la connexion</title>
+<!-- Workflow Drive « v4 - Claude / 04 » : étape A (auditer, sans solution). Captures de coheld-proposition/login*.html avant refonte. -->
+<link rel="stylesheet" href="ds/app.css">
+<style>
+  body { background: var(--c-surface); }
+  .au { max-width: 1120px; margin: 0 auto; padding: 48px var(--gutter) 96px; color: var(--ink); font-family: var(--font-body); }
+  .au h1 { font: 600 40px/1.1 var(--font-display); letter-spacing: -0.03em; margin: 0 0 10px; }
+  .au h2 { font: 600 24px/1.2 var(--font-display); letter-spacing: -0.02em; margin: 64px 0 6px; }
+  .au h3 { font: 600 16px/1.3 var(--font-display); margin: 0 0 10px; }
+  .au p { margin: 0 0 14px; line-height: 1.55; max-width: 760px; }
+  .au .muted { color: var(--muted); }
+  .au code { font-family: var(--font-mono); font-size: 13px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 28px 0 8px; }
+  .kpi { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 16px 18px; }
+  .kpi b { display: block; font: 600 30px/1.1 var(--font-display); letter-spacing: -0.02em; }
+  .kpi span { color: var(--muted); font-size: 13.5px; }
+  .card { background: var(--c-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-panel); padding: 22px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); font-size: 13px; }
+  td.n { font: 600 15px var(--font-mono); white-space: nowrap; }
+  .sec { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 18px; }
+  .sec figure { margin: 0; display: grid; gap: 10px; }
+  .sec img { width: 100%; height: auto; display: block; border-radius: var(--radius); box-shadow: var(--shadow-panel); background: var(--c-white); }
+  .sec .mob { max-width: 240px; }
+  .sec figcaption { font-size: 12.5px; color: var(--muted); }
+  ul.f { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  ul.f li { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 12px 14px; line-height: 1.5; font-size: 14.5px; }
+  .t { display: inline-block; font: 600 11.5px/1 var(--font-body); padding: 4px 7px; border-radius: 999px; margin-right: 6px; vertical-align: 1px; background: var(--c-surface-2); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--hairline); }
+  .t.r1 { background: var(--c-ink); color: var(--c-white); box-shadow: none; }
+  .t.r2 { background: var(--c-white); color: var(--c-ink); box-shadow: inset 0 0 0 1.5px var(--c-ink); }
+  .t.r3 { background: var(--c-anthracite); color: var(--c-white); box-shadow: none; }
+  .keep { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .keep div { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 14px 16px; font-size: 14.5px; line-height: 1.5; }
+  .keep b { display: block; margin-bottom: 4px; }
+  .next { margin-top: 64px; }
+  @media (max-width: 860px) { .sec { grid-template-columns: 1fr; } .au h1 { font-size: 32px; } }
+</style>
+</head>
+<body>
+<main class="au">
+  <p class="muted">Coheld · proposition — itération 3, étape A (audit) · 2026-12-10</p>
+  <h1>Audit de la page de connexion</h1>
+  <p>Ce qui ne va pas, et où exactement, avant toute modification. Pages auditées : les trois états de la connexion (e-mail, mot de passe, mot de passe faux), identiques au site, capturés à 1440, 768 et 390 px.</p>
+  <p class="muted">Grilles : vos trois règles — <span class="t r1">R1 Texte</span> textes courts, <span class="t r2">R2 Espace</span> espacement, alignement, respiration, <span class="t r3">R3 Forme</span> la meilleure forme pour chaque information — plus une grille adaptée à une page de connexion (clarté, friction, erreurs, accessibilité, téléphone, cohérence avec l’accueil).</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>158</b><span>mots à 1440 px pour un seul champ (188 dans l’état « erreur »)</span></div>
+    <div class="kpi"><b>48 / 30 px</b><span>titre du panneau sombre contre titre du formulaire</span></div>
+    <div class="kpi"><b>0 sur 2</b><span>champs reliés à leur étiquette, aucun pré-remplissage</span></div>
+    <div class="kpi"><b>1 370 px</b><span>de haut à 768 px : la page défile</span></div>
+    <div class="kpi"><b>8 tailles</b><span>de texte, de 12 à 48 px</span></div>
+  </div>
+
+  <h2>Grille de la connexion (0 à 2 par point)</h2>
+  <div class="card">
+    <table>
+      <tr><th>Point</th><th>Note</th><th>Pourquoi</th></tr>
+      <tr><td>Clarté : où suis-je, que faire</td><td class="n">1</td><td>« Bon retour. », un champ, un bouton : clair. Mais le titre du panneau sombre (48 px, dégradé orange) est plus gros que celui du formulaire (30 px) : l’œil part d’abord à droite.</td></tr>
+      <tr><td>Friction</td><td class="n">2</td><td>Google en un clic, puis l’e-mail et le mot de passe une question à la fois.</td></tr>
+      <tr><td>Erreurs</td><td class="n">0</td><td>Le message tient dans une boîte grise qui ressemble à un champ désactivé : ni icône, ni mot « erreur », champ fautif non marqué, aide sur 2 lignes qui mélange deux solutions.</td></tr>
+      <tr><td>Accessibilité</td><td class="n">0</td><td>Étiquettes non reliées aux champs, aucun <code>autocomplete</code> (gestionnaires de mots de passe), erreur non annoncée, lien d’évitement « Aller au contenu » vers une cible qui n’existe pas.</td></tr>
+      <tr><td>Téléphone</td><td class="n">2</td><td>À 390 px, le panneau disparaît : le formulaire seul tient dans un écran.</td></tr>
+      <tr><td>Tablette</td><td class="n">1</td><td>À 768 px, le panneau passe sous le formulaire : 1 370 px pour se connecter.</td></tr>
+      <tr><td>Cohérence avec l’accueil</td><td class="n">0</td><td>L’accueil est passé au centré, noir et blanc, Big Shoulders, boutons encre, sans filets. La connexion garde l’ancien style : deux colonnes, panneau sombre, dégradé orange, bouton brique à halo, Space Grotesk, filets.</td></tr>
+      <tr><td><b>Total</b></td><td class="n">6 / 14</td><td>Sur les 7 points.</td></tr>
+    </table>
+  </div>
+
+  <h2>Ce qui marche, à garder</h2>
+  <div class="keep">
+    <div><b>Google en premier</b>La plupart des comptes viennent de Google : un clic suffit.</div>
+    <div><b>Une question à la fois</b>L’e-mail d’abord, le mot de passe ensuite, avec « Modifier » pour revenir.</div>
+    <div><b>La phrase de confiance</b>« Coheld ne lit ni votre mail, ni vos documents. » répond à la vraie peur, au bon moment.</div>
+    <div><b>« Mot de passe oublié ? »</b>À côté du champ, là où on le cherche.</div>
+    <div><b>Le téléphone</b>Formulaire seul, un écran, rien à faire défiler.</div>
+  </div>
+
+  <h2>Zone par zone</h2>
+
+  <h3 style="margin-top:28px">1 · La page entière, à 1440 px</h3>
+  <div class="sec">
+    <figure><img src="iter/a2-login-1440.jpg" alt="Connexion à 1440 px" loading="lazy"><figcaption>login.html à 1440 px, tel qu’en ligne aujourd’hui.</figcaption></figure>
+    <ul class="f">
+      <li><span class="t r2">R2 Espace</span>Deux axes : le logo est centré sur la page, le formulaire est calé à gauche de sa moitié (x = 212 px). L’œil ne sait pas où est le centre.</li>
+      <li><span class="t r3">R3 Forme</span>Trois fonds empilés : gris de page, cadre blanc arrondi, panneau noir. Le panneau noir à trame de points est la « coque sombre » que les garde-fous excluent.</li>
+      <li><span class="t r3">R3 Forme</span>Encore la police Space Grotesk : l’accueil, une page avant, parle en Big Shoulders. Passer de l’un à l’autre donne l’impression de changer de site.</li>
+    </ul>
+  </div>
+
+  <h3 style="margin-top:40px">2 · Le panneau sombre</h3>
+  <div class="sec">
+    <figure><img src="iter/a2-login-panneau-1440.jpg" alt="Panneau sombre à 1440 px" loading="lazy"></figure>
+    <ul class="f">
+      <li><span class="t r1">R1 Texte</span>Environ 105 mots : titre sur 3 lignes, accroche sur 2, deux citations d’agents, deux puces. C’est un deuxième accueil, lu par quelqu’un qui veut juste entrer.</li>
+      <li><span class="t r3">R3 Forme</span>Titre 48 px en dégradé orange, plus fort que le formulaire. Orange et halo de points orange : la couleur décore ; sur l’accueil, elle est réservée au rouge métallique, par petites touches.</li>
+      <li><span class="t">Preuve</span>Les deux citations (Claude, ChatGPT) sont des scènes inventées, sans l’étiquette « Scénario illustré · noms fictifs ».</li>
+      <li><span class="t r2">R2 Espace</span>Cartes de citations et filet autour : des lignes, là où l’accueil n’en a plus.</li>
+    </ul>
+  </div>
+
+  <h3 style="margin-top:40px">3 · Le formulaire</h3>
+  <div class="sec">
+    <figure><img src="iter/a2-login-1440.jpg" alt="Formulaire à 1440 px" loading="lazy" style="object-fit:cover;object-position:18% 40%;aspect-ratio:4/3"></figure>
+    <ul class="f">
+      <li><span class="t r1">R1 Texte</span>« Connectez-vous pour retrouver votre espace et vos projets. » passe sur 2 lignes sous un titre qui dit déjà tout.</li>
+      <li><span class="t r2">R2 Espace</span>Trois filets : deux autour de « ou avec votre e-mail », un au-dessus des mentions.</li>
+      <li><span class="t r3">R3 Forme</span>Bouton brique en dégradé avec un halo orange flou dessous (déjà relevé sur l’accueil) : il se lit comme une tache. L’action principale de l’accueil est désormais un bouton encre.</li>
+      <li><span class="t">Accessibilité</span>« E-mail » est dans un <code>&lt;label&gt;</code> vide, le champ est à côté : cliquer sur l’étiquette ne place pas le curseur, un lecteur d’écran annonce « champ » sans nom. Aucun <code>autocomplete="email"</code> ni <code>current-password</code>.</li>
+    </ul>
+  </div>
+
+  <h3 style="margin-top:40px">4 · Mot de passe faux</h3>
+  <div class="sec">
+    <figure><img src="iter/a2-login-erreur-1440.jpg" alt="Message d’erreur à 1440 px" loading="lazy"><figcaption>login-wrong.html : le message est la boîte grise sous le mot de passe.</figcaption></figure>
+    <ul class="f">
+      <li><span class="t r3">R3 Forme</span>Boîte grise bordée, de la même hauteur que les champs : elle ressemble à un champ désactivé, pas à une erreur. Pas d’icône, pas de couleur, pas le mot « erreur ».</li>
+      <li><span class="t r3">R3 Forme</span>Le champ mot de passe n’est pas marqué : rien ne dit quoi corriger.</li>
+      <li><span class="t r1">R1 Texte</span>Aide de 2 lignes qui mélange deux solutions (Google, ou « Mot de passe oublié ») ; centrée alors que les champs sont calés à gauche.</li>
+      <li><span class="t">Accessibilité</span>Le message n’est pas annoncé (<code>role="alert"</code> absent) et n’est pas relié au champ.</li>
+    </ul>
+  </div>
+
+  <h3 style="margin-top:40px">5 · Tablette et téléphone</h3>
+  <div class="sec">
+    <figure style="grid-template-columns:1fr 1fr;align-items:start"><img src="iter/a2-login-768.jpg" alt="Connexion à 768 px" loading="lazy"><img src="iter/a2-login-390.jpg" alt="Connexion à 390 px" loading="lazy"><figcaption style="grid-column:1/-1">768 px, puis 390 px.</figcaption></figure>
+    <ul class="f">
+      <li><span class="t">Tablette</span>À 768 px, le panneau sombre passe sous le formulaire : 1 370 px de haut, il faut défiler pour voir la fin de la page de connexion.</li>
+      <li><span class="t r2">R2 Espace</span>Trois comportements selon la largeur (à côté, dessous, caché) : le panneau n’est indispensable nulle part.</li>
+      <li><span class="t">À garder</span>Le téléphone : formulaire seul, un écran.</li>
+    </ul>
+  </div>
+
+  <h2>Sur les trois états</h2>
+  <ul class="f" style="margin-top:14px">
+    <li><span class="t">Navigation</span>« Créer un compte » et « Modifier » sont des boutons qui ne mènent nulle part dans la maquette ; « EN » renvoie à la même page française.</li>
+    <li><span class="t">Accessibilité</span>« Aller au contenu » pointe vers <code>#contenu</code>, qui n’existe pas.</li>
+    <li><span class="t r1">R1 Texte</span>« Coheld ne lit ni votre mail » : « mail » au singulier, à côté de « e-mail » dans le champ.</li>
+  </ul>
+
+  <div class="next">
+    <h2>Étape suivante : B, les références</h2>
+    <p>Écrans de connexion réels (Screenrove) : formulaire centré, erreur dans le champ, une seule action forte. Inspo et regards.design ne couvrent que les sites vitrines : ils n’ont pas de vrai écran de connexion. Puis la refonte, dans la police et la direction de l’accueil.</p>
+  </div>
+</main>
+</body>
+</html>
