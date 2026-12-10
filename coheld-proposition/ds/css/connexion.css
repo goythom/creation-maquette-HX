@@ -128,3 +128,73 @@
 @media (prefers-reduced-motion: reduce) {
   .cx-btn, .cx-field input { transition: none; }
 }
+
+/* ============================================================
+   Connecteur pour agents IA (mcp-*), v3 : mêmes pièces, plus quelques-unes.
+   ============================================================ */
+/* Pastilles : erreur (rouge métallique, avec l'icône) et Coheld (encre). */
+.cx-badge.is-error { background: color-mix(in srgb, var(--c-red-metal) 8%, var(--paper)); color: var(--c-red-metal); }
+.cx-badge.is-ink { background: var(--ink); color: var(--c-white); }
+.cx-code { margin-top: 22px !important; font-family: var(--font-mono); font-size: 12px; font-stretch: 85%; letter-spacing: .04em; color: var(--muted); }
+
+/* L'agent et Coheld, reliés par trois points dont celui du milieu en rouge métallique. */
+.cx-pair { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 18px; }
+.cx-pair .cx-badge { margin: 0; }
+.cx-pair .cx-badge:first-child { background: var(--paper); box-shadow: inset 0 0 0 1px var(--hairline-strong); }
+.cx-dots { display: flex; gap: 5px; }
+.cx-dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--c-gray-80, #c9c8c3); }
+.cx-dots i:nth-child(2) { background: var(--red-metal-gradient); }
+
+/* Adresse à copier : la même plaque que sur l'accueil. */
+.cx-url { display: flex; align-items: center; gap: 8px; margin-top: 24px; padding: 6px 6px 6px 16px; border-radius: 12px; background: var(--c-surface); text-align: left; }
+.cx-url code { flex: 1; min-width: 0; font-family: var(--font-mono); font-size: 13px; font-stretch: 80%; color: var(--ink); overflow-wrap: anywhere; }
+.cx-url button { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border: 0; border-radius: var(--radius-pill); background: var(--ink); color: var(--c-white); font: 600 14px/1 var(--font-body); cursor: pointer; }
+.cx-url button:hover { background: var(--c-black); }
+
+/* Étapes numérotées : chiffres au pochoir en rouge métallique, comme « Prêt en 2 minutes » sur l'accueil. */
+.cx-steps { list-style: none; display: grid; gap: 10px; margin: 24px 0 0; padding: 16px; border-radius: 14px; background: var(--c-surface); font-size: 14px; color: var(--ink-2); text-align: left; counter-reset: cx; }
+.cx-steps li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: baseline; counter-increment: cx; }
+.cx-steps li::before { content: counter(cx); font-family: 'Big Shoulders Stencil Variable', var(--font-display); font-size: 20px; font-weight: 800; line-height: 1; background: var(--red-metal-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.cx-steps .cx-url { margin-top: 8px; }
+
+/* Agents compatibles, logos en couleur. */
+.cx-agents { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; margin-top: 18px !important; font-size: 13px; color: var(--ink-2); }
+.cx-agents span { display: inline-flex; align-items: center; gap: 6px; }
+.cx-agents svg, .cx-agents img { width: 16px; height: 16px; }
+
+/* Compte connecté (autorisation). */
+.cx-account { display: flex; align-items: center; gap: 12px; margin-top: 24px; padding: 10px 16px 10px 10px; border-radius: 12px; background: var(--c-surface); text-align: left; }
+.cx-account .cx-av { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: var(--c-white); font: 600 13px/1 var(--font-body); }
+.cx-account div { flex: 1; min-width: 0; display: grid; font-size: 14px; line-height: 1.35; }
+.cx-account b { font-weight: 600; }
+.cx-account div span { color: var(--muted); overflow-wrap: anywhere; }
+.cx-account a { font-size: 14px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Droits demandés : une ligne par droit, l'état en mots avec une coche. */
+.cx-perm { list-style: none; display: grid; gap: 14px; margin: 12px 0 0; padding: 16px; border-radius: 14px; background: var(--c-surface); text-align: left; }
+.cx-perm li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: start; }
+.cx-perm-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.cx-perm li > svg { margin-top: 2px; color: var(--ink); }
+.cx-perm b { display: block; font-size: 15px; font-weight: 600; }
+.cx-perm p { font-size: 13px; line-height: 1.45; color: var(--muted); }
+.cx-tag { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: var(--radius-pill); background: var(--paper); font-size: 12px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+
+/* Avertissement : encadré avec icône, sans rose. */
+.cx-warn { display: grid; grid-template-columns: 18px 1fr; gap: 10px; margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, var(--c-red-metal) 7%, var(--paper)); font-size: 14px; line-height: 1.45; text-align: left; }
+.cx-warn svg { margin-top: 1px; color: var(--c-red-metal); }
+
+/* Deux choix côte à côte : refuser (contour), autoriser (encre). */
+.cx-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+
+/* Après les boutons : ce qui se passe ensuite, en petit et sans fond. */
+.cx-facts.is-small { margin-top: 16px; padding: 0 4px; background: none; font-size: 13px; color: var(--muted); }
+.cx-facts.is-small svg { color: var(--muted); }
+.cx-facts a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.cx-switch, .cx-lead { text-wrap: balance; }
+.cx-url + .cx-back, .cx-steps + .cx-url { margin-top: 16px; }
+
+@media (max-width: 400px) {
+  .cx-url button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .cx-url button { width: 36px; padding: 0; justify-content: center; }
+  .cx-url code { white-space: nowrap; overflow-wrap: normal; }
+}

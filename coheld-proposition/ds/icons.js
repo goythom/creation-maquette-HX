@@ -34,6 +34,7 @@ window.COHELD_ICONS = {
   "es-status-confirmee": {a: {"viewBox": "0 0 12 12"}, h: "<circle cx=\"6\" cy=\"6\" fill=\"currentColor\" r=\"4.1\"></circle>"},
   "es-status-deduite": {a: {"viewBox": "0 0 12 12"}, h: "<path d=\"M6 2.1 9.9 6 6 9.9 2.1 6z\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-width=\"1.5\"></path><circle cx=\"6\" cy=\"6\" fill=\"currentColor\" r=\"1.35\"></circle>"},
   "es-status-provisoire": {a: {"viewBox": "0 0 12 12"}, h: "<path d=\"M6 1.9a4.1 4.1 0 1 1 0 8.2z\" fill=\"currentColor\"></path><circle cx=\"6\" cy=\"6\" fill=\"none\" r=\"4.1\" stroke=\"currentColor\" stroke-width=\"1.5\"></circle>"},
+  "eye": {a: null, h: "<path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle>"},
   "hash": {a: null, h: "<line x1=\"4\" x2=\"20\" y1=\"9\" y2=\"9\"></line><line x1=\"4\" x2=\"20\" y1=\"15\" y2=\"15\"></line><line x1=\"10\" x2=\"8\" y1=\"3\" y2=\"21\"></line><line x1=\"16\" x2=\"14\" y1=\"3\" y2=\"21\"></line>"},
   "layout-grid": {a: null, h: "<rect height=\"7\" rx=\"1\" width=\"7\" x=\"3\" y=\"3\"></rect><rect height=\"7\" rx=\"1\" width=\"7\" x=\"14\" y=\"3\"></rect><rect height=\"7\" rx=\"1\" width=\"7\" x=\"14\" y=\"14\"></rect><rect height=\"7\" rx=\"1\" width=\"7\" x=\"3\" y=\"14\"></rect>"},
   "list": {a: null, h: "<path d=\"M3 5h.01\"></path><path d=\"M3 12h.01\"></path><path d=\"M3 19h.01\"></path><path d=\"M8 5h13\"></path><path d=\"M8 12h13\"></path><path d=\"M8 19h13\"></path>"},
