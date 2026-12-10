@@ -305,3 +305,10 @@
 @media (max-width: 1240px) { .ld-links { gap: var(--sp-5); font-size: 14px; } .ld-nav-end { gap: var(--sp-3); font-size: 14px; } }
 @media (max-width: 1060px) { .ld-links { display: none; } .ld-nav-in { grid-template-columns: 1fr auto; } }
 .ld-nav .ld-brand { justify-self: start; }
+
+/* ---------- v6 · Espacements (retour de Louis : « trop grand ? ») ----------
+   Un seul blanc entre deux parties : 160 px sur ordinateur, 112 px sur téléphone (2 × --ld-band).
+   L'accueil et la vidéo restent collés ; même blanc avant le panneau noir et avant le pied de page. */
+.ld { --ld-band: clamp(56px, 5.6vw, 80px); }
+.ld .lp-demo.lp-wrap { padding-bottom: var(--ld-band); }
+.ld-foot { padding-top: var(--ld-band); }
