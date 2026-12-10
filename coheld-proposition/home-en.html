@@ -302,9 +302,18 @@ document.querySelectorAll('[data-copy]').forEach(function (b) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !relay.animate) { relay.classList.add('is-still'); return; }
   var i = 0, visible = true, ease = 'cubic-bezier(0.32, 0.72, 0, 1)';
   new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(relay);
-  function swap(el, html, delay) {
-    return el.animate([{ opacity: 1, transform: 'none', filter: 'blur(0)' }, { opacity: 0, transform: 'translateY(-55%)', filter: 'blur(4px)' }], { duration: 220, delay: delay, easing: 'ease-in', fill: 'forwards' })
-      .finished.then(function () { el.innerHTML = html; return el.animate([{ opacity: 0, transform: 'translateY(55%)', filter: 'blur(4px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 380, easing: ease, fill: 'forwards' }).finished; });
+  var OUT = [{ opacity: 1, transform: 'none', filter: 'blur(0)' }, { opacity: 0, transform: 'translateY(-55%)', filter: 'blur(4px)' }];
+  var IN = [{ opacity: 0, transform: 'translateY(55%)', filter: 'blur(4px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }];
+  /* Les deux noms partent ensemble, puis les deux nouveaux arrivent ensemble :
+     on ne voit jamais le même agent des deux côtés, même pendant le changement. */
+  function swapBoth(a, b) {
+    return Promise.all([from.animate(OUT, { duration: 220, easing: 'ease-in', fill: 'forwards' }).finished,
+                        to.animate(OUT, { duration: 220, delay: 60, easing: 'ease-in', fill: 'forwards' }).finished])
+      .then(function () {
+        from.innerHTML = a; to.innerHTML = b;
+        return Promise.all([from.animate(IN, { duration: 380, easing: ease, fill: 'forwards' }).finished,
+                            to.animate(IN, { duration: 380, delay: 80, easing: ease, fill: 'forwards' }).finished]);
+      });
   }
   function travel() {
     var r = relay.getBoundingClientRect(), a = from.parentNode.getBoundingClientRect(), b = to.parentNode.getBoundingClientRect(), w = doc.offsetWidth;
@@ -323,7 +332,7 @@ document.querySelectorAll('[data-copy]').forEach(function (b) {
     var t = travel(); setTimeout(pulse, 1500);
     t.then(function () {
       i++; var n = pairs[i % pairs.length];
-      return Promise.all([swap(from, logo(n[0]), 300), swap(to, logo(n[1]), 420)]);
+      return new Promise(function (r) { setTimeout(r, 250); }).then(function () { return swapBoth(logo(n[0]), logo(n[1])); });
     }).then(function () { setTimeout(cycle, 350); });
   }
   setTimeout(cycle, 900);
