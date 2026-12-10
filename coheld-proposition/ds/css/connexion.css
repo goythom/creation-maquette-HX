@@ -4,7 +4,7 @@
    pas de filets, une touche de rouge métallique, bouton principal encre.
    Police : celle de l'accueil, <html data-police="signaletique"> + ds/css/polices.css
    (Big Shoulders pour le titre, Instrument Sans pour le texte, Martian Mono pour les étiquettes).
-   Utilisé par login.html, login-password.html, login-wrong.html.
+   Utilisé par login, login-password, login-wrong, signup, signup-sent, forgot, forgot-sent, reset.
    ============================================================ */
 
 .cx {
@@ -32,7 +32,9 @@
 
 /* ---------- Colonne ---------- */
 .cx-main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 0; }
-.cx-col { width: 100%; max-width: 360px; text-align: center; }
+.cx-col { width: 100%; max-width: 480px; text-align: center; }
+/* Le titre et l'accroche ont 480 px pour tenir sur une ligne ; le formulaire garde 360 px. */
+.cx-col > :not(.cx-label):not(h1):not(.cx-lead):not(.cx-badge) { max-width: 360px; margin-inline: auto; }
 
 /* Étiquette en lettrage d'usine, précédée d'une plaque de rouge métallique. */
 .cx-label { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; font-stretch: 85%; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
@@ -56,7 +58,7 @@
 .cx-google { margin-top: 28px; }
 
 /* « ou par e-mail » : une étiquette, sans filets de part et d'autre. */
-.cx-or { margin: 18px 0 14px !important; font-family: var(--font-mono); font-size: 12px; font-stretch: 85%; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.cx-or { margin: 18px auto 14px !important; font-family: var(--font-mono); font-size: 12px; font-stretch: 85%; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 
 /* ---------- Champs ---------- */
 .cx-form { display: grid; gap: 14px; margin: 0; text-align: left; }
@@ -86,6 +88,20 @@
 .cx-error b { display: block; font-weight: 600; }
 .cx-error a { white-space: nowrap; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
+/* Règle d'un champ (ex. « 10 caractères minimum »), sous le champ et relié à lui. */
+.cx-hint { font-size: 13px; color: var(--muted); }
+
+/* ---------- États « lien envoyé » : une plaque avec l'icône, l'adresse, les faits ---------- */
+.cx-badge { display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto 18px; border-radius: 16px; background: var(--c-surface); color: var(--ink); }
+.cx-mail { display: table; max-width: 100%; margin: 10px auto 0; padding: 4px 12px; border-radius: 6px; background: var(--c-surface); color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+.cx-facts { list-style: none; display: grid; gap: 8px; margin: 24px 0 0; padding: 16px; border-radius: 14px; background: var(--c-surface); font-size: 14px; color: var(--ink-2); text-align: left; }
+.cx-facts li { display: grid; grid-template-columns: 16px 1fr; gap: 10px; align-items: start; }
+.cx-facts svg { margin-top: 2px; color: var(--ink); }
+
+/* « Retour à la connexion » : un lien avec une flèche, pas un deuxième bouton. */
+.cx-back { display: inline-flex; align-items: center; gap: 6px; margin-top: 22px; font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.cx-back svg { flex: none; }
+
 .cx-submit { margin-top: 4px; }
 .cx-switch { margin-top: 22px !important; font-size: 14px; color: var(--muted); }
 .cx-switch a { font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
@@ -107,7 +123,7 @@
 @media (max-width: 480px) {
   .cx-top { padding-top: 20px; }
   .cx-main { padding: 28px 0; }
-  .cx h1 { font-size: 40px; }
+  .cx h1 { font-size: clamp(30px, 9.6vw, 40px); } /* titre sur une ligne jusqu’à 320 px */
 }
 @media (prefers-reduced-motion: reduce) {
   .cx-btn, .cx-field input { transition: none; }
