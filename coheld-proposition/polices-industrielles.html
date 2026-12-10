@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Itération 2 · Polices industrielles</title>
+<!-- Quatre styles de police plus bruts pour l'accueil de la proposition. Chaque style s'essaie sur la vraie page avec home.html?police=… (ds/css/polices.css). -->
+<link rel="stylesheet" href="ds/app.css">
+<link rel="stylesheet" href="ds/css/polices.css">
+<style>
+  body { background: var(--c-surface); }
+  .au { max-width: 1120px; margin: 0 auto; padding: 48px var(--gutter) 96px; color: var(--ink); font-family: var(--font-body); }
+  .au h1 { font: 600 40px/1.1 var(--font-display); letter-spacing: -0.03em; margin: 0 0 10px; }
+  .au h2 { font: 600 24px/1.2 var(--font-display); letter-spacing: -0.02em; margin: 64px 0 6px; }
+  .au p { margin: 0 0 14px; line-height: 1.55; max-width: 760px; }
+  .au .muted { color: var(--muted); }
+  .au a.lk { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--hairline-strong); }
+  .brief { background: var(--c-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-panel); padding: 20px 22px; margin: 22px 0 0; display: grid; gap: 14px; }
+  .brief p { margin: 0; font-size: 15px; }
+  .swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+  .swatches span { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px 0 6px; border-radius: 999px; background: var(--surface); font-size: 13px; }
+  .swatches i { width: 18px; height: 18px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+  .opts { display: grid; gap: 20px; margin-top: 20px; }
+  .opt { background: var(--c-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-panel); padding: 22px; display: grid; gap: 16px; }
+  .opt-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+  .opt-top h3 { font: 600 20px/1.2 var(--font-display); letter-spacing: -0.02em; margin: 0; }
+  .tag { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--c-white); background: linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,0) 35%), var(--red-metal-gradient); }
+  .opt-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .spec { background: var(--paper); border-radius: var(--radius); box-shadow: inset 0 0 0 1px var(--hairline); padding: 24px 22px; display: grid; gap: 12px; overflow: hidden; }
+  .spec .s-l { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .spec .s-h { margin: 0; color: var(--ink); text-transform: uppercase; text-wrap: balance; }
+  .spec .s-t { margin: 0; font-size: 16px; color: var(--ink-2); line-height: 1.5; }
+  .spec .s-p { margin: 0; display: flex; align-items: baseline; gap: 8px; font-size: 14px; color: var(--muted); }
+  .spec .s-p b { background: var(--red-metal-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; text-transform: uppercase; }
+  .spec .s-n { font-size: 13px; color: var(--ink); background: var(--surface); border-radius: 8px; padding: 8px 10px; }
+  .facts { margin: 0; display: grid; gap: 8px; font-size: 14.5px; line-height: 1.5; }
+  .facts div { display: grid; grid-template-columns: 7.5em 1fr; gap: 10px; }
+  .facts dt { color: var(--muted); font-size: 13.5px; }
+  .facts dd { margin: 0; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px; font-weight: 600; font-size: 14px; }
+  .btn.ink { background: var(--ink); color: var(--c-white); }
+  .btn.line { background: var(--c-white); color: var(--ink); box-shadow: inset 0 0 0 1px var(--hairline-strong); }
+  .shots { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 12px; align-items: start; }
+  .shots img { width: 100%; height: auto; display: block; border-radius: var(--radius); box-shadow: var(--shadow-panel); background: var(--c-white); }
+  .card { background: var(--c-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-panel); padding: 22px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--hairline); vertical-align: top; line-height: 1.5; }
+  th { font-weight: 600; color: var(--muted); font-size: 13px; }
+  td.n { font: 600 15px var(--font-mono); white-space: nowrap; }
+  td.b { font-weight: 600; white-space: nowrap; }
+  .refs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .refs div { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 14px 16px; font-size: 14px; line-height: 1.5; }
+  .refs b { display: block; margin-bottom: 2px; }
+  .refs .muted { font-size: 13px; }
+
+  /* Les quatre spécimens, mêmes réglages que ds/css/polices.css */
+  .sp-atelier .s-h { font: 800 52px/1 'Archivo Variable', sans-serif; font-stretch: 70%; letter-spacing: -0.01em; }
+  .sp-atelier .s-t { font-family: 'Archivo Variable', sans-serif; }
+  .sp-atelier .s-l, .sp-atelier .s-n { font-family: 'JetBrains Mono Variable', monospace; }
+  .sp-atelier .s-p b { font: 800 40px/1 'Archivo Variable', sans-serif; font-stretch: 70%; }
+
+  .sp-signaletique .s-h { font: 800 60px/1 'Big Shoulders Variable', sans-serif; }
+  .sp-signaletique .s-t { font-family: 'Instrument Sans', sans-serif; }
+  .sp-signaletique .s-l, .sp-signaletique .s-n { font-family: 'Martian Mono Variable', monospace; font-stretch: 85%; font-size: 11px; }
+  .sp-signaletique .s-n { font-size: 12px; }
+  .sp-signaletique .s-p b { font: 800 46px/1 'Big Shoulders Variable', sans-serif; }
+  .sp-signaletique .s-num { font: 800 34px/1 'Big Shoulders Stencil Variable', sans-serif; background: var(--red-metal-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+
+  .sp-plaque .s-h { font: 800 36px/1.06 'Archivo Variable', sans-serif; font-stretch: 125%; letter-spacing: -0.02em; }
+  .sp-plaque .s-t { font-family: 'Archivo Variable', sans-serif; }
+  .sp-plaque .s-l, .sp-plaque .s-n { font-family: 'IBM Plex Mono', monospace; }
+  .sp-plaque .s-p b { font: 800 30px/1 'Archivo Variable', sans-serif; font-stretch: 125%; }
+
+  .sp-gravure .s-h { font: 400 30px/1.3 'Michroma', sans-serif; letter-spacing: .02em; }
+  .sp-gravure .s-t { font-family: 'Archivo Variable', sans-serif; }
+  .sp-gravure .s-l, .sp-gravure .s-n { font-family: 'Martian Mono Variable', monospace; font-stretch: 85%; font-size: 11px; }
+  .sp-gravure .s-n { font-size: 12px; }
+  .sp-gravure .s-p b { font: 400 28px/1 'Michroma', sans-serif; }
+
+  @media (max-width: 860px) {
+    .opt-body, .shots { grid-template-columns: 1fr; }
+    .shots img + img { max-width: 260px; }
+    .au h1 { font-size: 32px; }
+    .sp-atelier .s-h { font-size: 40px; }
+    .sp-signaletique .s-h { font-size: 46px; }
+    .sp-plaque .s-h { font-size: 26px; }
+    .sp-gravure .s-h { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+<main class="au">
+  <p class="muted">Coheld · proposition — itération 2, police de l’accueil · 2026-12-10</p>
+  <h1>Une police plus brute, plus industrielle</h1>
+  <p>Quatre styles de police essayés sur la vraie page d’accueil, d’après votre décor : béton brut, acier noir, verrières. Seuls les titres, les prix et les petites étiquettes changent. Le texte courant reste très lisible, le logo Coheld ne bouge pas, et la page normale reste telle quelle tant que vous n’avez pas choisi.</p>
+
+  <div class="brief">
+    <p><b>Le décor.</b> Bureaux bruts dans un ancien bâtiment industriel : murs en béton et briques, sols en béton ciré, gaines et tuyaux visibles, grandes verrières d’acier noir. Ambiance crue et minérale, réchauffée par du bois et des plantes.</p>
+    <p><b>Ce que ça donne pour la police.</b> Des titres en capitales, comme les lettres peintes au pochoir sur les cuves et les escaliers ; des étiquettes en chasse fixe (machine à écrire), comme des marquages techniques ; la couleur reste celle de votre palette.</p>
+    <div class="swatches" aria-label="Palette">
+      <span><i style="background: var(--red-metal-gradient)"></i>Rouge métallique</span>
+      <span><i style="background: var(--red-glass-gradient)"></i>Rouge verrier</span>
+      <span><i style="background: var(--orange-glass-gradient)"></i>Orange verrier</span>
+      <span><i style="background: var(--c-black)"></i>Noir</span>
+      <span><i style="background: var(--c-white)"></i>Blanc</span>
+      <span><i style="background: linear-gradient(90deg, #2b2b2a, #6b6a66, #a9a7a1, #e9e8e4)"></i>Gris béton et acier</span>
+    </div>
+  </div>
+
+  <h2>Les quatre styles</h2>
+  <p class="muted">Chaque bouton ouvre la vraie page d’accueil dans ce style. Toutes les polices sont libres (licence SIL OFL), hébergées avec la maquette.</p>
+
+  <div class="opts">
+
+    <article class="opt" id="atelier">
+      <div class="opt-top"><h3>A · Atelier</h3><span class="tag">Recommandé</span></div>
+      <div class="opt-body">
+        <div class="spec sp-atelier">
+          <span class="s-l">Agents compatibles</span>
+          <p class="s-h">Garder, valider, reprendre.</p>
+          <p class="s-t">Arrêtez de réexpliquer votre projet à chaque IA. Coheld garde son contexte et le donne à tous vos agents.</p>
+          <p class="s-p"><b>4,99 $</b> par mois</p>
+          <span class="s-n">https://mcp.coheld.team/mcp</span>
+        </div>
+        <div style="display:grid; gap:14px">
+          <dl class="facts">
+            <div><dt>Titres</dt><dd>Archivo étroit, très gras, en capitales</dd></div>
+            <div><dt>Texte</dt><dd>Archivo, la même famille en largeur normale</dd></div>
+            <div><dt>Étiquettes</dt><dd>JetBrains Mono</dd></div>
+            <div><dt>L’effet</dt><dd>Brut et dense, comme des lettres peintes sur l’acier. Une seule famille pour tout le texte, donc très cohérent.</dd></div>
+            <div><dt>Mesures</dt><dd>Titre sur 2 lignes à 1440 px, 4 sur téléphone. Page : +125 px sur ordinateur, +45 px sur téléphone.</dd></div>
+          </dl>
+          <div class="btns"><a class="btn ink" href="home.html?police=atelier">Voir l’accueil en Atelier</a><a class="btn line" href="home-en.html?police=atelier">En anglais</a></div>
+        </div>
+      </div>
+      <div class="shots"><img src="iter/p2-atelier-1440.jpg" alt="Premier écran de l’accueil en style Atelier, sur ordinateur" loading="lazy" width="1120" height="498"><img src="iter/p2-atelier-390.jpg" alt="Premier écran en style Atelier, sur téléphone" loading="lazy" width="390" height="560"></div>
+    </article>
+
+    <article class="opt" id="signaletique">
+      <div class="opt-top"><h3>B · Signalétique d’usine</h3></div>
+      <div class="opt-body">
+        <div class="spec sp-signaletique">
+          <span class="s-l">Agents compatibles</span>
+          <p class="s-h">Garder, valider, reprendre.</p>
+          <p class="s-t">Arrêtez de réexpliquer votre projet à chaque IA. Coheld garde son contexte et le donne à tous vos agents.</p>
+          <p class="s-p"><b>4,99 $</b> par mois</p>
+          <p class="s-p"><span class="s-num">01</span> numéros d’étapes au pochoir</p>
+          <span class="s-n">https://mcp.coheld.team/mcp</span>
+        </div>
+        <div style="display:grid; gap:14px">
+          <dl class="facts">
+            <div><dt>Titres</dt><dd>Big Shoulders, très étroit, en capitales. Dessinée d’après les enseignes des usines et entrepôts de Chicago.</dd></div>
+            <div><dt>Numéros</dt><dd>Big Shoulders Stencil, au pochoir, en rouge métallique</dd></div>
+            <div><dt>Texte</dt><dd>Instrument Sans (celle d’aujourd’hui)</dd></div>
+            <div><dt>Étiquettes</dt><dd>Martian Mono</dd></div>
+            <div><dt>L’effet</dt><dd>Le plus « usine » des quatre, façon affiche. Très visible, mais les titres prennent plus de hauteur.</dd></div>
+            <div><dt>Mesures</dt><dd>Titre sur 2 lignes à 1440 px, 4 sur téléphone. Page : +353 px sur ordinateur, +280 px sur téléphone.</dd></div>
+          </dl>
+          <div class="btns"><a class="btn ink" href="home.html?police=signaletique">Voir l’accueil en Signalétique</a><a class="btn line" href="home-en.html?police=signaletique">En anglais</a></div>
+        </div>
+      </div>
+      <div class="shots"><img src="iter/p2-signaletique-1440.jpg" alt="Premier écran de l’accueil en style Signalétique d’usine, sur ordinateur" loading="lazy" width="1120" height="498"><img src="iter/p2-signaletique-390.jpg" alt="Premier écran en style Signalétique d’usine, sur téléphone" loading="lazy" width="390" height="560"></div>
+    </article>
+
+    <article class="opt" id="plaque">
+      <div class="opt-top"><h3>C · Plaque d’acier</h3></div>
+      <div class="opt-body">
+        <div class="spec sp-plaque">
+          <span class="s-l">Agents compatibles</span>
+          <p class="s-h">Garder, valider, reprendre.</p>
+          <p class="s-t">Arrêtez de réexpliquer votre projet à chaque IA. Coheld garde son contexte et le donne à tous vos agents.</p>
+          <p class="s-p"><b>4,99 $</b> par mois</p>
+          <span class="s-n">https://mcp.coheld.team/mcp</span>
+        </div>
+        <div style="display:grid; gap:14px">
+          <dl class="facts">
+            <div><dt>Titres</dt><dd>Archivo large et très gras, en capitales</dd></div>
+            <div><dt>Texte</dt><dd>Archivo</dd></div>
+            <div><dt>Étiquettes</dt><dd>IBM Plex Mono</dd></div>
+            <div><dt>L’effet</dt><dd>Lourd et posé, comme une plaque de machine. Moins de mots par ligne, donc des titres plus hauts sur téléphone.</dd></div>
+            <div><dt>Mesures</dt><dd>Titre sur 3 lignes à 1440 px, 5 sur téléphone. Page : +151 px sur ordinateur, identique sur téléphone.</dd></div>
+          </dl>
+          <div class="btns"><a class="btn ink" href="home.html?police=plaque">Voir l’accueil en Plaque d’acier</a><a class="btn line" href="home-en.html?police=plaque">En anglais</a></div>
+        </div>
+      </div>
+      <div class="shots"><img src="iter/p2-plaque-1440.jpg" alt="Premier écran de l’accueil en style Plaque d’acier, sur ordinateur" loading="lazy" width="1120" height="498"><img src="iter/p2-plaque-390.jpg" alt="Premier écran en style Plaque d’acier, sur téléphone" loading="lazy" width="390" height="560"></div>
+    </article>
+
+    <article class="opt" id="gravure">
+      <div class="opt-top"><h3>D · Gravure</h3></div>
+      <div class="opt-body">
+        <div class="spec sp-gravure">
+          <span class="s-l">Agents compatibles</span>
+          <p class="s-h">Garder, valider, reprendre.</p>
+          <p class="s-t">Arrêtez de réexpliquer votre projet à chaque IA. Coheld garde son contexte et le donne à tous vos agents.</p>
+          <p class="s-p"><b>4,99 $</b> par mois</p>
+          <span class="s-n">https://mcp.coheld.team/mcp</span>
+        </div>
+        <div style="display:grid; gap:14px">
+          <dl class="facts">
+            <div><dt>Titres</dt><dd>Michroma, très large et fin, en capitales espacées</dd></div>
+            <div><dt>Texte</dt><dd>Archivo</dd></div>
+            <div><dt>Étiquettes</dt><dd>Martian Mono</dd></div>
+            <div><dt>L’effet</dt><dd>Froid et usiné, comme une plaque gravée. Plus élégant que brut : la plus éloignée de votre décor.</dd></div>
+            <div><dt>Mesures</dt><dd>Titre sur 4 lignes à 1440 px, 5 sur téléphone. Page : +224 px sur ordinateur, +66 px sur téléphone.</dd></div>
+          </dl>
+          <div class="btns"><a class="btn ink" href="home.html?police=gravure">Voir l’accueil en Gravure</a><a class="btn line" href="home-en.html?police=gravure">En anglais</a></div>
+        </div>
+      </div>
+      <div class="shots"><img src="iter/p2-gravure-1440.jpg" alt="Premier écran de l’accueil en style Gravure, sur ordinateur" loading="lazy" width="1120" height="498"><img src="iter/p2-gravure-390.jpg" alt="Premier écran en style Gravure, sur téléphone" loading="lazy" width="390" height="560"></div>
+    </article>
+  </div>
+
+  <h2>Pour comparer : la police d’aujourd’hui</h2>
+  <p class="muted">Space Grotesk pour les titres, Instrument Sans pour le texte. Titre sur 2 lignes à 1440 px, 3 sur téléphone.</p>
+  <div class="shots"><img src="iter/p2-actuelle-1440.jpg" alt="Premier écran de l’accueil avec la police d’aujourd’hui, sur ordinateur" loading="lazy" width="1120" height="498"><img src="iter/p2-actuelle-390.jpg" alt="Premier écran avec la police d’aujourd’hui, sur téléphone" loading="lazy" width="390" height="560"></div>
+
+  <h2>Ma recommandation : A · Atelier</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>Critère</th><th>Atelier</th><th>Signalétique</th><th>Plaque d’acier</th><th>Gravure</th></tr></thead>
+      <tbody>
+        <tr><td class="b">Brut, industriel</td><td>Fort</td><td>Le plus fort</td><td>Fort</td><td>Faible</td></tr>
+        <tr><td class="b">Lisible sur téléphone</td><td>Oui, 4 lignes</td><td>Oui, 4 lignes</td><td>Moins, 5 lignes</td><td>Moins, 5 lignes</td></tr>
+        <tr><td class="b">Hauteur ajoutée (ordinateur)</td><td class="n">+125 px</td><td class="n">+353 px</td><td class="n">+151 px</td><td class="n">+224 px</td></tr>
+        <tr><td class="b">Cohérence</td><td>Une seule famille pour titres et texte</td><td>Deux familles + pochoir</td><td>Une seule famille</td><td>Deux familles très différentes</td></tr>
+        <tr><td class="b">Va avec un produit d’IA sérieux</td><td>Oui</td><td>Plutôt affiche, événement</td><td>Oui</td><td>Plutôt aéronautique</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:14px">Atelier donne l’effet béton et acier sans sacrifier la lecture, garde la page presque aussi courte qu’aujourd’hui et n’utilise qu’une famille pour tout le texte. Si vous voulez plus de caractère, Signalétique est l’option la plus « usine ». On peut aussi mélanger : les titres d’Atelier avec les numéros au pochoir de Signalétique.</p>
+
+  <h2>Références utilisées</h2>
+  <p class="muted">Liens seulement, les captures restent chez regards.design.</p>
+  <div class="refs">
+    <div><b><a class="lk" href="https://www.regards.design/sections/e2b/00">E2B · accueil</a></b>Titres étroits en capitales, étiquettes en chasse fixe : la base d’Atelier. <span class="muted">Produit pour agents d’IA, comme Coheld.</span></div>
+    <div><b><a class="lk" href="https://www.regards.design/sections/ai-waste-management-solutions-wastetide/01">Wastetide · accueil</a></b>Capitales larges et très grasses, texte en chasse fixe : la base de Plaque d’acier.</div>
+    <div><b><a class="lk" href="https://www.regards.design/sections/archer/00">Archer · accueil</a></b>Capitales très larges et espacées, façon plaque gravée : la base de Gravure.</div>
+  </div>
+
+  <h2>À trancher par vous</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>Question</th><th>Proposition</th></tr></thead>
+      <tbody>
+        <tr><td class="b">Quel style ?</td><td>A · Atelier, ou un mélange (Atelier + numéros au pochoir).</td></tr>
+        <tr><td class="b">Où l’appliquer ?</td><td>D’abord l’accueil (FR et EN). Ensuite, si ça vous plaît, les autres pages de la proposition.</td></tr>
+        <tr><td class="b">Les boutons ?</td><td>Je les ai laissés tels quels (arrondis, police du texte). Pour aller plus loin dans le brut, ils peuvent passer en angles droits avec le texte en capitales.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+</body>
+</html>
