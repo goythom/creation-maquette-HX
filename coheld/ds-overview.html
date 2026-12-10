@@ -3,33 +3,119 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coheld · Couleurs, textes et composants</title>
-<link rel="stylesheet" href="ds/ui.css">
+<title>Coheld · Système de design</title>
+<!-- Vue d'ensemble du système de design de la maquette : tout ce qui est affiché ici est lu en direct
+     dans ds/tokens.css et ds/icons.js, donc reste à jour quand on les modifie. -->
+<link rel="stylesheet" href="ds/app.css">
+<style>
+  .dsx { max-width: 1120px; margin: 0 auto; padding: 48px var(--gutter) 80px; color: var(--ink); font-family: var(--font-body); }
+  .dsx h1 { font: 600 40px/1.1 var(--font-display); letter-spacing: -0.03em; margin: 0 0 8px; }
+  .dsx h2 { font: 600 22px/1.2 var(--font-display); letter-spacing: -0.02em; margin: 48px 0 6px; }
+  .dsx p.lead, .dsx p.note { color: var(--muted); margin: 0 0 20px; max-width: 760px; }
+  .dsx code { font-family: var(--font-mono); font-size: 12.5px; }
+  .dsx .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .dsx .sw { border-radius: var(--radius); box-shadow: var(--shadow-panel); overflow: hidden; background: var(--panel); }
+  .dsx .sw i { display: block; height: 64px; box-shadow: inset 0 -1px 0 var(--hairline); }
+  .dsx .sw div { padding: 8px 10px 10px; font-size: 12.5px; line-height: 1.35; }
+  .dsx .sw b { display: block; font-family: var(--font-mono); font-weight: 500; font-size: 12px; }
+  .dsx .sw span { color: var(--muted); }
+  .dsx .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .dsx .box { width: 120px; height: 80px; background: var(--panel); display: grid; place-items: center; font-size: 12px; color: var(--muted); }
+  .dsx .ic { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
+  .dsx .ic div { display: grid; justify-items: center; gap: 8px; padding: 14px 6px 10px; border-radius: var(--radius-sm); box-shadow: var(--shadow-panel); background: var(--panel); font-size: 11.5px; color: var(--muted); text-align: center; word-break: break-all; }
+  .dsx .ic svg { width: 28px; height: 28px; color: var(--ink); }
+  .dsx .type p { margin: 0 0 10px; }
+</style>
+<script src="ds/icons.js" defer></script>
 <script src="ds/kit.js" defer></script>
 </head>
-<body data-shell="app">
-<main class="page">
-<div class="page-head"><div><h1>Système de design</h1><p>Toutes les pages de la maquette utilisent ces jetons (ds/tokens.css) et ces composants (ds/ui.css). Changer une couleur ou un rayon ici la change partout.</p></div><div class="row"></div></div>
-<div class="stack s6">
-<section class="stack"><div class="section-title"><h2>Couleurs</h2></div>
-<div class="grid g4"><div class="swatch"><div style="background:var(--c-page)"></div><p><b>Fond</b><br><span class="mono">--c-page</span></p></div><div class="swatch"><div style="background:var(--c-paper)"></div><p><b>Carte</b><br><span class="mono">--c-paper</span></p></div><div class="swatch"><div style="background:var(--c-sunk)"></div><p><b>Creux</b><br><span class="mono">--c-sunk</span></p></div><div class="swatch"><div style="background:var(--c-night)"></div><p><b>Nuit</b><br><span class="mono">--c-night</span></p></div><div class="swatch"><div style="background:var(--c-ink)"></div><p><b>Texte</b><br><span class="mono">--c-ink</span></p></div><div class="swatch"><div style="background:var(--c-muted)"></div><p><b>Texte discret</b><br><span class="mono">--c-muted</span></p></div><div class="swatch"><div style="background:var(--c-accent)"></div><p><b>Accent</b><br><span class="mono">--c-accent</span></p></div><div class="swatch"><div style="background:var(--c-primary)"></div><p><b>Bouton principal</b><br><span class="mono">--c-primary</span></p></div></div>
-<div class="grid g4"><div class="swatch"><div style="background:var(--c-ok)"></div><p><b>Validé</b><br><span class="mono">--c-ok</span></p></div><div class="swatch"><div style="background:var(--c-warn)"></div><p><b>À vérifier</b><br><span class="mono">--c-warn</span></p></div><div class="swatch"><div style="background:var(--c-danger)"></div><p><b>Danger</b><br><span class="mono">--c-danger</span></p></div><div class="swatch"><div style="background:var(--c-info)"></div><p><b>Info</b><br><span class="mono">--c-info</span></p></div></div></section>
-<section class="stack"><div class="section-title"><h2>Types de documents</h2></div>
-<div class="row"><div class="row s2"><span class="ftype brief " data-t="BRIEF"></span><span class="small">Brief</span></div><div class="row s2"><span class="ftype decision " data-t="DÉC"></span><span class="small">Décision</span></div><div class="row s2"><span class="ftype fact " data-t="FAIT"></span><span class="small">Fait</span></div><div class="row s2"><span class="ftype lesson " data-t="LEÇON"></span><span class="small">Leçon</span></div><div class="row s2"><span class="ftype instruction " data-t="CONS"></span><span class="small">Consigne</span></div><div class="row s2"><span class="ftype question " data-t="Q"></span><span class="small">Question</span></div><div class="row s2"><span class="ftype task " data-t="TÂCHE"></span><span class="small">Tâche</span></div><div class="row s2"><span class="ftype document " data-t="DOC"></span><span class="small">Document</span></div></div></section>
-<section class="grid g2">
-<div class="card stack"><span class="eyebrow">Textes</span><h1 class="hero-title">Titre héros</h1><h1>Titre de page</h1><h2>Titre de section</h2><h3>Titre de carte</h3><p class="lead">Texte d’introduction.</p><p>Texte courant de l’application.</p><p class="small muted">Texte discret, métadonnées.</p><p class="mono">conversation:Claude:2026-12-09</p></div>
-<div class="card stack"><span class="eyebrow">Boutons et étiquettes</span>
-<div class="row"><span class="btn primary"><i data-i="plus"></i>Nouveau projet</span><span class="btn accent">Commencer</span><span class="btn">Secondaire</span><span class="btn ghost">Discret</span><span class="btn danger">Supprimer</span></div>
-<div class="row"><span class="btn sm">Petit</span><span class="btn primary lg">Grand</span><span class="btn off">Désactivé</span></div>
-<div class="row"><span class="tag ">Neutre</span><span class="tag ok"><i data-i="check"></i>Validé</span><span class="tag warn">À vérifier</span><span class="tag danger">En retard</span><span class="tag info">Info</span><span class="tag dark">Équipe</span><span class="count">12</span></div>
-<div class="row"><span class="seg"><span class="on">Lecture et écriture</span><span>Lecture seule</span></span><span class="switch on"></span><span class="switch"></span></div>
-<div class="pills"><span class="on">Tout</span><span>Décisions</span><span>Faits</span></div></div>
-</section>
-<section class="grid g2">
-<div class="card stack"><span class="eyebrow">Champs</span><div class="field"><span class="label">E-mail</span><div class="input ">camille@exemple.fr</div></div><div class="field"><span class="label">Mot de passe</span><div class="input focus">••••••••••</div></div><div class="field"><span class="label">Titre</span><div class="input ph">Ex. : Refonte du site</div></div><div class="field"><span class="label">Mot de passe</span><div class="input error">••••</div><span class="hint error">Mot de passe incorrect.</span></div><div class="check"><span class="box on"></span>Case cochée</div></div>
-<div class="stack"><div class="list"><div class="item"><span class="avatar ">CM</span><div class="grow"><div>Camille Martin</div><div class="meta">camille@exemple.fr · Propriétaire</div></div><span class="tag ">Vous</span></div><div class="item"><span class="agent sm"><img src="ds/agents/claude.svg" alt=""></span><div class="grow"><div>Claude</div><div class="meta">Connecté il y a 8 min</div></div><span class="dot"></span></div><div class="item"><span class="ftype decision " data-t="DÉC"></span><div class="grow"><div>Hébergeur retenu</div><div class="meta">Décision · validée</div></div><span class="tag ok">Validé</span></div></div>
-<div class="callout info"><i data-i="alert"></i>Encadré d’information.</div><div class="callout warn"><i data-i="alert"></i>Encadré d’alerte.</div><div class="callout danger"><i data-i="alert"></i>Encadré d’erreur.</div></div>
-</section>
-</div></main>
+<body>
+<main class="dsx">
+  <h1>Système de design de la maquette</h1>
+  <p class="lead">Les pages de la maquette reprennent les vraies feuilles de style du site Coheld (<code>ds/css/</code>). Toutes leurs couleurs passent par la palette de <code>ds/tokens.css</code> : changer une valeur ici la change sur toutes les pages. Les icônes viennent de <code>ds/icons.js</code>.</p>
+
+  <h2>Palette principale</h2>
+  <p class="note">Jetons <code>--c-*</code> de <code>ds/tokens.css</code>.</p>
+  <div class="grid" id="pal-main"></div>
+
+  <h2>Nuances secondaires</h2>
+  <p class="note">États, illustrations, logos. Nommées famille et luminosité (<code>--c-red-93</code> : rouge, 93 % de luminosité).</p>
+  <div class="grid" id="pal-more"></div>
+
+  <h2>Jetons d’usage</h2>
+  <p class="note">Les noms utilisés par les feuilles du site (fond, encre, filets…), qui pointent vers la palette.</p>
+  <div class="grid" id="pal-use"></div>
+
+  <h2>Typographie</h2>
+  <div class="type">
+    <p style="font: 600 34px/1.1 var(--font-display); letter-spacing: -0.03em">Space Grotesk : titres</p>
+    <p style="font: 400 17px/1.5 var(--font-body)">Instrument Sans : texte courant du site public et des pages de connexion.</p>
+    <p style="font: 400 15px/1.5 var(--font-ui)">Geist : texte de l’application (tableau de bord, projets, documents).</p>
+    <p style="font: 400 13px/1.5 var(--font-code)">Geist Mono : noms de fichiers, commandes /ctx /sv /send</p>
+  </div>
+
+  <h2>Formes et profondeur</h2>
+  <div class="row">
+    <div class="box" style="border-radius: var(--radius-sm); box-shadow: var(--shadow-panel)">--radius-sm</div>
+    <div class="box" style="border-radius: var(--radius); box-shadow: var(--shadow-float)">--radius<br>--shadow-float</div>
+    <div class="box" style="border-radius: var(--radius-lg); box-shadow: var(--shadow-deep)">--radius-lg<br>--shadow-deep</div>
+    <div class="box" style="width: 160px; height: 44px; border-radius: var(--radius-pill); box-shadow: var(--shadow-panel)">--radius-pill</div>
+  </div>
+
+  <h2>Boutons</h2>
+  <div class="row">
+    <a class="btn btn--primary" href="#">Principal</a>
+    <a class="btn btn--secondary" href="#">Secondaire</a>
+    <a class="btn btn--ghost" href="#">Discret</a>
+    <a class="btn btn--primary btn--sm" href="#">Petit</a>
+    <span class="chip">Pastille</span>
+  </div>
+
+  <h2>Icônes et dessins</h2>
+  <p class="note">Une page écrit <code>&lt;svg data-i="nom"&gt;&lt;/svg&gt;</code> ; le dessin vient de <code>ds/icons.js</code>.</p>
+  <div class="ic" id="icons"></div>
+</main>
+<script>
+  /* Lit les jetons directement dans ds/tokens.css (aucune liste à tenir à jour ici). */
+  window.addEventListener('DOMContentLoaded', function () {
+    var vars = [];
+    function walk(rules) {
+      for (var i = 0; i < rules.length; i++) {
+        var r = rules[i];
+        if (r.cssRules && !r.selectorText) { try { walk(r.cssRules); } catch (e) {} }
+        if (r.styleSheet) { try { walk(r.styleSheet.cssRules); } catch (e) {} }
+        if (r.selectorText === ':root' && r.parentStyleSheet && /tokens\.css$/.test(r.parentStyleSheet.href || '')) {
+          for (var j = 0; j < r.style.length; j++) {
+            var p = r.style[j];
+            if (p.indexOf('--') === 0) vars.push([p, r.style.getPropertyValue(p).trim()]);
+          }
+        }
+      }
+    }
+    for (var s = 0; s < document.styleSheets.length; s++) { try { walk(document.styleSheets[s].cssRules); } catch (e) {} }
+    var main = ['white', 'ink', 'ink-2', 'muted', 'faint', 'surface', 'surface-2', 'black', 'red', 'orange', 'blue', 'green', 'violet', 'amber-ink'];
+    function swatch(target, name, value, color) {
+      var d = document.createElement('div'); d.className = 'sw';
+      var i = document.createElement('i'); i.style.background = color; d.appendChild(i);
+      var t = document.createElement('div');
+      var b = document.createElement('b'); b.textContent = name; t.appendChild(b);
+      var sp = document.createElement('span'); sp.textContent = value; t.appendChild(sp);
+      d.appendChild(t); document.getElementById(target).appendChild(d);
+    }
+    vars.forEach(function (v) {
+      var n = v[0], val = v[1];
+      if (n.indexOf('--c-') === 0) swatch(main.indexOf(n.slice(4)) > -1 ? 'pal-main' : 'pal-more', n, val, 'var(' + n + ')');
+      else if (/^(#|var\(--c-|color-mix)/.test(val) && !/shadow/.test(n)) swatch('pal-use', n, val, 'var(' + n + ')');
+    });
+    var box = document.getElementById('icons');
+    Object.keys(window.COHELD_ICONS || {}).forEach(function (k) {
+      var d = document.createElement('div');
+      d.innerHTML = '<svg data-i="' + k + '"></svg><span></span>';
+      d.querySelector('span').textContent = k;
+      box.appendChild(d);
+    });
+    window.COHELD_DRAW && window.COHELD_DRAW(box);
+  });
+</script>
 </body>
 </html>

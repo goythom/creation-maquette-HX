@@ -1,21 +1,25 @@
-/* Planche Coheld : maquette visuelle de toutes les pages (système de design dans coheld/ds/, voir coheld/README.md). */
+/* Planche Coheld : maquette visuelle 1:1 de toutes les pages du site (système de design dans coheld/ds/, voir coheld/README.md). */
 /* Coheld dans le board : onglet projet + sélection des pages sur le côté. Aucun autre projet n'est modifié. */
 (function(){
  const tabbar=document.getElementById('tabbar');if(!tabbar)return;
  /* Menu de gauche : [groupe, [[titre, fichier sans .html], …]]. Ajouter une page = une ligne ici + un fichier .html. */
  const groups=[
-  ["1 · Système de design", [["Couleurs, textes et composants", "ds-overview"]]],
-  ["2 · Site public", [["Accueil", "home"], ["Guide de démarrage", "guide"], ["FAQ", "faq"], ["Vos données", "your-data"], ["Ce qu’on entend", "research"], ["Direction artistique", "brand"]]],
-  ["3 · Pages légales", [["Mentions légales", "legal"], ["Politique de confidentialité", "privacy"], ["Conditions générales d’utilisation et de vente", "terms"], ["Sous-traitants", "subprocessors"], ["Accord de traitement des données", "dpa"]]],
-  ["4 · Compte et connexion", [["Connexion : e-mail", "login"], ["Connexion : mot de passe", "login-password"], ["Connexion : mot de passe incorrect", "login-wrong"], ["Créer un compte", "signup"], ["Après inscription : vérifiez votre boîte", "signup-sent"], ["Mot de passe oublié", "forgot"], ["Mot de passe oublié : lien envoyé", "forgot-sent"], ["Choisir un nouveau mot de passe", "reset"]]],
-  ["5 · Au quotidien", [["Depuis votre visite (tableau de bord)", "dashboard"], ["Premiers pas (nouveau compte)", "first-steps"], ["Boîte de réception", "inbox"], ["Partages et transferts", "shares"], ["Recherche", "search"], ["Mémoire", "memory"]]],
-  ["6 · Projets", [["Projets (grille)", "projects"], ["Projet : vue d’ensemble", "project"], ["Projet : fichiers", "project-files"], ["Projet : décisions", "project-decisions"], ["Projet : tâches", "project-tasks"], ["Projet vu par un invité (lecture seule)", "project-guest"]]],
-  ["7 · Documents", [["Hébergeur retenu", "doc-decision"], ["Brief (2 versions)", "doc-brief"], ["Coût de l’hébergement", "doc-fact-nosource"], ["Plan de lancement.md (à relire)", "doc-review"], ["Devis photographe.pdf", "doc-pdf"], ["Marges confidentielles.md (privé)", "doc-private"]]],
-  ["8 · Équipe et agents", [["Équipe et accès", "team"], ["Gérer l’équipe", "team-manage"], ["Mes connexions IA", "connections"], ["Mes connexions IA (aucun agent)", "connections-empty"]]],
-  ["9 · Réglages et compte", [["Réglages", "settings"], ["Abonnement", "billing"], ["Exports et sauvegardes", "exports"], ["Importer", "import"], ["Corbeille", "trash"], ["Indicateurs d’usage (propriétaire)", "metrics"], ["Administration (propriétaire)", "admin"]]],
-  ["10 · Fenêtres", [["Nouveau projet", "dlg-new-project"], ["Ajouter du contexte (texte ou fichier)", "dlg-add-context"], ["Qui a accès au projet, inviter", "dlg-access"], ["Connecter un agent", "dlg-connect-agent"], ["Proposer à un collègue", "dlg-propose"], ["Supprimer mon compte", "dlg-delete-account"]]],
-  ["11 · Connecteur MCP", [["Connecteur : accueil", "mcp-home"], ["Connecteur : se connecter (e-mail)", "mcp-login"], ["Connecteur : mot de passe", "mcp-password"], ["Connecteur : mot de passe incorrect", "mcp-wrong"], ["Connecteur : autoriser l’agent", "mcp-consent"], ["Erreur : connexion à refaire", "mcp-err-reconnect"], ["Erreur : lien invalide", "mcp-err-link"], ["Erreur : page introuvable", "mcp-err-404"], ["Erreur : trop d’essais", "mcp-err-rate"]]],
-  ["12 · États", [["Écran d’erreur après une mise à jour", "error-update"], ["Page introuvable (site)", "not-found"]]]
+  ["1 · Système de design", [["Jetons et composants", "ds-overview"]]],
+  ["2 · Site public", [["Accueil du site", "home"], ["Direction artistique", "brand"], ["Guide de démarrage", "guide"], ["FAQ", "faq"], ["Vos données", "your-data"], ["Ce qu’on entend", "research"]]],
+  ["3 · Pages légales", [["Mentions légales", "legal"], ["Confidentialité", "privacy"], ["Conditions", "terms"], ["Sous-traitants", "subprocessors"], ["Traitement des données", "dpa"]]],
+  ["4 · Connexion et compte", [["Se connecter : e-mail", "login"], ["Se connecter : mot de passe", "login-password"], ["Mot de passe incorrect", "login-wrong"], ["Créer un compte", "signup"], ["Inscription : vérifiez vos e-mails", "signup-sent"], ["Mot de passe oublié", "forgot"], ["Mot de passe oublié : lien envoyé", "forgot-sent"], ["Choisir un nouveau mot de passe", "reset"]]],
+  ["5 · Accueil", [["Depuis votre visite", "dashboard"]]],
+  ["6 · Projets", [["Projets", "projects"], ["Fenêtre : nouveau projet", "dlg-new-project"], ["Projet : vue d’ensemble", "project"], ["Projet : tous les fichiers", "project-files"], ["Fenêtre : ajouter du texte", "dlg-add-text"], ["Fenêtre : ajouter un fichier", "dlg-add-file"], ["Fenêtre : qui a accès, inviter", "dlg-access"], ["Projet personnel", "project-personal"], ["Projet d’équipe : Salon de mars", "project-team"]]],
+  ["7 · Documents", [["Brief (2 versions)", "doc-brief"], ["Décision", "doc-decision"], ["Décision avec options écartées", "doc-decision-options"], ["Fait de référence avec source", "doc-fact"], ["Fait de référence sans source", "doc-fact-nosource"], ["Leçon", "doc-lesson"], ["Consigne", "doc-instruction"], ["Question ouverte", "doc-question"], ["Document", "doc-document"], ["Document à relire", "doc-review"], ["Tâche en cours", "doc-task"], ["Fichier PDF importé", "doc-pdf"], ["Fichier privé partagé", "doc-private"], ["Écrit par l’agent de Karim", "doc-agent"], ["Fenêtre : proposer à un collègue", "dlg-propose"]]],
+  ["8 · Mémoire et recherche", [["Mémoire", "memory"], ["Recherche", "search"]]],
+  ["9 · Équipe et agents IA", [["Équipe et accès", "team"], ["Gérer l’équipe", "team-manage"], ["Connexions IA", "connections"], ["Fenêtre : connecter un agent", "dlg-connect-agent"]]],
+  ["10 · Partages", [["Boîte de réception", "inbox"], ["Partages", "shares"]]],
+  ["11 · Réglages et compte", [["Réglages", "settings"], ["Fenêtre : supprimer mon compte", "dlg-delete-account"], ["Abonnement", "billing"], ["Exports", "exports"], ["Importer", "import"], ["Corbeille", "trash"]]],
+  ["12 · Propriétaire", [["Indicateurs d’usage", "metrics"], ["Administration", "admin"], ["Écran d’erreur après une mise à jour", "error-update"]]],
+  ["13 · Karim (membre de l’équipe)", [["Accueil", "karim-dashboard"], ["Boîte de réception", "karim-inbox"], ["Projets", "karim-projects"]]],
+  ["14 · Léa (invitée, lecture seule)", [["Accueil", "lea-dashboard"], ["Projet en lecture seule", "lea-project"], ["Document en lecture seule", "lea-doc"]]],
+  ["15 · Sacha (nouveau compte)", [["Premiers pas", "sacha-first-steps"], ["Aucun projet", "sacha-projects"], ["Aucun agent", "sacha-connections"]]],
+  ["16 · Connecteur pour agents IA", [["Accueil du connecteur", "mcp-home"], ["Se connecter : e-mail", "mcp-login"], ["Se connecter : mot de passe", "mcp-password"], ["Mot de passe incorrect", "mcp-wrong"], ["Autoriser l’agent", "mcp-consent"], ["Erreur : reconnecter l’agent", "mcp-err-reconnect"], ["Erreur : lien invalide", "mcp-err-link"], ["Erreur : page introuvable", "mcp-err-404"], ["Erreur : trop d’essais", "mcp-err-rate"]]]
  ];
  const base=new URL('./',document.currentScript?document.currentScript.src:location.href).href;
  let language='fr';

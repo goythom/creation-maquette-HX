@@ -3,11 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coheld · Écran d’erreur après une mise à jour</title>
-<link rel="stylesheet" href="ds/ui.css">
+<title>Coheld</title>
+<!-- Maquette visuelle : copie 1:1 de « Error screen after an update » (/abonnement). Couleurs : ds/tokens.css. Icônes : ds/icons.js. -->
+<link rel="stylesheet" href="ds/app.css">
+<link rel="stylesheet" href="ds/css/billing.css">
+<link rel="stylesheet" href="ds/css/outils.css">
+<script src="ds/icons.js" defer></script>
 <script src="ds/kit.js" defer></script>
 </head>
-<body data-shell="app" data-nav="home">
-<main class="page"><div class="card empty" style="max-width:520px;margin:48px auto"><span class="agent lg"><i data-i="refresh" class="lg"></i></span><h3>Coheld vient d’être mis à jour</h3><p class="small muted">Rechargez la page pour utiliser la nouvelle version. Rien n’est perdu.</p><div class="row"><span class="btn primary">Recharger</span><span class="btn">Retour à l’accueil</span></div></div></main>
+<body>
+<!--page-->
+<div><main class="eb"><div class="eb-card"><h1>Coheld vient d’être mis à jour</h1><p>Rechargez la page pour utiliser la nouvelle version. Rien n’est perdu.</p><div class="eb-actions"><button class="btn primary" type="button">Recharger</button><a class="btn ghost" href="dashboard.html">Retour à l’accueil</a></div></div></main></div>
+<!--/page-->
 </body>
 </html>

@@ -1,0 +1,65 @@
+/* Copie de app/src/pages/outils/metrics.css (site Coheld). Couleurs remplacées par les jetons de ../tokens.css. */
+/* Indicateurs d'usage (/metrics) : tuiles de chiffres simples.
+   Préfixe .mt-, isolé comme le reste de la famille .ol-. */
+
+.mt-periods {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .mt-periods {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.mt-period {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.mt-period-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.mt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
+  gap: 10px;
+}
+.mt-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+.mt-tile b {
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.mt-tile span {
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.mt-note {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--faint);
+}

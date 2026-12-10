@@ -3,12 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coheld · Corbeille</title>
-<link rel="stylesheet" href="ds/ui.css">
+<title>Coheld</title>
+<!-- Maquette visuelle : copie 1:1 de « Trash » (/trash). Couleurs : ds/tokens.css. Icônes : ds/icons.js. -->
+<link rel="stylesheet" href="ds/app.css">
+<link rel="stylesheet" href="ds/css/outils.css">
+<script src="ds/icons.js" defer></script>
 <script src="ds/kit.js" defer></script>
 </head>
-<body data-shell="app" data-nav="settings">
-<main class="page narrow"><div class="page-head"><div><h1>Corbeille</h1><p>Les documents supprimés restent 30 jours, puis sont effacés.</p></div><div class="row"><span class="btn sm">Vider la corbeille</span></div></div>
-<div class="list"><div class="item"><span class="ftype md " data-t="MD"></span><div class="grow"><div>Ancienne arborescence.md</div><div class="meta">Refonte du site · supprimé par Claude il y a 2 j · effacé dans 28 j</div></div><span class="btn sm">Restaurer</span><span class="btn ghost sm">Supprimer</span></div><div class="item"><span class="ftype fact " data-t="FAIT"></span><div class="grow"><div>Budget provisoire</div><div class="meta">Refonte du site · supprimé il y a 5 j · effacé dans 25 j</div></div><span class="btn sm">Restaurer</span><span class="btn ghost sm">Supprimer</span></div></div></main>
+<body>
+<!--page-->
+<div><div class="mm"><header class="mm-top" data-avatar="C" data-badge="12" data-on="" data-part="app-top"></header><main class="mm-main"><div class="page-wrap mm-legacy"><div class="ol-page"><div class="ol-head"><div><h1>Corbeille</h1><div class="sub">Ce que vous avez demandé à vos agents de supprimer. Restaurez-le, ou supprimez-le définitivement : seul vous pouvez le faire, ici.</div></div><button class="btn o ol-danger"><svg class="lucide lucide-trash lucide-trash-2" data-i="trash" height="15" width="15"></svg>Vider la corbeille</button></div><div class="ol-section"><div class="ol-section-label">Documents</div><div class="ol-card ol-trash-list"><div class="ol-trash-row"><svg class="vf-file" data-i="vf-file-5" height="34" width="27.200000000000003"></svg><div class="ol-trash-main"><b>Brouillon à jeter.md</b><span>Lancement produit · supprimé il y a 51 min</span></div><button class="btn o"><svg class="lucide lucide-rotate-ccw" data-i="rotate-ccw" height="14" width="14"></svg>Restaurer</button><button class="btn o ol-danger"><svg class="lucide lucide-trash lucide-trash-2" data-i="trash" height="14" width="14"></svg>Supprimer</button></div></div></div></div></div></main></div><ul class="toast-viewport"></ul></div>
+<!--/page-->
 </body>
 </html>

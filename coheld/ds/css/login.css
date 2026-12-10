@@ -1,0 +1,183 @@
+/* Copie de app/src/design/login.css (site Coheld). Couleurs remplacées par les jetons de ../tokens.css. */
+/* ============================================================
+   Coheld — Connexion (9 décembre 2026)
+   Mise en page inspirée de Trendtrack : un grand cadre en deux parties,
+   formulaire à gauche, panneau de présentation à droite ; dans les couleurs
+   du Loft (papier, encre, rouge brique pour l'action, verrière orange).
+   Les jetons viennent de home.css (.lp).
+   ============================================================ */
+
+.auth {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 24px 18px;
+  background: var(--c-gray-95);
+}
+
+/* ---------- Logo centré ---------- */
+.auth-top { display: flex; justify-content: center; padding: 6px 0 22px; }
+.auth-brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--lp-display); font-size: 24px; font-weight: 600; letter-spacing: -0.03em; color: var(--lp-ink); }
+
+/* ---------- Le cadre ---------- */
+.auth-frame {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: 14px;
+  padding: 14px;
+  border-radius: 28px;
+  background: var(--lp-paper);
+  box-shadow: var(--lp-deep);
+}
+
+/* ---------- Formulaire ---------- */
+.auth-form { display: flex; align-items: center; justify-content: center; padding: 40px 44px; }
+.auth-form-inner { width: 100%; max-width: 400px; }
+.auth-form h1 { margin: 0; font-family: var(--lp-display); font-size: 30px; font-weight: 600; line-height: 1.1; letter-spacing: -0.035em; color: var(--lp-ink); }
+.auth-lead { margin: 10px 0 28px; font-size: 15px; line-height: 1.55; color: var(--lp-muted); text-wrap: pretty; }
+
+.auth-google {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; height: 50px; border-radius: 12px;
+  background: var(--lp-panel); color: var(--lp-ink) !important;
+  box-shadow: inset 0 0 0 1px var(--lp-line-2), 0 1px 2px color-mix(in srgb, var(--c-ink) 5%, transparent);
+  font-size: 15px; font-weight: 500; letter-spacing: -0.01em;
+  transition: background-color .16s var(--lp-ease), transform .16s var(--lp-ease);
+}
+.auth-google:hover { background: var(--lp-panel-2); }
+.auth-google:active { transform: scale(0.98); }
+.auth-google.is-primary { background: var(--lp-ink); color: var(--c-white) !important; box-shadow: 0 1px 2px color-mix(in srgb, var(--c-ink) 20%, transparent); }
+.auth-google.is-primary:hover { background: var(--c-black); }
+
+/* Séparateur « ou avec votre e-mail », filets de part et d'autre. */
+.auth .demo-card { margin: 0; padding: 0; border: 0; }
+.auth .demo-divider {
+  display: flex; align-items: center; gap: 14px;
+  margin: 24px 0 18px;
+  font-size: 13px; color: var(--lp-faint);
+}
+.auth .demo-divider::before, .auth .demo-divider::after { content: ''; flex: 1; height: 1px; background: var(--lp-line); }
+
+.auth .lp-field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px; }
+.auth .lp-field span { font-size: 13px; font-weight: 500; color: var(--lp-ink-2); }
+.auth .lp-field select,
+.auth .lp-field input {
+  width: 100%; height: 48px; padding: 0 14px;
+  border: 0; border-radius: 12px;
+  background: var(--lp-panel-2);
+  box-shadow: inset 0 0 0 1px var(--lp-line-2);
+  color: var(--lp-ink); font: inherit; font-size: 15px;
+  transition: box-shadow .15s var(--lp-ease), background-color .15s var(--lp-ease);
+}
+.auth .lp-field input[readonly] { background: transparent; color: var(--lp-ink-2); cursor: default; }
+.auth .lp-field input:focus,
+.auth .lp-field select:focus { outline: none; background: var(--lp-panel); box-shadow: inset 0 0 0 1px var(--lp-ink), 0 0 0 4px color-mix(in srgb, var(--c-ink) 6%, transparent); }
+
+/* Bouton secondaire (états d'envoi) et bouton principal rouge brique, avec la lueur verrière. */
+.auth .lp-btn {
+  width: 100%; min-height: 40px; padding: 0 14px;
+  border: 0; border-radius: 12px;
+  background: var(--lp-panel); box-shadow: inset 0 0 0 1px var(--lp-line-2);
+  color: var(--lp-ink); font: inherit; font-size: 14px; font-weight: 500;
+  cursor: pointer; transition: background-color .15s var(--lp-ease), transform .15s var(--lp-ease);
+}
+.auth .lp-btn:hover { background: var(--lp-fill); }
+.auth .lp-btn:active { transform: scale(0.98); }
+.auth .lp-btn:disabled { opacity: .55; cursor: default; transform: none; }
+.auth .lp-btn.is-primary {
+  position: relative; isolation: isolate;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 50px; margin-top: 6px;
+  background: linear-gradient(180deg, var(--c-red-55) 0%, var(--c-red) 52%, var(--c-red-36) 100%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--c-white) 35%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--c-black) 20%, transparent), 0 1px 2px color-mix(in srgb, var(--c-ink) 15%, transparent);
+  color: var(--c-white); font-size: 15px; font-weight: 600; letter-spacing: -0.01em;
+}
+.auth .lp-btn.is-primary::after {
+  content: ''; position: absolute; z-index: -1; left: 24%; right: 24%; bottom: -7px; height: 12px;
+  border-radius: 999px; background: linear-gradient(90deg, var(--c-orange-41), var(--c-orange-69)); filter: blur(9px); opacity: .5;
+  transition: opacity .3s var(--lp-ease);
+}
+.auth .lp-btn.is-primary:hover { background: linear-gradient(180deg, var(--c-red-51a) 0%, var(--c-red-41a) 52%, var(--c-red-33) 100%); }
+.auth .lp-btn.is-primary:hover::after { opacity: .8; }
+
+.auth .lp-field-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.auth .lp-login-link.is-quiet { font-size: 13px; color: var(--lp-muted); }
+.auth .lp-login-link.is-quiet:hover { color: var(--lp-ink); }
+/* « Pas encore de compte ? Créer un compte », sous le bouton, comme une ligne à part. */
+.auth .auth-switch { margin: 22px 0 0; font-size: 14px; color: var(--lp-muted); text-align: center; }
+.auth .auth-switch .lp-login-link { font-size: 14px; font-weight: 600; color: var(--lp-ink); }
+.auth .lp-login-link { padding: 0; border: 0; background: none; font: inherit; font-size: 13.5px; color: var(--lp-ink-2); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.auth .lp-login-link:hover { color: var(--lp-ink); }
+.auth .lp-login-card-lead { font-size: 14px; line-height: 1.6; color: var(--lp-muted); }
+.auth .lp-login-error {
+  margin: 14px 0 0; padding: 10px 12px; border-radius: 10px;
+  background: var(--lp-fill); box-shadow: inset 0 0 0 1px var(--lp-line-2);
+  font-size: 13px; line-height: 1.5; color: var(--lp-ink);
+}
+
+.auth-legal { margin: 28px 0 0; padding-top: 18px; border-top: 1px solid var(--lp-line); font-size: 12.5px; line-height: 1.7; color: var(--lp-faint); text-align: center; }
+.auth-legal a { color: var(--lp-ink-2); text-decoration: underline; text-underline-offset: 3px; }
+.auth-legal a:hover { color: var(--lp-ink); }
+
+/* ---------- Panneau de présentation (encre, trame de points) ---------- */
+.auth-show {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: flex; border-radius: 20px;
+  background: radial-gradient(120% 90% at 100% 0%, var(--c-gray-16) 0%, var(--c-ink) 58%), var(--c-ink);
+  color: var(--c-white);
+}
+.auth-show-dots { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(color-mix(in srgb, var(--c-white) 7.5%, transparent) 1px, transparent 1.3px); background-size: 13px 13px; }
+/* Un cercle de points orange, comme une lueur sous la verrière. */
+.auth-show-dots::after { content: ''; position: absolute; width: 380px; height: 380px; right: 4%; top: 30%;
+  background-image: radial-gradient(color-mix(in srgb, var(--c-orange-69) 55%, transparent) 1.1px, transparent 1.5px); background-size: 13px 13px;
+  -webkit-mask-image: radial-gradient(circle, var(--c-black) 0, color-mix(in srgb, var(--c-black) 50%, transparent) 38%, transparent 68%); mask-image: radial-gradient(circle, var(--c-black) 0, color-mix(in srgb, var(--c-black) 50%, transparent) 38%, transparent 68%); }
+.auth-show-inner { display: flex; flex-direction: column; width: 100%; padding: 52px 48px 36px; }
+.auth-show h2 { color: var(--c-white); margin: 0; max-width: 13em; font-family: var(--lp-display); font-size: clamp(34px, 3.4vw, 48px); font-weight: 600; line-height: 1.05; letter-spacing: -0.04em; text-wrap: balance; }
+.auth-show h2 span { display: block; background: linear-gradient(90deg, var(--c-orange-69) 0%, var(--c-orange) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.auth-show-lead { max-width: 32em; margin: 18px 0 34px; font-size: 15.5px; line-height: 1.6; color: color-mix(in srgb, var(--c-white) 68%, transparent); text-wrap: pretty; }
+
+.auth-quotes { display: flex; flex-direction: column; gap: 14px; }
+.auth-quote { margin: 0; padding: 20px 22px; border-radius: 16px; background: color-mix(in srgb, var(--c-white) 5%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-white) 10%, transparent); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.auth-quote blockquote { margin: 0; font-size: 15px; line-height: 1.55; color: color-mix(in srgb, var(--c-white) 92%, transparent); }
+.auth-quote figcaption { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+.auth-quote-logo { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--c-white); flex: none; }
+.auth-quote figcaption > span:last-child { display: flex; flex-direction: column; font-size: 13px; line-height: 1.35; color: color-mix(in srgb, var(--c-white) 58%, transparent); }
+.auth-quote figcaption b { font-size: 14px; font-weight: 600; color: var(--c-white); }
+
+.auth-points { list-style: none; margin: auto 0 0; padding: 30px 0 0; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.45; color: color-mix(in srgb, var(--c-white) 62%, transparent); }
+.auth-points li { display: flex; align-items: flex-start; gap: 9px; }
+.auth-points svg { flex: none; margin-top: 1px; color: color-mix(in srgb, var(--c-white) 80%, transparent); }
+
+/* ---------- Pied de page ---------- */
+.auth-foot { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 18px 0 4px; font-size: 12.5px; color: var(--lp-faint); }
+
+/* ---------- Tablette et téléphone ---------- */
+@media (max-width: 960px) {
+  .auth-frame { grid-template-columns: 1fr; max-width: 640px; }
+  .auth-form { padding: 36px 28px 28px; }
+  .auth-show-inner { padding: 40px 32px 30px; }
+  .auth-show-dots::after { top: auto; bottom: -60px; }
+}
+/* Sur téléphone, le formulaire seul : le panneau encre ne sert à rien sous le pouce. */
+@media (max-width: 640px) {
+  .auth-show { display: none; }
+  .auth-frame { flex: none; }
+  .auth-foot { margin-top: auto; }
+}
+@media (max-width: 560px) {
+  .auth { padding: 12px 12px 14px; }
+  .auth-top { padding: 4px 0 14px; }
+  .auth-brand { font-size: 21px; }
+  .auth-frame { padding: 8px; border-radius: 22px; gap: 8px; }
+  .auth-form { padding: 26px 16px 20px; }
+  .auth-form h1 { font-size: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-google, .auth .lp-btn, .auth .lp-btn.is-primary::after { transition: none; }
+}

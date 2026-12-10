@@ -1,36 +1,29 @@
-# Coheld : maquette visuelle de toutes les pages
+# Maquette Coheld (visuelle, 1:1 avec le site)
 
-Maquette **visuelle uniquement** : rien n'est fonctionnel (pas de formulaires actifs, pas de données réelles).
-Elle couvre les 66 pages et fenêtres du site, de l'application et du connecteur MCP.
-Elle s'ouvre dans l'onglet « Coheld » de la planche : https://creation-maquette-hx.pages.dev/#coheld
+Chaque page `coheld/<nom>.html` est une copie statique d'une page du vrai site Coheld : même structure, mêmes classes, mêmes feuilles de style. Elle ne contient aucun script de l'application, donc elle ne fait rien quand on clique (formulaires et boutons inertes, liens vers les autres pages de la maquette).
+
+Le menu de gauche de la planche est dans `board.js` (`const groups = [...]`).
 
 ## Où changer quoi
 
 | Pour changer… | Modifier | Effet |
 |---|---|---|
-| une couleur, un rayon, une ombre, une police, un espacement | `ds/tokens.css` | toutes les pages |
-| l'allure d'un composant (bouton, carte, étiquette, champ, fenêtre…) | `ds/ui.css` | toutes les pages qui l'utilisent |
-| l'en-tête, le menu de l'application, le pied de page, le panneau de connexion, les icônes | `ds/kit.js` | toutes les pages du même type |
-| le contenu d'une page | `<page>.html` | cette page seule |
-| le menu de gauche de la planche | `board.js` (liste `groups`) | la planche |
+| une couleur | `ds/tokens.css`, palette `--c-*` | toutes les pages : les 23 feuilles et les styles écrits dans les pages n'utilisent que ces jetons |
+| fonds, encres, filets, ombres, arrondis, espacements, polices | `ds/tokens.css`, jetons d'usage (`--paper`, `--ink`, `--radius`, `--shadow-panel`…) | toutes les pages |
+| le style d'un composant | `ds/css/<feuille>.css` (copies de `app/src` du site) | toutes les pages qui chargent cette feuille |
+| une icône ou un petit dessin | `ds/icons.js` | partout où `<svg data-i="nom">` l'utilise |
+| la barre du haut de l'application | `ds/kit.js` (`TOP`) | toutes les pages de l'application |
+| le connecteur pour agents IA | `ds/connecteur.css` | les 9 pages `mcp-*` |
 
-`ds/ui.css` n'utilise que des `var(--…)` définies dans `ds/tokens.css` : aucune couleur n'est écrite en dur
-dans les composants. La page « Système de design » (`ds-overview.html`) montre tous les jetons et composants.
+`ds-overview.html` montre la palette, les jetons, les polices, les formes et toutes les icônes, lus en direct dans ces fichiers.
 
-## Structure d'une page
+## Fichiers
 
-```html
-<link rel="stylesheet" href="ds/ui.css">
-<script src="ds/kit.js" defer></script>
-<body data-shell="app" data-nav="projects"> … contenu … </body>
-```
+- `ds/app.css` : feuille commune, dans l'ordre du site (polices, jetons, puis `base`, `components`, `styles`, `shell`, `memory`, `home`, `brand`, `login`, `errorBoundary`). Chaque page ajoute ensuite ses feuilles propres, comme le site.
+- `ds/fonts.css`, `ds/fonts/` : Space Grotesk, Instrument Sans, Geist, Geist Mono.
+- `ds/img/` : logos des agents, images de la page « Ce qu'on entend », vidéo de démonstration.
+- `ds/kit.js` : dessine les icônes, construit la barre du haut (`<header data-part="app-top" data-on="/projects" data-badge="12" data-avatar="C">`), ouvre une page déjà défilée (`<body data-scroll>`), rend la maquette inerte.
 
-- `data-shell` : `site` (site public), `app` (application), `auth` (connexion), `mcp` (connecteur).
-- `data-nav` (application) : `home`, `projects`, `team`, `settings` : l'onglet allumé dans la barre du haut.
-- Icônes : `<i data-i="search"></i>` (la liste est en haut de `ds/kit.js`).
-- Logos des agents : `ds/agents/*.svg`. Polices : `ds/fonts/`.
+## Vérification
 
-## Groupes de pages (menu de gauche)
-
-1. Système de design · 2. Site public · 3. Pages légales · 4. Compte et connexion · 5. Au quotidien ·
-6. Projets · 7. Documents · 8. Équipe et agents · 9. Réglages et compte · 10. Fenêtres · 11. Connecteur MCP · 12. États
+Les 79 pages ont été comparées pixel par pixel aux captures du vrai site (1280 px de large). Différences restantes : moins de 0,1 % des pixels sur chaque page, sauf les animations en boucle (vidéo de démonstration de l'accueil, reflet du bouton de connexion).

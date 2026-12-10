@@ -1,0 +1,27 @@
+/* Copie de app/src/pages/billing.css (site Coheld). Couleurs remplacées par les jetons de ../tokens.css. */
+/* Page Abonnement (/abonnement) : reprend les cartes et réglages « ol-* » des pages outils. */
+.bl-test { font-size: 13.5px; line-height: 1.55; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--accent-soft), var(--shadow-panel); }
+.bl-test strong { color: var(--ink); }
+.bl-test code { font-family: var(--font-mono); font-size: 12.5px; background: var(--fill); padding: 1px 6px; border-radius: var(--radius-sm); white-space: nowrap; }
+.bl-plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.bl-plan { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 18px; text-align: left; cursor: pointer; font: inherit; color: var(--ink); transition: box-shadow 140ms var(--ease-out); }
+.bl-plan:hover { box-shadow: inset 0 0 0 1px var(--hairline-strong), var(--shadow-panel); }
+.bl-plan.on { box-shadow: inset 0 0 0 2px var(--ink), var(--shadow-panel); }
+.bl-plan:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bl-plan-name { font-size: 15px; font-weight: 650; }
+.bl-plan-price { font-size: 13px; color: var(--muted); }
+.bl-plan-price b { font-size: 20px; font-weight: 650; color: var(--ink); letter-spacing: -0.01em; }
+.bl-plan-desc { font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+.bl-stepper { display: inline-flex; align-items: center; gap: 10px; }
+.bl-stepper output { min-width: 2ch; text-align: center; font-weight: 650; font-variant-numeric: tabular-nums; }
+.bl-ok { color: var(--ink); font-weight: 600; }
+@media (max-width: 640px) { .bl-plans { grid-template-columns: minmax(0, 1fr); } }
+.bl-team{font:inherit;font-size:14px;padding:7px 10px;border-radius:9px;border:1px solid var(--line-2,color-mix(in srgb, var(--c-ink) 16%, transparent));background:var(--panel,var(--c-white));color:inherit;max-width:220px}
+.bl-waiver{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--ink-2,var(--c-ink-2));margin:4px 0 12px;cursor:pointer}
+.bl-waiver input{margin-top:3px;flex:none;width:16px;height:16px;accent-color:var(--ink,var(--c-ink))}
+.bl-waiver a{color:inherit;text-decoration:underline}
+/* Ligne « Total » : le total, la case de rétractation puis le bouton, chacun sur sa ligne
+   (côte à côte, la case prenait toute la place et le total passait à un mot par ligne). */
+.bl-checkout{flex-wrap:wrap;align-items:flex-start;row-gap:12px}
+.bl-checkout .ol-setting-main,.bl-checkout .bl-waiver{flex:1 1 100%}
+.bl-checkout .bl-waiver{margin:0}
