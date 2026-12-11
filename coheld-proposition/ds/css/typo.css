@@ -1,0 +1,72 @@
+/* Typographie de Coheld par rôle (proposition du 2026-12-11).
+   Thème : des bureaux bruts dans un ancien bâtiment industriel. Trois matières, trois polices :
+   - Lettrage : Big Shoulders, les lettres peintes au pochoir sur les cuves et les escaliers (titres, chiffres).
+   - Texte : Instrument Sans, les dossiers et les notes du bureau (tout ce qui se lit).
+   - Marquage : Martian Mono, les plaques des machines et les marquages techniques (étiquettes, valeurs, code).
+   Space Grotesk reste réservée au logo.
+   Chaque type de texte a un rôle : une page écrit class="t-<rôle>" et ne choisit jamais police, taille ou graisse
+   elle-même. Les @font-face sont dans ds/fonts.css (Instrument Sans, Space Grotesk) et ds/css/polices.css
+   (Big Shoulders, Martian Mono). Cette feuille ne change aucune page tant qu'une page n'utilise pas les classes t-*. */
+
+:root {
+  /* Familles */
+  --police-lettrage: 'Big Shoulders Variable', 'Arial Narrow', system-ui, sans-serif;
+  --police-pochoir: 'Big Shoulders Stencil Variable', 'Big Shoulders Variable', 'Arial Narrow', system-ui, sans-serif;
+  --police-texte: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --police-marquage: 'Martian Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+  --police-logo: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+
+  /* Lettrage : capitales, graisse 800, jamais sous 22 px (la lettre étroite devient illisible). */
+  --t-affiche-size: clamp(30px, 4vw, 56px);       --t-affiche-leading: 1;
+  --t-titre-page-size: clamp(36px, 3.6vw, 52px);  --t-titre-page-leading: 1;
+  --t-titre-section-size: clamp(24px, 2.8vw, 38px); --t-titre-section-leading: 1.05;
+  --t-titre-bloc-size: 22px;                      --t-titre-bloc-leading: 1.1;  --t-titre-bloc-tracking: .02em;
+  --t-chiffre-size: clamp(52px, 5vw, 68px);       --t-chiffre-leading: .9;
+  --t-numero-size: 28px;                          --t-numero-leading: 1;
+
+  /* Texte : casse normale, 400 pour lire, 600 pour nommer. */
+  --t-chapo-size: 17px;     --t-chapo-leading: 1.55;
+  --t-texte-size: 16px;     --t-texte-leading: 1.6;
+  --t-interface-size: 14.5px; --t-interface-leading: 1.45;
+  --t-intitule-size: 15px;  --t-intitule-leading: 1.35;
+  --t-bouton-size: 15px;    --t-bouton-leading: 1;
+  --t-legende-size: 13px;   --t-legende-leading: 1.45;
+
+  /* Marquage : chasse fixe resserrée, jamais sous 12 px. */
+  --t-etiquette-size: 12px; --t-etiquette-leading: 1.5; --t-etiquette-tracking: .08em;
+  --t-donnee-size: 13px;    --t-donnee-leading: 1.45;
+  --t-code-size: 13.5px;    --t-code-leading: 1.5;
+}
+
+/* Lettrage */
+.t-affiche, .t-titre-page, .t-titre-section, .t-titre-bloc, .t-chiffre {
+  font-family: var(--police-lettrage); font-weight: 800; font-stretch: normal; text-transform: uppercase; letter-spacing: 0;
+}
+.t-affiche { font-size: var(--t-affiche-size); line-height: var(--t-affiche-leading); text-wrap: balance; }
+.t-titre-page { font-size: var(--t-titre-page-size); line-height: var(--t-titre-page-leading); text-wrap: balance; }
+.t-titre-section { font-size: var(--t-titre-section-size); line-height: var(--t-titre-section-leading); text-wrap: balance; }
+.t-titre-bloc { font-size: var(--t-titre-bloc-size); line-height: var(--t-titre-bloc-leading); letter-spacing: var(--t-titre-bloc-tracking); }
+.t-chiffre { font-size: var(--t-chiffre-size); line-height: var(--t-chiffre-leading); text-transform: none; font-variant-numeric: tabular-nums; }
+.t-numero { font-family: var(--police-pochoir); font-weight: 800; font-size: var(--t-numero-size); line-height: var(--t-numero-leading); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+
+/* Texte */
+.t-chapo, .t-texte, .t-interface, .t-intitule, .t-bouton, .t-legende {
+  font-family: var(--police-texte); font-weight: 400; font-stretch: normal; text-transform: none; letter-spacing: 0;
+}
+.t-chapo { font-size: var(--t-chapo-size); line-height: var(--t-chapo-leading); max-width: 60ch; }
+.t-texte { font-size: var(--t-texte-size); line-height: var(--t-texte-leading); max-width: 68ch; }
+.t-interface { font-size: var(--t-interface-size); line-height: var(--t-interface-leading); }
+.t-intitule { font-size: var(--t-intitule-size); line-height: var(--t-intitule-leading); font-weight: 600; }
+.t-bouton { font-size: var(--t-bouton-size); line-height: var(--t-bouton-leading); font-weight: 600; }
+.t-legende { font-size: var(--t-legende-size); line-height: var(--t-legende-leading); color: var(--muted, #6b6b6b); }
+
+/* Marquage */
+.t-etiquette, .t-donnee, .t-code {
+  font-family: var(--police-marquage); font-weight: 400; font-stretch: 85%; letter-spacing: 0; text-transform: none;
+}
+.t-etiquette { font-size: var(--t-etiquette-size); line-height: var(--t-etiquette-leading); letter-spacing: var(--t-etiquette-tracking); text-transform: uppercase; }
+.t-donnee { font-size: var(--t-donnee-size); line-height: var(--t-donnee-leading); font-variant-numeric: tabular-nums; }
+.t-code { font-size: var(--t-code-size); line-height: var(--t-code-leading); overflow-wrap: anywhere; }
+
+/* Logo : la seule place de Space Grotesk. */
+.t-logo { font-family: var(--police-logo); font-weight: 600; letter-spacing: -0.02em; text-transform: none; }

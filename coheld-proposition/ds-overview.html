@@ -7,33 +7,35 @@
 <!-- Vue d'ensemble du système de design de la maquette : tout ce qui est affiché ici est lu en direct
      dans ds/tokens.css et ds/icons.js, donc reste à jour quand on les modifie. -->
 <link rel="stylesheet" href="ds/app.css">
+<link rel="stylesheet" href="ds/css/polices.css">
+<link rel="stylesheet" href="ds/css/typo.css">
 <style>
   .dsx { max-width: 1120px; margin: 0 auto; padding: 48px var(--gutter) 80px; color: var(--ink); font-family: var(--font-body); }
-  .dsx h1 { font: 600 40px/1.1 var(--font-display); letter-spacing: -0.03em; margin: 0 0 8px; }
-  .dsx h2 { font: 600 22px/1.2 var(--font-display); letter-spacing: -0.02em; margin: 48px 0 6px; }
+  .dsx h1 { font-family: var(--police-lettrage); font-weight: 800; font-size: var(--t-titre-page-size); line-height: 1; text-transform: uppercase; margin: 0 0 12px; }
+  .dsx h2 { font-family: var(--police-lettrage); font-weight: 800; font-size: var(--t-titre-bloc-size); line-height: var(--t-titre-bloc-leading); letter-spacing: var(--t-titre-bloc-tracking); text-transform: uppercase; margin: 56px 0 8px; }
   .dsx p.lead, .dsx p.note { color: var(--muted); margin: 0 0 20px; max-width: 760px; }
-  .dsx code { font-family: var(--font-mono); font-size: 12.5px; }
+  .dsx code { font-family: var(--police-marquage); font-stretch: 85%; font-size: 12.5px; }
   .dsx .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
   .dsx .sw { border-radius: var(--radius); box-shadow: var(--shadow-panel); overflow: hidden; background: var(--panel); }
   .dsx .sw i { display: block; height: 64px; box-shadow: inset 0 -1px 0 var(--hairline); }
   .dsx .sw div { padding: 8px 10px 10px; font-size: 12.5px; line-height: 1.35; }
-  .dsx .sw b { display: block; font-family: var(--font-mono); font-weight: 500; font-size: 12px; }
+  .dsx .sw b { display: block; font-family: var(--police-marquage); font-stretch: 85%; font-weight: 400; font-size: 12px; }
   .dsx .sw span { color: var(--muted); }
   .dsx .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
   .dsx .box { width: 120px; height: 80px; background: var(--panel); display: grid; place-items: center; font-size: 12px; color: var(--muted); }
   .dsx .ic { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
-  .dsx .ic div { display: grid; justify-items: center; gap: 8px; padding: 14px 6px 10px; border-radius: var(--radius-sm); box-shadow: var(--shadow-panel); background: var(--panel); font-size: 11.5px; color: var(--muted); text-align: center; word-break: break-all; }
+  .dsx .ic div { display: grid; justify-items: center; gap: 8px; padding: 14px 6px 10px; border-radius: var(--radius-sm); box-shadow: var(--shadow-panel); background: var(--panel); font-size: 12px; color: var(--muted); text-align: center; word-break: break-all; }
   .dsx .ic svg { width: 28px; height: 28px; color: var(--ink); }
   .dsx .type p { margin: 0 0 10px; }
-  .dsx h3 { font: 600 16px/1.3 var(--font-display); letter-spacing: -0.01em; margin: 26px 0 10px; color: var(--ink); }
+  .dsx h3 { font: 600 var(--t-intitule-size)/var(--t-intitule-leading) var(--police-texte); margin: 28px 0 10px; color: var(--ink); }
   .dsx .removed-note { margin-top: -8px; }
   .dsx .ind { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
   .dsx .ind-card { border-radius: var(--radius); box-shadow: var(--shadow-panel); overflow: hidden; background: var(--panel); display: flex; flex-direction: column; }
   .dsx .ind-hero { height: 118px; position: relative; display: flex; align-items: flex-end; padding: 12px 14px; }
-  .dsx .ind-hero span { color: var(--c-white); font: 600 15px/1.2 var(--font-display); letter-spacing: -0.01em; text-shadow: 0 1px 6px rgba(0,0,0,.35); }
+  .dsx .ind-hero span { color: var(--c-white); font: 600 15px/1.2 var(--police-texte); text-shadow: 0 1px 6px rgba(0,0,0,.35); }
   .dsx .ind-hero.mat-metal::after { content: ''; position: absolute; left: 0; right: 0; top: 12px; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent); }
   .dsx .ind-meta { padding: 12px 14px 4px; font-size: 13px; line-height: 1.45; }
-  .dsx .ind-meta b { display: block; font-family: var(--font-mono); font-weight: 500; font-size: 13px; color: var(--ink); }
+  .dsx .ind-meta b { display: block; font-family: var(--police-marquage); font-stretch: 85%; font-weight: 400; font-size: 13px; color: var(--ink); }
   .dsx .ind-meta span { color: var(--ink-2); }
   .dsx .ind-meta p { color: var(--muted); margin: 8px 0 0; font-size: 13px; line-height: 1.5; }
   .dsx .ind-specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 12px 14px 14px; margin-top: auto; }
@@ -43,7 +45,52 @@
   .dsx .ind-rules { margin-top: 16px; }
   .dsx .comp { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-end; }
   .dsx .comp figure { margin: 0; display: grid; justify-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); }
-  .dsx .comp .price { font: 600 44px/1 var(--font-display); letter-spacing: -0.02em; }
+  .dsx .comp .price { font-family: var(--police-lettrage); font-weight: 800; font-size: 52px; line-height: 1; font-variant-numeric: tabular-nums; }
+  /* 5 · Typographie */
+  .dsx .ty-fam { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .dsx .ty-fam article { background: var(--panel); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 20px 20px 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .dsx .ty-glyph { height: 72px; display: flex; align-items: flex-end; font-size: 64px; line-height: 1; color: var(--ink); margin: 0 0 10px; white-space: nowrap; overflow: hidden; }
+  .dsx .ty-glyph.is-lettrage { font-family: var(--police-lettrage); font-weight: 800; text-transform: uppercase; }
+  .dsx .ty-glyph.is-texte { font-family: var(--police-texte); font-weight: 400; font-size: 58px; }
+  .dsx .ty-glyph.is-marquage { font-family: var(--police-marquage); font-weight: 400; font-stretch: 85%; font-size: 46px; }
+  .dsx .ty-fam h4 { margin: 0; font: 600 20px/1.2 var(--police-texte); }
+  .dsx .ty-fam p { margin: 0; color: var(--ink-2); font-size: 14.5px; line-height: 1.5; }
+  .dsx .ty-fam small { color: var(--muted); font-size: 13px; line-height: 1.45; margin-top: auto; padding-top: 4px; }
+  .dsx .ty-logo { margin-top: 16px; }
+  .dsx .ty-logo b { font-family: var(--police-logo); font-weight: 600; letter-spacing: -0.02em; font-size: 15px; color: var(--ink); }
+  .dsx .ty-roles { background: var(--panel); border-radius: var(--radius-lg); box-shadow: var(--shadow-panel); padding: 4px 24px 8px; }
+  .dsx .ty-group { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 26px 0 10px; color: var(--ink); }
+  .dsx .ty-group span:last-child { color: var(--muted); }
+  .dsx .ty-row { display: grid; grid-template-columns: 210px minmax(0, 1fr) 224px; gap: 28px; align-items: start; padding: 18px 0; border-top: 1px solid var(--hairline); }
+  .dsx .ty-name b { display: block; font: 600 15px/1.35 var(--police-texte); color: var(--ink); }
+  .dsx .ty-name code { display: inline-block; margin: 3px 0 6px; color: var(--ink-2); }
+  .dsx .ty-name span, .dsx .ty-name em { display: block; color: var(--muted); font-size: 13px; line-height: 1.45; font-style: normal; }
+  .dsx .ty-name em { margin-top: 6px; }
+  .dsx .ty-sample { min-width: 0; overflow-wrap: anywhere; color: var(--ink); }
+  .dsx .ty-sample > * { margin: 0; }
+  .dsx .ty-sample .ty-btn { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: var(--radius-pill); background: var(--c-black); color: var(--c-white); }
+  .dsx .ty-sample .ty-steps { display: flex; gap: 22px; }
+  .dsx .ty-meta { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; font: 400 12px/1.5 var(--police-marquage); font-stretch: 85%; color: var(--ink-2); }
+  .dsx .ty-meta dt { color: var(--muted); }
+  .dsx .ty-meta dd { margin: 0; }
+  .dsx .ty-ex { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .dsx .ty-ex article { background: var(--panel); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .dsx .ty-ex article > * { margin: 0; }
+  .dsx .ty-ex .ty-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+  .dsx .ty-ex .ty-btn { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: var(--radius-pill); background: var(--c-black); color: var(--c-white); }
+  .dsx .ty-ex .ty-kpi { display: flex; align-items: baseline; gap: 12px; }
+  .dsx .ty-ex ul { list-style: none; padding: 0; margin: 4px 0 0; }
+  .dsx .ty-ex li { display: grid; gap: 3px; padding: 12px 0; border-top: 1px solid var(--hairline); }
+  .dsx .ty-ex li .t-donnee { color: var(--ink-2); }
+  .dsx .ty-rules { margin: 0; padding-left: 22px; max-width: 760px; }
+  .dsx .ty-rules li { margin: 0 0 8px; font-size: 15px; line-height: 1.5; }
+  .dsx .ty-rules li::marker { font-family: var(--police-marquage); font-size: 12px; color: var(--muted); }
+  @media (max-width: 900px) {
+    .dsx .ty-fam, .dsx .ty-ex { grid-template-columns: 1fr; }
+    .dsx .ty-row { grid-template-columns: 1fr; gap: 12px; }
+    .dsx .ty-roles { padding: 4px 18px 8px; }
+    .dsx .ty-group { flex-direction: column; gap: 2px; }
+  }
 </style>
 <script src="ds/icons.js" defer></script>
 <script src="ds/kit.js" defer></script>
@@ -51,7 +98,7 @@
 <body>
 <main class="dsx">
   <h1>Système de design de la maquette</h1>
-  <p class="lead">Les pages de la maquette reprennent les vraies feuilles de style du site Coheld (<code>ds/css/</code>). Toutes leurs couleurs passent par la palette de <code>ds/tokens.css</code> : changer une valeur ici la change sur toutes les pages. Les icônes viennent de <code>ds/icons.js</code>.</p>
+  <p class="lead">Les pages de la maquette reprennent les vraies feuilles de style du site Coheld (<code>ds/css/</code>). Toutes leurs couleurs passent par la palette de <code>ds/tokens.css</code> : changer une valeur ici la change sur toutes les pages. La typographie passe par les rôles de <code>ds/css/typo.css</code>. Les icônes viennent de <code>ds/icons.js</code>.</p>
 
   <h2>1 · Palette principale</h2>
   <p class="note">Jetons <code>--c-*</code> de <code>ds/tokens.css</code>.</p>
@@ -81,13 +128,149 @@
   <p class="note">Les noms utilisés par les feuilles du site (fond, encre, filets…), qui pointent vers la palette.</p>
   <div class="grid" id="pal-use"></div>
 
-  <h2>5 · Typographie</h2>
-  <div class="type">
-    <p style="font: 600 34px/1.1 var(--font-display); letter-spacing: -0.03em">Space Grotesk : titres</p>
-    <p style="font: 400 17px/1.5 var(--font-body)">Instrument Sans : texte courant du site public et des pages de connexion.</p>
-    <p style="font: 400 15px/1.5 var(--font-ui)">Geist : texte de l’application (tableau de bord, projets, documents).</p>
-    <p style="font: 400 13px/1.5 var(--font-code)">Geist Mono : noms de fichiers, commandes /ctx /sv /send</p>
+  <h2 id="typo">5 · Typographie</h2>
+  <p class="note">Une police par type de texte. Le thème : des bureaux bruts dans un ancien bâtiment industriel. Trois matières du lieu donnent trois polices, et chaque texte de Coheld appartient à un rôle (<code>class="t-…"</code>, dans <code>ds/css/typo.css</code>). Une page choisit un rôle, jamais une police, une taille ou une graisse. Les mesures à droite sont lues en direct sur chaque exemple.</p>
+
+  <h3>Trois matières, trois polices</h3>
+  <div class="ty-fam">
+    <article>
+      <div class="ty-glyph is-lettrage" aria-hidden="true">Aa 0123</div>
+      <span class="t-etiquette">Lettrage</span>
+      <h4>Big Shoulders</h4>
+      <p>Les lettres peintes au pochoir sur les cuves et les escaliers. Pour les titres et les chiffres, toujours en capitales.</p>
+      <small>Graisse 800 · variante pochoir pour les numéros · licence SIL OFL 1.1</small>
+    </article>
+    <article>
+      <div class="ty-glyph is-texte" aria-hidden="true">Aa 0123</div>
+      <span class="t-etiquette">Texte</span>
+      <h4>Instrument Sans</h4>
+      <p>Les dossiers et les notes du bureau. Pour tout ce qui se lit : paragraphes, listes, champs, boutons.</p>
+      <small>Graisses 400, 500 et 600 · licence SIL OFL 1.1</small>
+    </article>
+    <article>
+      <div class="ty-glyph is-marquage" aria-hidden="true">Aa 0123</div>
+      <span class="t-etiquette">Marquage</span>
+      <h4>Martian Mono</h4>
+      <p>Les plaques des machines et les marquages techniques. Pour les étiquettes, les valeurs, les adresses et le code.</p>
+      <small>Chasse fixe resserrée à 85&nbsp;% · licence SIL OFL 1.1</small>
+    </article>
   </div>
+  <p class="note ty-logo">Le logo garde <b>Space Grotesk</b> : c’est l’identité de Coheld, elle ne sert à rien d’autre.</p>
+
+  <h3>Les rôles</h3>
+  <div class="ty-roles">
+    <div class="ty-group"><span class="t-etiquette">Lettrage · Big Shoulders</span><span class="t-legende">Capitales, graisse 800, jamais sous 22&nbsp;px</span></div>
+    <div class="ty-row">
+      <div class="ty-name"><b>Affiche</b><code>.t-affiche</code><span>Le titre de l’accueil. Une seule fois par page.</span><em>Remplace : déjà en place sur l’accueil</em></div>
+      <div class="ty-sample"><p class="t-affiche" data-spec>La mémoire partagée de votre équipe</p></div>
+      <dl class="ty-meta" data-meta></dl>
+    </div>
+    <div class="ty-row">
+      <div class="ty-name"><b>Titre de page</b><code>.t-titre-page</code><span>Le titre d’une page : connexion, application, propriétaire.</span><em>Remplace : Space Grotesk ou Geist 600, 28&nbsp;px (application)</em></div>
+      <div class="ty-sample"><p class="t-titre-page" data-spec>Bonjour Camille.</p></div>
+      <dl class="ty-meta" data-meta></dl>
+    </div>
+    <div class="ty-row">
+      <div class="ty-name"><b>Titre de section</b><code>.t-titre-section</code><span>Les grandes parties d’une page du site.</span><em>Remplace : déjà en place sur l’accueil</em></div>
+      <div class="ty-sample"><p class="t-titre-section" data-spec>Garder, valider, reprendre.</p></div>
+      <dl class="ty-meta" data-meta></dl>
+    </div>
+    <div class="ty-row">
+      <div class="ty-name"><b>Titre de bloc</b><code>.t-titre-bloc</code><span>Un panneau, une carte, une partie de l’application.</span><em>Remplace : Geist 600, 16&nbsp;px · 24&nbsp;px (administration)</em></div>
+      <div class="ty-sample"><p class="t-titre-bloc" data-spec>Les faits de référence</p></div>
+      <dl class="ty-meta" data-meta></dl>
+    </div>
+    <div class="ty-row">
+      <div class="ty-name"><b>Chiffre clé</b><code>.t-chiffre</code><span>Un nombre à lire de loin : compteur, prix.</span><em>Remplace : Space Grotesk 600, 44&nbsp;px (prix)</em></div>
+      <div class="ty-sample"><p class="t-chiffre" data-spec>4,99&nbsp;$</p></div>
+      <dl class="ty-meta" data-meta></dl>
+    </div>
+    <div class="ty-row">
+      <div class="ty-name"><b>Numéro</b><code>.t-numero</code><span>Les numéros peints : étapes, ordre. Variante pochoir.</span><em>Remplace : déjà en place sur l’accueil</em></div>
+      <div class="ty-sample"><p class="t-numero ty-steps" data-spec><span>01</span><span>02</span><span>03</span></p></div>
+      <dl class="ty-meta" data-meta></dl>
+    </div>
+    <div class="ty-group"><span class="t-etiquette">Texte · Instrument Sans</span><span class="t-legende">Casse normale, 400 pour lire, 600 pour nommer</span></div>
+    <div class="ty-row">
+      <div class="ty-name"><b>Chapô</b><code>.t-chapo</code><span>La phrase sous un titre. 60 caractères par ligne au plus.</span><em>Remplace : Geist 16&nbsp;px (application)</em></div>
+      <div class="ty-sample"><p class="t-chapo" data-spec>Arrêtez de réexpliquer votre projet à chaque IA. Coheld garde son contexte et le donne à tous vos agents.</p></div>
+      <dl class="ty-meta" data-meta></dl>
+    </div>
+    <div class="ty-row">
+      <div class="ty-name"><b>Texte courant</b><code>.t-texte</code><span>Ce qui se lit : documents, paragraphes. 68 caractères par ligne au plus.</span><em>Remplace : Geist 15&nbsp;px (application)</em></div>
+      <div class="ty-sample"><p class="t-texte" data-spec>Budget total : 8&nbsp;000&nbsp;€ HT, dont 1&nbsp;500&nbsp;€ pour les photos. Source : devis signé du 28&nbsp;novembre.</p></div>
+      <dl class="ty-meta" data-meta></dl>
+    </div>
+    <div class="ty-row">
+      <div class="ty-name"><b>Interface</b><code>.t-interface</code><span>Listes, tableaux, menus, champs : le texte serré de l’application.</span><em>Remplace : Geist 14 et 14,5&nbsp;px</em></div>
+      <div class="ty-sample"><p class="t-interface" data-spec>Vouvoiement, phrases courtes, pas de jargon.</p></div>
+      <dl class="ty-meta" data-meta></dl>
+    </div>
+    <div class="ty-row">
+      <div class="ty-name"><b>Intitulé</b><code>.t-intitule</code><span>Le nom d’un élément : document, ligne de liste, champ de formulaire.</span><em>Remplace : Geist 600, 14,5 et 15&nbsp;px</em></div>
+      <div class="ty-sample"><p class="t-intitule" data-spec>Hébergeur retenu</p></div>
+      <dl class="ty-meta" data-meta></dl>
+    </div>
+    <div class="ty-row">
+      <div class="ty-name"><b>Bouton</b><code>.t-bouton</code><span>Le texte d’un bouton ou d’un lien d’action.</span><em>Remplace : Instrument Sans 600, 14 et 15&nbsp;px</em></div>
+      <div class="ty-sample"><p><span class="ty-btn t-bouton" data-spec>Créer mon espace</span></p></div>
+      <dl class="ty-meta" data-meta></dl>
+    </div>
+    <div class="ty-row">
+      <div class="ty-name"><b>Légende</b><code>.t-legende</code><span>Aide, date, auteur, note sous un graphique.</span><em>Remplace : Geist et Instrument Sans, 12,5 à 13,5&nbsp;px</em></div>
+      <div class="ty-sample"><p class="t-legende" data-spec>v2 · il y a 50&nbsp;min · Camille via Claude</p></div>
+      <dl class="ty-meta" data-meta></dl>
+    </div>
+    <div class="ty-group"><span class="t-etiquette">Marquage · Martian Mono</span><span class="t-legende">Chasse fixe resserrée à 85&nbsp;%, jamais sous 12&nbsp;px</span></div>
+    <div class="ty-row">
+      <div class="ty-name"><b>Étiquette</b><code>.t-etiquette</code><span>Le petit marquage au-dessus d’un titre ou d’une donnée.</span><em>Remplace : Martian Mono 11,5&nbsp;px (administration)</em></div>
+      <div class="ty-sample"><p class="t-etiquette" data-spec>Propriétaire · Mode test</p></div>
+      <dl class="ty-meta" data-meta></dl>
+    </div>
+    <div class="ty-row">
+      <div class="ty-name"><b>Donnée</b><code>.t-donnee</code><span>Valeurs qu’on compare : mesures, dates, heures, versions.</span><em>Remplace : Geist Mono 12,5&nbsp;px</em></div>
+      <div class="ty-sample"><p class="t-donnee" data-spec>38&nbsp;200 / 100&nbsp;000 par jour · 9 déc. · 23:47</p></div>
+      <dl class="ty-meta" data-meta></dl>
+    </div>
+    <div class="ty-row">
+      <div class="ty-name"><b>Code</b><code>.t-code</code><span>Adresses, commandes, noms de fichiers et de secrets.</span><em>Remplace : Geist Mono et chasse fixe du système</em></div>
+      <div class="ty-sample"><p class="t-code" data-spec>https://mcp.coheld.team/mcp</p></div>
+      <dl class="ty-meta" data-meta></dl>
+    </div>
+  </div>
+
+  <h3>Assemblés</h3>
+  <div class="ty-ex">
+    <article>
+      <span class="t-etiquette">Sur le site · accueil</span>
+      <p class="t-titre-section">Garder, valider, reprendre.</p>
+      <p class="t-texte">Tout se passe dans la conversation. Le site ne sert qu’aux réglages.</p>
+      <div class="ty-actions"><span class="ty-btn t-bouton">Créer mon espace</span><code class="t-code">https://mcp.coheld.team/mcp</code></div>
+    </article>
+    <article>
+      <span class="t-etiquette">Dans l’application · projet</span>
+      <p class="t-titre-bloc">Les faits de référence</p>
+      <p class="t-legende">Repris tels quels par les agents</p>
+      <ul>
+        <li><span class="t-intitule">Budget de la refonte</span><span class="t-interface">Budget total : 8&nbsp;000&nbsp;€ HT, dont 1&nbsp;500&nbsp;€ pour les photos.</span><span class="t-donnee">Validé · v2 · 28 nov.</span></li>
+        <li><span class="t-intitule">Hébergeur retenu</span><span class="t-interface">On garde Cloudflare Pages pour le site.</span><span class="t-donnee">Validé · v1 · il y a 49&nbsp;min</span></li>
+      </ul>
+    </article>
+  </div>
+
+  <h3>Règles</h3>
+  <ol class="ty-rules">
+    <li>Une page choisit un rôle, jamais une police, une taille ou une graisse.</li>
+    <li>Les capitales sont réservées au lettrage et aux étiquettes.</li>
+    <li>Rien sous 12&nbsp;px. Le lettrage, qui est étroit, jamais sous 22&nbsp;px.</li>
+    <li>Le marquage ne fait pas de phrases : six mots au plus. Au-delà, c’est du texte.</li>
+    <li>Une ligne de texte courant fait 68 caractères au plus, un chapô 60.</li>
+    <li>Les nombres qu’on compare s’alignent : chiffre clé ou donnée, alignés à droite dans un tableau.</li>
+    <li>Une seule affiche par page, un seul titre de page par écran.</li>
+    <li>Espace insécable avant « : ; ! ? », à l’intérieur des guillemets, entre un nombre et son unité (12&nbsp;px, 4,99&nbsp;$).</li>
+    <li>La couleur reste celle de la palette : encre pour le texte, gris pour les légendes, jamais de rouge ou d’orange en texte courant.</li>
+  </ol>
+  <p class="note" style="margin-top: 14px">Retirées par cette proposition : Geist, Geist Mono et la chasse fixe du système, ainsi que Space Grotesk hors du logo. Les pages de l’application de la maquette les utilisent encore ; elles passeront aux rôles une fois la proposition validée.</p>
 
   <h2>6 · Formes et profondeur</h2>
   <div class="row">
@@ -187,6 +370,28 @@
       box.appendChild(d);
     });
     window.COHELD_DRAW && window.COHELD_DRAW(box);
+  });
+</script>
+<script>
+  /* 5 · Typographie : chaque exemple affiche sa police, sa taille et son interligne mesurés en direct. */
+  window.addEventListener('load', function () {
+    var NAMES = { 'Big Shoulders Variable': 'Big Shoulders', 'Big Shoulders Stencil Variable': 'Big Shoulders Stencil', 'Martian Mono Variable': 'Martian Mono' };
+    var root = getComputedStyle(document.documentElement);
+    function n(x) { return String(Math.round(parseFloat(x) * 10) / 10).replace('.', ','); }
+    document.querySelectorAll('.ty-row').forEach(function (row) {
+      var e = row.querySelector('[data-spec]'), dl = row.querySelector('[data-meta]');
+      if (!e || !dl) return;
+      var c = getComputedStyle(e), fam = c.fontFamily.split(',')[0].replace(/["']/g, '').trim();
+      var role = (row.querySelector('code').textContent || '').replace('.t-', '');
+      var tok = root.getPropertyValue('--t-' + role + '-size').trim(), m = /clamp\(([\d.]+)px,[^,]+,\s*([\d.]+)px\)/.exec(tok);
+      var size = m ? n(m[1]) + ' à ' + n(m[2]) + '\u00a0px' : n(c.fontSize) + '\u00a0px';
+      var lh = c.lineHeight === 'normal' ? 'normal' : String(Math.round(parseFloat(c.lineHeight) / parseFloat(c.fontSize) * 100) / 100).replace('.', ',');
+      var rows = [['police', NAMES[fam] || fam], ['taille', size], ['graisse', c.fontWeight], ['interligne', lh]];
+      if (parseFloat(c.letterSpacing)) rows.push(['approche', String(Math.round(parseFloat(c.letterSpacing) / parseFloat(c.fontSize) * 100) / 100).replace('.', ',') + '\u00a0em']);
+      if (c.textTransform === 'uppercase') rows.push(['casse', 'capitales']);
+      if (c.fontStretch && c.fontStretch !== '100%' && c.fontStretch !== 'normal') rows.push(['largeur', n(c.fontStretch) + '\u00a0%']);
+      rows.forEach(function (r) { var dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = r[0]; dd.textContent = r[1]; dl.appendChild(dt); dl.appendChild(dd); });
+    });
   });
 </script>
 </body>
