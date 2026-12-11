@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Itération 7 · Jeu A sur toutes les pages</title>
+<!-- Itération 7 : le jeu de polices A (Signalisation) passe sur toutes les pages, réglé depuis un seul bloc de ds/css/typo.css. -->
+<link rel="stylesheet" href="ds/app.css">
+<style>
+  body { background: var(--c-surface); }
+  .au { max-width: 1120px; margin: 0 auto; padding: 48px var(--gutter) 96px; color: var(--ink); font-family: var(--font-body); }
+  .au h1 { font: var(--lettrage-graisse) 40px/1 var(--font-display); letter-spacing: 0; text-transform: var(--lettrage-casse); margin: 0 0 10px; }
+  .au h2 { font: var(--lettrage-graisse) 24px/1.1 var(--font-display); letter-spacing: 0; text-transform: var(--lettrage-casse); margin: 64px 0 6px; }
+  .au p { margin: 0 0 14px; line-height: 1.55; max-width: 760px; }
+  .au .muted { color: var(--muted); }
+  .au a.lk { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--hairline-strong); }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 8px; }
+  .btn { display: inline-flex; align-items: center; height: 42px; padding: 0 18px; border-radius: 999px; font-weight: 600; font-size: 14.5px; }
+  .btn.ink { background: var(--ink); color: var(--c-white); }
+  .btn.line { background: var(--c-white); color: var(--ink); box-shadow: inset 0 0 0 1px var(--hairline-strong); }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 28px 0 8px; }
+  .kpi { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 16px 18px; }
+  .kpi b { display: block; font: var(--lettrage-graisse) 32px/1 var(--font-display); letter-spacing: 0; text-transform: var(--lettrage-casse); font-variant-numeric: tabular-nums; }
+  .kpi s { color: var(--muted); font-size: 15px; text-decoration-thickness: 1px; margin-left: 6px; font-family: var(--font-body); font-weight: 500; }
+  .kpi span { color: var(--muted); font-size: 13.5px; }
+  .card { background: var(--c-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-panel); padding: 22px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--hairline); vertical-align: top; line-height: 1.5; }
+  th { font-weight: 600; color: var(--muted); font-size: 13px; }
+  td.n { font: 600 15px var(--font-mono); white-space: nowrap; }
+  td.b { font-weight: 600; white-space: nowrap; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; align-items: start; }
+  .pair.mob { grid-template-columns: repeat(2, minmax(0, 300px)); }
+  .pair figure { margin: 0; display: grid; gap: 8px; }
+  .pair img { width: 100%; height: auto; display: block; border-radius: var(--radius); box-shadow: var(--shadow-panel); background: var(--c-white); }
+  .pair figcaption { font-size: 13px; color: var(--muted); }
+  .pair figcaption b { color: var(--ink); }
+  .refs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .refs div { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 14px 16px; font-size: 14px; line-height: 1.5; }
+  .refs b { display: block; margin-bottom: 2px; }
+  .refs .muted { font-size: 13px; }
+  ol.log { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  ol.log li { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 12px 16px; font-size: 14.5px; line-height: 1.5; }
+  ol.log b { font-family: var(--font-mono); margin-right: 8px; }
+  @media (max-width: 760px) { .pair, .pair.mob { grid-template-columns: 1fr; } .au h1 { font-size: 32px; } }
+  .ty-demo { margin-top: 18px; display: grid; gap: 6px; padding: 22px; border-radius: var(--radius-lg); background: var(--c-white); box-shadow: var(--shadow-panel); }
+  .ty-demo > * { margin: 0; }
+  .ex { margin-top: 18px; padding: 20px; border-radius: var(--radius-lg); background: var(--c-white); box-shadow: var(--shadow-panel); }
+  .ex .pl-panel { box-shadow: none; padding: 0; }
+  .ex-tag { display: inline-block; margin-bottom: 14px; font: 600 11.5px/1 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; padding: 5px 8px; border-radius: 6px; background: var(--c-surface-2); }
+  pre.blk { margin: 18px 0 0; padding: 18px 20px; border-radius: var(--radius-lg); background: var(--c-ink, #1b1b19); color: var(--c-white); font: 13.5px/1.6 var(--font-mono); overflow-x: auto; white-space: pre; }
+  pre.blk i { font-style: normal; opacity: .55; }
+  .steps { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; counter-reset: st; }
+  .steps li { counter-increment: st; display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: start; background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 14px 16px; line-height: 1.5; font-size: 15px; }
+  .steps li::before { content: counter(st, decimal-leading-zero); font: var(--lettrage-graisse) 28px/1 var(--police-pochoir); }
+  .steps code, .au p code, td code { font-size: .92em; background: var(--c-surface-2); padding: 1px 5px; border-radius: 5px; }
+  @media (min-width: 761px) { .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<main class="au">
+  <p class="muted">Coheld · proposition — itération 7, jeu A en service · 2026-12-11</p>
+  <h1>Le jeu A sur toutes les pages</h1>
+  <p>Vous avez choisi le jeu A · Signalisation. Il est maintenant en service sur les 90&nbsp;pages de la maquette&nbsp;: titres et chiffres en <b>Big Shoulders</b>, texte et interface en <b>Overpass</b>, étiquettes, données et code en <b>Overpass Mono</b>. Space Grotesk ne sert plus qu’au logo.</p>
+  <p>Et comme vous l’avez demandé, les polices se changent vite&nbsp;: tout le site les prend dans un seul bloc de 12&nbsp;lignes.</p>
+  <div class="btns">
+    <a class="btn ink" href="ds-overview.html#typo">Voir Jetons et composants</a>
+    <a class="btn line" href="dashboard.html?jeu=b">Essayer le jeu B sur le tableau de bord</a>
+    <a class="btn line" href="dashboard.html?jeu=avant">Revoir les polices d’avant</a>
+    <a class="btn line" href="proposition-typo-2.html">Itération 6&nbsp;: les quatre jeux</a>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><b>90</b><span>pages en jeu A, celles du site comme celles de l’application</span></div>
+    <div class="kpi"><b>1 bloc</b><span>de 12 lignes pour changer les polices de tout le site</span></div>
+    <div class="kpi"><b>5 <s>8</s></b><span>familles de polices sur les 79 pages du produit, logo compris</span></div>
+    <div class="kpi"><b>1 <s>3</s></b><span>police à chasse fixe (avant&nbsp;: Geist Mono, Martian Mono et celle du système)</span></div>
+    <div class="kpi"><b>89 <s>124</s></b><span>styles de texte différents (police, taille, graisse, casse)</span></div>
+    <div class="kpi"><b>0</b><span>débordement et 0 erreur sur 180 captures (90 pages, ordinateur et téléphone)</span></div>
+  </div>
+
+  <h2>Changer les polices plus tard</h2>
+  <p>Toutes les pages chargent <code>ds/css/typo.css</code> par <code>ds/app.css</code>. Ce bloc, au début du fichier, décide des polices de tout le site&nbsp;:</p>
+<pre class="blk">/* ===== JEU EN SERVICE : jeu A · Signalisation (choisi le 2026-12-11) ===== */
+--police-lettrage:  'Big Shoulders Variable', …   <i>/* titres, chiffres */</i>
+--police-pochoir:   'Big Shoulders Stencil Variable', …   <i>/* numéros d'étape */</i>
+--police-lecture:   'Overpass Variable', …   <i>/* textes à lire */</i>
+--police-interface: 'Overpass Variable', …   <i>/* interface */</i>
+--police-etiquette: 'Overpass Mono Variable', …   <i>/* étiquettes */</i>
+--police-donnee:    'Overpass Mono Variable', …   <i>/* données, code */</i>
+--police-logo:      'Space Grotesk Variable', …   <i>/* logo seulement */</i>
+--lettrage-graisse: 800;        <i>/* graisse des titres */</i>
+--lettrage-casse:   uppercase;  <i>/* casse des titres : uppercase ou none */</i>
+--etiquette-graisse: 500;
+--etiquette-largeur: normal;
+--donnee-largeur:    normal;
+/* ===== fin du jeu en service ===== */</pre>
+  <ol class="steps">
+    <li><span><b>Essayer sans rien changer.</b> Ajouter <code>?jeu=b</code> (ou <code>c</code>, <code>d</code>, <code>avant</code>) à l’adresse de n’importe quelle page du site ou de l’applicationà l’adresse de n’importe quelle page&nbsp;: elle s’affiche dans ce jeunbsp;: elle s’affiche dans ce jeu. Exemple&nbsp;: <a class="lk" href="doc-brief.html?jeu=d">le brief dans le jeu D</a>.</span></li>
+    <li><span><b>Changer pour de bon.</b> Remplacer les noms de police dans le bloc (les jeux B, C et D sont écrits plus bas dans le même fichier, il suffit de recopier leurs lignes). Les 90 pages suivent.</span></li>
+    <li><span><b>Ajouter une nouvelle police.</b> Mettre ses fichiers <code>.woff2</code> dans <code>ds/fonts/</code>, la déclarer dans <code>ds/css/polices-texte.css</code>, puis écrire son nom dans le bloc.</span></li>
+    <li><span><b>Titres sans capitales.</b> Passer <code>--lettrage-casse</code> à <code>none</code>&nbsp;: tous les titres repassent en casse normale.</span></li>
+  </ol>
+
+  <h2>Qui prend quoi</h2>
+  <div class="card">
+    <table>
+      <tr><th>Texte</th><th>Police du jeu A</th><th>Exemples</th></tr>
+      <tr><td class="b">Titres de page et de section (22&nbsp;px et plus)</td><td>Big Shoulders, capitales, graisse 800</td><td>«&nbsp;Projets&nbsp;», «&nbsp;Mes connexions IA&nbsp;», titres des pages légales, fenêtres («&nbsp;Nouveau projet&nbsp;»), chiffres clés</td></tr>
+      <tr><td class="b">Petits titres et noms (moins de 22&nbsp;px)</td><td>Overpass demi-gras</td><td>Sections du tableau de bord, noms des personnes et des agents, titres des tuiles de projet. Big Shoulders est trop étroite pour être lue à ces tailles.</td></tr>
+      <tr><td class="b">Contenu des documents, textes légaux</td><td>Overpass (police de lecture)</td><td>Le brief, les décisions, les mentions légales. Dans le jeu D, ils passeraient en Zilla Slab.</td></tr>
+      <tr><td class="b">Interface</td><td>Overpass</td><td>Listes, boutons, champs, légendes</td></tr>
+      <tr><td class="b">Étiquettes, données, code</td><td>Overpass Mono</td><td>Versions, adresses MCP, commandes <code>/ctx</code>, empreintes</td></tr>
+      <tr><td class="b">Logo</td><td>Space Grotesk</td><td>«&nbsp;Coheld&nbsp;» dans les barres du haut</td></tr>
+    </table>
+  </div>
+
+  <h2>Avant, après</h2>
+  <div class="pair">
+    <figure><img src="iter/p7-dashboard-1440-avant.jpg" alt="Tableau de bord avant&nbsp;: titres en Geist" loading="lazy"><figcaption><b>Avant.</b> Tableau de bord&nbsp;: tout en Geist, sauf le logo.</figcaption></figure>
+    <figure><img src="iter/p7-dashboard-1440-apres.jpg" alt="Tableau de bord après&nbsp;: titre en Big Shoulders, texte en Overpass" loading="lazy"><figcaption><b>Après.</b> Le titre en Big Shoulders&nbsp;; le reste en Overpass.</figcaption></figure>
+  </div>
+  <div class="pair">
+    <figure><img src="iter/p7-doc-brief-1440-avant.jpg" alt="Page d’un document avant" loading="lazy"><figcaption><b>Avant.</b> Un document.</figcaption></figure>
+    <figure><img src="iter/p7-doc-brief-1440-apres.jpg" alt="Page d’un document après" loading="lazy"><figcaption><b>Après.</b> Le titre de page et celui de la version en capitales&nbsp;; le contenu du document garde la casse normale.</figcaption></figure>
+  </div>
+  <div class="pair">
+    <figure><img src="iter/p7-research-1440-avant.jpg" alt="Page Ce qu’on entend avant" loading="lazy"><figcaption><b>Avant.</b> Page «&nbsp;Ce qu’on entend&nbsp;»&nbsp;: Space Grotesk et Instrument Sans.</figcaption></figure>
+    <figure><img src="iter/p7-research-1440-apres.jpg" alt="Page Ce qu’on entend après" loading="lazy"><figcaption><b>Après.</b> Les titres comme sur l’accueil&nbsp;; les étiquettes en Overpass Mono.</figcaption></figure>
+  </div>
+  <div class="pair">
+    <figure><img src="iter/p7-legal-1440-avant.jpg" alt="Mentions légales avant" loading="lazy"><figcaption><b>Avant.</b> Mentions légales.</figcaption></figure>
+    <figure><img src="iter/p7-legal-1440-apres.jpg" alt="Mentions légales après" loading="lazy"><figcaption><b>Après.</b></figcaption></figure>
+  </div>
+  <div class="pair mob">
+    <figure><img src="iter/p7-connections-390-avant.jpg" alt="Connexions IA sur téléphone, avant" loading="lazy"><figcaption><b>Avant</b>, sur téléphone.</figcaption></figure>
+    <figure><img src="iter/p7-connections-390-apres.jpg" alt="Connexions IA sur téléphone, après" loading="lazy"><figcaption><b>Après.</b></figcaption></figure>
+  </div>
+  <div class="pair mob">
+    <figure><img src="iter/p7-inbox-390-avant.jpg" alt="Boîte de réception sur téléphone, avant" loading="lazy"><figcaption><b>Avant.</b></figcaption></figure>
+    <figure><img src="iter/p7-inbox-390-apres.jpg" alt="Boîte de réception sur téléphone, après" loading="lazy"><figcaption><b>Après.</b></figcaption></figure>
+  </div>
+
+  <h2>Un défaut d’Overpass, corrigé</h2>
+  <p>Dans Overpass, le point médian «&nbsp;·&nbsp;» n’a aucune largeur&nbsp;: sur les pages de l’application, «&nbsp;14&nbsp;lectures · 17&nbsp;ajouts&nbsp;» devenait «&nbsp;14&nbsp;lectures ·17&nbsp;ajouts&nbsp;». Ce signe est donc retiré de la police (<code>ds/css/polices-texte.css</code>) et c’est la police du système qui l’affiche. Les 39 autres caractères spéciaux de la maquette (lettres accentuées, guillemets, tirets, flèches, €…) ont été vérifiés un par un&nbsp;: aucun n’a ce défaut.</p>
+
+  <h2>Poids des polices</h2>
+  <div class="card">
+    <table>
+      <tr><th>Page</th><th class="n">Avant</th><th class="n">Après</th><th>Pourquoi</th></tr>
+      <tr><td class="b">Accueil</td><td class="n">225&nbsp;Ko</td><td class="n">197&nbsp;Ko</td><td>Overpass remplace Instrument Sans (trois fichiers) et Martian Mono.</td></tr>
+      <tr><td class="b">Connexion</td><td class="n">150&nbsp;Ko</td><td class="n">139&nbsp;Ko</td><td>Idem.</td></tr>
+      <tr><td class="b">Pilotage (admin)</td><td class="n">146&nbsp;Ko</td><td class="n">139&nbsp;Ko</td><td>Idem.</td></tr>
+      <tr><td class="b">Tableau de bord</td><td class="n">51&nbsp;Ko</td><td class="n">139&nbsp;Ko</td><td>Les titres de l’application passent en Big Shoulders (58&nbsp;Ko) et les données en Overpass Mono.</td></tr>
+      <tr><td class="b">Document</td><td class="n">68&nbsp;Ko</td><td class="n">139&nbsp;Ko</td><td>Idem.</td></tr>
+      <tr><td class="b">Mentions légales</td><td class="n">72&nbsp;Ko</td><td class="n">117&nbsp;Ko</td><td>Big Shoulders pour les titres.</td></tr>
+    </table>
+  </div>
+  <p class="muted" style="margin-top:12px">Fichiers de police téléchargés par chaque page, mesurés dans le navigateur. Les pages de l’application chargent maintenant les mêmes 4&nbsp;fichiers que le site&nbsp;: une fois en cache, passer du site à l’application ne recharge aucune police.</p>
+
+  <h2>Pas encore fait</h2>
+  <ol class="log">
+    <li><b>01</b>Des textes restent sous 12&nbsp;px (compteurs, pastilles, numéros de version à 11 ou 11,5&nbsp;px, lettres des icônes de fichier). C’est une question de tailles, pas de polices&nbsp;: à traiter dans un prochain passage si vous le voulez.</li>
+    <li><b>02</b>Les pages de compte rendu qui comparaient des polices (itérations 2 et 6) gardent leurs échantillons&nbsp;: ce sont des archives.</li>
+    <li><b>03</b>Le site réel coheld.team n’a pas changé&nbsp;: seule la maquette est passée au jeu A.</li>
+  </ol>
+</main>
+</body>
+</html>

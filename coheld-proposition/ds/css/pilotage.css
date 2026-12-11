@@ -1,14 +1,14 @@
 /* Pages du propriétaire (admin.html, metrics.html) — proposition, itération 4 (2026-12-10).
    Même direction que l'accueil et la connexion : Big Shoulders en capitales pour les titres et les chiffres,
-   Martian Mono pour les étiquettes, encre sur blanc, rouge métallique par petites touches.
+   la police des étiquettes du jeu en service, encre sur blanc, rouge métallique par petites touches.
    Formes : chiffres clés en tête (les questions du propriétaire), jauges « utilisé / limite » avec les seuils
    50 % et 80 % marqués, listes label / valeur pour le détail, barres d'une seule série pour les tendances.
    États : couleur + icône + mot, jamais la couleur seule. */
 
 .pl {
-  /* Les pages de l'app redéfinissent --font-display (Geist) : on reprend ici les polices de l'accueil. */
-  --font-display: 'Big Shoulders Variable', system-ui, sans-serif;
-  --font-mono: 'Martian Mono Variable', ui-monospace, monospace;
+  /* Polices du jeu en service (ds/css/typo.css). */
+  --font-display: var(--police-lettrage);
+  --font-mono: var(--police-donnee);
   --st-ok: var(--c-green);
   --st-watch: var(--c-amber-53);
   --st-up: var(--c-red);
@@ -24,7 +24,7 @@
 .pl-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 .pl-label { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-family: var(--font-mono); font-size: 12px; font-stretch: 85%; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .pl-label::before { content: ''; width: 10px; height: 10px; border-radius: 2px; background: var(--red-metal-gradient); box-shadow: inset 0 1px 0 rgba(255,255,255,.4); }
-.pl h1 { margin: 10px 0 0; font-family: var(--font-display); font-size: clamp(40px, 4vw, 52px); font-weight: 800; line-height: 1; letter-spacing: 0; text-transform: uppercase; }
+.pl h1 { margin: 10px 0 0; font-family: var(--font-display); font-size: clamp(40px, 4vw, 52px); font-weight: var(--lettrage-graisse); line-height: 1; letter-spacing: 0; text-transform: var(--lettrage-casse); }
 .pl-lead { margin: 10px 0 0; color: var(--muted); font-size: 16px; line-height: 1.5; }
 .pl-mode { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: var(--radius-pill); background: var(--c-white); box-shadow: inset 0 0 0 1.5px var(--c-ink); font-size: 13.5px; font-weight: 600; white-space: nowrap; }
 .pl-mode svg { color: var(--c-amber-ink); }
@@ -40,7 +40,7 @@
 /* ---------- Sections ---------- */
 .pl-sec { margin-top: 44px; }
 .pl-sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; margin-bottom: 14px; }
-.pl h2 { margin: 0; font-family: var(--font-display); font-size: 24px; font-weight: 800; line-height: 1.05; letter-spacing: .02em; text-transform: uppercase; }
+.pl h2 { margin: 0; font-family: var(--font-display); font-size: 24px; font-weight: var(--lettrage-graisse); line-height: 1.05; letter-spacing: .02em; text-transform: var(--lettrage-casse); }
 .pl-note { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
 .pl-note b { color: var(--ink-2); font-weight: 600; }
 .pl-panel { background: var(--tile); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 20px 22px; }
@@ -53,7 +53,7 @@
 .pl-keys.is-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .pl-key { display: flex; flex-direction: column; min-height: 200px; padding: 18px 20px 16px; background: var(--tile); border-radius: var(--radius); box-shadow: var(--shadow-panel); }
 .pl-key .pl-mono { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.pl-num { display: block; margin-top: 14px; font-family: var(--font-display); font-size: clamp(52px, 5vw, 68px); font-weight: 800; line-height: .9; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.pl-num { display: block; margin-top: 14px; font-family: var(--font-display); font-size: clamp(52px, 5vw, 68px); font-weight: var(--lettrage-graisse); line-height: .9; letter-spacing: 0; font-variant-numeric: tabular-nums; }
 .pl-num small { font-size: .42em; font-weight: 700; color: var(--muted); letter-spacing: .02em; margin-left: 4px; }
 .pl-key p { margin: 10px 0 0; color: var(--ink-2); font-size: 14.5px; line-height: 1.45; }
 .pl-key p + p { margin-top: 2px; color: var(--muted); font-size: 13.5px; }
@@ -157,7 +157,7 @@
 /* ---------- Rétention (indicateurs) ---------- */
 .pl-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .pl-step { padding: 16px 18px; border-radius: var(--radius-sm); background: var(--c-surface); }
-.pl-step b { display: block; margin-top: 6px; font-family: var(--font-display); font-size: 52px; font-weight: 800; line-height: 1; }
+.pl-step b { display: block; margin-top: 6px; font-family: var(--font-display); font-size: 52px; font-weight: var(--lettrage-graisse); line-height: 1; }
 .pl-step span:last-child { display: block; margin-top: 4px; color: var(--muted); font-size: 13.5px; }
 
 /* Libellés courts sur téléphone. */

@@ -6,8 +6,10 @@
       data-avatar : initiale du compte ; data-who : karim, lea ou sacha (liens vers leurs pages).
    3. <body data-scroll="699"> : la page s'ouvre déjà défilée (fenêtre ouverte en bas de page).
    4. La maquette est inerte : aucun formulaire ne s'envoie, les liens « # » ne bougent pas.
-   5. Dégradés partagés des dossiers en verre (window.COHELD_DEFS de ds/icons.js), posés une fois par page. */
+   5. Dégradés partagés des dossiers en verre (window.COHELD_DEFS de ds/icons.js), posés une fois par page.
+   6. Aperçu d'un autre jeu de polices sur n'importe quelle page : ?jeu=b (ou c, d, avant). Voir ds/css/typo.css. */
 (function () {
+  try { var jeu = new URLSearchParams(location.search).get('jeu'); if (/^(a|b|c|d|avant)$/.test(jeu || '')) document.documentElement.setAttribute('data-jeu', jeu); } catch (e) {}
   var ICONS = window.COHELD_ICONS || {};
   var LUCIDE = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
   var uid = 0;

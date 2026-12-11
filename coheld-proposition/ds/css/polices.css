@@ -20,7 +20,7 @@
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-display:swap;font-weight:500;src:url(../fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 /* Le logo garde sa police : c'est l'identité de Coheld. */
-html[data-police] .ld-brand { font-family: 'Space Grotesk Variable', system-ui, sans-serif; text-transform: none; letter-spacing: -0.02em; font-stretch: normal; }
+html[data-police] .ld-brand { font-family: var(--police-logo); text-transform: none; letter-spacing: -0.02em; font-stretch: normal; }
 /* Étiquettes techniques en capitales, comme des marquages sur l'acier. */
 html[data-police] .ld-label,
 html[data-police] .ld-step-n,
@@ -39,25 +39,25 @@ html[data-police="atelier"] .ld h2,
 html[data-police="atelier"] .ld-price strong { font-stretch: 70%; font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; line-height: 1; }
 html[data-police="atelier"] .ld h3 { font-stretch: 85%; font-weight: 700; text-transform: uppercase; letter-spacing: .01em; }
 
-/* B · Signalétique : Big Shoulders (lettrage d'usine de Chicago), Instrument Sans (texte), Martian Mono (étiquettes). */
+/* B · Signalétique, style retenu : polices du jeu en service (ds/css/typo.css), titres en capitales. */
 html[data-police="signaletique"] {
-  --font-display: 'Big Shoulders Variable', system-ui, sans-serif;
-  --font-mono: 'Martian Mono Variable', ui-monospace, monospace;
+  --font-display: var(--police-lettrage);
+  --font-mono: var(--police-donnee);
 }
 html[data-police="signaletique"] .ld { --ld-h1: clamp(30px, 4vw, 56px); --ld-h2: clamp(24px, 2.8vw, 38px); }
 /* Titre de l’accueil sur 3 lignes, à la taille de Plaque d’acier (retour du 2026-12-10). */
 html[data-police="signaletique"] .ld-hero h1 { max-width: 9.2em; }
-/* Martian Mono est large : l’adresse MCP se resserre pour tenir sur les petits téléphones. */
+/* Police de données large (Martian Mono, jeu « avant ») : l’adresse MCP se resserre pour tenir sur les petits téléphones. */
 html[data-police="signaletique"] .ld-copy code { font-stretch: 80%; }
 @media (max-width: 400px) { html[data-police="signaletique"] .ld-copy code { font-stretch: 75%; font-size: 13px; } }
 html[data-police="signaletique"] .ld h1,
 html[data-police="signaletique"] .ld h2,
-html[data-police="signaletique"] .ld-price strong { font-weight: 800; text-transform: uppercase; letter-spacing: 0; line-height: 1; }
-html[data-police="signaletique"] .ld h3 { font-weight: 800; text-transform: uppercase; letter-spacing: .02em; font-size: 22px; line-height: 1.1; }
+html[data-police="signaletique"] .ld-price strong { font-weight: var(--lettrage-graisse); text-transform: var(--lettrage-casse); letter-spacing: 0; line-height: 1; }
+html[data-police="signaletique"] .ld h3 { font-weight: var(--lettrage-graisse); text-transform: var(--lettrage-casse); letter-spacing: .02em; font-size: 22px; line-height: 1.1; }
 html[data-police="signaletique"] .ld-label,
 html[data-police="signaletique"] .ld-step-n,
 html[data-police="signaletique"] .ld-relay-verb { font-stretch: 85%; }
-html[data-police="signaletique"] .ld-step-n { font-family: 'Big Shoulders Stencil Variable', system-ui, sans-serif; font-size: 28px; font-weight: 800; letter-spacing: 0; }
+html[data-police="signaletique"] .ld-step-n { font-family: var(--police-pochoir); font-size: 28px; font-weight: var(--lettrage-graisse); letter-spacing: 0; }
 
 /* C · Plaque d'acier : Archivo large et lourd (titres), Archivo (texte), IBM Plex Mono (étiquettes). */
 html[data-police="plaque"] {

@@ -2,7 +2,7 @@
 /* Écran d'erreur (ErrorBoundary) : autonome, s'affiche même si le reste de l'application a planté. */
 .eb { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; background: var(--surface, var(--c-surface)); }
 .eb-card { max-width: 460px; width: 100%; background: var(--panel, var(--c-white)); border-radius: 16px; box-shadow: var(--shadow-panel, 0 0 0 1px color-mix(in srgb, var(--c-ink) 9%, transparent)); padding: 28px 26px; }
-.eb-card h1 { margin: 0 0 10px; font-size: 21px; line-height: 1.3; letter-spacing: -0.01em; color: var(--ink, var(--c-ink)); }
+.eb-card h1 { margin: 0 0 10px; font-size: 22px; line-height: 1.1; letter-spacing: .02em; color: var(--ink, var(--c-ink)); }
 .eb-card p { margin: 0 0 18px; font-size: 15px; line-height: 1.55; color: var(--ink-2, var(--c-ink-2)); }
 .eb-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .eb-actions .btn { display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border-radius: 10px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; }

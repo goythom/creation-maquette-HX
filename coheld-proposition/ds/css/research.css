@@ -9,7 +9,7 @@
 .rs-hero { max-width: 720px; }
 .rs-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .lg .rs .rs-eyebrow { margin: 0 0 10px; }
-.lg .rs .rs-h1 { margin: 0 0 18px; font-family: var(--font-display); font-size: clamp(36px, 5.4vw, 56px); line-height: 1.02; letter-spacing: -0.035em; color: var(--ink); }
+.lg .rs .rs-h1 { margin: 0 0 18px; font-family: var(--font-display); font-size: clamp(36px, 5.4vw, 56px); line-height: 1; font-weight: var(--lettrage-graisse); text-transform: var(--lettrage-casse); letter-spacing: 0; color: var(--ink); }
 .lg .rs .rs-lede { font-size: clamp(17px, 1.6vw, 19px); line-height: 1.55; color: var(--ink-2); }
 .lg .rs .rs-note { margin-top: 12px; font-size: 14px; line-height: 1.55; color: var(--muted); }
 
@@ -19,7 +19,7 @@
   margin-top: 40px; padding: 24px; border-radius: var(--radius-lg); background: var(--surface);
 }
 .rs-label { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-.lg .rs .rs-label { margin: 0 0 12px; }
+.lg .rs .rs-label { margin: 0 0 12px; font-family: var(--police-etiquette); font-size: 12px; font-weight: var(--etiquette-graisse); letter-spacing: .08em; }
 .rs-toc ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 20px; }
 .rs-toc a {
   display: flex; gap: 12px; align-items: baseline; padding: 7px 0; font-size: 14.5px; line-height: 1.4;
@@ -42,8 +42,8 @@
 /* Sections */
 .rs-theme { margin-top: 88px; scroll-margin-top: 80px; }
 .lg .rs .rs-h2 {
-  margin: 0 0 24px; max-width: 820px; font-family: var(--font-display); font-weight: 600;
-  font-size: clamp(26px, 3.2vw, 34px); line-height: 1.12; letter-spacing: -0.025em; color: var(--ink);
+  margin: 0 0 24px; max-width: 820px; font-family: var(--font-display);
+  font-size: clamp(26px, 3.2vw, 34px); line-height: 1.05; font-weight: var(--lettrage-graisse); text-transform: var(--lettrage-casse); letter-spacing: 0; color: var(--ink);
 }
 .rs-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .rs-panel { padding: 24px; border-radius: var(--radius-lg); background: var(--panel); box-shadow: var(--shadow-panel); }
@@ -80,13 +80,13 @@
 
 /* Ce qui existe déjà */
 .rs-sols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
-.lg .rs .rs-sol h3 { margin: 0 0 10px; font-family: var(--font-display); font-size: 20px; letter-spacing: -0.015em; color: var(--ink); }
+.lg .rs .rs-sol h3 { margin: 0 0 10px; font-family: var(--font-display); font-weight: var(--lettrage-graisse); text-transform: var(--lettrage-casse); font-size: 22px; line-height: 1.1; letter-spacing: .02em; color: var(--ink); }
 .rs-sol dl { margin: 18px 0 0; display: grid; gap: 12px; }
 .rs-sol dl > div { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding-top: 12px; border-top: 1px solid var(--hairline); }
 .rs-sol dt { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
 .rs-sol dd { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
 .rs-sol .rs-source { margin-top: 24px; }
-.lg .rs .rs-sol .rs-sourceh { font-size: 14px; margin-bottom: 12px; }
+.lg .rs .rs-sol .rs-sourceh { font-family: var(--font-body); font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; margin-bottom: 12px; }
 .rs-sol .rs-shot { margin-bottom: 16px; }
 
 /* À retenir */
@@ -100,7 +100,7 @@
   margin-top: 40px; padding: 32px; border-radius: var(--radius-lg); background: var(--ink);
   display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
 }
-.lg .rs .rs-end p { font-family: var(--font-display); font-size: clamp(20px, 2.4vw, 26px); letter-spacing: -0.02em; line-height: 1.2; color: var(--paper); max-width: 560px; }
+.lg .rs .rs-end p { font-family: var(--font-display); font-size: clamp(22px, 2.4vw, 28px); font-weight: var(--lettrage-graisse); text-transform: var(--lettrage-casse); letter-spacing: 0; line-height: 1.1; color: var(--paper); max-width: 560px; }
 
 @media (max-width: 860px) {
   .rs-overview { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 20px; }

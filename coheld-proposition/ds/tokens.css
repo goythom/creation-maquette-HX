@@ -200,9 +200,12 @@
   --radius-pill: 999px;
 
   /* Typographie */
-  --font-display: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
-  --font-body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+  /* Polices : réglées dans ds/css/typo.css (bloc « JEU EN SERVICE »), rien à changer ici. */
+  --font-display: var(--police-lettrage, 'Big Shoulders Variable', 'Arial Narrow', sans-serif);
+  --font-body: var(--police-interface, 'Overpass Variable', system-ui, sans-serif);
+  --font-read: var(--police-lecture, 'Overpass Variable', system-ui, sans-serif);
+  --font-mono: var(--police-donnee, 'Overpass Mono Variable', ui-monospace, monospace);
+  --font-logo: var(--police-logo, 'Space Grotesk Variable', system-ui, sans-serif);
 
   /* Mouvement — une seule courbe */
   --ease-out: cubic-bezier(0.32, 0.72, 0, 1);
