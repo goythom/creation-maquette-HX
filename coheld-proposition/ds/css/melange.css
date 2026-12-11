@@ -1,0 +1,49 @@
+/* Accueil mélangé (home-mix.html, home-mix-en.html), itération 8, 2026-12-11.
+   L'accueil de la proposition, plus deux éléments repris du site en ligne :
+   1. le bandeau « Pour vous et votre équipe, avec tous vos agents IA » au-dessus du titre ;
+   2. les quatre phrases à pastilles, ici en noir et blanc et plus petites.
+   Polices : celles du jeu en service (ds/css/typo.css). */
+
+/* 1 · Bandeau : fond blanc, filet en rouge métallique, seule touche de couleur. */
+.ld-hero .mx-badge {
+  position: relative; isolation: isolate;
+  display: flex; width: fit-content; max-width: 100%; align-items: center; gap: 9px;
+  margin: 0 auto clamp(20px, 2.2vw, 28px); padding: 8px 18px 8px 14px; border-radius: 999px;
+  background: var(--c-white); color: var(--ink);
+  font-family: var(--font-body); font-size: 15px; font-weight: 600; line-height: 1.3; letter-spacing: 0;
+}
+.mx-badge::before { content: ''; position: absolute; inset: -1.5px; z-index: -1; border-radius: inherit; background: var(--red-metal-gradient); }
+.mx-badge::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--c-white); }
+.mx-badge svg { flex: none; width: 16px; height: 16px; color: var(--c-red-metal); }
+
+/* 2 · Phrases à pastilles : noir et blanc, titres du jeu en service, plus petites que sur le site en ligne (56 px). */
+.mx-lines {
+  display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 1.4vw, 16px);
+  padding-block: clamp(64px, 9vw, 112px);
+}
+.mx-lines p {
+  max-width: 30em; margin: 0; text-align: center; text-wrap: balance; color: var(--ink);
+  font-family: var(--font-display); font-weight: var(--lettrage-graisse); text-transform: var(--lettrage-casse);
+  font-size: clamp(22px, 2.8vw, 36px); line-height: 1.5; letter-spacing: 0;
+}
+.mx-pop {
+  display: inline-flex; align-items: center; gap: .22em;
+  margin: 0 .06em; padding: 0 .3em .02em; border-radius: .3em;
+  background: var(--c-gray-95a); box-shadow: inset 0 0 0 1px var(--hairline);
+  color: var(--ink); line-height: 1.2; white-space: nowrap; vertical-align: baseline;
+}
+.mx-pop svg { flex: none; width: .78em; height: .78em; }
+.mx-pop.is-ink { background: var(--ink); box-shadow: none; color: var(--c-white); }
+.mx-nowrap { white-space: nowrap; }
+.mx-logos {
+  display: inline-flex; align-items: center; gap: .14em;
+  margin: 0 .06em; padding: .08em .24em; border-radius: .3em;
+  background: var(--c-gray-95a); box-shadow: inset 0 0 0 1px var(--hairline); vertical-align: -.08em;
+}
+.mx-logos svg, .mx-logos img { width: .78em; height: .78em; filter: grayscale(1) contrast(1.15); }
+
+@media (max-width: 640px) {
+  .ld-hero .mx-badge { font-size: 13px; padding: 7px 14px 7px 12px; text-align: left; }
+  .mx-badge svg { width: 14px; height: 14px; }
+  .mx-lines p { line-height: 1.55; }
+}
