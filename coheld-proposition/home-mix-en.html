@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en" data-police="signaletique">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coheld</title>
+<!-- Coheld · proposition : nouvelle page d'accueil (itération 1), version anglaise de home.html. Jetons : ds/tokens.css. Mise en page : ds/css/landing.css.
+     La vidéo garde le même balisage et le même fichier que la maquette d'origine (coheld/home.html). -->
+<link rel="stylesheet" href="ds/app.css">
+<link rel="stylesheet" href="ds/css/landing.css">
+<link rel="stylesheet" href="ds/css/melange.css">
+<!-- Coheld · proposal, iteration 8: mixed home page. The proposal home page (home-en.html), plus the badge and the four highlighted lines from the live site. Added styles: ds/css/melange.css. -->
+<!-- Police de l’accueil : B · Signalétique d’usine (Big Shoulders, Instrument Sans, Martian Mono), style retenu le 2026-12-10. Réglages : ds/css/polices.css. -->
+<link rel="preload" href="ds/fonts/big-shoulders-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="ds/css/polices.css">
+<script>/* Pour comparer : ?police=atelier | plaque | gravure (autres styles essayés), ?police=avant (police d’avant). */
+(function () { var p = new URLSearchParams(location.search).get('police');
+  if (p === 'avant') document.documentElement.removeAttribute('data-police');
+  else if (/^(atelier|signaletique|plaque|gravure)$/.test(p || '')) document.documentElement.setAttribute('data-police', p); })();</script>
+<script src="ds/icons.js" defer></script>
+<script src="ds/kit.js" defer></script>
+</head>
+<body>
+<!--page-->
+<div class="lp ld">
+<a class="lp-skip" href="#contenu">Skip to content</a>
+
+<header class="ld-nav">
+  <div class="ld-wrap ld-nav-in">
+    <a class="ld-brand" href="home-mix-en.html"><svg data-i="logo" width="24" height="24"></svg>Coheld</a>
+    <nav class="ld-links" aria-label="Sections">
+      <a href="#comment">How it works</a>
+      <a href="#tarifs">Pricing</a>
+      <a href="#questions">Questions</a>
+      <a href="research.html">What we hear</a>
+    </nav>
+    <div class="ld-nav-end">
+      <a class="ld-login" href="login.html">Log in</a>
+      <a class="ld-btn is-ink is-sm" href="signup.html">Create your space</a>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+
+  <!-- 1 · Accueil -->
+  <section class="ld-hero ld-wrap" aria-labelledby="titre">
+    <p class="mx-badge"><svg data-i="sparkles" aria-hidden="true"></svg>For you and your team, with all your AI agents</p>
+    <h1 id="titre" class="lp-rise is-text">Your team’s shared memory, for all your agents.</h1>
+    <div class="ld-hero-row">
+      <p class="ld-lede">Stop re-explaining your project to every AI. Coheld keeps its context and gives it to all your agents.</p>
+      <div class="ld-hero-act">
+        <div class="ld-ctas">
+          <a class="ld-btn is-ink" href="signup.html">Create your space</a>
+          <a class="ld-btn is-line" href="guide.html">Step-by-step guide</a>
+        </div>
+        <ul class="ld-trust">
+          <li><svg data-i="check" width="14" height="14"></svg>Google sign-up in one click</li>
+          <li><svg data-i="check" width="14" height="14"></svg>From $4.99 a month</li>
+          <li><svg data-i="check" width="14" height="14"></svg>Coheld has no AI of its own</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ld-relay" aria-hidden="true">
+      <span class="ld-relay-doc"><svg data-i="file-text" width="13" height="13"></svg><span>brief.md</span></span>
+      <span class="ld-relay-agent is-from"><span class="ld-relay-slot ld-agent"><svg data-i="agent-claude"></svg>Claude</span></span>
+      <span class="ld-relay-verb">passes to</span>
+      <span class="ld-relay-agent is-to"><span class="ld-relay-slot ld-agent"><img alt="" src="ds/img/agents/chatgpt.svg">ChatGPT</span></span>
+    </div>
+    <p class="ld-sr">Example: Claude passes a brief to ChatGPT. Coheld works with Claude, ChatGPT, Codex, Gemini, Grok and Perplexity.</p>
+    <div class="ld-relay-logos" hidden>
+      <span data-a="claude"><svg data-i="agent-claude"></svg>Claude</span>
+      <span data-a="chatgpt"><img alt="" src="ds/img/agents/chatgpt.svg">ChatGPT</span>
+      <span data-a="gemini"><img alt="" src="ds/img/agents/gemini.svg">Gemini</span>
+      <span data-a="codex"><img alt="" src="ds/img/agents/codex.svg">Codex</span>
+      <span data-a="perplexity"><svg data-i="agent-perplexity"></svg>Perplexity</span>
+      <span data-a="grok"><img alt="" src="ds/img/agents/grok.svg">Grok</span>
+    </div
+>
+  </section>
+
+  <!-- 2 · Demo (same markup, same video) -->
+  <section class="lp-demo lp-wrap"><div class="lp-rise lp-stage lp-video-stage" style="--rise-delay: 0.4s;"><video autoplay="" class="lp-video" loop="" playsinline="" poster="ds/img/video/coheld-demo-en.webp" preload="auto" src="ds/img/video/coheld-demo-en.mp4"></video></div></section>
+
+  <!-- 2 bis · Why Coheld: the four lines from the live site, in black and white -->
+  <section class="mx-lines ld-wrap" aria-label="Why Coheld">
+    <p>What is <span class="mx-pop is-ink"><svg data-i="badge-check" stroke-width="2.2"></svg>validated</span> counts for all your agents.</p>
+    <p>Your agent <span class="mx-nowrap"><span class="mx-pop"><svg data-i="send" stroke-width="2.2"></svg>hands off</span>,</span> your teammate’s <span class="mx-nowrap"><span class="mx-pop"><svg data-i="rotate-ccw" stroke-width="2.4"></svg>picks up</span>.</span></p>
+    <p>A <span class="mx-pop"><svg data-i="lp-pop"></svg>shared</span> and <span class="mx-pop"><svg data-i="badge-check" stroke-width="2.2"></svg>kept</span> context for the whole team.</p>
+    <p>In Markdown, JSON or CSV: readable by <span class="mx-logos" aria-hidden="true"><svg data-i="agent-claude"></svg><img alt="" src="ds/img/agents/chatgpt.svg"><img alt="" src="ds/img/agents/codex.svg"><svg data-i="agent-gemini"></svg></span> all your agents.</p>
+  </section>
+
+  <!-- 3 · Garder, valider, reprendre -->
+  <section class="ld-band" id="comment" aria-labelledby="t-comment">
+    <div class="ld-wrap">
+      <div class="ld-head">
+        <h2 id="t-comment">Keep, validate, pick up.</h2>
+        <p>It all happens in the conversation. The website is only for settings.</p>
+      </div>
+      <div class="ld-steps">
+        <article class="ld-step">
+          <div class="ld-step-vis" aria-hidden="true">
+            <span class="ld-who"><svg data-i="agent-claude"></svg>Camille · Claude</span>
+            <span class="ld-bubble">Keep this brief in the Redesign project.</span>
+            <span class="ld-crumb"><svg data-i="vf-folder-2"></svg>Redesign</span>
+            <span class="ld-row"><svg data-i="file-text" width="14" height="14"></svg><span class="ld-name">brief.md</span><span class="es-status es-status--provisoire"><svg data-i="es-status-provisoire" width="12" height="12"></svg><span>In progress</span></span></span>
+          </div>
+          <div class="ld-step-txt">
+            <span class="ld-step-n">01</span>
+            <h3>Keep</h3>
+            <p>Your agent files briefs, decisions and tasks in the project.</p>
+          </div>
+        </article>
+        <article class="ld-step">
+          <div class="ld-step-vis" aria-hidden="true">
+            <span class="ld-row"><svg data-i="file-text" width="14" height="14"></svg><span class="ld-name">brief.md</span><span class="es-status es-status--confirmee"><svg data-i="es-status-confirmee" width="12" height="12"></svg><span>Validated</span></span></span>
+            <span class="ld-row"><svg data-i="file-braces" width="14" height="14"></svg><span class="ld-name">decision.json</span><span class="es-status es-status--deduite"><svg data-i="es-status-deduite" width="12" height="12"></svg><span>To validate</span></span></span>
+            <span class="ld-row"><svg data-i="file-text" width="14" height="14"></svg><span class="ld-name">questions.md</span><span class="es-status es-status--provisoire"><svg data-i="es-status-provisoire" width="12" height="12"></svg><span>In progress</span></span></span>
+          </div>
+          <div class="ld-step-txt">
+            <span class="ld-step-n">02</span>
+            <h3>Validate</h3>
+            <p>You decide what the whole team treats as true.</p>
+          </div>
+        </article>
+        <article class="ld-step">
+          <div class="ld-step-vis" aria-hidden="true">
+            <div class="ld-pass">
+              <span class="ld-row"><svg data-i="agent-claude" width="14" height="14"></svg>Camille</span>
+              <span class="ld-pass-mid"><span>brief.md</span><svg data-i="arrow-right" width="16" height="16"></svg></span>
+              <span class="ld-row"><img alt="" src="ds/img/agents/chatgpt.svg" width="14" height="14">Karim</span>
+            </div>
+            <span class="ld-bubble">Where’s the redesign at?</span>
+            <span class="ld-who"><img alt="" src="ds/img/agents/chatgpt.svg">Karim · ChatGPT</span>
+          </div>
+          <div class="ld-step-txt">
+            <span class="ld-step-n">03</span>
+            <h3>Pick up</h3>
+            <p>A colleague picks up in their own agent, with nothing to re-explain.</p>
+          </div>
+        </article>
+      </div>
+      <p class="ld-label ld-scenario">Illustrated scenario · fictional names</p>
+    </div>
+  </section>
+
+  <!-- 4 · Ce que vos agents retrouvent -->
+  <section class="ld-band is-tint" id="donnees" aria-labelledby="t-donnees">
+    <div class="ld-wrap">
+      <div class="ld-head">
+        <h2 id="t-donnees">What your agents find.</h2>
+        <p>Readable, versioned files that belong to you.</p>
+      </div>
+      <div class="ld-proof">
+        <figure class="ld-doc" style="margin:0">
+          <div class="ld-doc-top">
+            <svg data-i="file-text" width="16" height="16"></svg><span class="ld-name">brief.md</span><span class="ld-v">v2</span>
+            <span class="es-status es-status--confirmee"><svg data-i="es-status-confirmee" width="12" height="12"></svg><span>Validated</span></span>
+          </div>
+          <div class="ld-doc-meta">Redesign project · kept by Camille in Claude</div>
+          <div class="ld-doc-body">
+            <p><b># Brief — website redesign</b></p>
+            <p><b>## Goal</b></p>
+            <p>Make the promise clear in one sentence.</p>
+            <p>- Black and white, rounded shapes</p>
+            <p>- One action per screen</p>
+          </div>
+          <figcaption class="ld-doc-foot"><img alt="" src="ds/img/agents/chatgpt.svg">Picked up by Karim in ChatGPT<span class="ld-label" style="margin-left:auto">Illustrated scenario · fictional names</span></figcaption>
+        </figure>
+        <dl class="ld-facts">
+          <div class="ld-fact"><dt>Formats</dt><dd><span class="ld-chips"><span class="ld-chip">.md</span><span class="ld-chip">.json</span><span class="ld-chip">.csv</span><span class="ld-chip">.tex</span><span class="ld-chip">.txt</span></span></dd></div>
+          <div class="ld-fact"><dt>Versions</dt><dd>Every save creates a version. Nothing is overwritten.</dd></div>
+          <div class="ld-fact"><dt>Sharing</dt><dd>Nothing goes to anyone without your consent.</dd></div>
+          <div class="ld-fact"><dt>Export</dt><dd>One project or your whole space, at any time.</dd></div>
+          <div class="ld-fact"><dt>Hosting</dt><dd>On Cloudflare.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · Installer -->
+  <section class="ld-band" id="installer" aria-labelledby="t-installer">
+    <div class="ld-wrap">
+      <div class="ld-head">
+        <h2 id="t-installer">Ready in three steps.</h2>
+        <p>Nothing to install: Coheld is added as a connector in your agent.</p>
+      </div>
+      <div class="ld-install">
+        <ol class="ld-list">
+          <li class="ld-li"><span class="ld-li-n">1</span><div class="ld-li-txt"><h3>Create your account</h3><p>With Google, in one click.</p></div></li>
+          <li class="ld-li"><span class="ld-li-n">2</span><div class="ld-li-txt"><h3>Add Coheld to your agent</h3><p>Custom connector, with this address:</p>
+            <div class="ld-copy"><code>https://mcp.coheld.team/mcp</code><button type="button" aria-label="Copy the address" data-copy="https://mcp.coheld.team/mcp"><svg data-i="copy" width="14" height="14"></svg><span>Copy</span></button></div></div></li>
+          <li class="ld-li"><span class="ld-li-n">3</span><div class="ld-li-txt"><h3>Talk to it normally</h3><p class="ld-quote">“Keep this brief in the Redesign project and send it to Sam.”</p></div></li>
+        </ol>
+        <div class="ld-table-box">
+          <table class="ld-table">
+            <caption class="ld-label">Compatible agents</caption>
+            <tbody>
+              <tr><th scope="row"><span class="ld-agent"><img alt="" src="ds/img/agents/chatgpt.svg">ChatGPT</span></th><td>Business plan</td></tr>
+              <tr><th scope="row"><span class="ld-agent"><svg data-i="agent-perplexity"></svg>Perplexity</span></th><td>Pro or Enterprise</td></tr>
+              <tr><th scope="row"><span class="ld-agent"><img alt="" src="ds/img/agents/grok.svg">Grok</span></th><td>Paid plan</td></tr>
+              <tr><th scope="row"><span class="ld-agent"><svg data-i="agent-claude"></svg>Claude</span></th><td>Compatible</td></tr>
+              <tr><th scope="row"><span class="ld-agent"><img alt="" src="ds/img/agents/codex.svg">Codex</span></th><td>Compatible</td></tr>
+              <tr><th scope="row"><span class="ld-agent"><img alt="" src="ds/img/agents/gemini.svg">Gemini</span></th><td>Compatible</td></tr>
+            </tbody>
+          </table>
+          <p class="ld-note">Coheld is not affiliated with any of these providers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · Tarifs -->
+  <section class="ld-band is-tint" id="tarifs" aria-labelledby="t-tarifs">
+    <div class="ld-wrap">
+      <div class="ld-head">
+        <h2 id="t-tarifs">Simple pricing.</h2>
+        <p>Keep your AI subscriptions. Coheld only charges for the shared memory.</p>
+      </div>
+      <div class="ld-plans">
+        <article class="ld-plan">
+          <div class="ld-plan-top"><h3>Solo</h3><p>For one person and all their agents.</p></div>
+          <div class="ld-price"><strong>$4.99</strong><span>per month</span></div>
+          <ul class="ld-checks">
+            <li><svg data-i="check" width="14" height="14"></svg>One memory for all your agents</li>
+            <li><svg data-i="check" width="14" height="14"></svg>Import your AGENTS.md or your notes</li>
+            <li><svg data-i="check" width="14" height="14"></svg>Versions, history and trash</li>
+            <li><svg data-i="check" width="14" height="14"></svg>Full export at any time</li>
+          </ul>
+          <a class="ld-btn is-line" href="signup.html">Start solo</a>
+        </article>
+        <article class="ld-plan">
+          <div class="ld-plan-top"><h3>Team</h3><p>For a team that shares its projects.</p></div>
+          <div class="ld-price"><strong>$25</strong><span>per member per month</span><span class="ld-example">Example: 3 people = $75 a month</span></div>
+          <ul class="ld-checks">
+            <li><svg data-i="check" width="14" height="14"></svg>Everything in Solo, for each member</li>
+            <li><svg data-i="check" width="14" height="14"></svg>Team projects and rules</li>
+            <li><svg data-i="check" width="14" height="14"></svg>Human validation: what’s validated is true</li>
+            <li><svg data-i="check" width="14" height="14"></svg>Access per agent, revoked instantly</li>
+          </ul>
+          <a class="ld-btn is-line" href="signup.html">Create a team space</a>
+        </article>
+      </div>
+      <p class="ld-plan-notes"><span><svg data-i="lock" width="14" height="14"></svg>Payments are currently in test mode.</span><span>Prices in US dollars.</span></p>
+    </div>
+  </section>
+
+  <!-- 7 · Questions -->
+  <section class="ld-band" id="questions" aria-labelledby="t-questions">
+    <div class="ld-wrap ld-faq">
+      <div class="ld-head">
+        <h2 id="t-questions">Questions</h2>
+      </div>
+      <div>
+        <details open><summary>My colleagues use a different agent. Does it work?<svg data-i="plus" width="16" height="16"></svg></summary><p>Yes. You in Claude, a colleague in ChatGPT: you share the same memory.</p></details>
+        <details><summary>I already have an AGENTS.md or a CLAUDE.md. Do I start over?<svg data-i="plus" width="16" height="16"></svg></summary><p>No. Your agent imports it into a project and shows you how it’s split first.</p></details>
+        <details><summary>Who can see my documents?<svg data-i="plus" width="16" height="16"></svg></summary><p>Team members see the team’s projects. Your personal projects stay private.</p></details>
+        <details><summary>My agent remembers something else. Who’s right?<svg data-i="plus" width="16" height="16"></svg></summary><p>What’s Validated in Coheld is true. When in doubt, your agent asks you.</p></details>
+        <details><summary>How do I remove an agent’s access?<svg data-i="plus" width="16" height="16"></svg></summary><p>On the website, in My AI connections. The agent stops reading at once.</p></details>
+        <p style="text-align:center"><a class="ld-more" href="faq.html">All questions<svg data-i="arrow-right" width="14" height="14"></svg></a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · Dernier appel -->
+  <section class="ld-wrap" style="padding-block: var(--ld-band)" aria-labelledby="t-final">
+    <div class="ld-final">
+      <div class="ld-head">
+        <h2 id="t-final">Never start from scratch again.</h2>
+        <p>Your next agent will already know where the project stands.</p>
+      </div>
+      <div class="ld-ctas">
+        <a class="ld-btn is-white" href="signup.html">Create your space</a>
+        <a class="ld-btn is-ghost" href="guide.html">Step-by-step guide</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ld-foot">
+  <div class="ld-wrap">
+    <div class="ld-foot-grid">
+      <div class="ld-foot-brand">
+        <span class="ld-brand"><svg data-i="logo" width="20" height="20"></svg>Coheld</span>
+        <p>A brand of ASAS SEED X</p>
+      </div>
+      <nav aria-labelledby="f-produit"><h2 id="f-produit">Product</h2><ul><li><a href="#comment">How it works</a></li><li><a href="#tarifs">Pricing</a></li><li><a href="guide.html">Getting started</a></li><li><a href="faq.html">FAQ</a></li></ul></nav>
+      <nav aria-labelledby="f-donnees"><h2 id="f-donnees">Your data</h2><ul><li><a href="your-data.html">Your data</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="legal.html">Legal notice</a></li></ul></nav>
+      <nav aria-labelledby="f-coheld"><h2 id="f-coheld">Coheld</h2><ul><li><a href="research.html">What we hear</a></li><li><a href="#">llms.txt</a></li><li><a href="login.html">Log in</a></li></ul></nav>
+    </div>
+    <div class="ld-foot-end">
+      <span>© 2026 ASAS SEED X</span>
+      <nav class="ld-lang" aria-label="Language"><a href="home-mix.html" lang="fr">FR</a><a aria-current="true" href="home-mix-en.html" lang="en">EN</a></nav>
+    </div>
+  </div>
+</footer>
+<ul class="toast-viewport"></ul>
+</div>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.querySelector('span');
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function () {
+      t.textContent = 'Copied';
+      setTimeout(function () { t.textContent = 'Copy'; }, 1600);
+    }).catch(function () {});
+  });
+});
+</script>
+<script>
+/* Relais d'agents : deux agents toujours différents, un document qui passe de l'un à l'autre.
+   Noir et blanc, s'arrête hors écran, immobile si l'utilisateur réduit les animations. */
+(function () {
+  var relay = document.querySelector('.ld-relay'); if (!relay) return;
+  var pairs = [['claude', 'chatgpt', 'brief.md'], ['chatgpt', 'gemini', 'decision.json'], ['gemini', 'codex', 'trafic.csv'],
+               ['codex', 'perplexity', 'questions.md'], ['perplexity', 'grok', 'modele.tex'], ['grok', 'claude', 'compte-rendu.txt']];
+  var from = relay.querySelector('.is-from .ld-relay-slot'), to = relay.querySelector('.is-to .ld-relay-slot');
+  var doc = relay.querySelector('.ld-relay-doc'), docName = doc.querySelector('span');
+  var logo = function (a) { var n = document.querySelector('.ld-relay-logos [data-a="' + a + '"]'); return n ? n.innerHTML : a; };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !relay.animate) { relay.classList.add('is-still'); return; }
+  var i = 0, visible = true, ease = 'cubic-bezier(0.32, 0.72, 0, 1)';
+  new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(relay);
+  var OUT = [{ opacity: 1, transform: 'none', filter: 'blur(0)' }, { opacity: 0, transform: 'translateY(-55%)', filter: 'blur(4px)' }];
+  var IN = [{ opacity: 0, transform: 'translateY(55%)', filter: 'blur(4px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }];
+  /* Les deux noms partent ensemble, puis les deux nouveaux arrivent ensemble :
+     on ne voit jamais le même agent des deux côtés, même pendant le changement. */
+  function swapBoth(a, b) {
+    return Promise.all([from.animate(OUT, { duration: 220, easing: 'ease-in', fill: 'forwards' }).finished,
+                        to.animate(OUT, { duration: 220, delay: 60, easing: 'ease-in', fill: 'forwards' }).finished])
+      .then(function () {
+        from.innerHTML = a; to.innerHTML = b;
+        return Promise.all([from.animate(IN, { duration: 380, easing: ease, fill: 'forwards' }).finished,
+                            to.animate(IN, { duration: 380, delay: 80, easing: ease, fill: 'forwards' }).finished]);
+      });
+  }
+  function travel() {
+    var r = relay.getBoundingClientRect(), a = from.parentNode.getBoundingClientRect(), b = to.parentNode.getBoundingClientRect(), w = doc.offsetWidth;
+    var x0 = a.left + a.width / 2 - r.left - w / 2, x1 = b.left + b.width / 2 - r.left - w / 2;
+    return doc.animate([
+      { opacity: 0, transform: 'translateX(' + x0 + 'px) translateY(10px) scale(.9)' },
+      { opacity: 1, transform: 'translateX(' + x0 + 'px) translateY(0) scale(1)', offset: 0.18 },
+      { opacity: 1, transform: 'translateX(' + x1 + 'px) translateY(0) scale(1)', offset: 0.82 },
+      { opacity: 0, transform: 'translateX(' + x1 + 'px) translateY(10px) scale(.9)' }
+    ], { duration: 1900, easing: 'ease-in-out', fill: 'forwards' }).finished;
+  }
+  function pulse() { to.parentNode.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.05)' }, { transform: 'scale(1)' }], { duration: 420, easing: ease }); }
+  function cycle() {
+    if (!visible || document.hidden) { setTimeout(cycle, 600); return; }
+    var p = pairs[i % pairs.length]; docName.textContent = p[2];
+    var t = travel(); setTimeout(pulse, 1500);
+    t.then(function () {
+      i++; var n = pairs[i % pairs.length];
+      return new Promise(function (r) { setTimeout(r, 250); }).then(function () { return swapBoth(logo(n[0]), logo(n[1])); });
+    }).then(function () { setTimeout(cycle, 350); });
+  }
+  setTimeout(cycle, 900);
+})();
+</script>
+<!--/page-->
+</body>
+</html>
