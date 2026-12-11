@@ -8,6 +8,7 @@
      dans ds/tokens.css et ds/icons.js, donc reste à jour quand on les modifie. -->
 <link rel="stylesheet" href="ds/app.css">
 <link rel="stylesheet" href="ds/css/polices.css">
+<link rel="stylesheet" href="ds/css/polices-texte.css">
 <link rel="stylesheet" href="ds/css/typo.css">
 <style>
   .dsx { max-width: 1120px; margin: 0 auto; padding: 48px var(--gutter) 80px; color: var(--ink); font-family: var(--font-body); }
@@ -47,28 +48,48 @@
   .dsx .comp figure { margin: 0; display: grid; justify-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); }
   .dsx .comp .price { font-family: var(--police-lettrage); font-weight: 800; font-size: 52px; line-height: 1; font-variant-numeric: tabular-nums; }
   /* 5 · Typographie */
-  .dsx .ty-fam { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-  .dsx .ty-fam article { background: var(--panel); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 20px 20px 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-  .dsx .ty-glyph { height: 72px; display: flex; align-items: flex-end; font-size: 64px; line-height: 1; color: var(--ink); margin: 0 0 10px; white-space: nowrap; overflow: hidden; }
-  .dsx .ty-glyph.is-lettrage { font-family: var(--police-lettrage); font-weight: 800; text-transform: uppercase; }
-  .dsx .ty-glyph.is-texte { font-family: var(--police-texte); font-weight: 400; font-size: 58px; }
-  .dsx .ty-glyph.is-marquage { font-family: var(--police-marquage); font-weight: 400; font-stretch: 85%; font-size: 46px; }
-  .dsx .ty-fam h4 { margin: 0; font: 600 20px/1.2 var(--police-texte); }
-  .dsx .ty-fam p { margin: 0; color: var(--ink-2); font-size: 14.5px; line-height: 1.5; }
-  .dsx .ty-fam small { color: var(--muted); font-size: 13px; line-height: 1.45; margin-top: auto; padding-top: 4px; }
+  .dsx .ty-jeux { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .dsx .ty-jeu { position: relative; background: var(--panel); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 20px 20px 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .dsx .ty-jeu > * { margin: 0; }
+  .dsx .ty-jeu.is-on { box-shadow: 0 0 0 2px var(--ink), var(--shadow-panel); }
+  .dsx .ty-jeu-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .dsx .ty-badge { font: 600 12px/1 var(--police-interface); padding: 5px 8px; border-radius: var(--radius-pill); background: var(--c-black); color: var(--c-white); }
+  .dsx .ty-jeu-name { font-family: var(--police-lettrage); font-weight: 800; font-size: 28px; line-height: 1; text-transform: uppercase; }
+  .dsx .ty-jeu-spec { display: grid; gap: 6px; padding: 14px 0; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+  .dsx .ty-jeu-spec > * { margin: 0; }
+  .dsx .ty-jeu-fonts { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; }
+  .dsx .ty-jeu-fonts dt { color: var(--muted); }
+  .dsx .ty-jeu-fonts dd { margin: 0; font-weight: 600; color: var(--ink); }
+  .dsx .ty-pick { margin-top: auto !important; align-self: flex-start; height: 40px; padding: 0 16px; border: 1px solid var(--ink); border-radius: var(--radius-pill); background: transparent; color: var(--ink); cursor: pointer; }
+  .dsx .ty-jeu.is-on .ty-pick { background: var(--c-black); color: var(--c-white); }
   .dsx .ty-logo { margin-top: 16px; }
+  .dsx .ty-logo-b { font-family: var(--police-logo); font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
   .dsx .ty-logo b { font-family: var(--police-logo); font-weight: 600; letter-spacing: -0.02em; font-size: 15px; color: var(--ink); }
+  .dsx .ty-mx { background: var(--panel); border-radius: var(--radius-lg); box-shadow: var(--shadow-panel); padding: 8px 22px 14px; }
+  .dsx .ty-mx-row { display: grid; grid-template-columns: 132px repeat(5, minmax(0, 1fr)); gap: 0 18px; align-items: start; padding: 16px 0; border-top: 1px solid var(--hairline); }
+  .dsx .ty-mx-row:first-child { border-top: 0; padding-bottom: 8px; }
+  .dsx .ty-mx-type { font: 600 14.5px/1.35 var(--police-texte); color: var(--ink); }
+  .dsx .ty-mx-type small { display: block; font-weight: 400; font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .dsx .ty-mx-cell { min-width: 0; overflow-wrap: anywhere; color: var(--ink); }
+  .dsx .ty-mx-cell > * { margin: 0; }
+  .dsx .ty-mx-cell .ty-mx-lab { display: none; }
+  .dsx .ty-mx-head { font-family: var(--police-lettrage); font-weight: 800; font-size: 22px; line-height: 1; text-transform: uppercase; color: var(--ink); background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+  .dsx .ty-mx-head small { display: block; font: 400 13px/1.4 var(--police-texte); text-transform: none; color: var(--muted); margin-top: 4px; }
+  .dsx .ty-mx-head.is-on { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+  .dsx .ty-switch { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: var(--radius-pill); background: var(--c-surface-2); margin: 0 0 14px; }
+  .dsx .ty-switch button { height: 36px; padding: 0 14px; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--ink-2); font: 600 14px/1 var(--police-texte); cursor: pointer; }
+  .dsx .ty-switch button[aria-pressed="true"] { background: var(--c-black); color: var(--c-white); }
   .dsx .ty-roles { background: var(--panel); border-radius: var(--radius-lg); box-shadow: var(--shadow-panel); padding: 4px 24px 8px; }
   .dsx .ty-group { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 26px 0 10px; color: var(--ink); }
-  .dsx .ty-group span:last-child { color: var(--muted); }
+  .dsx .ty-group > span:last-child { color: var(--muted); }
   .dsx .ty-row { display: grid; grid-template-columns: 210px minmax(0, 1fr) 224px; gap: 28px; align-items: start; padding: 18px 0; border-top: 1px solid var(--hairline); }
   .dsx .ty-name b { display: block; font: 600 15px/1.35 var(--police-texte); color: var(--ink); }
   .dsx .ty-name code { display: inline-block; margin: 3px 0 6px; color: var(--ink-2); }
-  .dsx .ty-name span, .dsx .ty-name em { display: block; color: var(--muted); font-size: 13px; line-height: 1.45; font-style: normal; }
+  .dsx .ty-name span, .dsx .ty-name em { display: block; color: var(--muted); font-size: 13px; line-height: 1.45; font-style: normal; font-family: var(--police-texte); }
   .dsx .ty-name em { margin-top: 6px; }
   .dsx .ty-sample { min-width: 0; overflow-wrap: anywhere; color: var(--ink); }
   .dsx .ty-sample > * { margin: 0; }
-  .dsx .ty-sample .ty-btn { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: var(--radius-pill); background: var(--c-black); color: var(--c-white); }
+  .dsx .ty-btn { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: var(--radius-pill); background: var(--c-black); color: var(--c-white); }
   .dsx .ty-sample .ty-steps { display: flex; gap: 22px; }
   .dsx .ty-meta { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; font: 400 12px/1.5 var(--police-marquage); font-stretch: 85%; color: var(--ink-2); }
   .dsx .ty-meta dt { color: var(--muted); }
@@ -77,20 +98,24 @@
   .dsx .ty-ex article { background: var(--panel); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
   .dsx .ty-ex article > * { margin: 0; }
   .dsx .ty-ex .ty-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
-  .dsx .ty-ex .ty-btn { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: var(--radius-pill); background: var(--c-black); color: var(--c-white); }
-  .dsx .ty-ex .ty-kpi { display: flex; align-items: baseline; gap: 12px; }
   .dsx .ty-ex ul { list-style: none; padding: 0; margin: 4px 0 0; }
   .dsx .ty-ex li { display: grid; gap: 3px; padding: 12px 0; border-top: 1px solid var(--hairline); }
   .dsx .ty-ex li .t-donnee { color: var(--ink-2); }
   .dsx .ty-rules { margin: 0; padding-left: 22px; max-width: 760px; }
   .dsx .ty-rules li { margin: 0 0 8px; font-size: 15px; line-height: 1.5; }
   .dsx .ty-rules li::marker { font-family: var(--police-marquage); font-size: 12px; color: var(--muted); }
+  @media (max-width: 1100px) { .dsx .ty-jeux { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 900px) {
-    .dsx .ty-fam, .dsx .ty-ex { grid-template-columns: 1fr; }
+    .dsx .ty-ex { grid-template-columns: 1fr; }
     .dsx .ty-row { grid-template-columns: 1fr; gap: 12px; }
-    .dsx .ty-roles { padding: 4px 18px 8px; }
+    .dsx .ty-roles, .dsx .ty-mx { padding: 4px 18px 8px; }
     .dsx .ty-group { flex-direction: column; gap: 2px; }
+    .dsx .ty-mx-row:first-child { display: none; }
+    .dsx .ty-mx-row { grid-template-columns: 1fr; gap: 12px; }
+    .dsx .ty-mx-cell { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px; align-items: baseline; }
+    .dsx .ty-mx-cell .ty-mx-lab { display: block; font: 400 12px/1.4 var(--police-marquage); font-stretch: 85%; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
   }
+  @media (max-width: 640px) { .dsx .ty-jeux { grid-template-columns: 1fr; } }
 </style>
 <script src="ds/icons.js" defer></script>
 <script src="ds/kit.js" defer></script>
@@ -129,35 +154,80 @@
   <div class="grid" id="pal-use"></div>
 
   <h2 id="typo">5 · Typographie</h2>
-  <p class="note">Une police par type de texte. Le thème : des bureaux bruts dans un ancien bâtiment industriel. Trois matières du lieu donnent trois polices, et chaque texte de Coheld appartient à un rôle (<code>class="t-…"</code>, dans <code>ds/css/typo.css</code>). Une page choisit un rôle, jamais une police, une taille ou une graisse. Les mesures à droite sont lues en direct sur chaque exemple.</p>
+  <p class="note">Une police par type de texte, tirée du thème : des bureaux bruts dans un ancien bâtiment industriel. Les titres et les chiffres restent en <b>Big Shoulders</b>, choisie pour l’accueil (lettres peintes, signalétique de Chicago). Pour le reste (texte, interface, étiquettes, données, code), quatre jeux de polices sont proposés, chacun tiré d’un lieu du bâtiment. Toutes sont libres (SIL OFL 1.1).</p>
 
-  <h3>Trois matières, trois polices</h3>
-  <div class="ty-fam">
-    <article>
-      <div class="ty-glyph is-lettrage" aria-hidden="true">Aa 0123</div>
-      <span class="t-etiquette">Lettrage</span>
-      <h4>Big Shoulders</h4>
-      <p>Les lettres peintes au pochoir sur les cuves et les escaliers. Pour les titres et les chiffres, toujours en capitales.</p>
-      <small>Graisse 800 · variante pochoir pour les numéros · licence SIL OFL 1.1</small>
+  <h3>Quatre jeux, quatre lieux du bâtiment</h3>
+  <div class="ty-jeux">
+    <article class="ty-jeu" data-jeu="a">
+      <div class="ty-jeu-head"><span class="t-etiquette">Jeu A</span><span class="ty-badge">Proposé</span></div>
+      <p class="ty-jeu-name">Signalisation</p>
+      <p class="t-legende">Les panneaux et les marquages au sol.</p>
+      <div class="ty-jeu-spec">
+        <p class="t-texte">Budget total : 8&nbsp;000&nbsp;€ HT, dont 1&nbsp;500&nbsp;€ pour les photos.</p>
+        <p class="t-etiquette">Décision · validée</p>
+        <p class="t-donnee">v2 · 9 déc. · 23:47</p>
+      </div>
+      <dl class="ty-jeu-fonts t-interface"><dt>Texte</dt><dd>Overpass</dd><dt>Marquage</dt><dd>Overpass Mono</dd></dl>
+      <p class="t-legende">Overpass reprend Highway Gothic, l’alphabet des panneaux routiers américains. Avec Big Shoulders, dessinée pour la signalétique de Chicago, tout vient de la signalisation.</p>
+      <button type="button" class="ty-pick t-bouton" data-pick="a">Voir ce jeu</button>
     </article>
-    <article>
-      <div class="ty-glyph is-texte" aria-hidden="true">Aa 0123</div>
-      <span class="t-etiquette">Texte</span>
-      <h4>Instrument Sans</h4>
-      <p>Les dossiers et les notes du bureau. Pour tout ce qui se lit : paragraphes, listes, champs, boutons.</p>
-      <small>Graisses 400, 500 et 600 · licence SIL OFL 1.1</small>
+    <article class="ty-jeu" data-jeu="b">
+      <div class="ty-jeu-head"><span class="t-etiquette">Jeu B</span></div>
+      <p class="ty-jeu-name">Bureau d’études</p>
+      <p class="t-legende">Les ingénieurs et leurs machines.</p>
+      <div class="ty-jeu-spec">
+        <p class="t-texte">Budget total : 8&nbsp;000&nbsp;€ HT, dont 1&nbsp;500&nbsp;€ pour les photos.</p>
+        <p class="t-etiquette">Décision · validée</p>
+        <p class="t-donnee">v2 · 9 déc. · 23:47</p>
+      </div>
+      <dl class="ty-jeu-fonts t-interface"><dt>Texte</dt><dd>IBM Plex Sans</dd><dt>Marquage</dt><dd>IBM Plex Mono</dd></dl>
+      <p class="t-legende">IBM Plex a été dessinée pour illustrer « la relation entre l’humain et la machine ». Très lisible, avec des détails d’ingénieur.</p>
+      <button type="button" class="ty-pick t-bouton" data-pick="b">Voir ce jeu</button>
     </article>
-    <article>
-      <div class="ty-glyph is-marquage" aria-hidden="true">Aa 0123</div>
-      <span class="t-etiquette">Marquage</span>
-      <h4>Martian Mono</h4>
-      <p>Les plaques des machines et les marquages techniques. Pour les étiquettes, les valeurs, les adresses et le code.</p>
-      <small>Chasse fixe resserrée à 85&nbsp;% · licence SIL OFL 1.1</small>
+    <article class="ty-jeu" data-jeu="c">
+      <div class="ty-jeu-head"><span class="t-etiquette">Jeu C</span></div>
+      <p class="ty-jeu-name">Quais de chargement</p>
+      <p class="t-legende">Les plaques, les camions et les trains.</p>
+      <div class="ty-jeu-spec">
+        <p class="t-texte">Budget total : 8&nbsp;000&nbsp;€ HT, dont 1&nbsp;500&nbsp;€ pour les photos.</p>
+        <p class="t-etiquette">Décision · validée</p>
+        <p class="t-donnee">v2 · 9 déc. · 23:47</p>
+      </div>
+      <dl class="ty-jeu-fonts t-interface"><dt>Texte</dt><dd>Barlow</dd><dt>Étiquettes</dt><dd>Barlow Semi Condensed</dd><dt>Données</dt><dd>B612 Mono</dd></dl>
+      <p class="t-legende">Barlow reprend les plaques d’immatriculation, les panneaux, les bus et les trains de Californie. B612 a été dessinée pour les écrans de cockpit.</p>
+      <button type="button" class="ty-pick t-bouton" data-pick="c">Voir ce jeu</button>
+    </article>
+    <article class="ty-jeu" data-jeu="d">
+      <div class="ty-jeu-head"><span class="t-etiquette">Jeu D</span></div>
+      <p class="ty-jeu-name">Fonderie et archives</p>
+      <p class="t-legende">Les dossiers imprimés et la machine à écrire.</p>
+      <div class="ty-jeu-spec">
+        <p class="t-texte">Budget total : 8&nbsp;000&nbsp;€ HT, dont 1&nbsp;500&nbsp;€ pour les photos.</p>
+        <p class="t-etiquette">Décision · validée</p>
+        <p class="t-donnee">v2 · 9 déc. · 23:47</p>
+      </div>
+      <dl class="ty-jeu-fonts t-interface"><dt>Documents</dt><dd>Zilla Slab</dd><dt>Interface</dt><dd>Work Sans</dd><dt>Marquage</dt><dd>Courier Prime</dd></dl>
+      <p class="t-legende">Zilla Slab, une égyptienne « au look industriel » ; Work Sans, d’après les premiers grotesques des fonderies anglaises ; Courier Prime, reprise du Courier d’IBM (1956).</p>
+      <button type="button" class="ty-pick t-bouton" data-pick="d">Voir ce jeu</button>
     </article>
   </div>
-  <p class="note ty-logo">Le logo garde <b>Space Grotesk</b> : c’est l’identité de Coheld, elle ne sert à rien d’autre.</p>
+
+  <h3>Comparer par type de texte</h3>
+  <p class="note">Le même texte dans chaque jeu. Cliquez un jeu pour l’appliquer aux rôles plus bas.</p>
+  <div class="ty-mx">
+    <div class="ty-mx-row"><span></span><button type="button" class="ty-mx-head" data-pick="a">A<small>Signalisation</small></button><button type="button" class="ty-mx-head" data-pick="b">B<small>Bureau d’études</small></button><button type="button" class="ty-mx-head" data-pick="c">C<small>Quais</small></button><button type="button" class="ty-mx-head" data-pick="d">D<small>Fonderie</small></button><button type="button" class="ty-mx-head" data-pick="">Actuel<small>Instrument Sans, Martian Mono</small></button></div>
+    <div class="ty-mx-row"><div class="ty-mx-type">Texte courant<small>documents, paragraphes</small></div><div class="ty-mx-cell" data-jeu="a"><span class="ty-mx-lab">A · Signalisation</span><div><p class="t-texte">Budget total : 8&nbsp;000&nbsp;€ HT, dont 1&nbsp;500&nbsp;€ pour les photos.</p></div></div><div class="ty-mx-cell" data-jeu="b"><span class="ty-mx-lab">B · Bureau d’études</span><div><p class="t-texte">Budget total : 8&nbsp;000&nbsp;€ HT, dont 1&nbsp;500&nbsp;€ pour les photos.</p></div></div><div class="ty-mx-cell" data-jeu="c"><span class="ty-mx-lab">C · Quais</span><div><p class="t-texte">Budget total : 8&nbsp;000&nbsp;€ HT, dont 1&nbsp;500&nbsp;€ pour les photos.</p></div></div><div class="ty-mx-cell" data-jeu="d"><span class="ty-mx-lab">D · Fonderie</span><div><p class="t-texte">Budget total : 8&nbsp;000&nbsp;€ HT, dont 1&nbsp;500&nbsp;€ pour les photos.</p></div></div><div class="ty-mx-cell"><span class="ty-mx-lab">Actuel</span><div><p class="t-texte">Budget total : 8&nbsp;000&nbsp;€ HT, dont 1&nbsp;500&nbsp;€ pour les photos.</p></div></div></div>
+    <div class="ty-mx-row"><div class="ty-mx-type">Interface<small>listes, champs</small></div><div class="ty-mx-cell" data-jeu="a"><span class="ty-mx-lab">A · Signalisation</span><div><p class="t-interface">Vouvoiement, phrases courtes, pas de jargon.</p></div></div><div class="ty-mx-cell" data-jeu="b"><span class="ty-mx-lab">B · Bureau d’études</span><div><p class="t-interface">Vouvoiement, phrases courtes, pas de jargon.</p></div></div><div class="ty-mx-cell" data-jeu="c"><span class="ty-mx-lab">C · Quais</span><div><p class="t-interface">Vouvoiement, phrases courtes, pas de jargon.</p></div></div><div class="ty-mx-cell" data-jeu="d"><span class="ty-mx-lab">D · Fonderie</span><div><p class="t-interface">Vouvoiement, phrases courtes, pas de jargon.</p></div></div><div class="ty-mx-cell"><span class="ty-mx-lab">Actuel</span><div><p class="t-interface">Vouvoiement, phrases courtes, pas de jargon.</p></div></div></div>
+    <div class="ty-mx-row"><div class="ty-mx-type">Intitulé et légende<small>un élément nommé</small></div><div class="ty-mx-cell" data-jeu="a"><span class="ty-mx-lab">A · Signalisation</span><div><p class="t-intitule">Hébergeur retenu</p><p class="t-legende">il y a 49&nbsp;min · via Claude</p></div></div><div class="ty-mx-cell" data-jeu="b"><span class="ty-mx-lab">B · Bureau d’études</span><div><p class="t-intitule">Hébergeur retenu</p><p class="t-legende">il y a 49&nbsp;min · via Claude</p></div></div><div class="ty-mx-cell" data-jeu="c"><span class="ty-mx-lab">C · Quais</span><div><p class="t-intitule">Hébergeur retenu</p><p class="t-legende">il y a 49&nbsp;min · via Claude</p></div></div><div class="ty-mx-cell" data-jeu="d"><span class="ty-mx-lab">D · Fonderie</span><div><p class="t-intitule">Hébergeur retenu</p><p class="t-legende">il y a 49&nbsp;min · via Claude</p></div></div><div class="ty-mx-cell"><span class="ty-mx-lab">Actuel</span><div><p class="t-intitule">Hébergeur retenu</p><p class="t-legende">il y a 49&nbsp;min · via Claude</p></div></div></div>
+    <div class="ty-mx-row"><div class="ty-mx-type">Étiquette<small>marquage</small></div><div class="ty-mx-cell" data-jeu="a"><span class="ty-mx-lab">A · Signalisation</span><div><p class="t-etiquette">Mode test</p></div></div><div class="ty-mx-cell" data-jeu="b"><span class="ty-mx-lab">B · Bureau d’études</span><div><p class="t-etiquette">Mode test</p></div></div><div class="ty-mx-cell" data-jeu="c"><span class="ty-mx-lab">C · Quais</span><div><p class="t-etiquette">Mode test</p></div></div><div class="ty-mx-cell" data-jeu="d"><span class="ty-mx-lab">D · Fonderie</span><div><p class="t-etiquette">Mode test</p></div></div><div class="ty-mx-cell"><span class="ty-mx-lab">Actuel</span><div><p class="t-etiquette">Mode test</p></div></div></div>
+    <div class="ty-mx-row"><div class="ty-mx-type">Donnée<small>mesures, dates</small></div><div class="ty-mx-cell" data-jeu="a"><span class="ty-mx-lab">A · Signalisation</span><div><p class="t-donnee">38&nbsp;200 / 100&nbsp;000</p></div></div><div class="ty-mx-cell" data-jeu="b"><span class="ty-mx-lab">B · Bureau d’études</span><div><p class="t-donnee">38&nbsp;200 / 100&nbsp;000</p></div></div><div class="ty-mx-cell" data-jeu="c"><span class="ty-mx-lab">C · Quais</span><div><p class="t-donnee">38&nbsp;200 / 100&nbsp;000</p></div></div><div class="ty-mx-cell" data-jeu="d"><span class="ty-mx-lab">D · Fonderie</span><div><p class="t-donnee">38&nbsp;200 / 100&nbsp;000</p></div></div><div class="ty-mx-cell"><span class="ty-mx-lab">Actuel</span><div><p class="t-donnee">38&nbsp;200 / 100&nbsp;000</p></div></div></div>
+    <div class="ty-mx-row"><div class="ty-mx-type">Code<small>adresses, commandes</small></div><div class="ty-mx-cell" data-jeu="a"><span class="ty-mx-lab">A · Signalisation</span><div><p class="t-code">/ctx brief.md</p></div></div><div class="ty-mx-cell" data-jeu="b"><span class="ty-mx-lab">B · Bureau d’études</span><div><p class="t-code">/ctx brief.md</p></div></div><div class="ty-mx-cell" data-jeu="c"><span class="ty-mx-lab">C · Quais</span><div><p class="t-code">/ctx brief.md</p></div></div><div class="ty-mx-cell" data-jeu="d"><span class="ty-mx-lab">D · Fonderie</span><div><p class="t-code">/ctx brief.md</p></div></div><div class="ty-mx-cell"><span class="ty-mx-lab">Actuel</span><div><p class="t-code">/ctx brief.md</p></div></div></div>
+  </div>
 
   <h3>Les rôles</h3>
+  <p class="note">Chaque type de texte est un rôle (<code>class="t-…"</code>, dans <code>ds/css/typo.css</code>) ; une page choisit un rôle, jamais une police, une taille ou une graisse. Les mesures à droite sont lues en direct.</p>
+  <div id="ty-zone" data-jeu="a">
+    <div class="ty-switch" role="group" aria-label="Jeu de polices"><button type="button" data-pick="a" aria-pressed="false">A · Signalisation</button><button type="button" data-pick="b" aria-pressed="false">B · Bureau d’études</button><button type="button" data-pick="c" aria-pressed="false">C · Quais</button><button type="button" data-pick="d" aria-pressed="false">D · Fonderie</button><button type="button" data-pick="" aria-pressed="false">Actuel</button></div>
   <div class="ty-roles">
     <div class="ty-group"><span class="t-etiquette">Lettrage · Big Shoulders</span><span class="t-legende">Capitales, graisse 800, jamais sous 22&nbsp;px</span></div>
     <div class="ty-row">
@@ -190,7 +260,7 @@
       <div class="ty-sample"><p class="t-numero ty-steps" data-spec><span>01</span><span>02</span><span>03</span></p></div>
       <dl class="ty-meta" data-meta></dl>
     </div>
-    <div class="ty-group"><span class="t-etiquette">Texte · Instrument Sans</span><span class="t-legende">Casse normale, 400 pour lire, 600 pour nommer</span></div>
+    <div class="ty-group"><span class="t-etiquette">Texte · <span data-font="texte">Instrument Sans</span></span><span class="t-legende">Casse normale, 400 pour lire, 600 pour nommer</span></div>
     <div class="ty-row">
       <div class="ty-name"><b>Chapô</b><code>.t-chapo</code><span>La phrase sous un titre. 60 caractères par ligne au plus.</span><em>Remplace : Geist 16&nbsp;px (application)</em></div>
       <div class="ty-sample"><p class="t-chapo" data-spec>Arrêtez de réexpliquer votre projet à chaque IA. Coheld garde son contexte et le donne à tous vos agents.</p></div>
@@ -221,7 +291,7 @@
       <div class="ty-sample"><p class="t-legende" data-spec>v2 · il y a 50&nbsp;min · Camille via Claude</p></div>
       <dl class="ty-meta" data-meta></dl>
     </div>
-    <div class="ty-group"><span class="t-etiquette">Marquage · Martian Mono</span><span class="t-legende">Chasse fixe resserrée à 85&nbsp;%, jamais sous 12&nbsp;px</span></div>
+    <div class="ty-group"><span class="t-etiquette">Marquage · <span data-font="marquage">Martian Mono</span></span><span class="t-legende">Étiquettes, données et code, jamais sous 12&nbsp;px</span></div>
     <div class="ty-row">
       <div class="ty-name"><b>Étiquette</b><code>.t-etiquette</code><span>Le petit marquage au-dessus d’un titre ou d’une donnée.</span><em>Remplace : Martian Mono 11,5&nbsp;px (administration)</em></div>
       <div class="ty-sample"><p class="t-etiquette" data-spec>Propriétaire · Mode test</p></div>
@@ -258,6 +328,8 @@
     </article>
   </div>
 
+  </div>
+
   <h3>Règles</h3>
   <ol class="ty-rules">
     <li>Une page choisit un rôle, jamais une police, une taille ou une graisse.</li>
@@ -270,9 +342,9 @@
     <li>Espace insécable avant « : ; ! ? », à l’intérieur des guillemets, entre un nombre et son unité (12&nbsp;px, 4,99&nbsp;$).</li>
     <li>La couleur reste celle de la palette : encre pour le texte, gris pour les légendes, jamais de rouge ou d’orange en texte courant.</li>
   </ol>
-  <p class="note" style="margin-top: 14px">Retirées par cette proposition : Geist, Geist Mono et la chasse fixe du système, ainsi que Space Grotesk hors du logo. Les pages de l’application de la maquette les utilisent encore ; elles passeront aux rôles une fois la proposition validée.</p>
+  <p class="note" style="margin-top: 14px">Le logo garde <b class="ty-logo-b">Space Grotesk</b> : c’est l’identité de Coheld, elle ne sert à rien d’autre. Une fois un jeu choisi, Geist, Geist Mono et la chasse fixe du système quittent la maquette ; les pages de l’application les utilisent encore.</p>
 
-  <h2>6 · Formes et profondeur</h2>
+    <h2>6 · Formes et profondeur</h2>
   <div class="row">
     <div class="box" style="border-radius: var(--radius-sm); box-shadow: var(--shadow-panel)">--radius-sm</div>
     <div class="box" style="border-radius: var(--radius); box-shadow: var(--shadow-float)">--radius<br>--shadow-float</div>
@@ -373,25 +445,48 @@
   });
 </script>
 <script>
-  /* 5 · Typographie : chaque exemple affiche sa police, sa taille et son interligne mesurés en direct. */
+  /* 5 · Typographie : choix du jeu de polices (?jeu=a|b|c|d, vide = actuel) et mesures lues en direct. */
   window.addEventListener('load', function () {
-    var NAMES = { 'Big Shoulders Variable': 'Big Shoulders', 'Big Shoulders Stencil Variable': 'Big Shoulders Stencil', 'Martian Mono Variable': 'Martian Mono' };
+    var NAMES = { 'Big Shoulders Variable': 'Big Shoulders', 'Big Shoulders Stencil Variable': 'Big Shoulders Stencil', 'Martian Mono Variable': 'Martian Mono', 'Overpass Variable': 'Overpass', 'Overpass Mono Variable': 'Overpass Mono', 'IBM Plex Sans Variable': 'IBM Plex Sans', 'Work Sans Variable': 'Work Sans' };
+    var zone = document.getElementById('ty-zone');
     var root = getComputedStyle(document.documentElement);
     function n(x) { return String(Math.round(parseFloat(x) * 10) / 10).replace('.', ','); }
-    document.querySelectorAll('.ty-row').forEach(function (row) {
-      var e = row.querySelector('[data-spec]'), dl = row.querySelector('[data-meta]');
-      if (!e || !dl) return;
-      var c = getComputedStyle(e), fam = c.fontFamily.split(',')[0].replace(/["']/g, '').trim();
-      var role = (row.querySelector('code').textContent || '').replace('.t-', '');
-      var tok = root.getPropertyValue('--t-' + role + '-size').trim(), m = /clamp\(([\d.]+)px,[^,]+,\s*([\d.]+)px\)/.exec(tok);
-      var size = m ? n(m[1]) + ' à ' + n(m[2]) + '\u00a0px' : n(c.fontSize) + '\u00a0px';
-      var lh = c.lineHeight === 'normal' ? 'normal' : String(Math.round(parseFloat(c.lineHeight) / parseFloat(c.fontSize) * 100) / 100).replace('.', ',');
-      var rows = [['police', NAMES[fam] || fam], ['taille', size], ['graisse', c.fontWeight], ['interligne', lh]];
-      if (parseFloat(c.letterSpacing)) rows.push(['approche', String(Math.round(parseFloat(c.letterSpacing) / parseFloat(c.fontSize) * 100) / 100).replace('.', ',') + '\u00a0em']);
-      if (c.textTransform === 'uppercase') rows.push(['casse', 'capitales']);
-      if (c.fontStretch && c.fontStretch !== '100%' && c.fontStretch !== 'normal') rows.push(['largeur', n(c.fontStretch) + '\u00a0%']);
-      rows.forEach(function (r) { var dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = r[0]; dd.textContent = r[1]; dl.appendChild(dt); dl.appendChild(dd); });
+    function fam(e) { var f = getComputedStyle(e).fontFamily.split(',')[0].replace(/["']/g, '').trim(); return NAMES[f] || f; }
+    function measure() {
+      zone.querySelectorAll('.ty-row').forEach(function (row) {
+        var e = row.querySelector('[data-spec]'), dl = row.querySelector('[data-meta]');
+        if (!e || !dl) return;
+        dl.textContent = '';
+        var c = getComputedStyle(e);
+        var role = (row.querySelector('code').textContent || '').replace('.t-', '');
+        var tok = root.getPropertyValue('--t-' + role + '-size').trim(), m = /clamp\(([\d.]+)px,[^,]+,\s*([\d.]+)px\)/.exec(tok);
+        var size = m ? n(m[1]) + ' à ' + n(m[2]) + '\u00a0px' : n(c.fontSize) + '\u00a0px';
+        var lh = c.lineHeight === 'normal' ? 'normal' : String(Math.round(parseFloat(c.lineHeight) / parseFloat(c.fontSize) * 100) / 100).replace('.', ',');
+        var rows = [['police', fam(e)], ['taille', size], ['graisse', c.fontWeight], ['interligne', lh]];
+        if (parseFloat(c.letterSpacing)) rows.push(['approche', String(Math.round(parseFloat(c.letterSpacing) / parseFloat(c.fontSize) * 100) / 100).replace('.', ',') + '\u00a0em']);
+        if (c.textTransform === 'uppercase') rows.push(['casse', 'capitales']);
+        if (c.fontStretch && c.fontStretch !== '100%' && c.fontStretch !== 'normal' && /Martian/.test(c.fontFamily)) rows.push(['largeur', n(c.fontStretch) + '\u00a0%']);
+        rows.forEach(function (r) { var dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = r[0]; dd.textContent = r[1]; dl.appendChild(dt); dl.appendChild(dd); });
+      });
+      var t = zone.querySelector('.t-texte'), et = zone.querySelector('.t-etiquette[data-spec]'), d = zone.querySelector('.t-donnee');
+      var ft = fam(t), fi = fam(zone.querySelector('.t-interface')), fe = fam(et), fd = fam(d);
+      zone.querySelector('[data-font="texte"]').textContent = ft === fi ? ft : ft + ' et ' + fi;
+      zone.querySelector('[data-font="marquage"]').textContent = fe === fd ? fe : fe + ' et ' + fd;
+    }
+    function pick(k, scroll) {
+      if (k) zone.setAttribute('data-jeu', k); else zone.removeAttribute('data-jeu');
+      document.querySelectorAll('.ty-switch button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.pick === k)); });
+      document.querySelectorAll('.ty-jeu').forEach(function (c) { c.classList.toggle('is-on', c.dataset.jeu === k); });
+      document.querySelectorAll('.ty-mx-head').forEach(function (b) { b.classList.toggle('is-on', b.dataset.pick === k); });
+      try { var u = new URL(location.href); if (k) u.searchParams.set('jeu', k); else u.searchParams.set('jeu', 'actuel'); history.replaceState(null, '', u); } catch (e) {}
+      measure();
+      if (scroll) zone.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    document.querySelectorAll('[data-pick]').forEach(function (b) {
+      b.addEventListener('click', function () { pick(b.dataset.pick, !b.closest('.ty-switch')); });
     });
+    var q = new URLSearchParams(location.search).get('jeu');
+    pick(q === 'actuel' ? '' : (/^[abcd]$/.test(q || '') ? q : 'a'), false);
   });
 </script>
 </body>

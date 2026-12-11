@@ -1,12 +1,11 @@
-/* Typographie de Coheld par rôle (proposition du 2026-12-11).
-   Thème : des bureaux bruts dans un ancien bâtiment industriel. Trois matières, trois polices :
-   - Lettrage : Big Shoulders, les lettres peintes au pochoir sur les cuves et les escaliers (titres, chiffres).
-   - Texte : Instrument Sans, les dossiers et les notes du bureau (tout ce qui se lit).
-   - Marquage : Martian Mono, les plaques des machines et les marquages techniques (étiquettes, valeurs, code).
-   Space Grotesk reste réservée au logo.
-   Chaque type de texte a un rôle : une page écrit class="t-<rôle>" et ne choisit jamais police, taille ou graisse
-   elle-même. Les @font-face sont dans ds/fonts.css (Instrument Sans, Space Grotesk) et ds/css/polices.css
-   (Big Shoulders, Martian Mono). Cette feuille ne change aucune page tant qu'une page n'utilise pas les classes t-*. */
+/* Typographie de Coheld par rôle (itérations 5 et 6, 2026-12-11).
+   Thème : des bureaux bruts dans un ancien bâtiment industriel. Les titres sont en Big Shoulders (choisi le 2026-12-10).
+   Pour le reste, quatre jeux de polices sont proposés, chacun tiré d'un lieu du bâtiment ; un jeu se pose avec
+   data-jeu="a|b|c|d" sur un élément (sans attribut : polices actuelles, Instrument Sans et Martian Mono).
+   Chaque type de texte a sa police : lecture (chapô, texte courant), interface (listes, intitulés, boutons, légendes),
+   étiquette, donnée et code. Une page écrit class="t-<rôle>" et ne choisit jamais police, taille ou graisse.
+   @font-face : ds/fonts.css, ds/css/polices.css (titres) et ds/css/polices-texte.css (jeux).
+   Cette feuille ne change aucune page tant qu'une page n'utilise pas les classes t-*. */
 
 :root {
   /* Familles */
@@ -15,6 +14,15 @@
   --police-texte: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --police-marquage: 'Martian Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
   --police-logo: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+
+  /* Police de chaque type de texte : polices actuelles par défaut, remplacées par le jeu choisi. */
+  --police-lecture: var(--police-texte);
+  --police-interface: var(--police-texte);
+  --police-etiquette: var(--police-marquage);
+  --police-donnee: var(--police-marquage);
+  --etiquette-graisse: 400;
+  --etiquette-largeur: 85%;
+  --donnee-largeur: 85%;
 
   /* Lettrage : capitales, graisse 800, jamais sous 22 px (la lettre étroite devient illisible). */
   --t-affiche-size: clamp(30px, 4vw, 56px);       --t-affiche-leading: 1;
@@ -32,7 +40,7 @@
   --t-bouton-size: 15px;    --t-bouton-leading: 1;
   --t-legende-size: 13px;   --t-legende-leading: 1.45;
 
-  /* Marquage : chasse fixe resserrée, jamais sous 12 px. */
+  /* Marquage : étiquettes, données et code, jamais sous 12 px. */
   --t-etiquette-size: 12px; --t-etiquette-leading: 1.5; --t-etiquette-tracking: .08em;
   --t-donnee-size: 13px;    --t-donnee-leading: 1.45;
   --t-code-size: 13.5px;    --t-code-leading: 1.5;
@@ -51,10 +59,10 @@
 
 /* Texte */
 .t-chapo, .t-texte, .t-interface, .t-intitule, .t-bouton, .t-legende {
-  font-family: var(--police-texte); font-weight: 400; font-stretch: normal; text-transform: none; letter-spacing: 0;
+  font-family: var(--police-interface); font-weight: 400; font-stretch: normal; text-transform: none; letter-spacing: 0;
 }
-.t-chapo { font-size: var(--t-chapo-size); line-height: var(--t-chapo-leading); max-width: 60ch; }
-.t-texte { font-size: var(--t-texte-size); line-height: var(--t-texte-leading); max-width: 68ch; }
+.t-chapo { font-family: var(--police-lecture); font-size: var(--t-chapo-size); line-height: var(--t-chapo-leading); max-width: 60ch; }
+.t-texte { font-family: var(--police-lecture); font-size: var(--t-texte-size); line-height: var(--t-texte-leading); max-width: 68ch; }
 .t-interface { font-size: var(--t-interface-size); line-height: var(--t-interface-leading); }
 .t-intitule { font-size: var(--t-intitule-size); line-height: var(--t-intitule-leading); font-weight: 600; }
 .t-bouton { font-size: var(--t-bouton-size); line-height: var(--t-bouton-leading); font-weight: 600; }
@@ -62,11 +70,60 @@
 
 /* Marquage */
 .t-etiquette, .t-donnee, .t-code {
-  font-family: var(--police-marquage); font-weight: 400; font-stretch: 85%; letter-spacing: 0; text-transform: none;
+  font-family: var(--police-donnee); font-weight: 400; font-stretch: var(--donnee-largeur); letter-spacing: 0; text-transform: none;
 }
-.t-etiquette { font-size: var(--t-etiquette-size); line-height: var(--t-etiquette-leading); letter-spacing: var(--t-etiquette-tracking); text-transform: uppercase; }
+.t-etiquette { font-family: var(--police-etiquette); font-weight: var(--etiquette-graisse); font-stretch: var(--etiquette-largeur); font-size: var(--t-etiquette-size); line-height: var(--t-etiquette-leading); letter-spacing: var(--t-etiquette-tracking); text-transform: uppercase; }
 .t-donnee { font-size: var(--t-donnee-size); line-height: var(--t-donnee-leading); font-variant-numeric: tabular-nums; }
 .t-code { font-size: var(--t-code-size); line-height: var(--t-code-leading); overflow-wrap: anywhere; }
 
 /* Logo : la seule place de Space Grotesk. */
 .t-logo { font-family: var(--police-logo); font-weight: 600; letter-spacing: -0.02em; text-transform: none; }
+
+/* Les quatre jeux proposés (itération 6). Chacun vient d'un lieu du bâtiment. */
+
+/* A · Signalisation : les panneaux et les marquages au sol. Overpass reprend Highway Gothic, l'alphabet
+   des panneaux routiers américains ; avec Big Shoulders (signalétique de Chicago), tout vient de la signalisation. */
+[data-jeu="a"] {
+  --police-lecture: 'Overpass Variable', system-ui, sans-serif;
+  --police-interface: 'Overpass Variable', system-ui, sans-serif;
+  --police-etiquette: 'Overpass Mono Variable', ui-monospace, monospace;
+  --police-donnee: 'Overpass Mono Variable', ui-monospace, monospace;
+  --etiquette-graisse: 500;
+}
+
+/* B · Bureau d'études : les ingénieurs et leurs machines. IBM Plex, dessinée pour illustrer
+   « la relation entre l'humain et la machine ». */
+[data-jeu="b"] {
+  --police-lecture: 'IBM Plex Sans Variable', system-ui, sans-serif;
+  --police-interface: 'IBM Plex Sans Variable', system-ui, sans-serif;
+  --police-etiquette: 'IBM Plex Mono', ui-monospace, monospace;
+  --police-donnee: 'IBM Plex Mono', ui-monospace, monospace;
+  --etiquette-graisse: 500;
+}
+
+/* C · Quais de chargement : plaques, camions et trains. Barlow reprend les plaques d'immatriculation,
+   panneaux, bus et trains de Californie ; étiquettes en Barlow Semi Condensed ; données en B612 Mono,
+   dessinée pour les écrans de cockpit (lisible dans des conditions difficiles). */
+[data-jeu="c"] {
+  --police-lecture: 'Barlow', system-ui, sans-serif;
+  --police-interface: 'Barlow', system-ui, sans-serif;
+  --police-etiquette: 'Barlow Semi Condensed', 'Barlow', system-ui, sans-serif;
+  --police-donnee: 'B612 Mono', ui-monospace, monospace;
+  --etiquette-graisse: 600;
+}
+[data-jeu="c"] .t-etiquette { font-size: 13px; letter-spacing: .1em; }
+
+/* D · Fonderie et archives : les dossiers imprimés et la machine à écrire. Documents en Zilla Slab
+   (égyptienne « au look industriel »), interface en Work Sans (d'après les premiers grotesques des fonderies
+   Stephenson Blake et Miller & Richard), marquage en Courier Prime (reprise du Courier d'IBM, 1956). */
+[data-jeu="d"] {
+  --police-lecture: 'Zilla Slab', Georgia, serif;
+  --police-interface: 'Work Sans Variable', system-ui, sans-serif;
+  --police-etiquette: 'Courier Prime', 'Courier New', monospace;
+  --police-donnee: 'Courier Prime', 'Courier New', monospace;
+  --etiquette-graisse: 700;
+}
+[data-jeu="d"] .t-chapo { font-size: 18px; }
+[data-jeu="d"] .t-texte { font-size: 17px; }
+[data-jeu="d"] .t-donnee { font-size: 14px; }
+[data-jeu="d"] .t-code { font-size: 14.5px; }

@@ -8,6 +8,15 @@ Martian Mono : Copyright 2020 The Martian Mono Project Authors (https://github.c
 Michroma : Copyright 2011 The Michroma Project Authors (https://github.com/googlefonts/Michroma-font)
 IBM Plex Mono : Copyright 2017 IBM Corp. All rights reserved.
 
+Ajoutées le 2026-12-11 pour les jeux de polices du texte (ds/css/polices-texte.css), copiées de @fontsource 5.3.1 :
+Overpass, Overpass Mono : Copyright 2021 The Overpass Project Authors (https://github.com/RedHatOfficial/Overpass)
+IBM Plex Sans : Copyright 2019 IBM Corp. All rights reserved.
+Barlow, Barlow Semi Condensed : Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+B612 Mono : Copyright 2012 The B612 Project Authors (https://github.com/polarsys/b612)
+Work Sans : Copyright 2019 The Work Sans Project Authors (https://github.com/weiweihuanghuang/Work-Sans)
+Zilla Slab : Copyright 2017, The Mozilla Foundation
+Courier Prime : Copyright 2015 The Courier Prime Project Authors (https://github.com/quoteunquoteapps/CourierPrime)
+
 -----------------------------------------------------------
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
