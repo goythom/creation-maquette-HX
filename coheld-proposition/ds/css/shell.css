@@ -36,7 +36,7 @@
   align-items: center;
   gap: 10px;
   padding: 4px 8px 12px;
-  font-family: var(--font-display);
+  font-family: var(--font-logo);
   font-weight: 600;
   font-size: 16px;
   letter-spacing: -0.02em;
@@ -196,7 +196,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-display);
+  font-family: var(--font-logo);
   font-weight: 600;
   font-size: 15px;
   letter-spacing: -0.02em;

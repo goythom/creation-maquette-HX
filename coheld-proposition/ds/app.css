@@ -12,3 +12,7 @@
 @import 'css/login.css';
 @import 'css/errorBoundary.css';
 @import 'css/materials.css';
+/* Polices : toutes réglées dans css/typo.css (bloc « JEU EN SERVICE »). */
+@import 'css/polices.css';
+@import 'css/polices-texte.css';
+@import 'css/typo.css';

@@ -46,8 +46,8 @@
   font-family: var(--font-display);
   font-size: 26px;
   line-height: 1;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-weight: var(--lettrage-graisse);
+  letter-spacing: 0;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;

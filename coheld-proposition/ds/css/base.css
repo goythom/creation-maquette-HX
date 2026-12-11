@@ -32,12 +32,20 @@ body {
 }
 
 h1, h2, h3, h4 {
-  font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.02em;
   margin: 0;
   color: var(--ink);
 }
+/* Titres : lettrage du jeu en service (ds/css/typo.css). Intitulés (h3, h4) : police d'interface. */
+h1, h2 {
+  font-family: var(--font-display);
+  font-weight: var(--lettrage-graisse); text-transform: var(--lettrage-casse); letter-spacing: 0;
+}
+h3, h4 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+code, kbd, samp, pre { font-family: var(--font-mono); }
 
 p {
   margin: 0;

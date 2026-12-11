@@ -34,8 +34,7 @@
   font-family: var(--font-display);
   font-size: clamp(26px, 3.2vw, 38px);
   line-height: 1.04;
-  letter-spacing: -0.035em;
-  font-weight: 600;
+  font-weight: var(--lettrage-graisse); text-transform: var(--lettrage-casse); letter-spacing: 0;
   margin: 0 0 10px;
   text-wrap: balance;
   color: var(--ink);
@@ -560,28 +559,32 @@ button.es-row:hover {
 
 /* ---------- Rendu Markdown ---------- */
 .es-md {
+  font-family: var(--font-read);
   line-height: 1.62;
   color: var(--ink-2);
   font-size: 15px;
 }
 .es-md h1 {
-  font-family: var(--font-display);
+  font-family: var(--font-read);
   font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
   line-height: 1.18;
   color: var(--ink);
   margin: 0 0 14px;
 }
 .es-md h2 {
-  font-family: var(--font-display);
+  font-family: var(--font-read);
   font-size: 16px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
   color: var(--ink);
   margin: 22px 0 8px;
 }
 .es-md h3 {
+  font-family: var(--font-read);
   font-size: 14px;
   font-weight: 600;
   color: var(--ink);
@@ -936,10 +939,11 @@ button.es-row:hover {
   margin-bottom: 12px;
 }
 .es-version-head h2 {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 17px;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  text-transform: none;
+  letter-spacing: 0;
   margin: 0;
 }
 .es-version-note {
@@ -1026,9 +1030,7 @@ button.es-row:hover {
 }
 .es-version-head h2.es-art-vtitle {
   font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-weight: var(--lettrage-graisse); text-transform: var(--lettrage-casse); font-size: 22px; line-height: 1.1; letter-spacing: .02em;
   margin: 0;
 }
 .es-art-doc {
@@ -1300,7 +1302,7 @@ button.es-row:hover {
   border-radius: 9px;
   background: var(--fill);
   box-shadow: inset 0 0 0 1px var(--hairline);
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 11px;
   font-weight: 600;
   color: var(--ink);

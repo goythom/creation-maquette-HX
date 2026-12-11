@@ -7,12 +7,11 @@
 <!-- Itération 6 : quatre jeux de polices tirés du thème « bureaux bruts dans un ancien bâtiment industriel ». -->
 <link rel="stylesheet" href="ds/app.css">
 <link rel="stylesheet" href="ds/css/polices.css">
-<link rel="stylesheet" href="ds/css/typo.css">
 <style>
   body { background: var(--c-surface); }
   .au { max-width: 1120px; margin: 0 auto; padding: 48px var(--gutter) 96px; color: var(--ink); font-family: var(--font-body); }
-  .au h1 { font: 600 40px/1.1 var(--font-display); letter-spacing: -0.03em; margin: 0 0 10px; }
-  .au h2 { font: 600 24px/1.2 var(--font-display); letter-spacing: -0.02em; margin: 64px 0 6px; }
+  .au h1 { font: var(--lettrage-graisse) 40px/1 var(--font-display); letter-spacing: 0; text-transform: var(--lettrage-casse); margin: 0 0 10px; }
+  .au h2 { font: var(--lettrage-graisse) 24px/1.1 var(--font-display); letter-spacing: 0; text-transform: var(--lettrage-casse); margin: 64px 0 6px; }
   .au p { margin: 0 0 14px; line-height: 1.55; max-width: 760px; }
   .au .muted { color: var(--muted); }
   .au a.lk { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--hairline-strong); }
@@ -22,7 +21,7 @@
   .btn.line { background: var(--c-white); color: var(--ink); box-shadow: inset 0 0 0 1px var(--hairline-strong); }
   .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 28px 0 8px; }
   .kpi { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 16px 18px; }
-  .kpi b { display: block; font: 600 30px/1.1 var(--font-display); letter-spacing: -0.02em; }
+  .kpi b { display: block; font: var(--lettrage-graisse) 32px/1 var(--font-display); letter-spacing: 0; text-transform: var(--lettrage-casse); font-variant-numeric: tabular-nums; }
   .kpi s { color: var(--muted); font-size: 15px; text-decoration-thickness: 1px; margin-left: 6px; font-family: var(--font-body); font-weight: 500; }
   .kpi span { color: var(--muted); font-size: 13.5px; }
   .card { background: var(--c-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-panel); padding: 22px; overflow-x: auto; }
@@ -56,6 +55,7 @@
 <main class="au">
   <p class="muted">Coheld · proposition — itération 6, polices du thème industriel · 2026-12-11</p>
   <h1>Des polices tirées du bâtiment</h1>
+  <p style="padding:12px 16px;border-radius:12px;background:var(--c-white);box-shadow:var(--shadow-panel)"><b>Mis à jour par l’itération 7.</b> Le jeu A est choisi et en service sur toutes les pages ; il se change depuis un seul bloc de <code>ds/css/typo.css</code>. <a href="proposition-typo-3.html" style="text-decoration:underline;text-underline-offset:3px">Voir l’itération 7</a>.</p>
   <p>À l’itération 5, j’avais rangé les textes par rôle mais gardé les polices déjà là. Or Instrument Sans vient de la marque Instrument et n’a rien d’industriel. Cette fois, chaque type de texte reçoit une police choisie dans votre thème : des bureaux bruts dans un ancien bâtiment industriel. <b>Big Shoulders reste pour les titres et les chiffres.</b> Pour le texte, l’interface, les étiquettes, les données et le code, je propose quatre jeux, chacun tiré d’un lieu du bâtiment. Toutes les polices sont libres (SIL OFL 1.1) et installées dans la maquette.</p>
   <div class="btns">
     <a class="btn ink" href="ds-overview.html?jeu=a#typo">Comparer dans Jetons et composants</a>
