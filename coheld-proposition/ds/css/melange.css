@@ -19,7 +19,7 @@
 /* 2 · Phrases à pastilles : noir et blanc, titres du jeu en service, plus petites que sur le site en ligne (56 px). */
 .mx-lines {
   display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 1.4vw, 16px);
-  padding-block: clamp(64px, 9vw, 112px);
+  padding-block: clamp(16px, 1.6vw, 24px); /* même écart que entre les autres sections (environ 56 px avec leurs marges) */
 }
 .mx-lines p {
   max-width: 30em; margin: 0; text-align: center; text-wrap: balance; color: var(--ink);
