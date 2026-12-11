@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Itération 5 · Typographie par rôle</title>
+<!-- Itération 5 : audit des polices, recherche (Material, Carbon, Apple), rôles typographiques dans le thème industriel. -->
+<link rel="stylesheet" href="ds/app.css">
+<link rel="stylesheet" href="ds/css/polices.css">
+<link rel="stylesheet" href="ds/css/typo.css">
+<style>
+  body { background: var(--c-surface); }
+  .au { max-width: 1120px; margin: 0 auto; padding: 48px var(--gutter) 96px; color: var(--ink); font-family: var(--font-body); }
+  .au h1 { font: 600 40px/1.1 var(--font-display); letter-spacing: -0.03em; margin: 0 0 10px; }
+  .au h2 { font: 600 24px/1.2 var(--font-display); letter-spacing: -0.02em; margin: 64px 0 6px; }
+  .au p { margin: 0 0 14px; line-height: 1.55; max-width: 760px; }
+  .au .muted { color: var(--muted); }
+  .au a.lk { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--hairline-strong); }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 8px; }
+  .btn { display: inline-flex; align-items: center; height: 42px; padding: 0 18px; border-radius: 999px; font-weight: 600; font-size: 14.5px; }
+  .btn.ink { background: var(--ink); color: var(--c-white); }
+  .btn.line { background: var(--c-white); color: var(--ink); box-shadow: inset 0 0 0 1px var(--hairline-strong); }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 28px 0 8px; }
+  .kpi { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 16px 18px; }
+  .kpi b { display: block; font: 600 30px/1.1 var(--font-display); letter-spacing: -0.02em; }
+  .kpi s { color: var(--muted); font-size: 15px; text-decoration-thickness: 1px; margin-left: 6px; font-family: var(--font-body); font-weight: 500; }
+  .kpi span { color: var(--muted); font-size: 13.5px; }
+  .card { background: var(--c-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-panel); padding: 22px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--hairline); vertical-align: top; line-height: 1.5; }
+  th { font-weight: 600; color: var(--muted); font-size: 13px; }
+  td.n { font: 600 15px var(--font-mono); white-space: nowrap; }
+  td.b { font-weight: 600; white-space: nowrap; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; align-items: start; }
+  .pair.mob { grid-template-columns: repeat(2, minmax(0, 300px)); }
+  .pair figure { margin: 0; display: grid; gap: 8px; }
+  .pair img { width: 100%; height: auto; display: block; border-radius: var(--radius); box-shadow: var(--shadow-panel); background: var(--c-white); }
+  .pair figcaption { font-size: 13px; color: var(--muted); }
+  .pair figcaption b { color: var(--ink); }
+  .refs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .refs div { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 14px 16px; font-size: 14px; line-height: 1.5; }
+  .refs b { display: block; margin-bottom: 2px; }
+  .refs .muted { font-size: 13px; }
+  ol.log { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  ol.log li { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 12px 16px; font-size: 14.5px; line-height: 1.5; }
+  ol.log b { font-family: var(--font-mono); margin-right: 8px; }
+  @media (max-width: 760px) { .pair, .pair.mob { grid-template-columns: 1fr; } .au h1 { font-size: 32px; } }
+  .ty-demo { margin-top: 18px; display: grid; gap: 6px; padding: 22px; border-radius: var(--radius-lg); background: var(--c-white); box-shadow: var(--shadow-panel); }
+  .ty-demo > * { margin: 0; }
+  .ex { margin-top: 18px; padding: 20px; border-radius: var(--radius-lg); background: var(--c-white); box-shadow: var(--shadow-panel); }
+  .ex .pl-panel { box-shadow: none; padding: 0; }
+  .ex-tag { display: inline-block; margin-bottom: 14px; font: 600 11.5px/1 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; padding: 5px 8px; border-radius: 6px; background: var(--c-surface-2); }
+</style>
+</head>
+<body>
+<main class="au">
+  <p class="muted">Coheld · proposition — itération 5, typographie par rôle (audit, recherche, construction) · 2026-12-11</p>
+  <h1>Une police par type de texte</h1>
+  <p>Aujourd’hui, chaque page choisit elle-même sa police et sa taille. Les titres sont en Big Shoulders sur l’accueil et la connexion, en Geist ou Space Grotesk dans l’application. Je propose de faire comme les grands systèmes de design : des <b>rôles</b> (affiche, titre de page, texte courant, étiquette…), chacun avec sa police, sa taille, sa graisse et son interligne. Les polices viennent du thème « bureaux bruts dans un ancien bâtiment industriel ». Tout est dans la page Jetons et composants, section 5.</p>
+  <div class="btns">
+    <a class="btn ink" href="ds-overview.html#typo">Voir la typographie</a>
+    <a class="btn line" href="home.html">Accueil</a>
+    <a class="btn line" href="login.html">Connexion</a>
+    <a class="btn line" href="admin.html">Administration</a>
+    <a class="btn line" href="project.html">Un projet (pas encore passé aux rôles)</a>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><b>3<s>9</s></b><span>familles de polices, plus le logo (relevé sur les 80 pages de la maquette)</span></div>
+    <div class="kpi"><b>1<s>4</s></b><span>chasse fixe : Martian Mono, au lieu de Martian, Geist Mono et deux chasses du système</span></div>
+    <div class="kpi"><b>15<s>135</s></b><span>rôles, au lieu de 135 combinaisons police · taille · graisse · casse</span></div>
+    <div class="kpi"><b>0<s>3</s></b><span>tailles sous 12&nbsp;px (11, 11,25 et 11,5&nbsp;px aujourd’hui)</span></div>
+    <div class="kpi"><b>1<s>2</s></b><span>police de texte : 7 pages mélangent aujourd’hui Geist et Instrument Sans</span></div>
+  </div>
+
+  <h2>Ce qu’on a aujourd’hui</h2>
+  <p>Relevé automatique de chaque texte visible sur les 80 pages produit de la maquette (sans les pages d’itération), à 1440&nbsp;px.</p>
+  <div class="card">
+    <table>
+      <tr><th>Police</th><th class="n">Pages</th><th>Sert à</th></tr>
+      <tr><td>Geist</td><td class="n">50</td><td>Texte et titres de l’application</td></tr>
+      <tr><td>Instrument Sans</td><td class="n">37</td><td>Texte du site, de la connexion, des fenêtres</td></tr>
+      <tr><td>Space Grotesk</td><td class="n">37</td><td>Logo et quelques titres (fenêtres, grands nombres)</td></tr>
+      <tr><td>Geist Mono</td><td class="n">37</td><td>Commandes, noms de fichiers</td></tr>
+      <tr><td>Big Shoulders</td><td class="n">21</td><td>Titres de l’accueil, de la connexion, du connecteur, du propriétaire</td></tr>
+      <tr><td>Martian Mono</td><td class="n">21</td><td>Étiquettes de ces mêmes pages</td></tr>
+      <tr><td>Chasses fixes du système (2)</td><td class="n">4</td><td>Code sur Direction artistique, le guide et deux fenêtres</td></tr>
+      <tr><td>Big Shoulders Stencil</td><td class="n">2</td><td>Numéros d’étapes de l’accueil</td></tr>
+    </table>
+  </div>
+  <p class="muted" style="margin-top:12px">29 tailles différentes, de 11 à 68&nbsp;px. Cinq pages mélangent deux chasses fixes. L’ancienne section « Typographie » de Jetons et composants tenait en quatre lignes et annonçait encore Space Grotesk pour les titres.</p>
+  <div class="pair">
+    <figure><img src="iter/p5-avant-typo-1440.jpg" alt="Ancienne section Typographie : quatre lignes" loading="lazy"><figcaption><b>Avant.</b> Quatre exemples, sans taille, sans usage, sans règle.</figcaption></figure>
+    <figure><img src="iter/p5-apres-typo-1440.jpg" alt="Nouvelle section Typographie : trois polices et les premiers rôles" loading="lazy"><figcaption><b>Après.</b> Trois polices, puis chaque rôle avec un exemple et ses mesures lues en direct.</figcaption></figure>
+  </div>
+
+  <h2>Comment font les grands systèmes</h2>
+  <div class="refs">
+    <div><b>Material Design 3 · Google</b>Cinq rôles (display, headline, title, body, label), chacun en trois tailles : quinze styles nommés. Une interface écrit « titleLarge », jamais « 22&nbsp;px ». <a class="lk" href="https://developer.android.com/reference/kotlin/androidx/compose/material3/Typography">documentation</a></div>
+    <div><b>Carbon · IBM</b>Deux jeux : « productive » pour l’application (tailles fixes, pour travailler) et « expressive » pour le site (tailles qui suivent l’écran). Plus des styles utilitaires : code, étiquettes, aide. <a class="lk" href="https://carbondesignsystem.com/elements/typography/type-sets/">documentation</a></div>
+    <div><b>Apple</b>Des « text styles » qui forment une hiérarchie par importance, et qui suivent la taille de texte choisie par la personne. <a class="lk" href="https://developer.apple.com/design/human-interface-guidelines/typography">documentation</a></div>
+  </div>
+  <p style="margin-top:16px">Ce que j’en reprends : des rôles nommés plutôt que des tailles (Material) ; des titres qui suivent l’écran sur le site et des tailles fixes dans l’application, plus des rôles utilitaires pour les étiquettes et le code (Carbon) ; une hiérarchie courte, par importance (Apple).</p>
+
+  <h2>Le thème donne les polices</h2>
+  <p>Des bureaux bruts dans un ancien bâtiment industriel. Trois matières du lieu, trois polices, toutes sous licence libre et déjà dans la maquette :</p>
+  <div class="ty-demo">
+    <span class="t-etiquette">Lettrage · Big Shoulders</span>
+    <p class="t-titre-section">Les lettres peintes sur les cuves</p>
+    <p class="t-texte">Texte · Instrument Sans. Les dossiers et les notes du bureau : tout ce qui se lit, des paragraphes aux boutons.</p>
+    <p class="t-code">Marquage · Martian Mono · plaques des machines</p>
+  </div>
+
+  <h2>Les quinze rôles</h2>
+  <div class="card">
+    <table>
+      <tr><th>Rôle</th><th>Police</th><th>Taille</th><th>Pour</th><th>Équivalent Material</th></tr>
+      <tr><td class="b">Affiche</td><td>Big Shoulders 800, capitales</td><td>30 à 56&nbsp;px</td><td>Titre de l’accueil</td><td>displayLarge</td></tr>
+      <tr><td class="b">Titre de page</td><td>Big Shoulders 800, capitales</td><td>36 à 52&nbsp;px</td><td>Connexion, application, propriétaire</td><td>headlineLarge</td></tr>
+      <tr><td class="b">Titre de section</td><td>Big Shoulders 800, capitales</td><td>24 à 38&nbsp;px</td><td>Grandes parties du site</td><td>headlineMedium</td></tr>
+      <tr><td class="b">Titre de bloc</td><td>Big Shoulders 800, capitales</td><td>22&nbsp;px</td><td>Panneaux, cartes</td><td>titleLarge</td></tr>
+      <tr><td class="b">Chiffre clé</td><td>Big Shoulders 800</td><td>52 à 68&nbsp;px</td><td>Compteurs, prix</td><td>—</td></tr>
+      <tr><td class="b">Numéro</td><td>Big Shoulders Stencil 800</td><td>28&nbsp;px</td><td>Étapes</td><td>—</td></tr>
+      <tr><td class="b">Chapô</td><td>Instrument Sans 400</td><td>17&nbsp;px</td><td>Phrase sous un titre</td><td>bodyLarge</td></tr>
+      <tr><td class="b">Texte courant</td><td>Instrument Sans 400</td><td>16&nbsp;px</td><td>Documents, paragraphes</td><td>bodyLarge</td></tr>
+      <tr><td class="b">Interface</td><td>Instrument Sans 400</td><td>14,5&nbsp;px</td><td>Listes, tableaux, champs</td><td>bodyMedium</td></tr>
+      <tr><td class="b">Intitulé</td><td>Instrument Sans 600</td><td>15&nbsp;px</td><td>Nom d’un élément</td><td>titleMedium</td></tr>
+      <tr><td class="b">Bouton</td><td>Instrument Sans 600</td><td>15&nbsp;px</td><td>Boutons, liens d’action</td><td>labelLarge</td></tr>
+      <tr><td class="b">Légende</td><td>Instrument Sans 400</td><td>13&nbsp;px</td><td>Aide, date, auteur</td><td>bodySmall</td></tr>
+      <tr><td class="b">Étiquette</td><td>Martian Mono 400, capitales</td><td>12&nbsp;px</td><td>Marquage au-dessus d’un titre</td><td>labelSmall</td></tr>
+      <tr><td class="b">Donnée</td><td>Martian Mono 400</td><td>13&nbsp;px</td><td>Mesures, dates, versions</td><td>—</td></tr>
+      <tr><td class="b">Code</td><td>Martian Mono 400</td><td>13,5&nbsp;px</td><td>Adresses, commandes, fichiers</td><td>—</td></tr>
+    </table>
+  </div>
+  <p class="muted" style="margin-top:12px">Chaque rôle est une classe (<code>.t-affiche</code>, <code>.t-texte</code>…) et des jetons (<code>--t-texte-size</code>…) dans <code>ds/css/typo.css</code>. Les tailles reprennent celles de l’accueil et de la connexion, déjà validées. Neuf règles d’usage sont dans la page, sous les rôles.</p>
+  <figure style="margin:18px 0 0"><img src="iter/p5-apres-assembles-1440.jpg" alt="Deux cartes assemblées avec les rôles : une du site, une de l’application" loading="lazy" style="width:100%;border-radius:12px"><figcaption class="muted" style="margin-top:8px">Les rôles assemblés : une carte du site, une carte de l’application.</figcaption></figure>
+  <div class="pair mob" style="margin-top:18px">
+    <figure><img src="iter/p5-apres-typo-390.jpg" alt="La section Typographie sur téléphone" loading="lazy"><figcaption><b>Sur téléphone</b>, chaque rôle passe sur une colonne : nom, exemple, mesures. Rien ne déborde.</figcaption></figure>
+  </div>
+
+  <h2>Ce qui changera sur les pages</h2>
+  <p>Rien n’est encore changé sur les pages : seule la page Jetons et composants utilise les rôles. Quand vous validez, voici ce que chaque groupe gagne ou perd.</p>
+  <div class="card">
+    <table>
+      <tr><th>Pages</th><th>Changement</th></tr>
+      <tr><td>Accueil, connexion, connecteur</td><td>Presque rien : ils utilisent déjà ces trois polices et ces tailles.</td></tr>
+      <tr><td>Administration, indicateurs</td><td>Texte Geist → Instrument Sans ; titres de bloc 24 → 22&nbsp;px ; étiquettes 11,5 → 12&nbsp;px ; Geist Mono → Martian Mono.</td></tr>
+      <tr><td>Application (projets, documents, équipe, réglages…)</td><td>Titres de page Geist ou Space Grotesk 600, 28&nbsp;px → Big Shoulders en capitales ; texte Geist → Instrument Sans ; Geist Mono → Martian Mono.</td></tr>
+    </table>
+  </div>
+
+  <h2>À trancher par vous</h2>
+  <div class="card">
+    <table>
+      <tr><th>Question</th><th>Proposé</th><th>Autre option</th></tr>
+      <tr><td>Une seule police de texte ?</td><td class="b">Instrument Sans partout</td><td>Garder Geist dans l’application. Pour l’administration je vous avais proposé Geist ; avec des rôles, deux polices de texte presque pareilles se gênent, d’où ce changement d’avis.</td></tr>
+      <tr><td>Titres de l’application</td><td class="b">Big Shoulders en capitales, comme l’administration</td><td>Instrument Sans 600 en casse normale : plus calme pour les longues séances de travail.</td></tr>
+      <tr><td>Passer les pages aux rôles</td><td class="b">Groupe par groupe, avec avant/après</td><td>Toute la maquette d’un coup.</td></tr>
+      <tr><td>Sur le vrai site</td><td class="b">Plus tard, avec votre accord</td><td>Les tailles passeront en rem pour suivre la taille de texte choisie dans le navigateur, comme le fait Apple.</td></tr>
+    </table>
+  </div>
+</main>
+</body>
+</html>

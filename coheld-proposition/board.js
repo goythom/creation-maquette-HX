@@ -5,7 +5,7 @@
  const tabbar=document.getElementById('tabbar');if(!tabbar)return;
  /* Menu de gauche : [groupe, [[titre, fichier sans .html], …]]. Ajouter une page = une ligne ici + un fichier .html. */
  const groups=[
-  ["0 · Itérations (audit, références, propositions)", [["Itération 1 · Audit de l’accueil", "audit-accueil-1"], ["Itération 1 · Proposition pour l’accueil", "proposition-accueil-1"], ["Itération 1 · Accueil en anglais", "home-en"], ["Itération 2 · Polices industrielles", "polices-industrielles"], ["Itération 3 · Audit de la connexion", "audit-login-1"], ["Itération 3 · Proposition pour la connexion", "proposition-login-1"], ["Itération 4 · Audit des pages du propriétaire", "audit-admin-1"], ["Itération 4 · Proposition pour les pages du propriétaire", "proposition-admin-1"]]],
+  ["0 · Itérations (audit, références, propositions)", [["Itération 1 · Audit de l’accueil", "audit-accueil-1"], ["Itération 1 · Proposition pour l’accueil", "proposition-accueil-1"], ["Itération 1 · Accueil en anglais", "home-en"], ["Itération 2 · Polices industrielles", "polices-industrielles"], ["Itération 3 · Audit de la connexion", "audit-login-1"], ["Itération 3 · Proposition pour la connexion", "proposition-login-1"], ["Itération 4 · Audit des pages du propriétaire", "audit-admin-1"], ["Itération 4 · Proposition pour les pages du propriétaire", "proposition-admin-1"], ["Itération 5 · Typographie par rôle", "proposition-typo-1"]]],
   ["1 · Système de design", [["Jetons et composants", "ds-overview"]]],
   ["2 · Site public", [["Accueil du site", "home"], ["Direction artistique", "brand"], ["Guide de démarrage", "guide"], ["FAQ", "faq"], ["Vos données", "your-data"], ["Ce qu’on entend", "research"]]],
   ["3 · Pages légales", [["Mentions légales", "legal"], ["Confidentialité", "privacy"], ["Conditions", "terms"], ["Sous-traitants", "subprocessors"], ["Traitement des données", "dpa"]]],
@@ -25,7 +25,7 @@
  ];
  const base=new URL('./',document.currentScript?document.currentScript.src:location.href).href;
  let language='fr';
- let shell,frame,stage,title,current='proposition-admin-1',viewport=1440,actual=false,open=false;
+ let shell,frame,stage,title,current='ds-overview',viewport=1440,actual=false,open=false;
  const make=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
  const label=id=>{for(const[,items]of groups)for(const i of items)if(i[1]===id)return i[0];return id};
  function resize(){if(!shell||shell.hidden)return;const area=shell.querySelector('.ch-stage'),scale=actual?1:Math.min(1,(area.clientWidth-32)/viewport);frame.style.width=viewport+'px';frame.style.height=Math.max(600,area.clientHeight-80)/Math.max(.1,scale)+'px';frame.style.transform='scale('+Math.max(.1,scale)+')';const sp=shell.querySelector('.ch-space');sp.style.width=viewport*Math.max(.1,scale)+'px';sp.style.height=parseFloat(frame.style.height)*Math.max(.1,scale)+'px'}
