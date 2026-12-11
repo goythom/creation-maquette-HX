@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Itération 6 · Polices du thème industriel</title>
+<!-- Itération 6 : quatre jeux de polices tirés du thème « bureaux bruts dans un ancien bâtiment industriel ». -->
+<link rel="stylesheet" href="ds/app.css">
+<link rel="stylesheet" href="ds/css/polices.css">
+<link rel="stylesheet" href="ds/css/typo.css">
+<style>
+  body { background: var(--c-surface); }
+  .au { max-width: 1120px; margin: 0 auto; padding: 48px var(--gutter) 96px; color: var(--ink); font-family: var(--font-body); }
+  .au h1 { font: 600 40px/1.1 var(--font-display); letter-spacing: -0.03em; margin: 0 0 10px; }
+  .au h2 { font: 600 24px/1.2 var(--font-display); letter-spacing: -0.02em; margin: 64px 0 6px; }
+  .au p { margin: 0 0 14px; line-height: 1.55; max-width: 760px; }
+  .au .muted { color: var(--muted); }
+  .au a.lk { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--hairline-strong); }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 8px; }
+  .btn { display: inline-flex; align-items: center; height: 42px; padding: 0 18px; border-radius: 999px; font-weight: 600; font-size: 14.5px; }
+  .btn.ink { background: var(--ink); color: var(--c-white); }
+  .btn.line { background: var(--c-white); color: var(--ink); box-shadow: inset 0 0 0 1px var(--hairline-strong); }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 28px 0 8px; }
+  .kpi { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 16px 18px; }
+  .kpi b { display: block; font: 600 30px/1.1 var(--font-display); letter-spacing: -0.02em; }
+  .kpi s { color: var(--muted); font-size: 15px; text-decoration-thickness: 1px; margin-left: 6px; font-family: var(--font-body); font-weight: 500; }
+  .kpi span { color: var(--muted); font-size: 13.5px; }
+  .card { background: var(--c-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-panel); padding: 22px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--hairline); vertical-align: top; line-height: 1.5; }
+  th { font-weight: 600; color: var(--muted); font-size: 13px; }
+  td.n { font: 600 15px var(--font-mono); white-space: nowrap; }
+  td.b { font-weight: 600; white-space: nowrap; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; align-items: start; }
+  .pair.mob { grid-template-columns: repeat(2, minmax(0, 300px)); }
+  .pair figure { margin: 0; display: grid; gap: 8px; }
+  .pair img { width: 100%; height: auto; display: block; border-radius: var(--radius); box-shadow: var(--shadow-panel); background: var(--c-white); }
+  .pair figcaption { font-size: 13px; color: var(--muted); }
+  .pair figcaption b { color: var(--ink); }
+  .refs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .refs div { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 14px 16px; font-size: 14px; line-height: 1.5; }
+  .refs b { display: block; margin-bottom: 2px; }
+  .refs .muted { font-size: 13px; }
+  ol.log { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  ol.log li { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 12px 16px; font-size: 14.5px; line-height: 1.5; }
+  ol.log b { font-family: var(--font-mono); margin-right: 8px; }
+  @media (max-width: 760px) { .pair, .pair.mob { grid-template-columns: 1fr; } .au h1 { font-size: 32px; } }
+  .ty-demo { margin-top: 18px; display: grid; gap: 6px; padding: 22px; border-radius: var(--radius-lg); background: var(--c-white); box-shadow: var(--shadow-panel); }
+  .ty-demo > * { margin: 0; }
+  .ex { margin-top: 18px; padding: 20px; border-radius: var(--radius-lg); background: var(--c-white); box-shadow: var(--shadow-panel); }
+  .ex .pl-panel { box-shadow: none; padding: 0; }
+  .ex-tag { display: inline-block; margin-bottom: 14px; font: 600 11.5px/1 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; padding: 5px 8px; border-radius: 6px; background: var(--c-surface-2); }
+</style>
+</head>
+<body>
+<main class="au">
+  <p class="muted">Coheld · proposition — itération 6, polices du thème industriel · 2026-12-11</p>
+  <h1>Des polices tirées du bâtiment</h1>
+  <p>À l’itération 5, j’avais rangé les textes par rôle mais gardé les polices déjà là. Or Instrument Sans vient de la marque Instrument et n’a rien d’industriel. Cette fois, chaque type de texte reçoit une police choisie dans votre thème : des bureaux bruts dans un ancien bâtiment industriel. <b>Big Shoulders reste pour les titres et les chiffres.</b> Pour le texte, l’interface, les étiquettes, les données et le code, je propose quatre jeux, chacun tiré d’un lieu du bâtiment. Toutes les polices sont libres (SIL OFL 1.1) et installées dans la maquette.</p>
+  <div class="btns">
+    <a class="btn ink" href="ds-overview.html?jeu=a#typo">Comparer dans Jetons et composants</a>
+    <a class="btn line" href="ds-overview.html?jeu=b#typo">Essayer B</a>
+    <a class="btn line" href="ds-overview.html?jeu=c#typo">Essayer C</a>
+    <a class="btn line" href="ds-overview.html?jeu=d#typo">Essayer D</a>
+    <a class="btn line" href="proposition-typo-1.html">Itération 5 : les rôles</a>
+  </div>
+
+  <h2>Les quatre jeux</h2>
+  <figure style="margin:0"><img src="iter/p6-jeux-1440.jpg" alt="Les quatre jeux de polices, chacun montré dans ses propres polices" loading="lazy" style="width:100%;border-radius:12px"></figure>
+  <div class="card" style="margin-top:18px">
+    <table>
+      <tr><th>Jeu</th><th>Lieu du bâtiment</th><th>Texte et interface</th><th>Étiquettes</th><th>Données et code</th><th class="n">Poids</th></tr>
+      <tr><td class="b">A · Signalisation</td><td>Panneaux, marquages au sol</td><td>Overpass</td><td>Overpass Mono</td><td>Overpass Mono</td><td class="n">60&nbsp;Ko</td></tr>
+      <tr><td class="b">B · Bureau d’études</td><td>Ingénieurs et machines</td><td>IBM Plex Sans</td><td>IBM Plex Mono</td><td>IBM Plex Mono</td><td class="n">74&nbsp;Ko</td></tr>
+      <tr><td class="b">C · Quais de chargement</td><td>Plaques, camions, trains</td><td>Barlow</td><td>Barlow Semi Condensed</td><td>B612 Mono</td><td class="n">85&nbsp;Ko</td></tr>
+      <tr><td class="b">D · Fonderie et archives</td><td>Dossiers imprimés, machine à écrire</td><td>Zilla Slab (documents), Work Sans (interface)</td><td>Courier Prime</td><td>Courier Prime</td><td class="n">138&nbsp;Ko</td></tr>
+      <tr><td>Actuel</td><td>—</td><td>Instrument Sans</td><td>Martian Mono</td><td>Martian Mono</td><td class="n">88&nbsp;Ko</td></tr>
+    </table>
+  </div>
+  <p class="muted" style="margin-top:12px">Poids : fichiers des caractères latins que charge une page en français, sans Big Shoulders, commune aux quatre jeux.</p>
+
+  <h2>D’où vient chaque police</h2>
+  <p class="muted">Citations traduites des fiches officielles de Google Fonts.</p>
+  <div class="refs">
+    <div><b>Overpass · jeu A</b>« Une interprétation des lettres bien connues de Highway Gothic, tirées des alphabets standard des panneaux de signalisation de la Federal Highway Administration. » Big Shoulders, elle, a été créée pour le système de design de Chicago, d’après son histoire ferroviaire. <a class="lk" href="https://fonts.google.com/specimen/Overpass">fiche</a></div>
+    <div><b>IBM Plex · jeu B</b>« Dessinée pour exprimer l’esprit et l’histoire d’IBM, et la relation unique entre l’humain et la machine. » <a class="lk" href="https://fonts.google.com/specimen/IBM+Plex+Sans">fiche</a></div>
+    <div><b>Barlow · jeu C</b>« Tirée du paysage public californien, Barlow partage des traits avec ses plaques d’immatriculation, ses panneaux routiers, ses bus et ses trains. » <a class="lk" href="https://fonts.google.com/specimen/Barlow">fiche</a></div>
+    <div><b>B612 Mono · jeu C</b>« Conçue et testée pour les écrans de cockpit d’avion », lisible dans des conditions difficiles. <a class="lk" href="https://fonts.google.com/specimen/B612+Mono">fiche</a></div>
+    <div><b>Zilla Slab · jeu D</b>Une égyptienne (empattements carrés) qui donne au texte « un look industriel étonnamment raffiné ». <a class="lk" href="https://fonts.google.com/specimen/Zilla+Slab">fiche</a></div>
+    <div><b>Work Sans · jeu D</b>« Librement inspirée des premiers grotesques, comme ceux de Stephenson Blake, Miller &amp; Richard et Bauersche Giesserei », des fonderies de caractères. <a class="lk" href="https://fonts.google.com/specimen/Work+Sans">fiche</a></div>
+    <div><b>Courier Prime · jeu D</b>« Une nouvelle version du Courier d’IBM, dessiné en 1956 par Howard Kettler » : la police des machines à écrire. <a class="lk" href="https://fonts.google.com/specimen/Courier+Prime">fiche</a></div>
+  </div>
+
+  <h2>Comparer par type de texte</h2>
+  <figure style="margin:0"><img src="iter/p6-comparaison-1440.jpg" alt="Le même texte dans chaque jeu, type de texte par type de texte" loading="lazy" style="width:100%;border-radius:12px"></figure>
+
+  <h2>Le même écran dans chaque jeu</h2>
+  <div class="pair">
+    <figure><img src="iter/p6-assembles-a.jpg" alt="Cartes du site et de l’application, jeu A" loading="lazy"><figcaption><b>A · Signalisation.</b></figcaption></figure>
+    <figure><img src="iter/p6-assembles-b.jpg" alt="Cartes du site et de l’application, jeu B" loading="lazy"><figcaption><b>B · Bureau d’études.</b></figcaption></figure>
+  </div>
+  <div class="pair">
+    <figure><img src="iter/p6-assembles-c.jpg" alt="Cartes du site et de l’application, jeu C" loading="lazy"><figcaption><b>C · Quais de chargement.</b></figcaption></figure>
+    <figure><img src="iter/p6-assembles-d.jpg" alt="Cartes du site et de l’application, jeu D" loading="lazy"><figcaption><b>D · Fonderie et archives.</b></figcaption></figure>
+  </div>
+  <div class="pair">
+    <figure><img src="iter/p6-assembles-actuel.jpg" alt="Cartes du site et de l’application, polices actuelles" loading="lazy"><figcaption><b>Actuel</b>, pour comparer : Instrument Sans et Martian Mono.</figcaption></figure>
+    <figure><img src="iter/p6-jeux-390.jpg" alt="Les jeux sur téléphone" loading="lazy" style="max-width:300px"><figcaption><b>Sur téléphone</b>, les jeux passent sur une colonne ; la comparaison aussi.</figcaption></figure>
+  </div>
+
+  <h2>Ce que je recommande : A · Signalisation</h2>
+  <ol class="log">
+    <li><b>01</b>Une seule origine, du titre à l’étiquette : Big Shoulders et Overpass viennent toutes deux de la signalisation américaine (Chicago, autoroutes). C’est le jeu le plus fidèle au décor : on lit les murs du bâtiment.</li>
+    <li><b>02</b>Une seule famille pour le texte et le marquage (Overpass et Overpass Mono) : deux fichiers, 60&nbsp;Ko, le jeu le plus léger.</li>
+    <li><b>03</b>Ses lettres restent nettes à 13&nbsp;px dans les légendes et les listes de l’application.</li>
+  </ol>
+  <p style="margin-top:14px"><b>Deuxième choix : B.</b> Plus neutre, très éprouvée, la meilleure chasse fixe pour le code. <b>C</b> donne les étiquettes les plus proches de vraies plaques, mais la ponctuation de B612 Mono est large (« brief.&nbsp;md »). <b>D</b> a le plus de caractère, mais il demande trois polices de texte et pèse 138&nbsp;Ko.</p>
+
+  <h2>À trancher par vous</h2>
+  <div class="card">
+    <table>
+      <tr><th>Question</th><th>Proposé</th><th>Autre option</th></tr>
+      <tr><td>Quel jeu ?</td><td class="b">A · Signalisation</td><td>B, C ou D ; ou un mélange par type de texte (par exemple le texte de A et le marquage de D).</td></tr>
+      <tr><td>Les documents longs avec une police à empattements ?</td><td class="b">Non : une seule police de texte</td><td>Oui, Zilla Slab seulement pour le contenu des documents (brief, décisions), comme dans le jeu D.</td></tr>
+      <tr><td>Ensuite</td><td class="b">Passer les pages au jeu choisi, groupe par groupe</td><td>Avec des captures avant/après. Rien n’a encore changé sur les pages : seule la page Jetons et composants montre les jeux.</td></tr>
+    </table>
+  </div>
+</main>
+</body>
+</html>
