@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coheld</title>
+<!-- Proposition (2026-12-14) : élément d’interface du vrai produit absent de la maquette, textes repris du produit. Noté dans audit-etats-1. -->
+<link rel="stylesheet" href="ds/app.css">
+<link rel="stylesheet" href="ds/produit.css">
+<script src="ds/icons.js" defer></script>
+<script src="ds/kit.js" defer></script>
+<style>.mm .mm-wrap.pp.narrow{max-width:860px}</style>
+<style>.iv-ok{display:flex;gap:8px;align-items:flex-start;margin:0;padding:0 18px 16px;font-size:14px;line-height:20px}.iv-ok svg{flex:none;margin-top:2px}.iv-ok.is-err{color:var(--c-red-36)}</style>
+</head>
+<body>
+<div class="mm"><header class="mm-top" data-avatar="C" data-badge="12" data-on="/team" data-part="app-top"></header>
+<main class="mm-main"><div class="mm-wrap pp narrow">
+  <div class="pp-head">
+    <div><h1 class="mm-title">Atelier Lumen</h1><p>Les projets de l’équipe sont ouverts à ses membres et à leurs agents. Le privé reste privé.</p></div>
+    
+  </div>
+  <section class="pp-sec">
+    <div class="pp-h2"><h2>Membres</h2><small>2 · vous êtes administrateur</small></div>
+    <div class="pp-card">
+      <div class="pa-row"><div class="pa-who"><span class="pp-av">CM</span><div><b>Camille Martin (vous)</b><small>camille@exemple.fr · depuis il y a 51 min</small></div></div><div class="pa-acts"><span class="pp-role">Administrateur</span><button class="pa-danger" type="button">Quitter</button></div></div>
+      <div class="pa-row"><div class="pa-who"><span class="pp-av">KB</span><div><b>Karim Benali</b><small>karim@exemple.fr · depuis il y a 51 min</small></div></div><div class="pa-acts"><span class="pp-role">Membre</span><button class="pa-danger" type="button">Retirer</button></div></div>
+      <form class="pa-form" onsubmit="return false"><input class="pa-input" type="email" placeholder="Adresse e-mail" aria-label="Adresse e-mail"><span class="pa-seg" role="group" aria-label="Rôle"><button type="button" aria-pressed="true">Membre</button><button type="button" aria-pressed="false">Administrateur</button></span><button class="mm-btn mm-ink mm-sm" type="submit">Inviter</button></form>
+    </div>
+  </section>
+  <section class="pp-sec">
+    <div class="pp-h2"><h2>Projets de l’équipe</h2><small>2</small></div>
+    <div class="pp-card">
+      <div class="pa-row"><div><b><a class="pa-link" href="proposition-project-2.html">Refonte du site</a></b><p>Mis à jour il y a 51 min</p></div><div class="pa-acts"></div></div>
+      <div class="pa-row"><div><b><a class="pa-link" href="proposition-project-team-2.html">Salon de mars</a></b><p>Mis à jour il y a 51 min</p></div><div class="pa-acts"></div></div>
+    </div>
+  </section>
+  <section class="pp-sec">
+    <div class="pp-h2"><h2>Alertes Slack ou Discord</h2><small>Relié</small></div>
+    <div class="pp-card">
+      <p class="pa-sub" style="padding-top:16px">Prévenez l’équipe dans un canal Slack ou Discord quand une décision est validée, ou quand quelqu’un partage des documents ou y répond. Seuls les titres partent, jamais le contenu, et rien pour les fichiers privés.</p>
+      <div class="pa-row"><div><b>Slack · #atelier-lumen</b><p>Les alertes Slack ou Discord de l’équipe sont activées.</p></div><div class="pa-acts"><button class="mm-btn mm-ink mm-sm" type="button">Envoyer un test</button><button class="mm-btn mm-ghost mm-sm" type="button">Changer</button><button class="mm-btn mm-ghost mm-sm" type="button">Couper</button></div></div>
+      <p class="iv-ok" role="status"><svg data-i="check" width="16" height="16" aria-hidden="true"></svg><span>Message de test envoyé dans le canal.</span></p>
+    </div>
+  </section>
+</div></main></div>
+</body>
+</html>

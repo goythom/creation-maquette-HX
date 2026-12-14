@@ -55,7 +55,7 @@
   <h1>Audit des états manquants</h1>
   <p>Écrans, e-mails et messages qui existent dans le vrai produit mais pas dans la maquette. Textes repris du code du produit ; les ajouts de la maquette sont signalés comme « à valider ».</p>
   <div class="kpis">
-    <div class="kpi"><b>21 pages</b><span>nouvelles (lots 1 à 3)</span></div>
+    <div class="kpi"><b>31 pages</b><span>nouvelles (lots 1 à 4)</span></div>
     <div class="kpi"><b>0&nbsp;px</b><span>de débordement à 390 et 1280</span></div>
     <div class="kpi"><b>≥ 18</b><span>partout</span></div>
   </div>
@@ -85,6 +85,16 @@
       <tr><td>Réception vide<br><small class="muted">Inbox.tsx</small></td><td class="sc">—</td><td class="sc">19</td><td>Texte réel, rappelle que rien n’entre sans accord.</td><td><a href="proposition-inbox-empty-1.html">Ouvrir</a></td></tr>
       <tr><td>Équipe toute neuve<br><small class="muted">TeamAccess.tsx, Team.tsx</small></td><td class="sc">—</td><td class="sc">18</td><td>Aucun agent branché (avec « Connecter un agent »), aucune tâche, aucun projet d’équipe. La phrase sous « Aucun agent branché » est un ajout, à valider.</td><td><a href="proposition-team-empty-1.html">Ouvrir</a></td></tr>
       <tr><td>Exports : aucun projet<br><small class="muted">Exports.tsx</small></td><td class="sc">—</td><td class="sc">18</td><td>Texte réel + renvoi vers l’import, juste en dessous.</td><td><a href="proposition-exports-empty-1.html">Ouvrir</a></td></tr>
+      <tr><td>Chargement d’une page<br><small class="muted">PageLoader</small></td><td class="sc">—</td><td class="sc">18</td><td>Le produit n’affiche que « Chargement… ». Proposition : squelette à la forme de la page (le mot reste pour les lecteurs d’écran, animation coupée si mouvement réduit).</td><td><a href="proposition-ui-loading-1.html">Ouvrir</a></td></tr>
+      <tr><td>Notifications courtes<br><small class="muted">ui/Toast.tsx</small></td><td class="sc">—</td><td class="sc">18</td><td>Messages réels. Proposition : les erreurs en contour rouge avec icône, pour ne pas les confondre avec les succès (le produit les affiche toutes pareil).</td><td><a href="proposition-ui-toasts-1.html">Ouvrir</a></td></tr>
+      <tr><td>Menu du compte ouvert<br><small class="muted">Layout.tsx</small></td><td class="sc">—</td><td class="sc">19</td><td>Entrées et ordre du produit : adresse, Réglages, Boîte de réception, Exports, Importer, Corbeille, langue, Se déconnecter.</td><td><a href="proposition-ui-account-menu-1.html">Ouvrir</a></td></tr>
+      <tr><td>Palette de commandes<br><small class="muted">CommandPalette.tsx, nav.ts</small></td><td class="sc">—</td><td class="sc">19</td><td>Les 11 pages du produit, filtre en direct, « Aucun résultat » quand rien ne correspond. Tapez dans le champ pour l’essayer.</td><td><a href="proposition-ui-command-palette-1.html">Ouvrir</a></td></tr>
+      <tr><td>Équipe : invitation en attente<br><small class="muted">Team.tsx</small></td><td class="sc">—</td><td class="sc">18</td><td>Ligne « en attente », message de confirmation réel, lien d’invitation à copier. La phrase sous le lien est un ajout, à valider.</td><td><a href="proposition-team-invites-1.html">Ouvrir</a></td></tr>
+      <tr><td>Dialogue : annuler l’invitation<br><small class="muted">Team.tsx</small></td><td class="sc">—</td><td class="sc">18</td><td>Titre et boutons du produit (Annuler / Confirmer). La phrase d’explication est un ajout, à valider.</td><td><a href="proposition-dlg-cancel-invite-1.html">Ouvrir</a></td></tr>
+      <tr><td>Équipe : test Slack ou Discord<br><small class="muted">Team.tsx</small></td><td class="sc">—</td><td class="sc">19</td><td>Canal relié, test réussi, avec le texte réel de ce qui part (titres seulement).</td><td><a href="proposition-team-webhook-1.html">Ouvrir</a></td></tr>
+      <tr><td>Équipe : test refusé<br><small class="muted">Team.tsx</small></td><td class="sc">—</td><td class="sc">19</td><td>« Le canal a refusé le message : vérifiez l’adresse. » sous le bouton.</td><td><a href="proposition-team-webhook-refused-1.html">Ouvrir</a></td></tr>
+      <tr><td>Administration : aucune erreur<br><small class="muted">ErrorsPanel.tsx</small></td><td class="sc">—</td><td class="sc">18</td><td>Même panneau que la page admin, à 0, avec « Aucune erreur enregistrée. » Les autres blocs admin sont retirés pour aller droit à l’état.</td><td><a href="proposition-admin-errors-empty-1.html">Ouvrir</a></td></tr>
+      <tr><td>Administration : journal indisponible<br><small class="muted">ErrorsPanel.tsx</small></td><td class="sc">—</td><td class="sc">18</td><td>« Journal d’erreurs indisponible. » en alerte, sans chiffres faux.</td><td><a href="proposition-admin-errors-off-1.html">Ouvrir</a></td></tr>
     </table>
   </div>
   <h2>À valider pour le vrai produit</h2>
@@ -92,9 +102,10 @@
     <li><span class="t r1">E-mails</span>Titres d’invitation raccourcis (équipe et projet) ; sur-titre « Invitation » ou « Abonnement » au lieu de « Compte » partout (aujourd’hui fixe dans le gabarit).</li>
     <li><span class="t r2">Connexion</span>Lien expiré en écran dédié plutôt qu’en bandeau sur la page de connexion.</li>
     <li><span class="t r2">Document</span>Après un conflit, deux boutons explicites : enregistrer mon texte comme nouvelle version, ou annuler ma modification.</li>
+    <li><span class="t r2">Interface</span>Chargement en squelette ; erreurs en notification distinguées des succès.</li>
     <li><span class="t r3">Erreurs</span>Une phrase de plus quand c’est vrai : « Rien n’a été payé », « Rien n’a été importé ».</li>
   </ul>
-  <p class="muted" style="margin-top:24px">Reste à faire : lot 4 (petits éléments d’interface). Liste complète : todo-etats-manquants.md.</p>
+  <p class="muted" style="margin-top:24px">Les 4 lots de todo-etats-manquants.md sont faits. Seul « Trop d’invitations » (accès à un projet) n’a pas d’écran : c’est une ligne d’erreur sous le champ, comme les autres.</p>
 </main>
 </body>
 </html>
