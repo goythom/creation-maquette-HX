@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit noté du centre d’aide</title>
+<link rel="stylesheet" href="ds/app.css">
+<style>
+  body { background: var(--c-surface); }
+  .au { max-width: 1120px; margin: 0 auto; padding: 48px var(--gutter) 96px; color: var(--ink); font-family: var(--font-body); }
+  .au h1 { font: var(--lettrage-graisse) 40px/1 var(--font-display); letter-spacing: 0; text-transform: var(--lettrage-casse); margin: 0 0 10px; }
+  .au h2 { font: var(--lettrage-graisse) 24px/1.1 var(--font-display); letter-spacing: 0; text-transform: var(--lettrage-casse); margin: 64px 0 6px; }
+  .au h3 { font: 600 16px/1.3 var(--font-body); margin: 0 0 10px; }
+  .au p { margin: 0 0 14px; line-height: 1.55; max-width: 760px; }
+  .au .muted { color: var(--muted); }
+  .au code { font-family: var(--font-mono); font-size: 13px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 28px 0 8px; }
+  .kpi { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 16px 18px; }
+  .kpi b { display: block; font: var(--lettrage-graisse) 32px/1 var(--font-display); letter-spacing: 0; text-transform: var(--lettrage-casse); font-variant-numeric: tabular-nums; }
+  .kpi span { color: var(--muted); font-size: 13.5px; }
+  .card { background: var(--c-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-panel); padding: 22px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); font-size: 13px; }
+  td.n { font: 600 15px var(--font-mono); white-space: nowrap; }
+  .sec { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 18px; }
+  .sec figure { margin: 0; display: grid; gap: 10px; }
+  .sec img { width: 100%; height: auto; display: block; border-radius: var(--radius); box-shadow: var(--shadow-panel); background: var(--c-white); }
+  .sec .mob { max-width: 240px; }
+  .sec figcaption { font-size: 12.5px; color: var(--muted); }
+  ul.f { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  ul.f li { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 12px 14px; line-height: 1.5; font-size: 14.5px; }
+  .t { display: inline-block; font: 600 11.5px/1 var(--font-body); padding: 4px 7px; border-radius: 999px; margin-right: 6px; vertical-align: 1px; background: var(--c-surface-2); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--hairline); }
+  .t.r1 { background: var(--c-ink); color: var(--c-white); box-shadow: none; }
+  .t.r2 { background: var(--c-white); color: var(--c-ink); box-shadow: inset 0 0 0 1.5px var(--c-ink); }
+  .t.r3 { background: var(--c-anthracite); color: var(--c-white); box-shadow: none; }
+  .keep { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .keep div { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 14px 16px; font-size: 14.5px; line-height: 1.5; }
+  .keep b { display: block; margin-bottom: 4px; }
+  .next { margin-top: 64px; }
+  @media (max-width: 860px) { .sec { grid-template-columns: 1fr; } .au h1 { font-size: 32px; } }
+  .sc { font: 600 15px var(--font-mono); white-space: nowrap; }
+  .ok { color: var(--ink); } .ko { color: var(--c-red-36); }
+  .track { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 18px 0; }
+  .track div { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 14px 16px; }
+  .track b { display: block; font: 800 30px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+  .track span { font-size: 13.5px; color: var(--muted); }
+  .track .pass { box-shadow: inset 0 0 0 2px var(--c-ink); }
+  .scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main class="au">
+  <p class="muted">Workflow Drive « 04 » · même grille que les pages produit</p>
+  <h1>Audit noté du centre d’aide</h1>
+  <p>Pages légales, « Vos données », FAQ et guide. Le texte juridique ne change pas : seule la forme change.</p>
+  <div class="kpis">
+    <div class="kpi"><b>8 pages</b><span>refaites sur un seul gabarit</span></div>
+    <div class="kpi"><b>0&nbsp;px</b><span>de débordement à 390 et 1440</span></div>
+    <div class="kpi"><b>11 → 19</b><span>note la plus basse, avant → après</span></div>
+    <div class="kpi"><b>0 mot</b><span>de texte juridique modifié</span></div>
+  </div>
+
+  <h2>Ce qui n’allait pas</h2>
+  <div class="card"><ul>
+    <li>En-tête vide : pas de menu, pas de moyen de revenir au produit.</li>
+    <li>Murs de texte (jusqu’à 1 628 mots) sans résumé.</li>
+    <li>Chaque document isolé : pour passer des conditions aux sous-traitants, il fallait descendre au pied de page.</li>
+    <li>Pied de page de 11 liens à la suite.</li>
+  </ul></div>
+
+  <h2>Le gabarit</h2>
+  <div class="card"><ul>
+    <li>En-tête et pied de page de l’accueil du site.</li>
+    <li>À gauche : tous les documents (Aide · Vos données et le droit) et le sommaire de la page. Sur mobile : pastilles qui défilent et sommaire repliable.</li>
+    <li>En tête de chaque document légal : date, temps de lecture, « En bref » en 3 ou 4 points tirés du texte.</li>
+    <li>Fin de page : à qui écrire.</li>
+  </ul></div>
+
+  <h2>Notes (sur 20)</h2>
+  <div class="card scroll">
+    <table>
+      <tr><th>Page</th><th>Départ</th><th>Versions</th><th>Ce qui change</th><th></th></tr>
+      <tr><td>Mentions légales<br><small class="muted">legal</small></td><td class="sc ko">13</td><td class="sc">17 → 19</td><td>Résumé « En bref », sommaire fixe, tous les documents à gauche.</td><td><a href="proposition-legal-2.html">Ouvrir</a></td></tr>
+      <tr><td>Confidentialité<br><small class="muted">privacy</small></td><td class="sc ko">11</td><td class="sc">17 → 19</td><td>1 628 mots inchangés, mais 4 points en tête et un sommaire qui suit.</td><td><a href="proposition-privacy-2.html">Ouvrir</a></td></tr>
+      <tr><td>Conditions générales<br><small class="muted">terms</small></td><td class="sc ko">11</td><td class="sc">17 → 19</td><td>Prix, résiliation, export et préavis résumés en tête.</td><td><a href="proposition-terms-2.html">Ouvrir</a></td></tr>
+      <tr><td>Sous-traitants<br><small class="muted">subprocessors</small></td><td class="sc ko">12</td><td class="sc">17 → 19</td><td>Les 3 sous-traitants en une phrase ; tableau en cartes sur mobile.</td><td><a href="proposition-subprocessors-2.html">Ouvrir</a></td></tr>
+      <tr><td>Accord de traitement<br><small class="muted">dpa</small></td><td class="sc ko">11</td><td class="sc">17 → 19</td><td>Rôles, durées et contact résumés en tête.</td><td><a href="proposition-dpa-2.html">Ouvrir</a></td></tr>
+      <tr><td>Vos données<br><small class="muted">your-data</small></td><td class="sc ko">12</td><td class="sc">18 → 19</td><td>Gardé / pas gardé côte à côte, qui peut lire en tableau, durées en 4 étapes, statuts du DS.</td><td><a href="proposition-your-data-2.html">Ouvrir</a></td></tr>
+      <tr><td>Questions fréquentes<br><small class="muted">faq</small></td><td class="sc ko">15</td><td class="sc">17 → 19</td><td>Première réponse ouverte, sommaire par thème, fin avec guide et contact.</td><td><a href="proposition-faq-2.html">Ouvrir</a></td></tr>
+      <tr><td>Guide de démarrage<br><small class="muted">guide</small></td><td class="sc ko">15</td><td class="sc">16 → 19</td><td>v1 : bouton « Créer mon compte » vide. Corrigé ; sommaire des 8 étapes.</td><td><a href="proposition-guide-2.html">Ouvrir</a></td></tr>
+    </table>
+  </div>
+  <p class="muted" style="margin-top:12px">Pourquoi 19 : le texte légal reste long (point « texte court » à 1), compensé par « En bref ». « Ce qu’on entend » (research) n’est pas refaite : c’est une page de contenu, pas un document.</p>
+</main>
+</body>
+</html>
