@@ -15,7 +15,7 @@
   var uid = 0;
 
   /* Pages de la maquette derrière chaque adresse de la barre du haut. */
-  var ROUTES = { '/app': 'dashboard', '/projects': 'projects', '/team': 'team', '/settings': 'settings' };
+  var ROUTES = { '/app': 'proposition-dashboard-3', '/projects': 'proposition-projects-2', '/team': 'proposition-team-2', '/settings': 'settings' };
   var WHO = {
     karim: { '/app': 'karim-dashboard', '/projects': 'karim-projects' },
     lea: { '/app': 'lea-dashboard', '/projects': 'projects' },
@@ -27,7 +27,7 @@
     var who = WHO[h.getAttribute('data-who')] || {};
     var badge = h.getAttribute('data-badge');
     var html = TOP
-      .replace(/\{\{(\/[^}]*)\}\}/g, function (_, r) { return (who[r] || ROUTES[r] || 'dashboard') + '.html'; })
+      .replace(/\{\{(\/[^}]*)\}\}/g, function (_, r) { return (who[r] || ROUTES[r] || 'proposition-dashboard-3') + '.html'; })
       .replace('{{badge}}', badge ? '<span class="mm-b">' + badge + '</span>' : '')
       .replace('{{avatar}}', h.getAttribute('data-avatar') || 'C');
     h.innerHTML = html;
