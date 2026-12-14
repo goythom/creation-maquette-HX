@@ -55,7 +55,7 @@
   <h1>Audit des états manquants</h1>
   <p>Écrans, e-mails et messages qui existent dans le vrai produit mais pas dans la maquette. Textes repris du code du produit ; les ajouts de la maquette sont signalés comme « à valider ».</p>
   <div class="kpis">
-    <div class="kpi"><b>13 pages</b><span>nouvelles (lots 1 et 2)</span></div>
+    <div class="kpi"><b>21 pages</b><span>nouvelles (lots 1 à 3)</span></div>
     <div class="kpi"><b>0&nbsp;px</b><span>de débordement à 390 et 1280</span></div>
     <div class="kpi"><b>≥ 18</b><span>partout</span></div>
   </div>
@@ -77,6 +77,14 @@
       <tr><td>Abonnement : paiement qui ne s’ouvre pas<br><small class="muted">Billing.tsx</small></td><td class="sc">—</td><td class="sc">18</td><td>Erreur sous le bouton payer, « Rien n’a été payé ». Montre aussi le statut « Annulé ».</td><td><a href="proposition-billing-error-1.html">Ouvrir</a></td></tr>
       <tr><td>Abonnement : trop de tentatives<br><small class="muted">Billing.tsx</small></td><td class="sc">—</td><td class="sc">18</td><td>Même page, message « Trop de tentatives. Réessayez dans un moment. »</td><td><a href="proposition-billing-limit-1.html">Ouvrir</a></td></tr>
       <tr><td>Exports : import refusé<br><small class="muted">Exports.tsx</small></td><td class="sc">—</td><td class="sc">18</td><td>Phrase du produit + le nom du fichier refusé et « Rien n’a été importé ». L’erreur est sous la ligne fautive, en bas de page.</td><td><a href="proposition-import-error-1.html">Ouvrir</a></td></tr>
+      <tr><td>Projet tout neuf<br><small class="muted">ProjectDetail.tsx, ProjectBrief.tsx, Activity.tsx</small></td><td class="sc">—</td><td class="sc">19</td><td>Éléments, brief, activité, documents, captures : chaque bloc dit quoi faire ensuite. Pas de barre de fiabilité à 0.</td><td><a href="proposition-project-empty-1.html">Ouvrir</a></td></tr>
+      <tr><td>Mémoire vide<br><small class="muted">Memory.tsx</small></td><td class="sc">—</td><td class="sc">18</td><td>Texte réel + un seul bouton vers les projets (c’est là qu’on ajoute).</td><td><a href="proposition-memory-empty-1.html">Ouvrir</a></td></tr>
+      <tr><td>Projets : filtre sans résultat<br><small class="muted">Projects.tsx</small></td><td class="sc">—</td><td class="sc">19</td><td>« 0 projet sur 3 » + « Effacer la recherche ».</td><td><a href="proposition-projects-nomatch-1.html">Ouvrir</a></td></tr>
+      <tr><td>Recherche : aucun résultat de ce type<br><small class="muted">SearchPage.tsx</small></td><td class="sc">—</td><td class="sc">19</td><td>Le bouton mène directement aux résultats des autres types.</td><td><a href="proposition-search-type-empty-1.html">Ouvrir</a></td></tr>
+      <tr><td>Partages vides<br><small class="muted">Shares.tsx</small></td><td class="sc">—</td><td class="sc">18</td><td>Envoyés vide avec l’action ; le texte de Reçus vide est noté sous la carte.</td><td><a href="proposition-shares-empty-1.html">Ouvrir</a></td></tr>
+      <tr><td>Réception vide<br><small class="muted">Inbox.tsx</small></td><td class="sc">—</td><td class="sc">19</td><td>Texte réel, rappelle que rien n’entre sans accord.</td><td><a href="proposition-inbox-empty-1.html">Ouvrir</a></td></tr>
+      <tr><td>Équipe toute neuve<br><small class="muted">TeamAccess.tsx, Team.tsx</small></td><td class="sc">—</td><td class="sc">18</td><td>Aucun agent branché (avec « Connecter un agent »), aucune tâche, aucun projet d’équipe. La phrase sous « Aucun agent branché » est un ajout, à valider.</td><td><a href="proposition-team-empty-1.html">Ouvrir</a></td></tr>
+      <tr><td>Exports : aucun projet<br><small class="muted">Exports.tsx</small></td><td class="sc">—</td><td class="sc">18</td><td>Texte réel + renvoi vers l’import, juste en dessous.</td><td><a href="proposition-exports-empty-1.html">Ouvrir</a></td></tr>
     </table>
   </div>
   <h2>À valider pour le vrai produit</h2>
@@ -86,7 +94,7 @@
     <li><span class="t r2">Document</span>Après un conflit, deux boutons explicites : enregistrer mon texte comme nouvelle version, ou annuler ma modification.</li>
     <li><span class="t r3">Erreurs</span>Une phrase de plus quand c’est vrai : « Rien n’a été payé », « Rien n’a été importé ».</li>
   </ul>
-  <p class="muted" style="margin-top:24px">Reste à faire : lot 3 (états vides) et lot 4 (petits éléments d’interface). Liste complète : todo-etats-manquants.md.</p>
+  <p class="muted" style="margin-top:24px">Reste à faire : lot 4 (petits éléments d’interface). Liste complète : todo-etats-manquants.md.</p>
 </main>
 </body>
 </html>
