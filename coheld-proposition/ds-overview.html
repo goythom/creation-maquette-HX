@@ -8,6 +8,9 @@
      dans ds/tokens.css et ds/icons.js, donc reste à jour quand on les modifie. -->
 <link rel="stylesheet" href="ds/app.css">
 <link rel="stylesheet" href="ds/css/polices.css">
+<link rel="stylesheet" href="ds/produit.css">
+<link rel="stylesheet" href="ds/css/connexion.css">
+<link rel="stylesheet" href="ds/css/composants.css">
 <style>
   .dsx { max-width: 1120px; margin: 0 auto; padding: 48px var(--gutter) 80px; color: var(--ink); font-family: var(--font-body); }
   .dsx h1 { font-family: var(--police-lettrage); font-weight: var(--lettrage-graisse); font-size: var(--t-titre-page-size); line-height: 1; text-transform: var(--lettrage-casse); letter-spacing: 0; margin: 0 0 12px; }
@@ -114,6 +117,50 @@
     .dsx .ty-mx-cell .ty-mx-lab { display: block; font: 400 12px/1.4 var(--police-marquage); font-stretch: 85%; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
   }
   @media (max-width: 640px) { .dsx .ty-jeux { grid-template-columns: 1fr; } }
+
+  /* Lot 1 des composants : cadres de démonstration (les classes montrées sont celles des pages). */
+  .dsx .dsx-demo.mm { min-height: 0; padding: 20px; border-radius: var(--radius-lg); box-shadow: inset 0 0 0 1px var(--hairline); }
+  .dsx .dsx-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .dsx .dsx-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .dsx .dsx-demo .dsx-2 { margin-top: 16px; }
+  .dsx .dsx-k { font: 600 11.5px var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 8px; }
+  .dsx .dsx-st { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0; }
+  .dsx .dsx-st > div { padding: 16px; border-left: 1px solid var(--hairline); }
+  .dsx .dsx-st > div:first-child { border-left: 0; }
+  .dsx .dsx-st p { margin: 8px 0 6px; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+  .dsx .dsx-st code { color: var(--muted); }
+  .dsx .dsx-form { display: grid; gap: 14px; align-content: start; }
+  .dsx .dsx-row { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+  .dsx .dsx-note { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  .dsx .dsx-ag > div { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; padding: 12px 18px; border-top: 1px solid var(--hairline); font-size: 13.5px; }
+  .dsx .dsx-ag > div:first-child { border-top: 0; }
+  .dsx .dsx-ag .tm-ag { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; min-width: 96px; }
+  .dsx .dsx-ag > div > span:nth-child(2) { color: var(--muted); flex: 1 1 160px; }
+  .dsx .dos { font-size: 14px; line-height: 1.5; margin: 12px 0 0; max-width: 860px; }
+  .dsx .dos b { font-weight: 700; }
+  .dsx .dos b + b, .dsx .dos b:nth-of-type(2) { color: var(--c-red-36); margin-left: 6px; }
+  .dsx .dsx-card { background: var(--panel); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 14px 16px; font-size: 13.5px; line-height: 1.45; }
+  .dsx .dsx-card b { display: block; margin-bottom: 4px; }
+  .dsx .dsx-card span { color: var(--muted); }
+  .dsx .dsx-sp { display: grid; gap: 8px; }
+  .dsx .dsx-sp div { display: grid; grid-template-columns: 70px 56px 1fr; gap: 12px; align-items: center; font-size: 13px; }
+  .dsx .dsx-sp i { display: block; height: 14px; background: var(--c-ink); border-radius: 2px; }
+  .dsx .dsx-sp span { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .dsx .dl h2 { font: 800 26px/1.1 var(--font-display); text-transform: uppercase; letter-spacing: 0; margin: 0 0 4px; }
+  .dsx .dsx-demo h3 { margin: 0 0 10px; }
+  .dsx .dsx-nav .mm-top { position: static; border-radius: var(--radius); }
+  @media (max-width: 760px) {
+    .dsx .dsx-2, .dsx .dsx-3 { grid-template-columns: 1fr; }
+    .dsx .dsx-st { grid-template-columns: 1fr; }
+    .dsx .dsx-st > div { border-left: 0; border-top: 1px solid var(--hairline); }
+    .dsx .dsx-st > div:first-child { border-top: 0; }
+    .dsx .dsx-demo.mm { padding: 14px; }
+  }
+  .dsx .dsx-toc { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+  .dsx .dsx-toc a { display: inline-flex; gap: 6px; align-items: baseline; padding: 6px 10px; border-radius: var(--radius-pill); background: var(--panel); box-shadow: inset 0 0 0 1px var(--hairline); color: var(--ink); text-decoration: none; font-size: 13px; }
+  .dsx .dsx-toc a:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .dsx .dsx-toc b { font: 600 12px var(--font-mono); color: var(--muted); }
+  .dsx h2[id] { scroll-margin-top: 16px; }
 </style>
 <script src="ds/icons.js" defer></script>
 <script src="ds/kit.js" defer></script>
@@ -122,13 +169,15 @@
 <main class="dsx">
   <h1>Système de design de la maquette</h1>
   <p class="lead">Les pages de la maquette reprennent les vraies feuilles de style du site Coheld (<code>ds/css/</code>). Toutes leurs couleurs passent par la palette de <code>ds/tokens.css</code> : changer une valeur ici la change sur toutes les pages. La typographie passe par les rôles de <code>ds/css/typo.css</code>. Les icônes viennent de <code>ds/icons.js</code>.</p>
+  <nav class="dsx-toc" aria-label="Sections"><a href="#s1-palette-principale"><b>1</b>Palette principale</a><a href="#s2-palette-industrielle"><b>2</b>Palette — Industrielle</a><a href="#s3-nuances-secondaires"><b>3</b>Nuances secondaires</a><a href="#s4-jetons-dusage"><b>4</b>Jetons d’usage</a><a href="#typo"><b>5</b>Typographie</a><a href="#s6-formes-et-profondeur"><b>6</b>Formes et profondeur</a><a href="#s7-boutons"><b>7</b>Boutons</a><a href="#s8-icones-et-dessins"><b>8</b>Icônes et dessins</a><a href="#statuts"><b>9</b>Statuts et provenance</a><a href="#formulaires"><b>10</b>Formulaires</a><a href="#cartes"><b>11</b>Cartes, listes et tableaux</a><a href="#retours"><b>12</b>Fenêtres et retours</a><a href="#espacements"><b>13</b>Espacements et grille</a><a href="#navigation"><b>14</b>Navigation</a><a href="#recherche"><b>15</b>Recherche et filtres</a></nav>
 
-  <h2>1 · Palette principale</h2>
+
+  <h2 id="s1-palette-principale">1 · Palette principale</h2>
   <p class="note">Jetons <code>--c-*</code> de <code>ds/tokens.css</code>.</p>
   <div class="grid" id="pal-main"></div>
   <p class="note removed-note" style="margin-top: 14px">Retirés le 2026-12-10 : bleu, vert, violet, ambre — remplacés par la palette industrielle ci-dessous. Ils restent définis dans <code>ds/tokens.css</code> seulement pour les logos et quelques états du site réel.</p>
 
-  <h2>2 · Palette — Industrielle</h2>
+  <h2 id="s2-palette-industrielle">2 · Palette — Industrielle</h2>
   <p class="note">Variantes matière des rouges et de l’orange Coheld : le rendu compte autant que la teinte. Pour les grands aplats, les boutons décision et les panneaux de statut — toujours avec le mot du statut à côté, jamais la couleur seule. Chaque carte lit son jeton et sa valeur en direct dans <code>ds/tokens.css</code> ; les rendus viennent de <code>ds/css/materials.css</code>.</p>
   <div class="ind" id="pal-ind"></div>
   <p class="note ind-rules">Règles d’usage : jamais ces rouges/oranges en texte courant petit ; jamais en grand aplat plat sans reflet ; jamais plus d’un élément rouge métallique ou verrier par vue ; toujours avec le mot du statut à côté, jamais la couleur seule.</p>
@@ -142,12 +191,12 @@
     <figure><span class="price price-grad">4,99 $</span><figcaption>Prix · <code>--price</code>, classe <code>.price-grad</code></figcaption></figure>
   </div>
 
-  <h2>3 · Nuances secondaires</h2>
+  <h2 id="s3-nuances-secondaires">3 · Nuances secondaires</h2>
   <p class="note">États, illustrations, logos. Nommées famille et luminosité (<code>--c-red-93</code> : rouge, 93 % de luminosité).</p>
   <p class="note removed-note" style="margin-top: 0">Retirées le 2026-12-10 : ambre, bleu, vert, violet — comme dans la palette principale, remplacées par la palette industrielle (toujours définies pour les logos, non affichées ici).</p>
   <div id="pal-more"></div>
 
-  <h2>4 · Jetons d’usage</h2>
+  <h2 id="s4-jetons-dusage">4 · Jetons d’usage</h2>
   <p class="note">Les noms utilisés par les feuilles du site (fond, encre, filets…), qui pointent vers la palette.</p>
   <div class="grid" id="pal-use"></div>
 
@@ -343,7 +392,7 @@
   </ol>
   <p class="note" style="margin-top: 14px">Le logo garde <b class="ty-logo-b">Space Grotesk</b> : c’est l’identité de Coheld, elle ne sert à rien d’autre. Une fois un jeu choisi, Geist, Geist Mono et la chasse fixe du système quittent la maquette ; les pages de l’application les utilisent encore.</p>
 
-    <h2>6 · Formes et profondeur</h2>
+    <h2 id="s6-formes-et-profondeur">6 · Formes et profondeur</h2>
   <div class="row">
     <div class="box" style="border-radius: var(--radius-sm); box-shadow: var(--shadow-panel)">--radius-sm</div>
     <div class="box" style="border-radius: var(--radius); box-shadow: var(--shadow-float)">--radius<br>--shadow-float</div>
@@ -351,7 +400,7 @@
     <div class="box" style="width: 160px; height: 44px; border-radius: var(--radius-pill); box-shadow: var(--shadow-panel)">--radius-pill</div>
   </div>
 
-  <h2>7 · Boutons</h2>
+  <h2 id="s7-boutons">7 · Boutons</h2>
   <div class="row">
     <a class="btn btn--primary" href="#">Principal</a>
     <a class="btn btn--secondary" href="#">Secondaire</a>
@@ -360,9 +409,165 @@
     <span class="chip">Pastille</span>
   </div>
 
-  <h2>8 · Icônes et dessins</h2>
+  <h2 id="s8-icones-et-dessins">8 · Icônes et dessins</h2>
   <p class="note">Une page écrit <code>&lt;svg data-i="nom"&gt;&lt;/svg&gt;</code> ; le dessin vient de <code>ds/icons.js</code>.</p>
   <div class="ic" id="icons"></div>
+
+  <!-- Lot 1 des composants (2026-12-14) : sections 9 à 14 et 16. Démos dans des cadres .mm : mêmes classes que les pages. -->
+  <h2 id="statuts">9 · Statuts et provenance</h2>
+  <p class="note">Cinq statuts, toujours la forme et le mot ensemble. Ce qui est Validé fait foi&nbsp;: les agents le font passer avant leur propre mémoire et les fichiers locaux. Classes <code>.mm-st</code> + <code>.mm-s</code> (<code>ds/css/memory.css</code>).</p>
+  <div class="mm dsx-demo">
+    <div class="pp-card dsx-st">
+      <div><span class="mm-st"><span class="mm-s mm-val"></span>Validé</span><p>Confirmé par une personne. Fait foi pour tous les agents.</p><code>mm-val</code></div>
+      <div><span class="mm-st"><span class="mm-s mm-cours"></span>En cours</span><p>Provisoire&nbsp;: encore en travail.</p><code>mm-cours</code></div>
+      <div><span class="mm-st"><span class="mm-s mm-avalider"></span>À valider</span><p>Proposé ou déduit par un agent. Attend une personne.</p><code>mm-avalider</code></div>
+      <div><span class="mm-st"><span class="mm-s mm-perime"></span>Périmé</span><p>Remplacé&nbsp;: passe en Périmé quand la nouvelle version est validée.</p><code>mm-perime</code></div>
+      <div><span class="mm-st mm-revoir"><span class="mm-s mm-revoir"></span>À revoir</span><p>Drapeau&nbsp;: quelque chose a changé autour. «&nbsp;S’appuie sur Brief v1, Brief est en v2.&nbsp;»</p><code>mm-revoir</code></div>
+    </div>
+    <div class="dsx-2">
+      <div class="pp-health" aria-label="Fiabilité">
+        <div class="pp-bar" role="img" aria-label="4 éléments : 1 validé, 2 en cours, 1 à valider"><i style="flex:1;background:var(--c-ink)"></i><i style="flex:2;background:var(--c-gray-71)"></i><i style="flex:1;background:var(--c-orange-54)"></i></div>
+        <div class="pp-leg"><span class="mm-st"><span class="mm-s mm-val"></span>Validé <b>1</b></span><span class="mm-st"><span class="mm-s mm-cours"></span>En cours <b>2</b></span><span class="mm-st"><span class="mm-s mm-avalider"></span>À valider <b>1</b></span></div>
+        <p>Ce qui est Validé fait foi pour vos agents.</p>
+      </div>
+      <div class="pp-card" style="padding:16px 18px"><h3>Provenance</h3><dl class="dc-dl"><dt>Gardé par</dt><dd>Claude, conversation de Camille</dd><dt>Date</dt><dd>9 déc. à 23 h 02</dd><dt>Empreinte</dt><dd><code>909fe41a…</code></dd></dl></div>
+    </div>
+  </div>
+  <p class="dos"><b>À faire</b> la forme et le mot ensemble, partout, même dans une liste serrée. <b>À éviter</b> une couleur seule, ou un sixième statut inventé pour une page.</p>
+
+  <h2 id="formulaires">10 · Formulaires</h2>
+  <p class="note">Deux familles existent. À gauche, le champ plein des pages de connexion (<code>ds/css/connexion.css</code>). À droite, les contrôles de l’application, dans les fenêtres et les réglages (<code>composants.css</code>, <code>produit.css</code>).</p>
+  <div class="dsx-2">
+    <div class="mm dsx-demo dsx-form">
+      <p class="dsx-k">Page de connexion · 48 px</p>
+      <div class="cx-field"><label for="f1">E-mail</label><input id="f1" type="email" placeholder="nom@exemple.fr"></div>
+      <div class="cx-field"><label for="f2">Mot de passe</label><input id="f2" type="password" value="un-long-mot" style="background:var(--paper);box-shadow:inset 0 0 0 2px var(--ink)"><p class="cx-hint">Focus&nbsp;: contour de 2 px. 10 caractères minimum.</p></div>
+      <div class="cx-field"><label for="f3">Mot de passe</label><input id="f3" type="password" value="court" aria-invalid="true" aria-describedby="f3e"></div>
+      <div class="cx-error" id="f3e" role="alert"><svg data-i="circle-alert" width="18" height="18" aria-hidden="true"></svg><p><b>Mot de passe trop court.</b>10 caractères minimum.</p></div>
+      <div class="cx-field"><label for="f4">E-mail</label><input id="f4" type="email" value="camille@exemple.fr" disabled><p class="cx-hint">Désactivé&nbsp;: lisible, grisé, pas de clic.</p></div>
+    </div>
+    <div class="mm dsx-demo dsx-form">
+      <p class="dsx-k">Application · 40 px</p>
+      <label class="dl-f">Nom du projet<input class="dl-in" value="Salon de mars"><small>Visible par l’équipe.</small></label>
+      <label class="dl-f">Description<textarea class="dl-in" rows="3">Stand, logistique et invitations.</textarea></label>
+      <label class="dl-f">Rôle<select class="dl-in"><option>Lecteur</option><option>Éditeur</option></select></label>
+      <div class="dsx-row"><span class="pa-seg" role="group" aria-label="Format"><button type="button" aria-pressed="true">Complet (.zip)</button><button type="button" aria-pressed="false">JSON</button><button type="button" aria-pressed="false">Markdown</button></span></div>
+      <div class="dsx-row"><button class="pa-toggle" type="button" role="switch" aria-checked="true" aria-labelledby="t1"></button><span id="t1">Réduire les animations</span></div>
+      <label class="pa-check" style="padding:12px 0 0;border:0"><input type="checkbox" checked><span>Je demande l’accès immédiat au service.</span></label>
+    </div>
+  </div>
+  <p class="note" style="margin-top:12px"><b>À décider</b>&nbsp;: trois hauteurs de champ existent (48 px connexion, 40 px fenêtres, 36 px lignes de réglage). Proposition&nbsp;: 48 sur les pages de connexion, 40 partout ailleurs&nbsp;; le 36 disparaît.</p>
+  <p class="dos"><b>À faire</b> un label visible au-dessus, l’aide dessous, une erreur qui dit quoi faire. <b>À éviter</b> le texte d’exemple à la place du label, ou un contour rouge sans phrase.</p>
+
+  <h2 id="cartes">11 · Cartes, listes et tableaux</h2>
+  <p class="note">Une carte regroupe, une ligne mène quelque part. Les tableaux du produit sont des listes à colonnes (<code>.pl-row</code>)&nbsp;: sur mobile, deux colonnes et pas d’en-tête.</p>
+  <div class="mm dsx-demo">
+    <div class="dsx-2">
+      <div>
+        <p class="dsx-k">Carte et lignes</p>
+        <div class="pp-card">
+          <div class="pp-row"><span class="mm-st"><span class="mm-s mm-avalider"></span>À valider</span><div class="t"><b>Prix public de la lampe Orbe pour le salon de mars, version revendeurs et export</b><span>Décision · Camille via Claude · 9 déc.</span></div><span class="m">CM</span></div>
+          <div class="pp-row"><span class="pp-type">Tâche</span><div class="t"><b>Relancer le fournisseur de laiton</b><span>À faire · sans personne désignée</span></div><span class="m"></span></div>
+        </div>
+        <p class="dsx-k" style="margin-top:18px">Fichiers et versions</p>
+        <div class="pp-card" style="padding:6px 18px">
+          <ul class="pp-files"><li><span class="pp-ext">MD</span><div><a href="proposition-doc-document-2.html">Fiche produit Orbe.md</a><small>v2 · Camille via Claude</small></div><span></span></li><li><span class="pp-ext">PDF</span><div><a href="proposition-doc-pdf-2.html">Devis stand.pdf</a><small>v1 · Karim</small></div><span></span></li><li><span class="pp-ext">CSV</span><div><a href="#">Invités salon.csv</a><small>v4 · Léa via Cursor</small></div><span></span></li></ul>
+          <ul class="dc-ver" style="border-top:1px solid var(--hairline);margin-top:4px;padding-top:6px"><li><span><b>v2</b> · actuelle · Léa via Cursor</span><small>il y a 2 min</small></li><li><span><b>v1</b></span><small>il y a 51 min</small></li></ul>
+        </div>
+      </div>
+      <div>
+        <p class="dsx-k">Personnes et rôles</p>
+        <div class="pp-card" style="padding:6px 18px">
+          <ul class="pp-people">
+            <li><span class="pp-av">CM</span><div>Camille (vous)<small>avec Claude</small></div><span class="pp-role">Propriétaire</span></li>
+            <li><span class="pp-av">KB</span><div>Karim Benali<small>avec ChatGPT</small></div><span class="pp-role">Éditeur</span></li>
+            <li><span class="pp-av">SL</span><div>Sacha L.<small>invité jusqu’au 31 janv.</small></div><span class="pp-role">Lecteur</span></li>
+          </ul>
+        </div>
+        <p class="dsx-note">Équipe&nbsp;: Administrateur, Membre. Projet&nbsp;: Propriétaire, Éditeur, Lecteur.</p>
+        <p class="dsx-k" style="margin-top:18px">Agents</p>
+        <div class="pp-card dsx-ag">
+          <div><span class="tm-ag"><svg class="ag-logo" data-i="agent-claude" width="16" height="16"></svg>Claude</span><span>Connecté · dernier accès il y a 51 min</span><span class="pa-chip">Lecture et écriture</span></div>
+          <div><span class="tm-ag"><img class="ag-logo" src="ds/img/agents/chatgpt.svg" alt="" width="16" height="16">ChatGPT</span><span>Pas encore connecté</span><a class="mm-btn mm-ghost mm-sm" href="proposition-connections-1.html">Connecter</a></div>
+        </div>
+      </div>
+    </div>
+    <p class="dsx-k" style="margin-top:22px">Tableau-liste</p>
+    <div class="pp-card">
+      <div class="pl-row h"><span>Projet</span><span>Équipe</span><span>Éléments</span><span>En attente</span><span>Mis à jour</span></div>
+      <a class="pl-row" href="proposition-project-2.html"><b>Refonte du site</b><span class="c-team pl-team"><i></i>Atelier Lumen</span><span class="c-n n">17</span><span class="c-dec d">9<small>à décider</small></span><span class="c-when q">il y a 52 min</span></a>
+      <a class="pl-row" href="proposition-project-personal-2.html"><b>Veille design</b><span class="c-team pl-team"><i class="perso"></i>Personnel</span><span class="c-n n">1</span><span class="c-dec d"><small style="margin:0">Rien</small></span><span class="c-when q">il y a 52 min</span></a>
+    </div>
+  </div>
+  <p class="dos"><b>À faire</b> chiffres en mono et alignés, titre trop long coupé par «&nbsp;…&nbsp;» sur une ligne de tableau. <b>À éviter</b> cinq colonnes sur mobile&nbsp;: passer à deux.</p>
+
+  <h2 id="retours">12 · Fenêtres et retours</h2>
+  <p class="note">Regroupés dans <code>ds/css/composants.css</code> (avant&nbsp;: recopiés dans chaque page). Le menu et la palette sont en section 14.</p>
+  <div class="mm dsx-demo">
+    <div class="dsx-3">
+      <div><p class="dsx-k">Fenêtre modale</p>
+        <div class="dl" role="dialog" aria-label="Exemple de fenêtre" style="width:100%;max-height:none"><h2>Annuler l’invitation&nbsp;?</h2><p>lea@exemple.fr</p><div class="dl-act"><button class="mm-btn mm-ghost mm-sm" type="button">Annuler</button><button class="mm-btn mm-ink mm-sm" type="button">Confirmer</button></div></div>
+      </div>
+      <div><p class="dsx-k">Notifications</p>
+        <ul class="tst" style="position:static;justify-items:start;max-width:none"><li><svg data-i="check" width="16" height="16" aria-hidden="true"></svg>Lien copié.</li><li class="is-err"><svg data-i="circle-alert" width="16" height="16" aria-hidden="true"></svg>Partage impossible. Réessayez.</li></ul>
+        <p class="dsx-k" style="margin-top:18px">Infobulle</p>
+        <span class="tt is-open" style="margin-top:34px"><button class="dc-ico" type="button" aria-describedby="tt1"><svg data-i="pin" width="16" height="16"></svg></button><span role="tooltip" id="tt1">Épingler</span></span>
+      </div>
+      <div><p class="dsx-k">Chargement</p>
+        <div class="sk" role="status"><span class="sk-sr">Chargement…</span><div class="pp-card"><div class="sk-row"><i style="width:80%"></i><i style="width:50%"></i><i></i></div><div class="sk-row"><i style="width:60%"></i><i style="width:40%"></i><i></i></div></div></div>
+      </div>
+    </div>
+    <div class="dsx-2" style="margin-top:20px">
+      <div><p class="dsx-k">Bannière d’alerte (dans une page)</p>
+        <div class="dc-alert" role="alert" style="margin:0"><b><span class="mm-s"></span>Conflit&nbsp;: une autre version a été enregistrée entre-temps.</b><p>Rien n’a été écrasé. Votre texte est toujours dans l’éditeur.</p></div>
+        <p class="dsx-k" style="margin-top:18px">Message sous une action</p>
+        <div class="pp-card"><p class="iv-ok" style="padding:14px 18px 4px"><svg data-i="check" width="16" height="16" aria-hidden="true"></svg><span>Message de test envoyé dans le canal.</span></p><p class="pa-err" style="padding:4px 18px 14px"><svg data-i="circle-alert" width="16" height="16" aria-hidden="true"></svg><span><b>La page de paiement n’a pas pu s’ouvrir. Réessayez.</b> Rien n’a été payé.</span></p></div>
+      </div>
+      <div><p class="dsx-k">État vide</p>
+        <div class="pp-card pp-empty" style="padding:32px 20px"><b>Rien à examiner</b>Quand quelqu’un de l’équipe vous propose des documents, ils arrivent ici.<p style="margin:14px 0 0"><a class="mm-btn mm-ghost mm-sm" href="proposition-inbox-empty-1.html">Voir l’écran</a></p></div>
+      </div>
+    </div>
+  </div>
+  <p class="dos"><b>À faire</b> une erreur dit ce qui s’est passé et quoi faire («&nbsp;Réessayez&nbsp;», «&nbsp;Rien n’a été payé&nbsp;»). Un état vide propose une sortie. <b>À éviter</b> une notification qui disparaît pour une erreur qui bloque&nbsp;: mettre une bannière.</p>
+
+  <h2 id="espacements">13 · Espacements et grille</h2>
+  <p class="note">Échelle en multiples de 4 (<code>--sp-1</code> à <code>--sp-7</code>, <code>ds/tokens.css</code>). Marge de page <code>--gutter</code>&nbsp;: de 20 à 56 px selon l’écran.</p>
+  <div class="dsx-sp" id="spacing"></div>
+  <div class="dsx-3" style="margin-top:20px">
+    <div class="dsx-card"><b>Largeurs</b><span>Application 1180 px · réglages et listes 860 px · documentation 1120 px · fenêtre 560 px.</span></div>
+    <div class="dsx-card"><b>Points de rupture</b><span>900 · 760 (tableaux en 2 colonnes) · 560 (mobile) · 480 et 400 (connexion).</span></div>
+    <div class="dsx-card"><b>Ajuster, aligner, respirer</b><span>Rien ne déborde à 390 px. Un seul bord gauche par colonne. L’espace vient de l’échelle.</span></div>
+  </div>
+  <p class="dos"><b>À faire</b> 4, 8, 12, 16, 24, 32, 40. <b>À éviter</b> les valeurs hors échelle (14, 18, 22 px)&nbsp;: plusieurs existent encore dans les pages, à ramener au fil des retouches.</p>
+
+  <h2 id="navigation">14 · Navigation</h2>
+  <p class="note">En haut, 4 entrées, la recherche et le compte. Le reste passe par le menu du compte ou la palette (⌘K).</p>
+  <div class="mm dsx-demo dsx-nav">
+    <header class="mm-top" data-avatar="C" data-badge="12" data-on="/projects" data-part="app-top"></header>
+    <div style="padding:20px 4px 4px">
+      <p class="pp-crumb"><a href="proposition-projects-2.html">Projets</a> / Équipe Atelier Lumen</p>
+      <div class="pp-tabs" role="group" aria-label="Statut"><button type="button" aria-pressed="true">Tout<em>25</em></button><button type="button" aria-pressed="false">Validé<em>6</em></button><button type="button" aria-pressed="false">En cours<em>10</em></button><button type="button" aria-pressed="false">À valider<em>9</em></button></div>
+    </div>
+    <div class="dsx-2" style="margin-top:12px;align-items:start">
+      <div><p class="dsx-k">Menu du compte</p>
+        <div class="am" role="menu" aria-label="Mon compte" style="position:static;width:100%;max-width:280px"><p class="am-l">camille@exemple.fr</p><hr><a class="am-i" role="menuitem" href="proposition-settings-1.html"><svg data-i="settings" width="16" height="16" aria-hidden="true"></svg>Réglages</a><a class="am-i" role="menuitem" href="proposition-karim-inbox-1.html"><svg data-i="inbox" width="16" height="16" aria-hidden="true"></svg>Boîte de réception</a><a class="am-i" role="menuitem" href="proposition-trash-1.html"><svg data-i="trash" width="16" height="16" aria-hidden="true"></svg>Corbeille</a><hr><div class="am-lang" role="group" aria-label="Langue"><button type="button" aria-pressed="true">FR</button><button type="button" aria-pressed="false">EN</button></div><hr><a class="am-i" role="menuitem" href="login.html"><svg data-i="log-out" width="16" height="16" aria-hidden="true"></svg>Se déconnecter</a></div>
+      </div>
+      <div><p class="dsx-k">Palette de commandes</p>
+        <div class="cp" role="dialog" aria-label="Palette de commandes"><label class="cp-in"><svg data-i="search" width="18" height="18" aria-hidden="true"></svg><input placeholder="Rechercher une page…" aria-label="Rechercher une page…" value="pa"><kbd>Échap</kbd></label><p class="cp-g">Navigation</p><div role="listbox"><a class="cp-i" role="option" aria-selected="true" href="proposition-shares-1.html"><span>Partages et transferts</span><kbd>↵</kbd></a><a class="cp-i" role="option" href="proposition-settings-1.html"><span>Paramètres</span></a></div></div>
+      </div>
+    </div>
+  </div>
+  <p class="dos"><b>À faire</b> les onglets filtrent le contenu d’une page, le fil d’Ariane remonte. <b>À éviter</b> une 5<sup>e</sup> entrée en haut, ou des onglets qui changent de page.</p>
+
+  <h2 id="recherche">15 · Recherche et filtres</h2>
+  <p class="note">Un seul champ de recherche (<code>.pa-search</code>). Celui de la page Mémoire (<code>.mx-search</code>) est une deuxième version, à remplacer. Les filtres actifs à retirer sont une proposition&nbsp;: le produit ne les montre pas encore.</p>
+  <div class="mm dsx-demo">
+    <label class="pa-search"><svg data-i="search" width="16" height="16" aria-hidden="true"></svg><input type="search" value="logo" aria-label="Rechercher"></label>
+    <div class="pp-tabs" role="group" aria-label="Type"><button type="button" aria-pressed="false">Tout<em>3</em></button><button type="button" aria-pressed="true">Décisions<em>0</em></button><button type="button" aria-pressed="false">Documents<em>3</em></button></div>
+    <div class="fl-chips" style="margin:0 0 14px"><button class="fl-chip" type="button" aria-label="Retirer le filtre Statut : À valider">Statut&nbsp;: À valider<svg data-i="x" width="14" height="14" aria-hidden="true"></svg></button><button class="fl-chip" type="button" aria-label="Retirer le filtre Format : PDF">Format&nbsp;: PDF<svg data-i="x" width="14" height="14" aria-hidden="true"></svg></button><button class="fl-clear" type="button">Tout effacer</button></div>
+    <div class="pp-card pp-empty" style="padding:32px 20px"><b>Aucun résultat de ce type</b>Changez de filtre pour afficher les autres résultats.<p style="margin:14px 0 0"><button class="mm-btn mm-ghost mm-sm" type="button">Voir les 3 documents</button></p></div>
+  </div>
+  <p class="dos"><b>À faire</b> le nombre de résultats sur chaque filtre, une sortie sur chaque écran vide. <b>À éviter</b> un filtre actif invisible&nbsp;: on croit qu’il n’y a rien.</p>
 </main>
 <script>
   /* Lit les jetons directement dans ds/tokens.css (aucune liste à tenir à jour ici). */
@@ -487,6 +692,12 @@
     var q = new URLSearchParams(location.search).get('jeu');
     pick(q === 'actuel' ? 'avant' : (/^(a|b|c|d|avant)$/.test(q || '') ? q : 'a'), false);
   });
+</script>
+<script>
+// Section 13 : l'échelle d'espacement lue en direct dans ds/tokens.css.
+(function(){var el=document.getElementById('spacing');if(!el)return;var cs=getComputedStyle(document.documentElement);
+for(var n=1;n<=7;n++){var v=cs.getPropertyValue('--sp-'+n).trim();var d=document.createElement('div');
+d.innerHTML='<code>--sp-'+n+'</code><span>'+v+'</span><i style="width:'+v+'"></i>';el.appendChild(d)}})();
 </script>
 </body>
 </html>
