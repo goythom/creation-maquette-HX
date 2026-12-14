@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animation de l’accueil · storyboard</title>
+<!-- Proposition (2026-12-14) : refonte de la vidéo de l’accueil. Audit de la vidéo en ligne, références, proposition 1, audit, proposition 2 en storyboard numéroté à valider avant fabrication. -->
+<link rel="preload" href="ds/fonts/big-shoulders-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="ds/css/polices.css">
+<link rel="stylesheet" href="ds/css/polices-texte.css">
+<style>
+:root{--ink:#0b0b0b;--mute:#5f5f5f;--soft:#8d8d8d;--line:#e5e5e5;--wash:#f4f4f4;--bg:#fff;--ok:#1f7a3d;--bad:#b3261e;
+  --t:'Big Shoulders Variable',Impact,sans-serif;--b:'Overpass Variable',system-ui,sans-serif;--m:'Overpass Mono Variable',ui-monospace,monospace}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink)}
+body{margin:0;font:400 16px/1.55 var(--b);background:var(--bg)}
+a{color:inherit;text-underline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.brand{display:inline-flex;gap:8px;align-items:center;font-weight:700;text-decoration:none}
+.brand svg{width:22px;height:22px}
+.top small{font:500 12px/1 var(--m);color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+h1,h2,h3{font-family:var(--t);text-transform:uppercase;letter-spacing:.01em;line-height:.95;margin:0}
+h1{font-size:clamp(44px,8vw,88px);font-weight:800;margin:48px 0 14px}
+h2{font-size:clamp(30px,4.6vw,46px);font-weight:800;margin:0 0 18px}
+h3{font-size:24px;font-weight:700;margin:0 0 6px}
+.lead{font-size:19px;max-width:720px;color:#222;margin:0 0 10px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 8px;padding:0;list-style:none}
+.steps li{font:500 12px/1 var(--m);text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--ink);border-radius:99px;padding:7px 11px}
+.steps li.on{background:var(--ink);color:#fff}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+.kicker{font:500 12px/1 var(--m);text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:0 0 12px}
+.two{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+.find{list-style:none;margin:0;padding:0;counter-reset:f}
+.find li{counter-increment:f;display:grid;grid-template-columns:34px 1fr;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.find li::before{content:counter(f,decimal-leading-zero);font:600 13px/1.6 var(--m);color:var(--mute)}
+.find b{font-weight:700}
+.tag{display:inline-block;font:500 11px/1 var(--m);text-transform:uppercase;letter-spacing:.05em;padding:4px 6px;border-radius:4px;margin-left:6px;vertical-align:2px}
+.tag.you{background:var(--ink);color:#fff}
+.tag.doc{border:1px solid var(--ink)}
+figure{margin:0}
+figcaption{font:400 13px/1.45 var(--b);color:var(--mute);margin-top:8px}
+.poster{width:100%;border:1px solid var(--line);border-radius:10px;display:block}
+.refs{width:100%;border-collapse:collapse;font-size:15px}
+.refs th{font:500 11px/1 var(--m);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);text-align:left;padding:10px 8px 10px 0;border-bottom:1px solid var(--ink)}
+.refs td{padding:11px 8px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.refs td:first-child{white-space:nowrap;font-weight:600}
+.refs td:last-child{color:var(--mute);font:400 13px/1.5 var(--m)}
+@media (max-width:700px){.refs td:first-child{white-space:normal}.refs td:last-child{display:none}.refs th:last-child{display:none}}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+.box{border:1px solid var(--line);border-radius:12px;padding:20px}
+.box.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:700px){.vs{grid-template-columns:1fr}}
+ul.plain{margin:8px 0 0;padding-left:18px}
+ul.plain li{margin:4px 0}
+.verdict{font:600 13px/1.4 var(--m);text-transform:uppercase;letter-spacing:.04em;margin-top:14px}
+/* Frise des plans */
+.time{display:flex;gap:3px;margin:8px 0 6px}
+.time span{flex-grow:var(--d);flex-basis:0;background:var(--ink);color:#fff;font:600 12px/1 var(--m);padding:9px 0;text-align:center;border-radius:4px;min-width:0;overflow:hidden}
+.time span.w{background:#fff;color:var(--ink);border:1px dashed var(--ink)}
+.ticks{display:flex;justify-content:space-between;font:400 11px/1 var(--m);color:var(--soft)}
+/* Plans */
+.shot{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:26px;padding:30px 0;border-bottom:1px solid var(--line);align-items:start}
+.shot:last-child{border-bottom:0}
+@media (max-width:860px){.shot{grid-template-columns:1fr}}
+.shot-n{display:flex;gap:12px;align-items:baseline;margin-bottom:10px}
+.shot-n b{font:800 44px/0.8 var(--t)}
+.shot-n span{font:500 13px/1 var(--m);color:var(--mute)}
+.say{font-size:17px;margin:0 0 12px}
+.say q{font-weight:700;quotes:"« " " »"}
+dl.spec{margin:0;display:grid;grid-template-columns:92px 1fr;gap:6px 10px;font-size:14px}
+dl.spec dt{font:500 11px/1.9 var(--m);text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+dl.spec dd{margin:0}
+.frames{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.frames.with-m{grid-template-columns:minmax(0,2.3fr) minmax(0,1fr)}
+.flabel{font:500 11px/1 var(--m);text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin:0 0 6px}
+
+/* ===== Images du storyboard : tout en unités du cadre (--u) ===== */
+.fr{--u:1cqw;position:relative;aspect-ratio:16/9;container-type:inline-size;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-family:var(--b);color:var(--ink)}
+.fr.m{aspect-ratio:4/5;--u:2.4cqw}
+.st{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(2*var(--u))}
+.win{width:calc(62*var(--u));max-width:92cqw;background:#fff;border:1px solid #e3e3e3;border-radius:calc(2*var(--u));padding:calc(2.2*var(--u));box-shadow:0 calc(1.2*var(--u)) calc(3.6*var(--u)) rgba(0,0,0,.07);font-size:calc(1.9*var(--u));line-height:1.45;display:flex;flex-direction:column;gap:calc(1.4*var(--u))}
+.wh{display:flex;align-items:center;gap:calc(.8*var(--u));font:600 calc(1.25*var(--u))/1 var(--b);color:#3a3a3a;padding-bottom:calc(1.2*var(--u));border-bottom:1px solid #efefef}
+.wh img{width:calc(2.2*var(--u));height:calc(2.2*var(--u))}
+.wh em{font-style:normal;font-weight:400;color:var(--soft);margin-left:auto}
+.me{align-self:flex-end;background:var(--wash);border-radius:calc(1.6*var(--u));padding:calc(1*var(--u)) calc(1.5*var(--u));max-width:82%}
+.ai{display:flex;flex-direction:column;gap:calc(1*var(--u))}
+.chips{display:flex;flex-wrap:wrap;gap:calc(.9*var(--u))}
+.chip{display:inline-flex;align-items:center;gap:calc(.7*var(--u));font:500 calc(1.4*var(--u))/1 var(--m);border:1.5px solid var(--ink);border-radius:calc(.8*var(--u));padding:calc(.75*var(--u)) calc(1.1*var(--u));background:#fff;white-space:nowrap}
+.chip i{font-style:normal;color:var(--mute);font-size:.86em}
+.chip.priv{border-color:#d9d9d9;background:#f7f7f7;color:#9b9b9b}
+.chip.big{font-size:calc(2.1*var(--u));border-width:2px}
+.chip svg{width:1em;height:1em}
+.comp{display:flex;align-items:center;justify-content:space-between;border:1px solid #e3e3e3;border-radius:calc(1.4*var(--u));padding:calc(1.05*var(--u)) calc(1.1*var(--u)) calc(1.05*var(--u)) calc(1.5*var(--u))}
+.comp .send{width:calc(2.8*var(--u));height:calc(2.8*var(--u));border-radius:50%;background:var(--ink);flex:none}
+.caret{display:inline-block;width:calc(.16*var(--u));height:1.15em;background:var(--ink);vertical-align:-.2em;margin-left:1px}
+.ok{color:var(--ok);font-weight:700}
+.hl{font:800 calc(6.4*var(--u))/.9 var(--t);text-transform:uppercase;text-align:center;letter-spacing:.005em}
+.hl .dim{color:#d4d4d4}
+.sub{font:400 calc(2*var(--u))/1.35 var(--b);color:var(--mute);text-align:center}
+.card{width:calc(48*var(--u));max-width:90cqw;border:2px solid var(--ink);border-radius:calc(1.8*var(--u));padding:calc(2*var(--u));display:flex;flex-direction:column;gap:calc(1.1*var(--u));background:#fff}
+.card-h{display:flex;align-items:center;gap:calc(1*var(--u));font:800 calc(2.8*var(--u))/1 var(--t);text-transform:uppercase}
+.card-h svg{width:calc(3*var(--u));height:calc(3*var(--u))}
+.row{display:flex;align-items:center;justify-content:space-between;gap:calc(1*var(--u))}
+.stamp{font:600 calc(1.2*var(--u))/1 var(--m);text-transform:uppercase;letter-spacing:.04em;padding:calc(.6*var(--u)) calc(.8*var(--u));border-radius:calc(.6*var(--u));background:var(--ink);color:#fff}
+.stamp.o{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.doc{width:calc(54*var(--u));max-width:92cqw;border:1px solid #e3e3e3;border-radius:calc(1.6*var(--u));padding:calc(2.6*var(--u));box-shadow:0 calc(1.2*var(--u)) calc(3.6*var(--u)) rgba(0,0,0,.07);display:flex;flex-direction:column;gap:calc(1.1*var(--u));font-size:calc(1.55*var(--u));line-height:1.5}
+.doc .fn{font:500 calc(1.2*var(--u))/1 var(--m);color:var(--mute)}
+.doc h4{margin:0;font:700 calc(2.5*var(--u))/1.15 var(--b)}
+.doc p{margin:0}
+.src{font:500 calc(1.15*var(--u))/1 var(--m);color:var(--mute);border:1px solid #dcdcdc;border-radius:99px;padding:calc(.45*var(--u)) calc(.8*var(--u));display:inline-block;margin-left:calc(.6*var(--u));vertical-align:.15em}
+.logo-xl{display:flex;align-items:center;gap:calc(1.2*var(--u));font:800 calc(4*var(--u))/1 var(--t);text-transform:uppercase}
+.logo-xl svg{width:calc(5*var(--u));height:calc(5*var(--u))}
+.url{font:500 calc(1.4*var(--u))/1 var(--m);color:var(--mute)}
+/* filé : traînées horizontales, les deux fichiers restent nets au centre */
+.whip{position:absolute;inset:0;overflow:hidden}
+.whip i{position:absolute;height:calc(var(--h,1)*var(--u));border-radius:99px;background:linear-gradient(90deg,transparent,#e7e7e7 35%,#e7e7e7 70%,transparent);left:var(--x);top:var(--y);width:var(--w)}
+.whip.rev i{background:linear-gradient(270deg,transparent,#e7e7e7 35%,#e7e7e7 70%,transparent)}
+.ghost{position:absolute;filter:blur(calc(.9*var(--u)));opacity:.55;transform:scaleX(1.5)}
+/* annotations de mouvement, discrètes */
+.mv{position:absolute;font:500 calc(1.15*var(--u))/1 var(--m);color:var(--soft);text-transform:uppercase;letter-spacing:.05em;left:calc(1.6*var(--u));bottom:calc(1.4*var(--u))}
+.fr.m .mv{font-size:calc(.95*var(--u))}
+.tc{position:absolute;font:500 calc(1.15*var(--u))/1 var(--m);color:var(--soft);right:calc(1.6*var(--u));bottom:calc(1.4*var(--u))}
+.fr.m .tc{font-size:calc(.95*var(--u))}
+.prog{position:absolute;z-index:2;top:calc(2.2*var(--u));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:calc(1*var(--u));font:700 calc(1.7*var(--u))/1 var(--t);text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+.prog i{width:calc(.9*var(--u));height:calc(.9*var(--u));border-radius:50%;border:1.5px solid var(--ink);display:block}
+.prog i.on{background:var(--ink)}
+.prog span{margin-left:calc(.4*var(--u))}
+.fr.m .prog{font-size:calc(1.7*var(--u))}
+/* mobile 4:5 : une idée par image, texte plus grand */
+.fr.m .win,.fr.m .doc{width:88cqw;font-size:calc(1.9*var(--u))}
+.fr.m .card{width:84cqw}
+.fr.m .hl{font-size:calc(4.6*var(--u))}
+.fr.m .logo-xl{font-size:calc(3.2*var(--u))}.fr.m .logo-xl svg{width:calc(4*var(--u));height:calc(4*var(--u))}
+.fr.m .sub{font-size:calc(1.8*var(--u))}
+
+/* Démo des réglages */
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:700px){.demo{grid-template-columns:1fr}}
+.lane{border:1px solid var(--line);border-radius:12px;padding:18px;min-height:190px;display:flex;flex-direction:column;gap:12px}
+.lane h3{font-size:20px}
+.lane p{margin:0;font:400 12px/1.4 var(--m);color:var(--mute)}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:70px;overflow:hidden}
+.stage .chip{--u:9px}
+.btn{font:600 14px/1 var(--b);background:var(--ink);color:#fff;border:0;border-radius:99px;padding:12px 18px;cursor:pointer;min-height:40px}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+table.mspec{width:100%;border-collapse:collapse;font-size:15px;margin-top:22px}
+table.mspec th,table.mspec td{text-align:left;padding:10px 8px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+table.mspec th{font:500 11px/1 var(--m);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);border-bottom-color:var(--ink)}
+table.mspec td:nth-child(2),table.mspec td:nth-child(3){font:500 13px/1.5 var(--m);white-space:nowrap}
+@media (max-width:700px){table.mspec td:nth-child(3),table.mspec th:nth-child(3){display:none}table.mspec td:nth-child(2){white-space:normal}}
+.ask{background:var(--ink);color:#fff;border-radius:14px;padding:28px}
+.ask h2{color:#fff}
+.ask ol{margin:10px 0 0;padding-left:20px}
+.ask li{margin:6px 0}
+footer{padding:40px 0 60px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="12" height="12" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="8.5" y="8.5" width="12" height="12" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.5 8.5H15.5V11.5A4 4 0 0 1 11.5 15.5H8.5V12.5A4 4 0 0 1 12.5 8.5Z" fill="currentColor"/></symbol><symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></symbol></svg>
+
+<div class="wrap">
+<header class="top"><a class="brand" href="home-mix.html"><svg><use href="#lg"/></svg>Coheld</a><small>Proposition · animation de l’accueil</small></header>
+
+<h1>Une vidéo plus nette, plus vive.</h1>
+<p class="lead">La vidéo de l’accueil refaite sur fond blanc franc, avec des passages rapides et un fil qu’on suit du début à la fin : les deux fichiers que Camille transmet à Karim.</p>
+<ol class="steps"><li>1 · Audit</li><li>2 · Références</li><li>3 · Proposition 1</li><li>4 · Audit</li><li class="on">5 · Proposition 2, à valider</li></ol>
+
+<!-- 1 · AUDIT -->
+<section id="audit">
+<p class="kicker">Étape 1</p>
+<h2>Audit de la vidéo en ligne</h2>
+<div class="two">
+<ol class="find">
+<li><div><b>Fond beige flouté.</b> Des taches floues et une vignette grise autour de l’image. <span class="tag you">ton retour</span></div></li>
+<li><div><b>Transitions pauvres et lentes.</b> On passe d’un écran à l’autre par des fondus ; rien ne relie un plan au suivant. <span class="tag you">ton retour</span></div></li>
+<li><div><b>Illisible sur téléphone.</b> Sur un écran de 390 px, la vidéo fait 336 px de large : le texte des fenêtres devient minuscule.</div></li>
+<li><div><b>Anglais seulement</b>, y compris sur la page en français.</div></li>
+<li><div><b>Style d’avant le design system actuel</b> : autre police, logo flouté, bouton rouge.</div></li>
+<li><div><b>Paire d’agents différente du haut de page.</b> La vidéo montre Claude → Claude ; le haut de page commence par Claude → ChatGPT avec brief.md.</div></li>
+<li><div><b>Passage du milieu abstrait.</b> On ne voit pas clairement ce que Coheld garde.</div></li>
+<li><div><b>Faux bouton</b> « Get started » à la fin : on le voit, on ne peut pas cliquer.</div></li>
+<li><div><b>17 secondes</b> : long pour une boucle d’accueil.</div></li>
+<li><div><b>Défauts déjà notés.</b> L’étiquette brief.md chevauche le titre plan-home.md ; un passage presque vide avant la fin ; la vidéo bouge même quand le visiteur a demandé moins d’animations. <span class="tag doc">doc de passation</span></div></li>
+</ol>
+<figure><img class="poster" src="ds/img/video/coheld-demo-en.webp" alt="Image de la vidéo actuelle : fenêtres sur fond beige flouté" loading="lazy"><figcaption>La vidéo actuelle (image d’affiche). 1920 × 1080, 25 images par seconde, 17 s, 1,1 Mo.</figcaption></figure>
+</div>
+</section>
+
+<!-- 2 · RÉFÉRENCES -->
+<section id="refs">
+<p class="kicker">Étape 2</p>
+<h2>Références</h2>
+<p class="lead">Des films de lancement et des micro-animations mesurées. Chaque ligne dit ce qu’on en reprend.</p>
+<table class="refs">
+<thead><tr><th>Référence</th><th>Ce qu’on reprend</th><th>Mesure</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.regards.design/films/x-openart_ai-openart-chat-mode@8.17">OpenArt, Chat Mode</a></td><td>Chat blanc, une carte sort de la conversation et part avec le mouvement. → nos fichiers qui quittent le chat (plan 2).</td><td>film · 8 s</td></tr>
+<tr><td><a href="https://www.regards.design/films/rgv-basedash@2.33">Basedash</a></td><td>Frappe rapide sur blanc, puis la caméra plonge dans l’interface. → plans 1 et 7.</td><td>film · 2 s</td></tr>
+<tr><td><a href="https://www.regards.design/films/allpowered@2.50">All powered by</a></td><td>Texte qui tombe mot par mot, coupes sèches, fond blanc. → « LE CONTEXTE EST GARDÉ. » (plan 4).</td><td>film · 2 s</td></tr>
+<tr><td><a href="https://www.regards.design/films/x-openai-chatgpt-financial-services@43.79">ChatGPT, Financial Services</a></td><td>Zoom dans le texte, carte qui apparaît d’un rebond. → plan 7.</td><td>film · 43 s</td></tr>
+<tr><td><a href="https://www.regards.design/films/x-upsolveai-upsolve-ai-launch@28.00">Upsolve, lancement</a></td><td>Balayages rapides entre panneaux, petit rebond d’échelle à l’arrivée. → filés 3 et 5.</td><td>film · 28 s</td></tr>
+<tr><td><a href="https://www.regards.design/interactions/linear-r2">Linear</a></td><td>Entrée en ressort : monte de 8 px, sort d’un léger flou. → toutes les entrées.</td><td>300 ms</td></tr>
+<tr><td><a href="https://www.regards.design/interactions/paper-c1">Paper</a></td><td>Courbe d’accélération franche puis arrêt doux. → mouvements de caméra.</td><td>550 ms · (0.16, 1, 0.3, 1)</td></tr>
+<tr><td><a href="https://www.regards.design/interactions/caretta-r1">Caretta</a></td><td>Sortie en flou court avant l’entrée suivante. → sorties.</td><td>260 ms</td></tr>
+<tr><td><a href="https://www.regards.design/interactions/attio-r8">Attio</a></td><td>Éléments qui arrivent les uns après les autres, très serrés. → les fichiers en cascade.</td><td>50 ms d’écart</td></tr>
+<tr><td><a href="https://spacedesign.art/card/inspiration/a4919c9c85425426">Cash App, Action Cards</a></td><td>Le même objet voyage d’un écran à l’autre. → les deux fichiers sont le fil de toute la vidéo.</td><td>ressort</td></tr>
+<tr><td><a href="https://spacedesign.art/card/inspiration/b2f3de6c2f16e114">NOA, affiches</a></td><td>Flou de mouvement et grosse typo. → filés et titres.</td><td>—</td></tr>
+<tr><td><a href="https://spacedesign.art/card/inspiration/d2d51787c6c20d3d">Rain, Applause</a></td><td>Peu d’éléments, beaucoup de blanc, un seul mouvement à la fois. → l’image de fin.</td><td>—</td></tr>
+<tr><td colspan="3" style="font:500 11px/1 var(--m);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);padding-top:22px;border-bottom-color:var(--ink)">Ajoutées avec posts.design et Serena Launch</td></tr>
+<tr><td><a href="https://posts.design/m/replit-replit-now-has-context-across-all-your-2026-10-06">Replit, contexte entre projets</a></td><td>Même sujet que nous : une demande dans un chat, des cartes de projet qui arrivent, un petit message « mise à jour de deux projets ». Fin en grosse typo, deux mots légers, deux mots gras. → plans 4 et 8. On ne reprend pas son fond crème ni ses passages flous.</td><td>film · 19 s</td></tr>
+<tr><td><a href="https://serenatan.org/launchvideo/#video-43">Cursor, /visualize</a></td><td>Une seule phrase courte sous chaque écran (« Ask for a visualization », « Rendered right in the chat ») : on comprend sans son. → le repère en haut de nos images.</td><td>film · 27 s</td></tr>
+<tr><td><a href="https://posts.design/m/createos-every-team-already-has-an-ai-agent-2026-09-23">CreateOS, passages entre agents</a></td><td>Format vertical 4:5 : gros titre en haut, un seul schéma dessous, une barre d’avancement. → nos images téléphone.</td><td>film · 15 s · 4:5</td></tr>
+</tbody>
+</table>
+<p class="note">Films posts.design et Serena Launch regardés en planche de 12 images extraites de chaque vidéo, pas en lecture complète.</p>
+</section>
+
+<!-- 3 · PROPOSITION 1 -->
+<section id="p1">
+<p class="kicker">Étape 3</p>
+<h2>Proposition 1 : rhabiller la vidéo actuelle</h2>
+<div class="vs">
+<div class="box"><h3>Ce qu’elle fait</h3><ul class="plain"><li>Mêmes 7 temps qu’aujourd’hui, même histoire Claude → Claude.</li><li>Fond blanc, polices du site, logo net.</li><li>Fondus remplacés par des filés ; tout environ 20 % plus rapide (17 s → 14 s).</li><li>Défauts connus corrigés (chevauchement, passage vide).</li></ul></div>
+<div class="box"><h3>Ce qu’elle garde</h3><ul class="plain"><li>Un seul format 16:9, en anglais.</li><li>Le passage abstrait du milieu.</li><li>Le faux bouton de fin.</li></ul></div>
+</div>
+</section>
+
+<!-- 4 · AUDIT DE LA PROPOSITION 1 -->
+<section id="audit-p1">
+<p class="kicker">Étape 4</p>
+<h2>Audit de la proposition 1</h2>
+<ol class="find">
+<li><div><b>Toujours illisible sur téléphone.</b> Un fond blanc ne règle pas la taille du texte : il faut un format pensé pour le mobile.</div></li>
+<li><div><b>Le milieu reste flou.</b> Il faut montrer l’objet Coheld : un projet avec ses fichiers, leur version et leur statut.</div></li>
+<li><div><b>Le faux bouton reste un piège.</b> La fin doit être une image de marque, pas une interface.</div></li>
+<li><div><b>La paire d’agents ne colle pas au haut de page.</b> Reprendre la première paire : Claude → ChatGPT, avec brief.md.</div></li>
+<li><div><b>Des filés partout perdent le spectateur.</b> Il faut un repère qui reste net pendant le mouvement : les deux fichiers.</div></li>
+<li><div><b>La boucle saute.</b> La dernière image et la première doivent se raccorder sur le même blanc.</div></li>
+</ol>
+<p class="verdict">Verdict : rhabiller ne suffit pas. La proposition 2 réécrit le montage.</p>
+</section>
+
+<!-- 5 · PROPOSITION 2 -->
+<section id="p2">
+<p class="kicker">Étape 5 · à valider</p>
+<h2>Proposition 2 : storyboard</h2>
+<p class="lead">8 plans, 13,6 s, en boucle. Blanc franc, noir et blanc, polices du site. Deux versions (français et anglais) et deux formats : 16:9 pour l’ordinateur, 4:5 pour le téléphone.</p>
+<div class="time" aria-label="Frise des 8 plans">
+<span style="--d:1.6">1</span><span style="--d:1.4">2</span><span class="w" style="--d:.4">3</span><span style="--d:2">4</span><span class="w" style="--d:.4">5</span><span style="--d:2.6">6</span><span style="--d:1.4">7</span><span style="--d:3.8">8</span>
+</div>
+<div class="ticks"><span>0 s</span><span>3,4 s</span><span>5,8 s</span><span>9,8 s</span><span>13,6 s</span></div>
+<p class="note">Cases pleines : plans. Cases en pointillés : filés (passage rapide d’un plan à l’autre).</p>
+<div class="box" style="margin-top:18px"><h3>Un repère fixe en haut de l’image</h3><p style="margin:6px 0 0">Trois points et une phrase : <b>Camille transmet · Coheld garde · Karim reprend</b>. Le repère ne bouge pas pendant les filés ; seul le point actif avance. On comprend l’histoire sans son et sans lire les fenêtres, ce qui compte sur téléphone. Idée reprise de Cursor (une phrase par écran) et de CreateOS (barre d’avancement).</p></div>
+
+<!-- PLAN 1 -->
+<div class="shot">
+<div class="frames">
+<div><p class="flabel">16:9</p>
+<div class="fr" role="img" aria-label="Plan 1 : le chat de Camille avec Claude, la demande en cours de frappe">
+<div class="prog"><i class="on"></i><i></i><i></i><span>Camille transmet</span></div>
+<div class="st"><div class="win">
+<div class="wh"><img src="ds/img/agents/claude.svg" alt="">Claude<em>Camille</em></div>
+<div class="comp"><span>Transmets le contexte de la refonte du site à Karim.<span class="caret"></span></span><span class="send"></span></div>
+</div></div>
+<span class="mv">Poussée caméra 1,00 → 1,06</span><span class="tc">0,0 – 1,6 s</span>
+</div></div>
+</div>
+<div>
+<div class="shot-n"><b>1</b><span>0,0 – 1,6 s</span></div>
+<p class="say">Camille tape dans son chat Claude : <q>Transmets le contexte de la refonte du site à Karim.</q></p>
+<dl class="spec"><dt>Image</dt><dd>Une fenêtre de chat au centre, sur blanc.</dd><dt>Bouge</dt><dd>Frappe rapide (environ 32 signes par seconde), la caméra avance doucement vers la fenêtre.</dd><dt>Sortie</dt><dd>Envoi : le message monte dans la conversation, d’un ressort de 300 ms.</dd></dl>
+</div>
+</div>
+
+<!-- PLAN 2 -->
+<div class="shot">
+<div class="frames with-m">
+<div><p class="flabel">16:9</p>
+<div class="fr" role="img" aria-label="Plan 2 : Claude répond, trois fichiers apparaissent, dont un privé">
+<div class="prog"><i class="on"></i><i></i><i></i><span>Camille transmet</span></div>
+<div class="st"><div class="win">
+<div class="wh"><img src="ds/img/agents/claude.svg" alt="">Claude<em>Camille</em></div>
+<div class="me">Transmets le contexte de la refonte du site à Karim.</div>
+<div class="ai"><span>C’est envoyé à Karim via Coheld :</span>
+<div class="chips"><span class="chip">brief.md <i>v4</i></span><span class="chip">décision.md <i>v1</i></span><span class="chip priv"><svg><use href="#lock"/></svg>notes-privées.md <i>reste chez vous</i></span></div></div>
+</div></div>
+<span class="mv">Fichiers en cascade · 60 ms</span><span class="tc">1,6 – 3,0 s</span>
+</div></div>
+<div><p class="flabel">4:5 téléphone</p>
+<div class="fr m" role="img" aria-label="Plan 2 en format téléphone">
+<div class="prog"><i class="on"></i><i></i><i></i><span>Camille transmet</span></div>
+<div class="st"><div class="win">
+<div class="wh"><img src="ds/img/agents/claude.svg" alt="">Claude<em>Camille</em></div>
+<div class="ai"><span>Envoyé à Karim :</span>
+<div class="chips"><span class="chip">brief.md <i>v4</i></span><span class="chip">décision.md <i>v1</i></span><span class="chip priv"><svg><use href="#lock"/></svg>notes-privées.md</span></div></div>
+</div></div>
+<span class="tc">1,6 – 3,0 s</span>
+</div></div>
+</div>
+<div>
+<div class="shot-n"><b>2</b><span>1,6 – 3,0 s</span></div>
+<p class="say">Claude répond : <q>C’est envoyé à Karim via Coheld :</q> puis les fichiers.</p>
+<dl class="spec"><dt>Image</dt><dd>Deux fichiers noirs partent ; le troisième, gris avec un cadenas, reste privé.</dd><dt>Bouge</dt><dd>La réponse sort d’un léger flou ; les fichiers arrivent en cascade (300 ms chacun, 60 ms d’écart).</dd><dt>Sortie</dt><dd>Le fichier privé s’efface en flou (260 ms) ; les deux autres restent.</dd></dl>
+</div>
+</div>
+
+<!-- PLAN 3 -->
+<div class="shot">
+<div class="frames">
+<div><p class="flabel">16:9</p>
+<div class="fr" role="img" aria-label="Plan 3 : filé vers la droite, les deux fichiers restent nets au centre">
+<div class="prog"><i class="on"></i><i class="on"></i><i></i><span>Coheld garde</span></div>
+<div class="whip">
+<i style="--x:-6%;--y:22%;--w:58%;--h:1.2"></i><i style="--x:30%;--y:31%;--w:70%;--h:.8"></i><i style="--x:-10%;--y:66%;--w:64%;--h:1.4"></i><i style="--x:42%;--y:75%;--w:60%;--h:.9"></i><i style="--x:8%;--y:84%;--w:40%;--h:.7"></i>
+<div class="ghost" style="left:4%;top:26%;width:34%;height:48%;border:1px solid #ddd;border-radius:2cqw;background:#fafafa"></div>
+</div>
+<div class="st"><div class="chips"><span class="chip big">brief.md <i>v4</i></span><span class="chip big">décision.md <i>v1</i></span></div></div>
+<span class="mv">Filé → 400 ms, flou de mouvement</span><span class="tc">3,0 – 3,4 s</span>
+</div></div>
+</div>
+<div>
+<div class="shot-n"><b>3</b><span>3,0 – 3,4 s</span></div>
+<p class="say">Pas de texte. Le chat file vers la gauche.</p>
+<dl class="spec"><dt>Image</dt><dd>Tout est flou de mouvement sauf les deux fichiers, nets, au centre : c’est le fil.</dd><dt>Bouge</dt><dd>Balayage horizontal rapide (accélère puis freine fort).</dd><dt>Sortie</dt><dd>Les fichiers se posent dans la carte du projet Coheld.</dd></dl>
+</div>
+</div>
+
+<!-- PLAN 4 -->
+<div class="shot">
+<div class="frames with-m">
+<div><p class="flabel">16:9</p>
+<div class="fr" role="img" aria-label="Plan 4 : la carte du projet Refonte du site dans Coheld, et le titre Le contexte est gardé">
+<div class="prog"><i class="on"></i><i class="on"></i><i></i><span>Coheld garde</span></div>
+<div class="st">
+<div class="hl">Le contexte <span class="dim">est</span> gardé.</div>
+<div class="card">
+<div class="card-h"><svg><use href="#lg"/></svg>Refonte du site</div>
+<div class="row"><span class="chip">brief.md <i>v4</i></span><span class="stamp">validé</span></div>
+<div class="row"><span class="chip">décision.md <i>v1</i></span><span class="stamp o">transmis à Karim</span></div>
+</div>
+</div>
+<span class="mv">Titre mot par mot · tampons en ressort</span><span class="tc">3,4 – 5,4 s</span>
+</div></div>
+<div><p class="flabel">4:5 téléphone</p>
+<div class="fr m" role="img" aria-label="Plan 4 en format téléphone">
+<div class="prog"><i class="on"></i><i class="on"></i><i></i><span>Coheld garde</span></div>
+<div class="st">
+<div class="hl">Le contexte<br>est gardé.</div>
+<div class="card">
+<div class="card-h"><svg><use href="#lg"/></svg>Refonte du site</div>
+<div class="row"><span class="chip">brief.md <i>v4</i></span><span class="stamp">validé</span></div>
+<div class="row"><span class="chip">décision.md <i>v1</i></span><span class="stamp o">transmis</span></div>
+</div>
+</div>
+<span class="tc">3,4 – 5,4 s</span>
+</div></div>
+</div>
+<div>
+<div class="shot-n"><b>4</b><span>3,4 – 5,4 s</span></div>
+<p class="say">Titre : <q>LE CONTEXTE EST GARDÉ.</q></p>
+<dl class="spec"><dt>Image</dt><dd>La carte du projet « Refonte du site » dans Coheld, avec les deux fichiers, leur version et leur statut. On voit enfin ce que Coheld garde.</dd><dt>Bouge</dt><dd>Les fichiers atterrissent d’un petit rebond ; « validé » et « transmis à Karim » tombent comme des tampons ; le titre arrive mot par mot (90 ms d’écart).</dd><dt>Sortie</dt><dd>Le titre sort en flou ; nouveau filé vers Karim.</dd></dl>
+</div>
+</div>
+
+<!-- PLAN 5 -->
+<div class="shot">
+<div class="frames">
+<div><p class="flabel">16:9</p>
+<div class="fr" role="img" aria-label="Plan 5 : filé vers le chat de Karim, les fichiers restent nets">
+<div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><span>Karim reprend</span></div>
+<div class="whip">
+<i style="--x:40%;--y:20%;--w:66%;--h:1"></i><i style="--x:-12%;--y:34%;--w:56%;--h:1.3"></i><i style="--x:50%;--y:68%;--w:62%;--h:.8"></i><i style="--x:-4%;--y:78%;--w:70%;--h:1.1"></i>
+<div class="ghost" style="right:3%;top:24%;width:34%;height:52%;border:1px solid #ddd;border-radius:2cqw;background:#fafafa"></div>
+</div>
+<div class="st"><div class="chips"><span class="chip big">brief.md <i>v4</i></span><span class="chip big">décision.md <i>v1</i></span></div></div>
+<span class="mv">Filé → 400 ms</span><span class="tc">5,4 – 5,8 s</span>
+</div></div>
+</div>
+<div>
+<div class="shot-n"><b>5</b><span>5,4 – 5,8 s</span></div>
+<p class="say">Pas de texte. On part chez Karim.</p>
+<dl class="spec"><dt>Image</dt><dd>Même principe qu’au plan 3 : les deux fichiers restent nets ; le chat de Karim arrive flou par la droite.</dd><dt>Bouge</dt><dd>Balayage dans le même sens qu’au plan 3 : l’histoire avance de gauche à droite.</dd><dt>Sortie</dt><dd>Le chat de Karim se fige net.</dd></dl>
+</div>
+</div>
+
+<!-- PLAN 6 -->
+<div class="shot">
+<div class="frames with-m">
+<div><p class="flabel">16:9</p>
+<div class="fr" role="img" aria-label="Plan 6 : Karim demande où en est la refonte, ChatGPT propose d’ajouter les fichiers, Karim répond oui">
+<div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><span>Karim reprend</span></div>
+<div class="st"><div class="win">
+<div class="wh"><img src="ds/img/agents/chatgpt.svg" alt="">ChatGPT<em>Karim</em></div>
+<div class="me">Où en est la refonte du site ?</div>
+<div class="ai"><span>Camille vous a transmis 2 fichiers. Je les ajoute à votre projet ?</span>
+<div class="chips"><span class="chip">brief.md <i>v4</i></span><span class="chip">décision.md <i>v1</i></span></div></div>
+<div class="me">Oui</div>
+<div class="ai"><span class="ok">✓ Ajoutés à « Refonte du site »</span></div>
+</div></div>
+<span class="mv">Frappe · réponse en flou · coche en ressort</span><span class="tc">5,8 – 8,4 s</span>
+</div></div>
+<div><p class="flabel">4:5 téléphone</p>
+<div class="fr m" role="img" aria-label="Plan 6 en format téléphone">
+<div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><span>Karim reprend</span></div>
+<div class="st"><div class="win">
+<div class="wh"><img src="ds/img/agents/chatgpt.svg" alt="">ChatGPT<em>Karim</em></div>
+<div class="ai"><span>Camille vous a transmis 2 fichiers. Je les ajoute ?</span>
+<div class="chips"><span class="chip">brief.md <i>v4</i></span><span class="chip">décision.md <i>v1</i></span></div></div>
+<div class="me">Oui</div>
+<div class="ai"><span class="ok">✓ Ajoutés au projet</span></div>
+</div></div>
+<span class="tc">5,8 – 8,4 s</span>
+</div></div>
+</div>
+<div>
+<div class="shot-n"><b>6</b><span>5,8 – 8,4 s</span></div>
+<p class="say">Karim, dans ChatGPT : <q>Où en est la refonte du site ?</q> L’agent : <q>Camille vous a transmis 2 fichiers. Je les ajoute à votre projet ?</q> Karim : <q>Oui</q>.</p>
+<dl class="spec"><dt>Image</dt><dd>Un autre agent, un autre collègue, les mêmes fichiers. Pas de bouton dans le chat : c’est l’agent qui fait, comme dans le vrai produit.</dd><dt>Bouge</dt><dd>Frappe rapide, réponse qui sort du flou, fichiers en cascade, coche verte en ressort.</dd><dt>Sortie</dt><dd>La caméra plonge vers le bas de la conversation.</dd></dl>
+</div>
+</div>
+
+<!-- PLAN 7 -->
+<div class="shot">
+<div class="frames">
+<div><p class="flabel">16:9</p>
+<div class="fr" role="img" aria-label="Plan 7 : le document plan-accueil.md s’écrit, avec ses sources">
+<div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><span>Karim reprend</span></div>
+<div class="st"><div class="doc">
+<span class="fn">plan-accueil.md · écrit par ChatGPT pour Karim</span>
+<h4>Plan de la nouvelle page d’accueil</h4>
+<p>1. Un titre court, la promesse en une ligne. <span class="src">brief.md v4</span></p>
+<p>2. Garder le noir et blanc décidé le 12. <span class="src">décision.md v1</span></p>
+<p>3. Une vidéo de 15 s maximum<span class="caret"></span></p>
+</div></div>
+<span class="mv">Plongée 550 ms · lignes qui s’écrivent</span><span class="tc">8,4 – 9,8 s</span>
+</div></div>
+</div>
+<div>
+<div class="shot-n"><b>7</b><span>8,4 – 9,8 s</span></div>
+<p class="say">Le document de Karim s’écrit, chaque ligne avec sa source.</p>
+<dl class="spec"><dt>Image</dt><dd>plan-accueil.md, avec des pastilles « brief.md v4 » et « décision.md v1 » au bout des lignes : on voit que Karim part du travail de Camille.</dd><dt>Bouge</dt><dd>La caméra plonge dans le document ; les lignes s’écrivent ; les pastilles arrivent d’un rebond.</dd><dt>Sortie</dt><dd>Recul rapide : tout rapetisse vers le centre et laisse le blanc.</dd></dl>
+<p class="note">Le contenu du document est un exemple de démonstration, à relire.</p>
+</div>
+</div>
+
+<!-- PLAN 8 -->
+<div class="shot">
+<div class="frames with-m">
+<div><p class="flabel">16:9</p>
+<div class="fr" role="img" aria-label="Plan 8 : logo Coheld et phrase de fin">
+<div class="st">
+<div class="logo-xl"><svg><use href="#lg"/></svg>Coheld</div>
+<div class="hl">Vos agents travaillent<br>dans leurs chats.</div>
+<div class="sub">Coheld leur donne une mémoire commune.</div>
+<div class="url">coheld.team</div>
+</div>
+<span class="mv">Tenu 3,3 s · boucle sur blanc</span><span class="tc">9,8 – 13,6 s</span>
+</div></div>
+<div><p class="flabel">4:5 téléphone</p>
+<div class="fr m" role="img" aria-label="Plan 8 en format téléphone">
+<div class="st">
+<div class="logo-xl"><svg><use href="#lg"/></svg>Coheld</div>
+<div class="hl">Vos agents<br>travaillent dans<br>leurs chats.</div>
+<div class="sub">Coheld leur donne<br>une mémoire commune.</div>
+</div>
+<span class="tc">9,8 – 13,6 s</span>
+</div></div>
+</div>
+<div>
+<div class="shot-n"><b>8</b><span>9,8 – 13,6 s</span></div>
+<p class="say">Logo, puis <q>VOS AGENTS TRAVAILLENT DANS LEURS CHATS.</q> et <q>Coheld leur donne une mémoire commune.</q></p>
+<dl class="spec"><dt>Image</dt><dd>Le logo, la phrase, l’adresse. Pas de bouton : les vrais boutons sont sur la page, juste à côté.</dd><dt>Bouge</dt><dd>Le logo se dessine (ses deux carrés se rejoignent), la phrase arrive mot par mot, puis tout reste immobile 3,3 s pour être lu.</dd><dt>Sortie</dt><dd>Coupe franche sur blanc vers le plan 1 : même fond, la boucle ne saute pas.</dd></dl>
+</div>
+</div>
+</section>
+
+<!-- RÉGLAGES -->
+<section id="reglages">
+<p class="kicker">Mouvement</p>
+<h2>Les réglages, à essayer</h2>
+<p class="lead">À gauche, une entrée comme dans la vidéo actuelle. À droite, la même avec les réglages proposés.</p>
+<div class="demo">
+<div class="lane"><h3>Aujourd’hui</h3><p>fondu lent · 900 ms · ease-in-out</p><div class="stage" id="sa"><span class="chip">brief.md <i>v4</i></span><span class="chip">décision.md <i>v1</i></span></div></div>
+<div class="lane"><h3>Proposé</h3><p>ressort 300 ms · monte de 8 px · flou 2 px · 60 ms d’écart</p><div class="stage" id="sb"><span class="chip">brief.md <i>v4</i></span><span class="chip">décision.md <i>v1</i></span></div></div>
+</div>
+<p style="margin-top:14px"><button class="btn" id="replay" type="button">Rejouer les deux</button></p>
+<table class="mspec">
+<thead><tr><th>Moment</th><th>Durée</th><th>Courbe</th></tr></thead>
+<tbody>
+<tr><td>Entrée d’un élément (message, fichier)</td><td>300 ms, 60 ms d’écart</td><td>ressort sans rebond, monte de 8 px, flou 2 px → 0</td></tr>
+<tr><td>Mouvement de caméra (poussée, plongée, recul)</td><td>450 – 550 ms</td><td>cubic-bezier(0.16, 1, 0.3, 1)</td></tr>
+<tr><td>Filé entre deux plans</td><td>400 ms</td><td>accélère puis freine fort, flou de mouvement horizontal ; les fichiers restent nets</td></tr>
+<tr><td>Sortie</td><td>260 ms</td><td>fondu avec flou de 4 px</td></tr>
+<tr><td>Tampon, coche</td><td>220 ms</td><td>échelle 1,15 → 1 avec un léger rebond</td></tr>
+<tr><td>Titre mot par mot</td><td>90 ms d’écart</td><td>chaque mot monte de 12 px</td></tr>
+<tr><td>Image de fin</td><td>tenue 3,3 s</td><td>rien ne bouge</td></tr>
+</tbody>
+</table>
+</section>
+
+<!-- LIVRAISON -->
+<section id="livraison">
+<p class="kicker">Après validation</p>
+<h2>Ce que je fabrique</h2>
+<div class="vs">
+<div class="box"><h3>Fichiers</h3><ul class="plain"><li>4 vidéos : français et anglais, en 16:9 et en 4:5.</li><li>Environ 1 Mo chacune, sans son, en boucle, avec une image d’affiche.</li><li>Le site choisit la langue de la page et le format selon la largeur d’écran.</li><li>Moins d’animations demandé par le visiteur : l’image d’affiche seule, sans lecture.</li></ul></div>
+<div class="box"><h3>Contrôles</h3><ul class="plain"><li>Je relis la vidéo image par image avant de te la montrer.</li><li>Une page de la maquette pour comparer l’ancienne et la nouvelle.</li><li>Rien ne part sur coheld.team sans ton accord.</li></ul></div>
+</div>
+</section>
+
+<section id="valider">
+<div class="ask">
+<h2>À valider</h2>
+<ol>
+<li>Les 8 plans et leur ordre.</li>
+<li>Les phrases à l’écran : « LE CONTEXTE EST GARDÉ. » et « VOS AGENTS TRAVAILLENT DANS LEURS CHATS. / Coheld leur donne une mémoire commune. »</li>
+<li>La paire Claude → ChatGPT, comme en haut de page.</li>
+<li>Les réglages de mouvement.</li>
+</ol>
+</div>
+</section>
+</div>
+
+<footer><div class="wrap">Proposition du 14 décembre 2026. Les liens de référence sont donnés pour comparer ; aucune image de ces références n’est reprise ici.</div></footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function play(){
+    var a = document.querySelectorAll('#sa .chip'), b = document.querySelectorAll('#sb .chip');
+    a.forEach(function(el){ el.animate([{opacity:0},{opacity:1}],{duration:900,easing:'ease-in-out',fill:'both'}); });
+    b.forEach(function(el,i){ el.animate([{opacity:0,transform:'translateY(8px)',filter:'blur(2px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:300,delay:i*60,easing:'cubic-bezier(0.16,1,0.3,1)',fill:'both'}); });
+  }
+  document.getElementById('replay').addEventListener('click', play);
+  if (!reduce && 'IntersectionObserver' in window){
+    var seen = false, io = new IntersectionObserver(function(e){ if(e[0].isIntersecting && !seen){ seen = true; play(); io.disconnect(); } }, {threshold:.6});
+    io.observe(document.getElementById('sb'));
+  }
+})();
+</script>
+</body>
+</html>
