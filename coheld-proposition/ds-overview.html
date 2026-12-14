@@ -161,6 +161,54 @@
   .dsx .dsx-toc a:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
   .dsx .dsx-toc b { font: 600 12px var(--font-mono); color: var(--muted); }
   .dsx h2[id] { scroll-margin-top: 16px; }
+  /* Lot 2 des composants : mouvement, règles de texte, formats. */
+  .dsx .dsx-mo { display: grid; gap: 10px; padding: 18px 20px; border-radius: var(--radius-lg); box-shadow: inset 0 0 0 1px var(--hairline); }
+  .dsx .dsx-mo > div { display: grid; grid-template-columns: 96px 60px minmax(0, 1fr) 210px; gap: 12px; align-items: center; font-size: 13px; }
+  .dsx .dsx-mo span, .dsx .dsx-mo small { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .dsx .dsx-mo small { font-size: 12.5px; }
+  .dsx .dsx-mo i { position: relative; display: block; height: 10px; border-radius: 5px; background: var(--hairline); overflow: hidden; }
+  .dsx .dsx-mo i::after { content: ""; position: absolute; inset: 0; background: var(--c-ink); transform-origin: left; transition: transform var(--d) var(--ease-out); }
+  .dsx .dsx-mo.is-reset i::after { transform: scaleX(0); transition: none; }
+  .dsx .dsx-mo p { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0 0; font-size: 13px; }
+  .dsx .dsx-mo p span { flex: 1 1 auto; }
+  .dsx .dsx-states { display: flex; flex-wrap: wrap; gap: 20px 28px; }
+  .dsx .dsx-states > div { display: grid; gap: 8px; justify-items: start; }
+  .dsx .dsx-states small { font-size: 12.5px; color: var(--muted); }
+  .dsx .dsx-rule { background: var(--panel); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 14px 16px; }
+  .dsx .dsx-rule b { display: block; font: 600 11.5px var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 6px; }
+  .dsx .dsx-rule span { font-size: 15px; line-height: 1.4; }
+  .dsx .dsx-tbl { background: var(--panel); border-radius: var(--radius-lg); box-shadow: inset 0 0 0 1px var(--hairline); font-size: 13.5px; line-height: 1.45; }
+  .dsx .dsx-tbl > div { display: grid; grid-template-columns: 120px minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 16px; padding: 11px 18px; border-top: 1px solid var(--hairline); }
+  .dsx .dsx-tbl > div:first-child { border-top: 0; }
+  .dsx .dsx-tbl .h { font: 600 11px var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .dsx .dsx-tbl > div:not(.h) > span:first-child { font-weight: 600; }
+  .dsx .dsx-tbl > div:not(.h) > span:nth-child(2) { color: var(--muted); }
+  .dsx .dsx-tbl > div:not(.h) > span:nth-child(4) { color: var(--c-red-36); }
+  .dsx .dsx-fmt > div { grid-template-columns: 140px minmax(0, 1.3fr) minmax(0, 1fr); }
+  .dsx .dsx-fmt > div:not(.h) > span:nth-child(2) { color: var(--ink); }
+  .dsx .dsx-fmt > div:not(.h) > span:nth-child(3) { color: var(--muted); }
+  .dsx .dsx-fmt .dsx-diff { color: var(--ink) !important; box-shadow: inset 2px 0 0 var(--c-red-36); padding-left: 10px; }
+  .dsx .dsx-tbl code { font-size: 12px; }
+  .dsx .dsx-cmd { max-width: 860px; }
+  .dsx .dsx-cmd > div { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; padding: 9px 0; border-top: 1px solid var(--hairline); font-size: 14px; }
+  .dsx .dsx-cmd > div:first-child { border-top: 0; }
+  .dsx .dsx-cmd > div > code { font-weight: 600; }
+  .dsx .dsx-cmd span { color: var(--muted); }
+  .dsx .dsx-keys { display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 13.5px; }
+  .dsx .dsx-keys kbd { font: 600 11px var(--font-mono); padding: 2px 6px; margin-right: 4px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--hairline); background: var(--c-white); }
+  @media (prefers-reduced-motion: reduce) { .dsx .dsx-mo i::after { transition: none; } }
+  @media (max-width: 760px) {
+    .dsx .dsx-mo { padding: 14px; }
+    .dsx .dsx-mo > div { grid-template-columns: 96px minmax(0, 1fr); gap: 6px 12px; }
+    .dsx .dsx-mo i, .dsx .dsx-mo small { grid-column: 1 / -1; }
+    .dsx .dsx-tbl > div, .dsx .dsx-fmt > div { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 12px 14px; }
+    .dsx .dsx-tbl .h { display: none; }
+    .dsx .dsx-tbl > div:nth-child(2) { border-top: 0; }
+    .dsx .dsx-tbl:not(.dsx-fmt) > div > span:nth-child(3)::before { content: "Oui · "; font-weight: 600; }
+    .dsx .dsx-tbl:not(.dsx-fmt) > div > span:nth-child(4)::before { content: "Non · "; font-weight: 600; }
+    .dsx .dsx-fmt > div > span:nth-child(3)::before { content: "Produit · "; font-weight: 600; }
+    .dsx .dsx-cmd > div { grid-template-columns: 56px minmax(0, 1fr); }
+  }
 </style>
 <script src="ds/icons.js" defer></script>
 <script src="ds/kit.js" defer></script>
@@ -169,7 +217,7 @@
 <main class="dsx">
   <h1>Système de design de la maquette</h1>
   <p class="lead">Les pages de la maquette reprennent les vraies feuilles de style du site Coheld (<code>ds/css/</code>). Toutes leurs couleurs passent par la palette de <code>ds/tokens.css</code> : changer une valeur ici la change sur toutes les pages. La typographie passe par les rôles de <code>ds/css/typo.css</code>. Les icônes viennent de <code>ds/icons.js</code>.</p>
-  <nav class="dsx-toc" aria-label="Sections"><a href="#s1-palette-principale"><b>1</b>Palette principale</a><a href="#s2-palette-industrielle"><b>2</b>Palette — Industrielle</a><a href="#s3-nuances-secondaires"><b>3</b>Nuances secondaires</a><a href="#s4-jetons-dusage"><b>4</b>Jetons d’usage</a><a href="#typo"><b>5</b>Typographie</a><a href="#s6-formes-et-profondeur"><b>6</b>Formes et profondeur</a><a href="#s7-boutons"><b>7</b>Boutons</a><a href="#s8-icones-et-dessins"><b>8</b>Icônes et dessins</a><a href="#statuts"><b>9</b>Statuts et provenance</a><a href="#formulaires"><b>10</b>Formulaires</a><a href="#cartes"><b>11</b>Cartes, listes et tableaux</a><a href="#retours"><b>12</b>Fenêtres et retours</a><a href="#espacements"><b>13</b>Espacements et grille</a><a href="#navigation"><b>14</b>Navigation</a><a href="#recherche"><b>15</b>Recherche et filtres</a></nav>
+  <nav class="dsx-toc" aria-label="Sections"><a href="#s1-palette-principale"><b>1</b>Palette principale</a><a href="#s2-palette-industrielle"><b>2</b>Palette — Industrielle</a><a href="#s3-nuances-secondaires"><b>3</b>Nuances secondaires</a><a href="#s4-jetons-dusage"><b>4</b>Jetons d’usage</a><a href="#typo"><b>5</b>Typographie</a><a href="#s6-formes-et-profondeur"><b>6</b>Formes et profondeur</a><a href="#s7-boutons"><b>7</b>Boutons</a><a href="#s8-icones-et-dessins"><b>8</b>Icônes et dessins</a><a href="#statuts"><b>9</b>Statuts et provenance</a><a href="#formulaires"><b>10</b>Formulaires</a><a href="#cartes"><b>11</b>Cartes, listes et tableaux</a><a href="#retours"><b>12</b>Fenêtres et retours</a><a href="#espacements"><b>13</b>Espacements et grille</a><a href="#navigation"><b>14</b>Navigation</a><a href="#recherche"><b>15</b>Recherche et filtres</a><a href="#mouvement"><b>16</b>Mouvement et états</a><a href="#texte"><b>17</b>Règles de texte</a><a href="#formats"><b>18</b>Formats et commandes</a></nav>
 
 
   <h2 id="s1-palette-principale">1 · Palette principale</h2>
@@ -430,7 +478,7 @@
         <div class="pp-leg"><span class="mm-st"><span class="mm-s mm-val"></span>Validé <b>1</b></span><span class="mm-st"><span class="mm-s mm-cours"></span>En cours <b>2</b></span><span class="mm-st"><span class="mm-s mm-avalider"></span>À valider <b>1</b></span></div>
         <p>Ce qui est Validé fait foi pour vos agents.</p>
       </div>
-      <div class="pp-card" style="padding:16px 18px"><h3>Provenance</h3><dl class="dc-dl"><dt>Gardé par</dt><dd>Claude, conversation de Camille</dd><dt>Date</dt><dd>9 déc. à 23 h 02</dd><dt>Empreinte</dt><dd><code>909fe41a…</code></dd></dl></div>
+      <div class="pp-card" style="padding:16px 18px"><h3>Provenance</h3><dl class="dc-dl"><dt>Gardé par</dt><dd>Claude, conversation de Camille</dd><dt>Date</dt><dd>9 déc. à 23 h 02</dd><dt>Empreinte</dt><dd><code>909fe41a</code></dd></dl></div>
     </div>
   </div>
   <p class="dos"><b>À faire</b> la forme et le mot ensemble, partout, même dans une liste serrée. <b>À éviter</b> une couleur seule, ou un sixième statut inventé pour une page.</p>
@@ -536,7 +584,7 @@
   <div class="dsx-3" style="margin-top:20px">
     <div class="dsx-card"><b>Largeurs</b><span>Application 1180 px · réglages et listes 860 px · documentation 1120 px · fenêtre 560 px.</span></div>
     <div class="dsx-card"><b>Points de rupture</b><span>900 · 760 (tableaux en 2 colonnes) · 560 (mobile) · 480 et 400 (connexion).</span></div>
-    <div class="dsx-card"><b>Ajuster, aligner, respirer</b><span>Rien ne déborde à 390 px. Un seul bord gauche par colonne. L’espace vient de l’échelle.</span></div>
+    <div class="dsx-card"><b>Espacement, alignement, respiration</b><span>Rien ne déborde à 390 px. Un seul bord gauche par colonne. L’espace vient de l’échelle.</span></div>
   </div>
   <p class="dos"><b>À faire</b> 4, 8, 12, 16, 24, 32, 40. <b>À éviter</b> les valeurs hors échelle (14, 18, 22 px)&nbsp;: plusieurs existent encore dans les pages, à ramener au fil des retouches.</p>
 
@@ -568,6 +616,76 @@
     <div class="pp-card pp-empty" style="padding:32px 20px"><b>Aucun résultat de ce type</b>Changez de filtre pour afficher les autres résultats.<p style="margin:14px 0 0"><button class="mm-btn mm-ghost mm-sm" type="button">Voir les 3 documents</button></p></div>
   </div>
   <p class="dos"><b>À faire</b> le nombre de résultats sur chaque filtre, une sortie sur chaque écran vide. <b>À éviter</b> un filtre actif invisible&nbsp;: on croit qu’il n’y a rien.</p>
+
+  <!-- Lot 2 des composants (2026-12-14) : sections 16 à 18. Sources : ds/tokens.css, DESIGN.md du produit, app/src/pages/outils/util.ts, design/i18n.tsx. -->
+  <h2 id="mouvement">16 · Mouvement et états</h2>
+  <p class="note">Une seule courbe, trois durées (<code>ds/tokens.css</code>, comme dans DESIGN.md du produit). Le mouvement accompagne un changement, il ne décore pas&nbsp;; il est coupé quand le système demande moins d’animations.</p>
+  <div class="dsx-mo" id="motion">
+    <div><code>--dur-fast</code><span data-v="--dur-fast"></span><i style="--d:var(--dur-fast)"></i><small>survol, appui, interrupteur</small></div>
+    <div><code>--dur</code><span data-v="--dur"></span><i style="--d:var(--dur)"></i><small>menu, notification, onglet</small></div>
+    <div><code>--dur-slow</code><span data-v="--dur-slow"></span><i style="--d:var(--dur-slow)"></i><small>fenêtre, panneau</small></div>
+    <p><code>--ease-out</code> <span data-v="--ease-out"></span> <button class="btn btn--ghost btn--sm" type="button" id="motion-play">Rejouer</button></p>
+  </div>
+  <div class="mm dsx-demo" style="margin-top:16px">
+    <p class="dsx-k">États d’un bouton</p>
+    <div class="dsx-states">
+      <div><button class="mm-btn mm-ink" type="button">Enregistrer</button><small>Normal</small></div>
+      <div><button class="mm-btn mm-ink" type="button" style="background:linear-gradient(180deg,var(--c-red-50) 0%,var(--c-red-41) 52%,var(--c-red-32) 100%)">Enregistrer</button><small>Survol&nbsp;: rouge plus profond</small></div>
+      <div><button class="mm-btn mm-ink" type="button" style="transform:scale(.98)">Enregistrer</button><small>Appui&nbsp;: 98&nbsp;% (DESIGN.md)</small></div>
+      <div><button class="mm-btn mm-ink" type="button" style="outline:2px solid var(--ink);outline-offset:2px">Enregistrer</button><small>Focus clavier&nbsp;: contour 2&nbsp;px</small></div>
+      <div><button class="mm-btn mm-ink" type="button" disabled>Enregistrer</button><small>Désactivé&nbsp;: 45&nbsp;%</small></div>
+    </div>
+  </div>
+  <div class="dsx-3" style="margin-top:16px">
+    <div class="dsx-card"><b>Contrastes</b><span>Encre 17,3:1 · texte secondaire 5,3:1 · rouge d’erreur 8,0:1 sur blanc. Le gris clair (3,5:1) seulement pour les titres de 24&nbsp;px et plus.</span></div>
+    <div class="dsx-card"><b>Focus clavier</b><span>Toujours visible&nbsp;: contour de 2&nbsp;px à 2&nbsp;px du bord. Ajouté à toute l’application avec l’appui à 98&nbsp;%, dans <code>composants.css</code> (avant&nbsp;: focus seulement sur les pages de connexion, appui absent).</span></div>
+    <div class="dsx-card"><b>Zones tactiles</b><span>24&nbsp;px minimum partout, 44&nbsp;px pour l’action principale sur mobile. Le bouton petit (32&nbsp;px) reste réservé aux lignes et aux barres d’outils.</span></div>
+  </div>
+  <p class="dos"><b>À faire</b> la même courbe partout, et tout coupé si l’on demande moins d’animations. <b>À éviter</b> un état signalé seulement par la couleur, ou un focus retiré sans remplacement.</p>
+
+  <h2 id="texte">17 · Règles de texte</h2>
+  <p class="note">Vos trois règles, celles des audits, puis ce qu’elles donnent mot à mot. Les longueurs sont une proposition, à valider.</p>
+  <div class="dsx-3">
+    <div class="dsx-rule"><b>R1 · Texte</b><span>Textes courts. Une idée par phrase, la plus importante d’abord.</span></div>
+    <div class="dsx-rule"><b>R2 · Espace</b><span>Espacement, alignement, respiration.</span></div>
+    <div class="dsx-rule"><b>R3 · Forme</b><span>La meilleure forme pour chaque information&nbsp;: un chiffre, une liste, un statut, une phrase.</span></div>
+  </div>
+  <div class="dsx-tbl" style="margin-top:16px">
+    <div class="h"><span>Élément</span><span>Règle</span><span>Oui</span><span>Non</span></div>
+    <div><span>Titre de page</span><span>2 à 5 mots, un nom</span><span>Abonnement</span><span>Gérer votre abonnement et vos paiements</span></div>
+    <div><span>Bouton</span><span>Une action, verbe + objet, 3 mots au plus, pas de flèche</span><span>Créer mon compte</span><span>Cliquez ici pour continuer →</span></div>
+    <div><span>Erreur</span><span>Ce qui s’est passé, puis quoi faire</span><span>Export impossible. Réessayez.</span><span>Une erreur est survenue.</span></div>
+    <div><span>État vide</span><span>Pourquoi c’est vide, et la sortie</span><span>Rien à examiner. Quand quelqu’un vous propose des documents, ils arrivent ici.</span><span>Aucune donnée</span></div>
+    <div><span>Statut</span><span>Toujours le mot, jamais la couleur seule</span><span>À valider</span><span>●</span></div>
+    <div><span>Ton</span><span>«&nbsp;vous&nbsp;», phrases simples, mots du métier&nbsp;; l’anglais dit la même chose, pas mot à mot</span><span>Rien n’entre sans votre accord. / Nothing goes in without your approval.</span><span>Veuillez procéder à la validation.</span></div>
+  </div>
+  <p class="note" style="margin-top:12px"><b>À trancher</b>&nbsp;: DESIGN.md du produit veut les petits libellés en minuscules&nbsp;; le thème industriel de la maquette les écrit en capitales (police mono). Les deux ne peuvent pas coexister.</p>
+  <p class="dos"><b>À faire</b> une seule action principale par écran, et elle dit ce qu’elle fait. <b>À éviter</b> «&nbsp;OK&nbsp;», «&nbsp;Valider&nbsp;» ou «&nbsp;Continuer&nbsp;» seuls quand on peut nommer l’action.</p>
+
+  <h2 id="formats">18 · Formats d’affichage et commandes</h2>
+  <p class="note">Toujours écrits pareil. Colonne «&nbsp;Produit&nbsp;»&nbsp;: ce que le vrai produit affiche aujourd’hui (<code>util.ts</code>, <code>i18n.tsx</code>). Quand la maquette écrit autrement, c’est signalé.</p>
+  <div class="dsx-tbl dsx-fmt">
+    <div class="h"><span>Donnée</span><span>Écrit ainsi</span><span>Produit</span></div>
+    <div><span>Moins de 7 jours</span><span><code>à l’instant</code> · <code>il y a 51 min</code> · <code>il y a 3 h</code> · <code>il y a 2 j</code></span><span>Identique</span></div>
+    <div><span>Date</span><span><code>9 déc.</code> · <code>9 déc. 2025</code> (autre année)</span><span class="dsx-diff">Écrit <code>09/12/2026</code>. À trancher.</span></div>
+    <div><span>Date et heure</span><span><code>9 déc. à 23 h 02</code></span><span class="dsx-diff">Écrit <code>09/12/2026 23:02:00</code>. À trancher.</span></div>
+    <div><span>Prix</span><span><code>4,99&nbsp;$</code> · <code>25&nbsp;$ par membre et par mois</code></span><span>Virgule décimale, espace avant le symbole</span></div>
+    <div><span>Version</span><span><code>v2</code> · <code>v2 · actuelle</code></span><span>Identique</span></div>
+    <div><span>Taille de fichier</span><span><code>512 o</code> · <code>48 Ko</code> · <code>2,4 Mo</code></span><span class="dsx-diff">Écrit <code>2.4 Mo</code> (point). À corriger.</span></div>
+    <div><span>Empreinte</span><span><code>909fe41a</code> (8 caractères, mono)</span><span class="dsx-diff">Sans «&nbsp;…&nbsp;» dans la boîte de réception, avec «&nbsp;…&nbsp;» sur le bouton de copie des documents. À unifier sans.</span></div>
+    <div><span>Nombre</span><span><code>1&nbsp;200</code> · <code>17</code> (chiffres alignés, mono dans les tableaux)</span><span>Identique</span></div>
+  </div>
+  <p class="dsx-k" style="margin-top:22px">Commandes dans le chat</p>
+  <div class="dsx-cmd">
+    <div><code>/lk</code><span>ce qui est arrivé&nbsp;: messages, documents reçus, mises à jour (<code>/lk sam</code> pour une personne)</span></div>
+    <div><code>/ctx</code><span>où en est un projet (<code>/ctx refonte</code>)</span></div>
+    <div><code>/sv</code><span>garder ce qui compte de la conversation</span></div>
+    <div><code>/send</code><span>envoyer à quelqu’un, après votre accord (<code>/send sam</code>)</span></div>
+    <div><code>/ok</code><span>valider ce qui attend</span></div>
+  </div>
+  <p class="dsx-k" style="margin-top:22px">Touches affichées</p>
+  <div class="mm dsx-demo dsx-keys"><span><kbd>⌘</kbd><kbd>K</kbd> palette de commandes</span><span><kbd>/</kbd> chercher dans la mémoire</span><span><kbd>Échap</kbd> fermer</span><span><kbd>↵</kbd> ouvrir</span></div>
+  <p class="dos"><b>À faire</b> une commande écrite en mono, telle qu’on la tape. <b>À éviter</b> deux écritures pour la même donnée sur deux pages (aujourd’hui&nbsp;: les dates).</p>
 </main>
 <script>
   /* Lit les jetons directement dans ds/tokens.css (aucune liste à tenir à jour ici). */
@@ -698,6 +816,14 @@
 (function(){var el=document.getElementById('spacing');if(!el)return;var cs=getComputedStyle(document.documentElement);
 for(var n=1;n<=7;n++){var v=cs.getPropertyValue('--sp-'+n).trim();var d=document.createElement('div');
 d.innerHTML='<code>--sp-'+n+'</code><span>'+v+'</span><i style="width:'+v+'"></i>';el.appendChild(d)}})();
+</script>
+<script>
+// Section 16 : valeurs lues dans ds/tokens.css ; « Rejouer » lance les trois durées côte à côte (rien si l'on demande moins d'animations).
+(function(){var cs=getComputedStyle(document.documentElement);
+document.querySelectorAll('#motion [data-v]').forEach(function(s){s.textContent=cs.getPropertyValue(s.dataset.v).trim()});
+var mo=document.getElementById('motion'),b=document.getElementById('motion-play');if(!mo||!b)return;
+var still=matchMedia('(prefers-reduced-motion: reduce)');if(still.matches){b.hidden=true;return}
+b.addEventListener('click',function(){mo.classList.add('is-reset');void mo.offsetWidth;mo.classList.remove('is-reset')});})();
 </script>
 </body>
 </html>
