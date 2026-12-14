@@ -97,11 +97,12 @@
       <tr><td>Administration : journal indisponible<br><small class="muted">ErrorsPanel.tsx</small></td><td class="sc">—</td><td class="sc">18</td><td>« Journal d’erreurs indisponible. » en alerte, sans chiffres faux.</td><td><a href="proposition-admin-errors-off-1.html">Ouvrir</a></td></tr>
     </table>
   </div>
-  <h2>Jetons et composants : lot 1</h2>
+  <h2>Jetons et composants : lots 1 et 2</h2>
   <div class="card scroll">
     <table>
       <tr><th>Page</th><th>Départ</th><th>Note</th><th>Ce qui change</th><th></th></tr>
       <tr><td>Jetons et composants<br><small class="muted">ds-overview</small></td><td class="sc">18</td><td class="sc">17 → 19</td><td>7 sections : statuts et provenance, formulaires, cartes/listes/tableaux, fenêtres et retours, espacements, navigation, recherche et filtres. Chacune avec une ligne « à faire / à éviter ». Sommaire cliquable en haut. Nouveau fichier commun <code>ds/css/composants.css</code> : 26 pages ne recopient plus la modale, le tableau-liste, les notifications, le menu, la palette, le chargement ni les messages (captures identiques au pixel sur 24 pages, 2 px de marge sur l’invitation d’équipe). v1 : provenance sans marge, champ désactivé identique au champ normal, chargement trop pâle, exemple faux dans la palette. Corrigé. Reste long sur mobile (sommaire pour s’y retrouver).</td><td><a href="ds-overview.html#statuts">Ouvrir</a></td></tr>
+      <tr><td>Jetons et composants, lot 2<br><small class="muted">ds-overview</small></td><td class="sc">19</td><td class="sc">19</td><td>3 sections : mouvement et états (les trois durées rejouables, les 5 états d’un bouton, contrastes, focus, zones tactiles), règles de texte (vos règles R1 à R3 et un tableau oui/non par élément), formats d’affichage et commandes (comparés au vrai produit, écarts signalés). Le focus clavier visible et l’appui à 98 % sont ajoutés aux 131 autres pages de l’application par <code>composants.css</code> : captures identiques au pixel avant/après sur les 157 pages. La carte R2 de la section 13 reprend vos mots. Le «&nbsp;…&nbsp;» après les empreintes est retiré des 31 pages proposition (les copies fidèles du produit le gardent, comme le produit). Pas de 20 : la page reste longue sur mobile.</td><td><a href="ds-overview.html#mouvement">Ouvrir</a></td></tr>
     </table>
   </div>
   <h2>À valider pour le vrai produit</h2>
@@ -111,6 +112,9 @@
     <li><span class="t r2">Document</span>Après un conflit, deux boutons explicites : enregistrer mon texte comme nouvelle version, ou annuler ma modification.</li>
     <li><span class="t r2">Formulaires</span>Une hauteur de champ : 48 px sur les pages de connexion, 40 px partout ailleurs (aujourd’hui 48, 40 et 36). Filtres actifs à retirer d’un clic en recherche.</li>
     <li><span class="t r2">Interface</span>Chargement en squelette ; erreurs en notification distinguées des succès.</li>
+    <li><span class="t r1">Formats</span>Une seule écriture des dates (le produit écrit 09/12/2026, la maquette « 9 déc. ») ; « 2,4 Mo » avec une virgule (le produit écrit 2.4 Mo) ; empreinte sans « … » partout (le bouton de copie des documents en ajoute un).</li>
+    <li><span class="t r1">Libellés</span>Petits libellés en minuscules (DESIGN.md) ou en capitales mono (thème industriel) : choisir.</li>
+    <li><span class="t r2">Accessibilité</span>Focus clavier visible et appui à 98 % sur tous les boutons de l’application.</li>
     <li><span class="t r3">Erreurs</span>Une phrase de plus quand c’est vrai : « Rien n’a été payé », « Rien n’a été importé ».</li>
   </ul>
   <p class="muted" style="margin-top:24px">Les 4 lots de todo-etats-manquants.md sont faits. Seul « Trop d’invitations » (accès à un projet) n’a pas d’écran : c’est une ligne d’erreur sous le champ, comme les autres.</p>
