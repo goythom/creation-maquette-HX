@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Itération 9 · Proposition pour la fenêtre « Connecter un agent » (v2)</title>
+<!-- Workflow Drive « 04 » : étape C. Contenu de dlg-connect-agent.html : un agent à la fois, une action. -->
+<link rel="stylesheet" href="ds/app.css">
+<link rel="stylesheet" href="ds/produit.css">
+<script src="ds/icons.js" defer></script>
+<script src="ds/kit.js" defer></script>
+<style>
+  html, body { margin: 0; height: 100%; }
+  .dl-bg { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+  .mm.dl-ov { min-height: 0; }
+  .dl-ov { position: fixed; inset: 0; background: rgba(20, 20, 18, .45); display: grid; place-items: center; padding: 16px; }
+  .dl { width: min(560px, 100%); max-height: calc(100vh - 32px); overflow: auto; background: var(--c-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-deep); padding: 24px; font-family: var(--font-body); color: var(--ink); }
+  .dl h2 { font: 800 26px/1.1 var(--font-display); text-transform: uppercase; margin: 0 0 4px; }
+  .dl > p { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+  .dl-ag { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 20px; }
+  .dl-ag button { display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: var(--radius-pill); padding: 7px 12px 7px 9px; background: var(--c-white); box-shadow: inset 0 0 0 1px var(--hairline); font: 600 13px var(--font-body); cursor: pointer; }
+  .dl-ag button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--c-ink); }
+  .dl-ag img { width: 16px; height: 16px; }
+  .dl ol { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 14px; counter-reset: s; }
+  .dl li { counter-increment: s; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 2px 12px; font-size: 14.5px; line-height: 1.45; }
+  .dl li::before { content: counter(s); grid-row: span 3; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--c-ink); color: var(--c-white); font: 700 12px var(--font-mono); }
+  .dl li small { color: var(--muted); font-size: 13px; }
+  .dl-url { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+  .dl-url code { flex: 1; min-width: 0; font: 600 13.5px var(--font-mono); background: var(--c-surface); border-radius: var(--radius); padding: 9px 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dl-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--hairline); padding-top: 16px; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<iframe class="dl-bg" src="connections.html" title="" tabindex="-1" aria-hidden="true"></iframe>
+<div class="dl-ov mm">
+  <div class="dl" role="dialog" aria-modal="true" aria-labelledby="dl-t">
+    <h2 id="dl-t">Connecter un agent</h2>
+    <p>Trois étapes, depuis votre agent habituel.</p>
+    <div class="dl-ag" role="group" aria-label="Agent">
+      <button aria-pressed="true"><svg class="ag-logo" data-i="agent-claude" width="16" height="16"></svg>Claude</button>
+      <button aria-pressed="false"><img src="ds/img/agents/chatgpt.svg" alt="">ChatGPT Business</button>
+      <button aria-pressed="false"><img src="ds/img/agents/codex.svg" alt="">Codex</button>
+      <button aria-pressed="false"><img src="ds/img/agents/gemini.svg" alt="">Gemini</button>
+      <button aria-pressed="false"><svg class="ag-logo" data-i="agent-perplexity" width="16" height="16"></svg>Perplexity</button>
+      <button aria-pressed="false"><img src="ds/img/agents/grok.svg" alt="">Grok</button>
+    </div>
+    <ol>
+      <li><b>Ouvrez les connecteurs de Claude</b><small>Paramètres, puis Connecteurs.</small></li>
+      <li><b>Ajoutez Coheld avec cette adresse</b><div class="dl-url"><code>https://mcp.coheld.team/mcp</code><button class="mm-btn mm-ink mm-sm" type="button">Copier</button></div></li>
+      <li><b>Connectez-vous à Coheld</b><small>Autorisez l’écriture si l’agent doit garder ou envoyer.</small></li>
+    </ol>
+    <div class="dl-foot"><span>Les consignes changent selon l’agent choisi.</span><button class="mm-btn mm-ghost mm-sm" type="button">Terminé</button></div>
+  </div>
+</div>
+</body>
+</html>

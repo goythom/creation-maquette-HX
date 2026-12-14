@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Itération 9 · Proposition pour l’équipe et les accès (v1)</title>
+<!-- Workflow Drive « 04 » : étape C. Contenu de team.html ; les accès en tableau, les tâches en colonnes. -->
+<link rel="stylesheet" href="ds/app.css">
+<link rel="stylesheet" href="ds/produit.css">
+<script src="ds/icons.js" defer></script>
+<script src="ds/kit.js" defer></script>
+<style>
+  .tm-row { display: grid; grid-template-columns: 200px 170px 220px minmax(0, 1fr) 70px; gap: 14px; align-items: center; padding: 12px 18px; border-top: 1px solid var(--hairline); font-size: 14px; }
+  .tm-row.h { font: 600 12px var(--font-mono); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); border-top: 0; }
+  .tm-who { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .tm-who small, .tm-ag small { display: block; color: var(--muted); font-size: 12.5px; }
+  .tm-ag { display: flex; align-items: center; gap: 8px; }
+  .tm-seg { display: inline-flex; background: var(--c-surface); border-radius: var(--radius); padding: 3px; }
+  .tm-seg button { border: 0; background: transparent; font: 600 12.5px var(--font-body); padding: 5px 10px; border-radius: calc(var(--radius) - 2px); color: var(--muted); cursor: pointer; white-space: nowrap; }
+  .tm-seg button[aria-pressed="true"] { background: var(--c-white); color: var(--ink); box-shadow: var(--shadow-panel); }
+  .tm-act { color: var(--muted); font-size: 13px; }
+  .tm-rm { color: var(--c-red-36); font-size: 13px; font-weight: 600; background: none; border: 0; cursor: pointer; justify-self: end; }
+  .tm-help { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--hairline); }
+  .tm-help p { margin: 0; padding: 12px 18px; font-size: 13px; color: var(--muted); line-height: 1.45; }
+  .tm-help p + p { border-left: 1px solid var(--hairline); }
+  .tm-help b { color: var(--ink); }
+  .tm-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .tm-col { background: var(--c-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-panel); padding: 16px; }
+  .tm-col header { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 14px; font-weight: 600; }
+  .tm-col header small { margin-left: auto; color: var(--muted); font-weight: 500; font-size: 12.5px; }
+  .tm-task { border-radius: var(--radius); background: var(--c-surface); padding: 12px; }
+  .tm-task b { display: block; font-size: 14.5px; margin: 6px 0 2px; }
+  .tm-task span.s { display: block; font-size: 12.5px; color: var(--muted); }
+  .tm-empty { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 16px 18px; }
+  .tm-empty b { display: block; font-size: 15px; }
+  .tm-empty span { font-size: 13px; color: var(--muted); }
+  @media (max-width: 900px) {
+    .tm-row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; }
+    .tm-row.h { display: none; }
+    .tm-row .tm-who { grid-column: 1 / -1; }
+    .tm-row .tm-act { grid-column: 1 / -1; }
+    .tm-cols { grid-template-columns: minmax(0, 1fr); }
+    .tm-help { grid-template-columns: minmax(0, 1fr); }
+    .tm-help p + p { border-left: 0; border-top: 1px solid var(--hairline); }
+  }
+</style>
+</head>
+<body>
+<div class="mm"><header class="mm-top" data-avatar="C" data-badge="12" data-on="/team" data-part="app-top"></header>
+<main class="mm-main"><div class="mm-wrap pp">
+
+  <div class="pp-head">
+    <div><p class="pp-crumb">2 personnes · 3 agents</p><h1 class="mm-title">Équipe Atelier Lumen</h1><p>Qui accède à la mémoire de l’équipe, et avec quel agent.</p></div>
+    <button class="mm-btn mm-ink mm-sm" type="button">Inviter quelqu’un</button>
+  </div>
+
+  <section class="pp-sec">
+    <div class="pp-h2"><h2>Accès</h2><a href="team-manage.html">Gérer les membres et Slack</a></div>
+    <div class="pp-card">
+      <div class="tm-row h"><span>Personne</span><span>Agent</span><span>Droit</span><span>Activité</span><span></span></div>
+      <div class="tm-row">
+        <div class="tm-who"><span class="pp-av">CM</span><div>Camille (vous)<small>Administrateur</small></div></div>
+        <div class="tm-ag"><svg class="ag-logo" data-i="agent-claude" width="16" height="16"></svg>Claude</div>
+        <div class="tm-seg" role="group" aria-label="Droit"><button aria-pressed="true">Lit et écrit</button><button aria-pressed="false">Lit seulement</button></div>
+        <span class="tm-act">12 lectures · 17 ajouts · il y a 51 min</span>
+        <button class="tm-rm" type="button">Retirer</button>
+      </div>
+      <div class="tm-row">
+        <div class="tm-who"><span class="pp-av">CM</span><div>Camille (vous)<small>Administrateur</small></div></div>
+        <div class="tm-ag"><svg class="ag-logo" data-i="agent-claude" width="16" height="16"></svg>Claude</div>
+        <div class="tm-seg" role="group" aria-label="Droit"><button aria-pressed="true">Lit et écrit</button><button aria-pressed="false">Lit seulement</button></div>
+        <span class="tm-act">2 lectures · 0 ajout · il y a 51 min</span>
+        <button class="tm-rm" type="button">Retirer</button>
+      </div>
+      <div class="tm-row">
+        <div class="tm-who"><span class="pp-av">KB</span><div>Karim Benali<small>Membre</small></div></div>
+        <div class="tm-ag"><svg class="ag-logo" data-i="agent-chatgpt" width="16" height="16"></svg>ChatGPT</div>
+        <span>Lit et écrit</span>
+        <span class="tm-act">Réglé par Karim</span>
+        <span></span>
+      </div>
+      <div class="tm-help">
+        <p><b>Lit et écrit</b> : garde, envoie, confie. Demande toujours avant d’envoyer, ne valide jamais à votre place.</p>
+        <p><b>Retirer</b> : effet immédiat. Ce que l’agent a gardé reste dans la mémoire.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pp-sec">
+    <div class="pp-h2"><h2>Qui travaille sur quoi</h2><small>Tâches ouvertes</small></div>
+    <div class="tm-cols">
+      <div class="tm-col">
+        <header><span class="pp-av">CM</span>Camille (vous)<small>1</small></header>
+        <div class="tm-task"><span class="mm-st"><span class="mm-s mm-cours"></span>En cours</span><b>Choisir le photographe <span class="pp-flag">En retard</span></b><span class="s">Refonte du site · pour le 7 déc.</span></div>
+      </div>
+      <div class="tm-col">
+        <header><span class="pp-av">KB</span>Karim Benali<small>1</small></header>
+        <div class="tm-task"><span class="mm-st"><span class="mm-s mm-cours"></span>En cours</span><b>Maquette de l’accueil</b><span class="s">Refonte du site · pour le 15 déc. · avec ChatGPT</span></div>
+      </div>
+      <div class="tm-col">
+        <header><span class="pp-av">?</span>Sans personne<small>1</small></header>
+        <div class="tm-task"><span class="mm-st"><span class="mm-s mm-avalider"></span>À valider</span><b>Réserver le stand</b><span class="s">Salon de mars · à confier</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pp-sec">
+    <div class="pp-h2"><h2>Règles de l’équipe</h2><small>Envoyées à chaque agent</small></div>
+    <div class="pp-card tm-empty">
+      <div><b>Pas encore de règles.</b><span>Elles s’appliquent à chaque agent, quel que soit l’outil.</span></div>
+      <button class="mm-btn mm-ghost mm-sm" type="button">Copier « Écris les règles de l’équipe avec moi »</button>
+    </div>
+  </section>
+
+</div></main></div>
+</body>
+</html>
