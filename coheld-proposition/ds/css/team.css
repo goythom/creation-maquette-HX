@@ -12,7 +12,7 @@
 .tm-act { display: inline-flex; align-items: center; gap: 6px; }
 .tm-form { display: flex; align-items: center; gap: 8px; width: 100%; max-width: 520px; }
 .tm-invite { max-width: none; margin-top: 12px; padding: 12px 14px; border-radius: var(--radius); background: var(--panel); box-shadow: var(--shadow-panel); color: var(--muted); }
-.tm-input { flex: 1; min-width: 0; height: 38px; padding: 0 12px; border: 0; border-radius: var(--radius-sm); background: var(--fill); font: inherit; font-size: 14px; color: var(--ink); }
+.tm-input { flex: 1; min-width: 0; height: 40px; padding: 0 12px; border: 0; border-radius: var(--radius-sm); background: var(--fill); font: inherit; font-size: 14px; color: var(--ink); }
 .tm-input:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
 .tm-select { flex: none; width: auto; padding-right: 8px; }
 .tm-form .btn { flex: none; }

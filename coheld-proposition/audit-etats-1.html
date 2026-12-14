@@ -105,15 +105,26 @@
       <tr><td>Jetons et composants, lot 2<br><small class="muted">ds-overview</small></td><td class="sc">19</td><td class="sc">19</td><td>3 sections : mouvement et états (les trois durées rejouables, les 5 états d’un bouton, contrastes, focus, zones tactiles), règles de texte (vos règles R1 à R3 et un tableau oui/non par élément), formats d’affichage et commandes (comparés au vrai produit, écarts signalés). Le focus clavier visible et l’appui à 98 % sont ajoutés aux 131 autres pages de l’application par <code>composants.css</code> : captures identiques au pixel avant/après sur les 157 pages. La carte R2 de la section 13 reprend vos mots. Le «&nbsp;…&nbsp;» après les empreintes est retiré des 31 pages proposition (les copies fidèles du produit le gardent, comme le produit). Pas de 20 : la page reste longue sur mobile.</td><td><a href="ds-overview.html#mouvement">Ouvrir</a></td></tr>
     </table>
   </div>
+  <h2>Contrôle UX : peut-on aller partout ?</h2>
+  <p class="muted">Toutes les pages du menu ouvertes dans un navigateur, liens et boutons relevés, puis 14 parcours faits au clic et au clavier (bureau et mobile).</p>
+  <ul class="f">
+    <li><span class="t r3">Corrigé</span>Depuis l’accueil du site, on n’entrait pas dans l’application : « Continuer » et « Se connecter » ne menaient nulle part. On atteignait 13 pages sur 125 ; maintenant 62. Les autres sont des états (erreurs, listes vides, e-mails) ou les comptes de Karim et Léa.</li>
+    <li><span class="t r3">Corrigé</span>Le bouton du compte et la loupe de l’en-tête étaient inertes : boîte de réception, exports, corbeille et, sur mobile, réglages étaient inaccessibles. Ils ouvrent maintenant le menu du compte et la palette, avec un nom lisible par les lecteurs d’écran.</li>
+    <li><span class="t r3">Corrigé</span>Le menu du compte et la palette de Camille menaient chez Karim ; « Tous les projets » (projet introuvable) aussi ; les premiers pas de Sacha ouvraient les connexions de Camille.</li>
+    <li><span class="t r3">Corrigé</span>Les e-mails envoyaient vers le vrai site ; ils mènent aux pages de la maquette (inscription, nouveau mot de passe, abonnement).</li>
+    <li><span class="t r2">Corrigé</span>Fenêtres, menu et palette se referment avec Échap, un clic à côté, Annuler ou Compris. Les boutons principaux mènent à l’étape suivante : nouveau projet, ajouter, proposer, inviter, annuler une invitation, se déconnecter, connecteur.</li>
+    <li><span class="t r2">Corrigé</span>Dans les projets, « Lancement produit » et « Salon de mars » ouvraient tous deux « Refonte du site ».</li>
+    <li><span class="t r1">Vérifié</span>Aucun lien cassé, aucune erreur JavaScript, aucun débordement à 390 px sur les 125 pages.</li>
+  </ul>
   <h2>À valider pour le vrai produit</h2>
   <ul class="f">
     <li><span class="t r1">E-mails</span>Titres d’invitation raccourcis (équipe et projet) ; sur-titre « Invitation » ou « Abonnement » au lieu de « Compte » partout (aujourd’hui fixe dans le gabarit).</li>
     <li><span class="t r2">Connexion</span>Lien expiré en écran dédié plutôt qu’en bandeau sur la page de connexion.</li>
     <li><span class="t r2">Document</span>Après un conflit, deux boutons explicites : enregistrer mon texte comme nouvelle version, ou annuler ma modification.</li>
-    <li><span class="t r2">Formulaires</span>Une hauteur de champ : 48 px sur les pages de connexion, 40 px partout ailleurs (aujourd’hui 48, 40 et 36). Filtres actifs à retirer d’un clic en recherche.</li>
+    <li><span class="t r2">Formulaires</span>Retenu : une hauteur de champ, 48 px sur les pages de connexion, 40 px partout ailleurs (aujourd’hui 48, 40 et 36). Les filtres en pastille restent à 32 px, comme les pastilles voisines. Filtres actifs à retirer d’un clic en recherche.</li>
     <li><span class="t r2">Interface</span>Chargement en squelette ; erreurs en notification distinguées des succès.</li>
-    <li><span class="t r1">Formats</span>Une seule écriture des dates (le produit écrit 09/12/2026, la maquette « 9 déc. ») ; « 2,4 Mo » avec une virgule (le produit écrit 2.4 Mo) ; empreinte sans « … » partout (le bouton de copie des documents en ajoute un).</li>
-    <li><span class="t r1">Libellés</span>Petits libellés en minuscules (DESIGN.md) ou en capitales mono (thème industriel) : choisir.</li>
+    <li><span class="t r1">Formats</span>Retenu : dates en « 9 déc. » (le produit écrit 09/12/2026) ; « 2,4 Mo » avec une virgule (le produit écrit 2.4 Mo) ; empreinte de 8 caractères sans « … » (le bouton de copie des documents en ajoute un).</li>
+    <li><span class="t r1">Libellés</span>Retenu : petits libellés en minuscules, comme DESIGN.md. Les grands titres restent en capitales.</li>
     <li><span class="t r2">Accessibilité</span>Focus clavier visible et appui à 98 % sur tous les boutons de l’application.</li>
     <li><span class="t r3">Erreurs</span>Une phrase de plus quand c’est vrai : « Rien n’a été payé », « Rien n’a été importé ».</li>
   </ul>

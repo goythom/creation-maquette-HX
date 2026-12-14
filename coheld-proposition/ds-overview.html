@@ -114,7 +114,7 @@
     .dsx .ty-mx-row:first-child { display: none; }
     .dsx .ty-mx-row { grid-template-columns: 1fr; gap: 12px; }
     .dsx .ty-mx-cell { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px; align-items: baseline; }
-    .dsx .ty-mx-cell .ty-mx-lab { display: block; font: 400 12px/1.4 var(--police-marquage); font-stretch: 85%; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    .dsx .ty-mx-cell .ty-mx-lab { display: block; font: 400 12px/1.4 var(--police-marquage); font-stretch: 85%; color: var(--muted); text-transform: var(--etiquette-casse); letter-spacing: var(--etiquette-approche); }
   }
   @media (max-width: 640px) { .dsx .ty-jeux { grid-template-columns: 1fr; } }
 
@@ -123,7 +123,7 @@
   .dsx .dsx-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   .dsx .dsx-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
   .dsx .dsx-demo .dsx-2 { margin-top: 16px; }
-  .dsx .dsx-k { font: 600 11.5px var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 8px; }
+  .dsx .dsx-k { font: 600 11.5px var(--font-mono); text-transform: var(--etiquette-casse); letter-spacing: var(--etiquette-approche); color: var(--muted); margin: 0 0 8px; }
   .dsx .dsx-st { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0; }
   .dsx .dsx-st > div { padding: 16px; border-left: 1px solid var(--hairline); }
   .dsx .dsx-st > div:first-child { border-left: 0; }
@@ -175,12 +175,12 @@
   .dsx .dsx-states > div { display: grid; gap: 8px; justify-items: start; }
   .dsx .dsx-states small { font-size: 12.5px; color: var(--muted); }
   .dsx .dsx-rule { background: var(--panel); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 14px 16px; }
-  .dsx .dsx-rule b { display: block; font: 600 11.5px var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 6px; }
+  .dsx .dsx-rule b { display: block; font: 600 11.5px var(--font-mono); text-transform: var(--etiquette-casse); letter-spacing: var(--etiquette-approche); color: var(--muted); margin-bottom: 6px; }
   .dsx .dsx-rule span { font-size: 15px; line-height: 1.4; }
   .dsx .dsx-tbl { background: var(--panel); border-radius: var(--radius-lg); box-shadow: inset 0 0 0 1px var(--hairline); font-size: 13.5px; line-height: 1.45; }
   .dsx .dsx-tbl > div { display: grid; grid-template-columns: 120px minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 16px; padding: 11px 18px; border-top: 1px solid var(--hairline); }
   .dsx .dsx-tbl > div:first-child { border-top: 0; }
-  .dsx .dsx-tbl .h { font: 600 11px var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .dsx .dsx-tbl .h { font: 600 11px var(--font-mono); text-transform: var(--etiquette-casse); letter-spacing: var(--etiquette-approche); color: var(--muted); }
   .dsx .dsx-tbl > div:not(.h) > span:first-child { font-weight: 600; }
   .dsx .dsx-tbl > div:not(.h) > span:nth-child(2) { color: var(--muted); }
   .dsx .dsx-tbl > div:not(.h) > span:nth-child(4) { color: var(--c-red-36); }
@@ -429,7 +429,7 @@
   <h3>Règles</h3>
   <ol class="ty-rules">
     <li>Une page choisit un rôle, jamais une police, une taille ou une graisse.</li>
-    <li>Les capitales sont réservées au lettrage et aux étiquettes.</li>
+    <li>Les capitales sont réservées aux grands titres (lettrage)&nbsp;; les petits libellés s’écrivent en minuscules.</li>
     <li>Rien sous 12&nbsp;px. Le lettrage, qui est étroit, jamais sous 22&nbsp;px.</li>
     <li>Le marquage ne fait pas de phrases : six mots au plus. Au-delà, c’est du texte.</li>
     <li>Une ligne de texte courant fait 68 caractères au plus, un chapô 60.</li>
@@ -504,7 +504,7 @@
       <label class="pa-check" style="padding:12px 0 0;border:0"><input type="checkbox" checked><span>Je demande l’accès immédiat au service.</span></label>
     </div>
   </div>
-  <p class="note" style="margin-top:12px"><b>À décider</b>&nbsp;: trois hauteurs de champ existent (48 px connexion, 40 px fenêtres, 36 px lignes de réglage). Proposition&nbsp;: 48 sur les pages de connexion, 40 partout ailleurs&nbsp;; le 36 disparaît.</p>
+  <p class="note" style="margin-top:12px"><b>Décidé</b>&nbsp;: 48&nbsp;px sur les pages de connexion, 40&nbsp;px partout ailleurs (les lignes de réglage passent de 36 à 40). Les filtres en pastille gardent la hauteur des pastilles.</p>
   <p class="dos"><b>À faire</b> un label visible au-dessus, l’aide dessous, une erreur qui dit quoi faire. <b>À éviter</b> le texte d’exemple à la place du label, ou un contour rouge sans phrase.</p>
 
   <h2 id="cartes">11 · Cartes, listes et tableaux</h2>
@@ -659,7 +659,7 @@
     <div><span>Statut</span><span>Toujours le mot, jamais la couleur seule</span><span>À valider</span><span>●</span></div>
     <div><span>Ton</span><span>«&nbsp;vous&nbsp;», phrases simples, mots du métier&nbsp;; l’anglais dit la même chose, pas mot à mot</span><span>Rien n’entre sans votre accord. / Nothing goes in without your approval.</span><span>Veuillez procéder à la validation.</span></div>
   </div>
-  <p class="note" style="margin-top:12px"><b>À trancher</b>&nbsp;: DESIGN.md du produit veut les petits libellés en minuscules&nbsp;; le thème industriel de la maquette les écrit en capitales (police mono). Les deux ne peuvent pas coexister.</p>
+  <p class="note" style="margin-top:12px"><b>Décidé</b>&nbsp;: les petits libellés s’écrivent en minuscules, comme le veut DESIGN.md du produit&nbsp;; seuls les grands titres restent en capitales. Un seul réglage&nbsp;: <code>--etiquette-casse</code> dans <code>ds/css/typo.css</code>.</p>
   <p class="dos"><b>À faire</b> une seule action principale par écran, et elle dit ce qu’elle fait. <b>À éviter</b> «&nbsp;OK&nbsp;», «&nbsp;Valider&nbsp;» ou «&nbsp;Continuer&nbsp;» seuls quand on peut nommer l’action.</p>
 
   <h2 id="formats">18 · Formats d’affichage et commandes</h2>
@@ -667,12 +667,12 @@
   <div class="dsx-tbl dsx-fmt">
     <div class="h"><span>Donnée</span><span>Écrit ainsi</span><span>Produit</span></div>
     <div><span>Moins de 7 jours</span><span><code>à l’instant</code> · <code>il y a 51 min</code> · <code>il y a 3 h</code> · <code>il y a 2 j</code></span><span>Identique</span></div>
-    <div><span>Date</span><span><code>9 déc.</code> · <code>9 déc. 2025</code> (autre année)</span><span class="dsx-diff">Écrit <code>09/12/2026</code>. À trancher.</span></div>
-    <div><span>Date et heure</span><span><code>9 déc. à 23 h 02</code></span><span class="dsx-diff">Écrit <code>09/12/2026 23:02:00</code>. À trancher.</span></div>
+    <div><span>Date</span><span><code>9 déc.</code> · <code>9 déc. 2025</code> (autre année)</span><span class="dsx-diff">Écrit <code>09/12/2026</code>. Retenu&nbsp;: «&nbsp;9 déc.&nbsp;», à porter dans le produit.</span></div>
+    <div><span>Date et heure</span><span><code>9 déc. à 23 h 02</code></span><span class="dsx-diff">Écrit <code>09/12/2026 23:02:00</code>. Retenu&nbsp;: «&nbsp;9 déc. à 23 h 02&nbsp;».</span></div>
     <div><span>Prix</span><span><code>4,99&nbsp;$</code> · <code>25&nbsp;$ par membre et par mois</code></span><span>Virgule décimale, espace avant le symbole</span></div>
     <div><span>Version</span><span><code>v2</code> · <code>v2 · actuelle</code></span><span>Identique</span></div>
-    <div><span>Taille de fichier</span><span><code>512 o</code> · <code>48 Ko</code> · <code>2,4 Mo</code></span><span class="dsx-diff">Écrit <code>2.4 Mo</code> (point). À corriger.</span></div>
-    <div><span>Empreinte</span><span><code>909fe41a</code> (8 caractères, mono)</span><span class="dsx-diff">Sans «&nbsp;…&nbsp;» dans la boîte de réception, avec «&nbsp;…&nbsp;» sur le bouton de copie des documents. À unifier sans.</span></div>
+    <div><span>Taille de fichier</span><span><code>512 o</code> · <code>48 Ko</code> · <code>2,4 Mo</code></span><span class="dsx-diff">Écrit <code>2.4 Mo</code> (point). Retenu&nbsp;: «&nbsp;2,4 Mo&nbsp;», à corriger dans le produit.</span></div>
+    <div><span>Empreinte</span><span><code>909fe41a</code> (8 caractères, mono)</span><span class="dsx-diff">Sans «&nbsp;…&nbsp;» dans la boîte de réception, avec «&nbsp;…&nbsp;» sur le bouton de copie des documents. Retenu&nbsp;: sans «&nbsp;…&nbsp;» partout.</span></div>
     <div><span>Nombre</span><span><code>1&nbsp;200</code> · <code>17</code> (chiffres alignés, mono dans les tableaux)</span><span>Identique</span></div>
   </div>
   <p class="dsx-k" style="margin-top:22px">Commandes dans le chat</p>
