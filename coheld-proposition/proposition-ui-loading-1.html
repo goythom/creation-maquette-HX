@@ -7,31 +7,13 @@
 <!-- Proposition (2026-12-14) : élément d’interface du vrai produit absent de la maquette, textes repris du produit. Noté dans audit-etats-1. -->
 <link rel="stylesheet" href="ds/app.css">
 <link rel="stylesheet" href="ds/produit.css">
+<link rel="stylesheet" href="ds/css/composants.css">
 <script src="ds/icons.js" defer></script>
 <script src="ds/kit.js" defer></script>
 <style>
-  .pl-row { display: grid; grid-template-columns: minmax(0, 1fr) 150px 110px 130px 110px; gap: 16px; align-items: center; padding: 14px 18px; border-top: 1px solid var(--hairline); text-decoration: none; color: var(--ink); }
-  a.pl-row:hover { background: var(--c-surface); }
-  .pl-row.h { font: 600 12px var(--font-mono); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); border-top: 0; padding-top: 12px; padding-bottom: 10px; }
   .pl-row b { font-size: 16px; font-weight: 600; }
-  .pl-row .n { font: 600 14px var(--font-mono); font-variant-numeric: tabular-nums; }
-  .pl-row .d { font: 600 14px var(--font-mono); }
-  .pl-row .d small { font: 500 13px var(--font-body); color: var(--muted); margin-left: 4px; }
-  .pl-row .q { color: var(--muted); font-size: 13.5px; }
-  .pl-team { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--ink-2); }
-  .pl-team i { width: 10px; height: 10px; border-radius: 3px; background: var(--c-ink); }
-  .pl-team i.perso { background: transparent; box-shadow: inset 0 0 0 1.5px var(--c-ink); }
   .pp-h2 > .pp-tabs { margin-bottom: 0; }
-  @media (max-width: 760px) {
-    .pl-row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
-    .pl-row.h { display: none; }
-    .pl-row .c-team, .pl-row .c-n { grid-column: 1; }
-    .pl-row .c-dec { grid-column: 2; grid-row: 1; }
-    .pl-row .c-when { grid-column: 2; grid-row: 2; text-align: right; }
-    .pl-row .c-n { display: none; }
-  }
 </style>
-<style>.sk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.sk i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--c-surface) 0%,var(--hairline) 50%,var(--c-surface) 100%);background-size:200% 100%;animation:sk 1.2s linear infinite}.sk-h{margin:8px 0 14px}.sk-h i{height:18px}.sk-row{display:grid;grid-template-columns:1fr 1fr auto;gap:24px;align-items:center;padding:18px;border-bottom:1px solid var(--hairline)}.sk-row:last-child{border-bottom:0}.sk-row i:last-child{width:72px!important}@keyframes sk{to{background-position:-200% 0}}@media (prefers-reduced-motion:reduce){.sk i{animation:none}}</style>
 </head>
 <body>
 <div class="mm"><header class="mm-top" data-avatar="K" data-badge="11" data-on="/projects" data-part="app-top" data-who="karim"></header>

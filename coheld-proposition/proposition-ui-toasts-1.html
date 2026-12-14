@@ -7,16 +7,11 @@
 <!-- Proposition (2026-12-14) : élément d’interface du vrai produit absent de la maquette, textes repris du produit. Noté dans audit-etats-1. -->
 <link rel="stylesheet" href="ds/app.css">
 <link rel="stylesheet" href="ds/produit.css">
+<link rel="stylesheet" href="ds/css/composants.css">
 <script src="ds/icons.js" defer></script>
 <script src="ds/kit.js" defer></script>
 <style>
   html, body { margin: 0; height: 100%; }
-  .dl-bg { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
-  .mm.dl-ov { min-height: 0; }
-  .dl-ov { position: fixed; inset: 0; background: rgba(20, 20, 18, .45); display: grid; place-items: center; padding: 16px; }
-  .dl { width: min(560px, 100%); max-height: calc(100vh - 32px); overflow: auto; background: var(--c-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-deep); padding: 24px; font-family: var(--font-body); color: var(--ink); }
-  .dl h2 { font: 800 26px/1.1 var(--font-display); text-transform: uppercase; margin: 0 0 4px; }
-  .dl > p { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
   .dl-ag { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 20px; }
   .dl-ag button { display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: var(--radius-pill); padding: 7px 12px 7px 9px; background: var(--c-white); box-shadow: inset 0 0 0 1px var(--hairline); font: 600 13px var(--font-body); cursor: pointer; }
   .dl-ag button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--c-ink); }
@@ -28,10 +23,6 @@
   .dl-url { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
   .dl-url code { flex: 1; min-width: 0; font: 600 13.5px var(--font-mono); background: var(--c-surface); border-radius: var(--radius); padding: 9px 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .dl-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--hairline); padding-top: 16px; font-size: 13px; color: var(--muted); }
-  .dl-f { display: grid; gap: 6px; margin: 0 0 14px; font: 600 13px var(--font-body); }
-  .dl-f small { font-weight: 500; color: var(--muted); }
-  .dl-in { height: 40px; border: 0; border-radius: var(--radius); box-shadow: inset 0 0 0 1px var(--hairline); padding: 0 12px; font: 500 14.5px var(--font-body); color: var(--ink); background: var(--c-white); min-width: 0; }
-  textarea.dl-in { height: auto; min-height: 96px; padding: 10px 12px; resize: vertical; }
   textarea.dl-in.mono { font: 500 13.5px/1.5 var(--font-mono); min-height: 140px; }
   .dl-seg { display: inline-flex; background: var(--c-surface); border-radius: var(--radius); padding: 3px; margin: 0 0 16px; }
   .dl-seg button { border: 0; background: transparent; font: 600 13px var(--font-body); padding: 7px 14px; border-radius: calc(var(--radius) - 2px); color: var(--muted); cursor: pointer; }
@@ -52,12 +43,7 @@
   .dl-say { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; background: var(--c-surface); border-radius: var(--radius-lg); padding: 12px 14px; margin: 0 0 12px; }
   .dl-say q { flex: 1 1 220px; font: 600 14.5px var(--font-body); }
   .dl-fine { margin: 0 0 16px; color: var(--muted); font-size: 13px; line-height: 1.45; }
-  .dl-act { display: flex; justify-content: flex-end; gap: 8px; border-top: 1px solid var(--hairline); padding-top: 16px; }
-  .dl-warn { margin: 0 0 16px; padding: 12px 14px; border-radius: var(--radius-lg); box-shadow: inset 0 0 0 1.5px var(--c-red-41); font-size: 14px; line-height: 1.45; }
-  .dl-warn b { color: var(--c-red-36); }
-  .mm-btn[disabled] { opacity: .45; pointer-events: none; }
 </style>
-<style>.tst{position:fixed;right:16px;bottom:16px;left:auto;margin:0;padding:0;list-style:none;display:grid;gap:8px;justify-items:end;max-width:calc(100vw - 32px);font-family:var(--font-body)}.tst li{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:12px;background:var(--c-ink);color:var(--c-white);font-size:14px;box-shadow:var(--shadow-deep)}.tst li svg{flex:none;opacity:.8}.tst li.is-err{background:var(--c-white);color:var(--c-red-36);box-shadow:inset 0 0 0 1.5px var(--c-red-41),var(--shadow-deep)}</style>
 </head>
 <body>
 <iframe class="dl-bg" src="proposition-doc-document-2.html" title="" tabindex="-1" aria-hidden="true"></iframe>
