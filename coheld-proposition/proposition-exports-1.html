@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coheld</title>
+<!-- Workflow Drive « 04 » : page refaite, notée dans audit-produit-1. -->
+<link rel="stylesheet" href="ds/app.css">
+<link rel="stylesheet" href="ds/produit.css">
+<script src="ds/icons.js" defer></script>
+<script src="ds/kit.js" defer></script>
+<style>.mm .mm-wrap.pp.narrow{max-width:860px}</style>
+</head>
+<body>
+<div class="mm"><header class="mm-top" data-avatar="C" data-badge="12" data-on="/settings" data-part="app-top"></header>
+<main class="mm-main"><div class="mm-wrap pp narrow">
+  <p class="pp-crumb"><a href="proposition-settings-1.html">Paramètres</a> / Exports</p>
+  <div class="pp-head">
+    <div><h1 class="mm-title">Exports</h1><p>Vos projets dans un format lisible, quand vous le décidez.</p></div>
+    
+  </div>
+  <section class="pp-sec">
+    <div class="pp-h2"><h2>Télécharger</h2><a href="#">Tous mes projets (.zip)</a></div>
+    <div class="pp-card">
+      <div class="pa-row"><div><b>Projet</b></div><div class="pa-acts"><select class="pa-input" style="flex:0 0 220px" aria-label="Projet"><option>Refonte du site</option><option>Salon de mars</option><option>Lancement produit</option><option>Catalogue 2025</option></select></div></div>
+      <div class="pa-row"><div><b>Format</b><p>Le .zip garde les fichiers d’origine et toutes les versions.</p></div><div class="pa-acts"><span class="pa-seg" role="group" aria-label="Format"><button aria-pressed="true">Complet (.zip)</button><button aria-pressed="false">JSON</button><button aria-pressed="false">Markdown</button></span></div></div>
+      <div class="pa-form"><button class="mm-btn mm-ink mm-sm" type="button">Télécharger</button><span class="pa-sub" style="padding:0">coheld-refonte-du-site.zip</span></div>
+      <h3 class="pa-h" style="border-top:1px solid var(--hairline)">Dans le fichier</h3>
+      <dl class="pa-dl">
+        <dt>documents/</dt><dd>la dernière version de chaque texte</dd>
+        <dt>fichiers/</dt><dd>les fichiers d’origine, toutes versions</dd>
+        <dt>historique/</dt><dd>chaque version des textes</dd>
+        <dt>coheld-export.json</dt><dd>tout, avec provenance et empreintes SHA-256</dd>
+        <dt>LISEZMOI.md</dt><dd>lisible par n’importe quel agent</dd>
+      </dl>
+    </div>
+  </section>
+  <section class="pp-sec">
+    <div class="pp-h2"><h2>Copie dans un dossier</h2></div>
+    <div class="pp-card">
+      <p class="pa-sub" style="padding-top:16px">Avec un agent qui écrit des fichiers (Claude Code, Cursor, Codex…) : un fichier Markdown par élément, de préférence suivi par git.</p>
+      <p class="pp-say" style="justify-content:flex-start;padding:0 18px 16px;margin:0"><q>Sauvegarde Coheld dans ce dossier</q><button class="mm-btn mm-ghost mm-sm" type="button">Copier</button></p>
+    </div>
+  </section>
+  <section class="pp-sec">
+    <div class="pp-h2"><h2>Réimporter</h2></div>
+    <div class="pp-card">
+      <div class="pa-row"><div><b>Importer un export Coheld</b><p>Un .zip ou un .json. Chaque projet devient un nouveau projet à vous. Rien d’existant n’est modifié.</p></div><div class="pa-acts"><button class="mm-btn mm-ghost mm-sm" type="button">Choisir un fichier</button></div></div>
+    </div>
+  </section>
+  <section class="pp-sec">
+    <div class="pp-h2"><h2>Historique</h2></div>
+    <div class="pp-card pp-empty"><b>Aucun export pour l’instant</b>Ceux que vous lancez apparaissent ici, sur cet appareil.</div>
+  </section>
+  <p class="pp-note" style="margin-top:12px">Sauvegardes planifiées : pas encore. L’export manuel reste votre copie à jour.</p>
+</div></main></div>
+</body>
+</html>

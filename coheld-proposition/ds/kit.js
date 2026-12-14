@@ -15,11 +15,11 @@
   var uid = 0;
 
   /* Pages de la maquette derrière chaque adresse de la barre du haut. */
-  var ROUTES = { '/app': 'proposition-dashboard-3', '/projects': 'proposition-projects-2', '/team': 'proposition-team-2', '/settings': 'settings' };
+  var ROUTES = { '/app': 'proposition-dashboard-3', '/projects': 'proposition-projects-2', '/team': 'proposition-team-2', '/settings': 'proposition-settings-1' };
   var WHO = {
-    karim: { '/app': 'karim-dashboard', '/projects': 'karim-projects' },
-    lea: { '/app': 'lea-dashboard', '/projects': 'projects' },
-    sacha: { '/app': 'sacha-first-steps', '/projects': 'sacha-projects' }
+    karim: { '/app': 'proposition-karim-dashboard-2', '/projects': 'proposition-karim-projects-1' },
+    lea: { '/app': 'proposition-lea-dashboard-1', '/projects': 'proposition-lea-project-2' },
+    sacha: { '/app': 'proposition-sacha-first-steps-1', '/projects': 'proposition-sacha-projects-1' }
   };
   var TOP = '<div class="mm-top-in"><a class="mm-brand" href="{{/app}}" data-r="/app"><svg data-i="logo" height="24" width="24"></svg><span>Coheld</span></a><nav class="mm-nav"><a href="{{/app}}" data-r="/app"><span class="mm-long">Depuis votre visite</span><span class="mm-short">Accueil</span>{{badge}}</a><a href="{{/projects}}" data-r="/projects"><span class="mm-long">Projets</span><span class="mm-short">Projets</span></a><a href="{{/team}}" data-r="/team"><span class="mm-long">Équipe et accès</span><span class="mm-short">Équipe</span></a><a class="mm-wide-only" href="{{/settings}}" data-r="/settings"><span class="mm-long">Réglages</span><span class="mm-short">Réglages</span></a></nav><button class="mm-iconbtn"><svg class="lucide lucide-search" data-i="search" height="18" width="18"></svg></button><button class="app-topbar-account" data-state="closed" type="button"><span class="app-avatar">{{avatar}}</span></button></div>';
 
