@@ -24,9 +24,9 @@ Méthode : même audit /20 que les autres pages (seuil 17, aucun critère à 0).
 - [x] 17. shares-empty-1 · 18. inbox-empty-1 · 19. team-empty-1 · 20. exports-empty-1
 
 ## Lot 4 — Petits éléments d'interface
-- [ ] 21. chargement · 22. notifications · 23. menu du compte · 24. palette de commandes
-- [ ] 25. invitations d'équipe · 26. dialogue « Annuler l'invitation ? » · 27. test Slack/Discord
-- [ ] 28–29. journal d'erreurs admin (rempli/vide, indisponible)
+- [x] 21. chargement · 22. notifications · 23. menu du compte · 24. palette de commandes
+- [x] 25. invitations d'équipe · 26. dialogue « Annuler l'invitation ? » · 27. test Slack/Discord
+- [x] 28–29. journal d'erreurs admin (rempli/vide, indisponible)
 
 ## Décisions côté vrai produit (pas dans la maquette)
 - Titre raccourci de l'invitation d'équipe : à valider avant report.

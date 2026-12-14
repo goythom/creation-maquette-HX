@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr" data-police="signaletique">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administration · Coheld</title>
+<!-- Proposition (2026-12-14) : élément d’interface du vrai produit absent de la maquette, textes repris du produit. Noté dans audit-etats-1. -->
+<!-- Mêmes chiffres que la copie d'origine. Polices de l'accueil (ds/css/polices.css). Mise en page : ds/css/pilotage.css. -->
+<link rel="stylesheet" href="ds/app.css">
+<link rel="preload" href="ds/fonts/big-shoulders-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="ds/css/polices.css">
+<link rel="stylesheet" href="ds/css/pilotage.css">
+<script src="ds/icons.js" defer></script>
+<script src="ds/kit.js" defer></script>
+<script src="ds/pilotage.js" defer></script>
+</head>
+<body>
+<div class="mm">
+  <header class="mm-top" data-avatar="C" data-badge="12" data-on="" data-part="app-top"></header>
+  <main class="mm-main" id="contenu">
+    <div class="page-wrap pl">
+
+      <header class="pl-head">
+        <div>
+          <p class="pl-label">Propriétaire</p>
+          <h1>Administration</h1>
+          <p class="pl-lead">Utilisateurs, revenu et coût des services. Seulement des nombres.</p>
+        </div>
+      </header>
+      <div class="pl-bar">
+        <nav class="pl-tabs" aria-label="Pages du propriétaire">
+          <a href="admin.html" aria-current="page">Administration</a>
+          <a href="metrics.html">Indicateurs d’usage</a>
+        </nav>
+        <span class="pl-mode"><svg data-i="circle-dashed" width="16" height="16" aria-hidden="true"></svg>Paiement en mode test</span>
+      </div>
+
+      <!-- 5. Erreurs : une seule série (le total du jour), la source est écrite dans la liste. -->
+      <section class="pl-sec" aria-labelledby="t-erreurs">
+        <div class="pl-panel">
+          <div class="pl-err-head">
+            <div>
+              <h2 id="t-erreurs">Erreurs</h2>
+              <p class="pl-note" style="margin-top:6px">Gardées 30&nbsp;jours. Jamais de contenu : page, code et message technique seulement.</p>
+            </div>
+            <div class="pl-err-total"><b class="pl-num">0</b><span class="pl-note">ces 7 derniers jours</span></div>
+          </div>
+          <div style="margin-top:22px" role="img" aria-label="Erreurs par jour : aucune erreur ces 7 derniers jours.">
+            <div class="pl-bars" style="--bars-h:96px;--bar-w:28px" aria-hidden="true">
+              <span class="pl-col" style="--h:0%" data-tip="jeu. 3 : aucune erreur"><i></i></span>
+              <span class="pl-col" style="--h:0%" data-tip="ven. 4 : aucune erreur"><i></i></span>
+              <span class="pl-col" style="--h:0%" data-tip="sam. 5 : aucune erreur"><i></i></span>
+              <span class="pl-col" style="--h:0%" data-tip="dim. 6 : aucune erreur"><i></i></span>
+              <span class="pl-col" style="--h:0%" data-tip="lun. 7 : aucune erreur"><i></i></span>
+              <span class="pl-col" style="--h:0%" data-tip="mar. 8 : aucune erreur"><i></i></span>
+              <span class="pl-col" style="--h:0%" data-tip="mer. 9 : aucune erreur"><i></i></span>
+            </div>
+            <div class="pl-axis is-days" aria-hidden="true"><span>jeu.<b>3</b></span><span>ven.<b>4</b></span><span>sam.<b>5</b></span><span>dim.<b>6</b></span><span>lun.<b>7</b></span><span>mar.<b>8</b></span><span>mer.<b>9</b></span></div>
+          </div>
+          <p class="pl-note" style="margin:18px 0 0;padding:18px;border-radius:12px;background:var(--c-surface);text-align:center">Aucune erreur enregistrée.</p>
+        </div>
+      </section>
+
+    
+
+    </div>
+  </main>
+</div>
+<ul class="toast-viewport"></ul>
+</body>
+</html>
