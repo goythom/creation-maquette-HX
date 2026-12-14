@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Itération 9 · Proposition pour l’import (v1)</title>
+<!-- Workflow Drive « 04 » : étape C. Contenu de import.html : une source à la fois, 3 étapes. -->
+<link rel="stylesheet" href="ds/app.css">
+<link rel="stylesheet" href="ds/produit.css">
+<script src="ds/icons.js" defer></script>
+<script src="ds/kit.js" defer></script>
+<style>
+  .im { max-width: 820px; }
+  .im-steps { list-style: none; margin: 0 0 24px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; counter-reset: s; }
+  .im-steps li { counter-increment: s; background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 14px 16px; font-size: 14px; line-height: 1.4; }
+  .im-steps li::before { content: counter(s); display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--c-ink); color: var(--c-white); font: 700 12.5px var(--font-mono); margin: 0 0 8px; }
+  .im-steps b { display: block; }
+  .im-steps span { color: var(--muted); font-size: 13px; }
+  .im-src { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 12px; }
+  .im-src button { text-align: left; border: 0; border-radius: var(--radius); padding: 12px 14px; background: var(--c-white); box-shadow: inset 0 0 0 1px var(--hairline); cursor: pointer; font: 600 14px var(--font-body); color: var(--ink); }
+  .im-src button small { display: block; font-weight: 400; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .im-src button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--c-ink); }
+  .im-panel { padding: 20px 22px; }
+  .im-panel p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.5; }
+  .im-say { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px; border-radius: var(--radius); background: var(--c-surface); margin: 0 0 12px; }
+  .im-say q { flex: 1 1 260px; font-size: 15px; quotes: "« " " »"; }
+  .im-panel .pp-note { margin: 0; }
+  .im-after { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 16px 18px; margin-top: 20px; }
+  .im-after b { display: block; }
+  .im-after span { font-size: 13.5px; color: var(--muted); }
+  .im-after code { font: 600 14px var(--font-mono); background: var(--c-surface); border-radius: var(--radius-sm); padding: 4px 8px; }
+  @media (max-width: 640px) { .im-steps, .im-src { grid-template-columns: minmax(0, 1fr); } .im-steps li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 12px; } .im-steps li::before { margin: 0; grid-row: span 2; } }
+</style>
+</head>
+<body>
+<div class="mm"><header class="mm-top" data-avatar="C" data-badge="12" data-on="" data-part="app-top"></header>
+<main class="mm-main"><div class="mm-wrap pp"><div class="im">
+
+  <div class="pp-head"><div><p class="pp-crumb">Importer</p><h1 class="mm-title">Ne repartez pas de zéro</h1><p>Votre agent découpe, vous montre, puis range dans Coheld.</p></div></div>
+
+  <ol class="im-steps">
+    <li><b>Choisissez la source</b><span>Fichier, notes ou autre assistant</span></li>
+    <li><b>Copiez la phrase</b><span>Dites-la à votre agent</span></li>
+    <li><b>Validez par groupes</b><span>Tout arrive « À valider »</span></li>
+  </ol>
+
+  <div class="im-src" role="group" aria-label="Source">
+    <button aria-pressed="true">Un fichier de contexte<small>AGENTS.md, CLAUDE.md, README</small></button>
+    <button aria-pressed="false">Un dossier de notes<small>Obsidian, Notion, Markdown</small></button>
+    <button aria-pressed="false">Un autre assistant<small>ChatGPT, Claude, Gemini…</small></button>
+  </div>
+
+  <div class="pp-card im-panel">
+    <p>Ouvrez une conversation où votre agent voit le fichier, ou joignez-le, puis dites :</p>
+    <div class="im-say"><q>Importe mon AGENTS.md dans le projet Site</q><button class="mm-btn mm-ink mm-sm" type="button">Copier</button></div>
+    <p class="pp-note">Ensuite, il propose de remplacer le contenu repris par un renvoi vers Coheld. Les commandes et chemins restent dans le fichier.</p>
+  </div>
+
+  <div class="pp-card im-after">
+    <div><b>Après l’import</b><span>Validez les consignes, puis les faits, puis les décisions.</span></div>
+    <code>/ok</code>
+  </div>
+  <p class="pp-note" style="margin-top:12px">Une fois validé, Coheld fait foi pour vos agents. <a href="your-data.html">Vos données</a></p>
+
+</div></div></main></div>
+</body>
+</html>

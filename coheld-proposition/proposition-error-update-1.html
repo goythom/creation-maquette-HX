@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Itération 9 · Proposition pour l’écran « mis à jour » (v1)</title>
+<!-- Workflow Drive « 04 » : étape C. Contenu de error-update.html, composants du DS. -->
+<link rel="stylesheet" href="ds/app.css">
+<link rel="stylesheet" href="ds/produit.css">
+<style>
+  body { margin: 0; background: var(--c-surface); }
+  .eu { min-height: 100vh; display: grid; place-items: center; padding: 16px; font-family: var(--font-body); color: var(--ink); }
+  .eu-card { width: min(440px, 100%); background: var(--c-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-panel); padding: 28px; }
+  .eu-tag { display: inline-flex; align-items: center; gap: 8px; font: 600 12px var(--font-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0 0 12px; }
+  .eu-tag i { width: 8px; height: 8px; border-radius: 50%; background: var(--c-ink); }
+  .eu h1 { font: 800 30px/1.05 var(--font-display); text-transform: uppercase; margin: 0 0 10px; }
+  .eu p { margin: 0 0 22px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+  .eu-act { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .eu-act a { font-size: 14px; color: var(--ink-2); }
+</style>
+</head>
+<body>
+<main class="eu mm">
+  <div class="eu-card">
+    <p class="eu-tag"><i></i>Nouvelle version</p>
+    <h1>Coheld vient d’être mis à jour</h1>
+    <p>Rechargez la page. Rien n’est perdu.</p>
+    <div class="eu-act"><button class="mm-btn mm-ink" type="button">Recharger</button><a href="dashboard.html">Retour à l’accueil</a></div>
+  </div>
+</main>
+</body>
+</html>
