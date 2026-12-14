@@ -2,7 +2,7 @@
 .lx { background: var(--paper, var(--c-white)); }
 .lx-wrap { max-width: 1120px; margin: 0 auto; padding: 48px 24px 72px; display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 56px; align-items: start; }
 .lx-side { position: sticky; top: 84px; display: grid; gap: 24px; font-size: 14px; }
-.lx-k { margin: 0 0 8px; font: 600 11.5px var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted, var(--c-muted)); }
+.lx-k { margin: 0 0 8px; font: 600 11.5px var(--font-mono); text-transform: var(--etiquette-casse); letter-spacing: var(--etiquette-approche); color: var(--muted, var(--c-muted)); }
 .lx-docs a { display: block; padding: 6px 10px; margin: 0 -10px; border-radius: 8px; color: var(--ink-2, var(--c-ink-2)); text-decoration: none; }
 .lx-docs a:hover { background: var(--c-surface); }
 .lx-docs a[aria-current="page"] { background: var(--c-ink); color: var(--c-white); font-weight: 600; }

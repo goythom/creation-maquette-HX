@@ -21,7 +21,7 @@
     lea: { '/app': 'proposition-lea-dashboard-1', '/projects': 'proposition-lea-project-2' },
     sacha: { '/app': 'proposition-sacha-first-steps-1', '/projects': 'proposition-sacha-projects-1' }
   };
-  var TOP = '<div class="mm-top-in"><a class="mm-brand" href="{{/app}}" data-r="/app"><svg data-i="logo" height="24" width="24"></svg><span>Coheld</span></a><nav class="mm-nav"><a href="{{/app}}" data-r="/app"><span class="mm-long">Depuis votre visite</span><span class="mm-short">Accueil</span>{{badge}}</a><a href="{{/projects}}" data-r="/projects"><span class="mm-long">Projets</span><span class="mm-short">Projets</span></a><a href="{{/team}}" data-r="/team"><span class="mm-long">Équipe et accès</span><span class="mm-short">Équipe</span></a><a class="mm-wide-only" href="{{/settings}}" data-r="/settings"><span class="mm-long">Réglages</span><span class="mm-short">Réglages</span></a></nav><button class="mm-iconbtn"><svg class="lucide lucide-search" data-i="search" height="18" width="18"></svg></button><button class="app-topbar-account" data-state="closed" type="button"><span class="app-avatar">{{avatar}}</span></button></div>';
+  var TOP = '<div class="mm-top-in"><a class="mm-brand" href="{{/app}}" data-r="/app"><svg data-i="logo" height="24" width="24"></svg><span>Coheld</span></a><nav class="mm-nav" aria-label="Navigation principale"><a href="{{/app}}" data-r="/app"><span class="mm-long">Depuis votre visite</span><span class="mm-short">Accueil</span>{{badge}}</a><a href="{{/projects}}" data-r="/projects"><span class="mm-long">Projets</span><span class="mm-short">Projets</span></a><a href="{{/team}}" data-r="/team"><span class="mm-long">Équipe et accès</span><span class="mm-short">Équipe</span></a><a class="mm-wide-only" href="{{/settings}}" data-r="/settings"><span class="mm-long">Réglages</span><span class="mm-short">Réglages</span></a></nav><button class="mm-iconbtn" type="button" aria-label="Rechercher (⌘K)"{{go-search}}><svg class="lucide lucide-search" data-i="search" height="18" width="18"></svg></button><button class="app-topbar-account" data-state="closed" type="button" aria-label="Compte"{{go-account}}><span class="app-avatar">{{avatar}}</span></button></div>';
 
   function appTop(h) {
     var who = WHO[h.getAttribute('data-who')] || {};
@@ -29,7 +29,10 @@
     var html = TOP
       .replace(/\{\{(\/[^}]*)\}\}/g, function (_, r) { return (who[r] || ROUTES[r] || 'proposition-dashboard-3') + '.html'; })
       .replace('{{badge}}', badge ? '<span class="mm-b">' + badge + '</span>' : '')
-      .replace('{{avatar}}', h.getAttribute('data-avatar') || 'C');
+      .replace('{{avatar}}', h.getAttribute('data-avatar') || 'C')
+      /* Recherche et menu du compte : pages de Camille seulement (les autres comptes n'ont pas ces pages). */
+      .replace('{{go-search}}', h.hasAttribute('data-who') ? '' : ' data-go="proposition-ui-command-palette-1"')
+      .replace('{{go-account}}', h.hasAttribute('data-who') ? '' : ' data-go="proposition-ui-account-menu-1"');
     h.innerHTML = html;
     var on = h.getAttribute('data-on');
     var a = on && h.querySelector('.mm-nav a[data-r="' + on + '"]');
@@ -77,4 +80,30 @@
     var a = e.target.closest && e.target.closest('a[href="#"]');
     if (a) e.preventDefault();
   }, true);
+  /* 7. Parcours cliquables : data-go="page" (sans .html) sur un bouton ouvre la page suivante ;
+        data-swap : remplace la page (onglets d'une même fenêtre) ; data-go="back" revient à la page précédente (fenêtres : Annuler, Fermer, Compris).
+        Sur un champ de recherche, Entrée ouvre la page indiquée. */
+  function go(t, swap) {
+    if (t === 'back') {
+      /* Retour seulement si l'on vient d'une autre page de la maquette ; sinon la page montrée sous la fenêtre. */
+      if (document.referrer.indexOf('/coheld-proposition/') > -1 && history.length > 1) { history.back(); return; }
+      var bg = document.querySelector('iframe.dl-bg');
+      location.href = bg ? bg.getAttribute('src') : 'proposition-dashboard-3.html'; return;
+    }
+    if (swap) location.replace(t + '.html'); else location.href = t + '.html';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-go]');
+    if (b && b.tagName !== 'INPUT') { e.preventDefault(); go(b.getAttribute('data-go'), b.hasAttribute('data-swap')); }
+  });
+  /* Fenêtre, menu du compte ou palette : Échap ou un clic à côté referme, comme dans le produit. */
+  var ov = document.querySelector('.dl-ov, .am-ov, .cp-ov');
+  if (ov) {
+    ov.addEventListener('click', function (e) { if (e.target === ov) go('back'); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') go('back'); });
+  }
+  document.addEventListener('keydown', function (e) {
+    var i = e.target;
+    if (e.key === 'Enter' && i && i.tagName === 'INPUT' && i.hasAttribute('data-go')) { e.preventDefault(); go(i.getAttribute('data-go')); }
+  });
 })();

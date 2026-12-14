@@ -22,7 +22,7 @@
 
 /* ---------- En-tête de page ---------- */
 .pl-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
-.pl-label { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-family: var(--font-mono); font-size: 12px; font-stretch: 85%; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.pl-label { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-family: var(--font-mono); font-size: 12px; font-stretch: 85%; text-transform: var(--etiquette-casse); letter-spacing: var(--etiquette-approche); color: var(--muted); }
 .pl-label::before { content: ''; width: 10px; height: 10px; border-radius: 2px; background: var(--red-metal-gradient); box-shadow: inset 0 1px 0 rgba(255,255,255,.4); }
 .pl h1 { margin: 10px 0 0; font-family: var(--font-display); font-size: clamp(40px, 4vw, 52px); font-weight: var(--lettrage-graisse); line-height: 1; letter-spacing: 0; text-transform: var(--lettrage-casse); }
 .pl-lead { margin: 10px 0 0; color: var(--muted); font-size: 16px; line-height: 1.5; }
@@ -45,7 +45,7 @@
 .pl-note b { color: var(--ink-2); font-weight: 600; }
 .pl-panel { background: var(--tile); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 20px 22px; }
 .pl-panel > .pl-note { margin-top: 14px; }
-.pl-mono { font-family: var(--font-mono); font-stretch: 85%; font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.pl-mono { font-family: var(--font-mono); font-stretch: 85%; font-size: 11.5px; text-transform: var(--etiquette-casse); letter-spacing: var(--etiquette-approche); color: var(--muted); }
 .pl-code { font-family: var(--font-mono); font-stretch: 85%; font-size: 12.5px; padding: 2px 6px; border-radius: 6px; background: var(--c-surface-2); color: var(--ink); white-space: nowrap; }
 
 /* ---------- Chiffres clés ---------- */
@@ -59,7 +59,7 @@
 .pl-key p + p { margin-top: 2px; color: var(--muted); font-size: 13.5px; }
 .pl-key .pl-spark { margin-top: auto; padding-top: 16px; }
 .pl-spark-cap { display: block; margin-bottom: 18px; color: var(--muted); font-size: 12.5px; }
-.pl-tag { font-family: var(--font-mono); font-stretch: 85%; font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; padding: 3px 6px; border-radius: 5px; background: var(--c-surface-2); color: var(--ink-2); white-space: nowrap; }
+.pl-tag { font-family: var(--font-mono); font-stretch: 85%; font-size: 11.5px; text-transform: var(--etiquette-casse); letter-spacing: var(--etiquette-approche); padding: 3px 6px; border-radius: 5px; background: var(--c-surface-2); color: var(--ink-2); white-space: nowrap; }
 
 /* ---------- Barres (une seule série, encre) ---------- */
 .pl-bars { position: relative; display: flex; align-items: flex-end; gap: 2px; height: var(--bars-h, 48px); border-bottom: 1px solid var(--axis); }
@@ -139,7 +139,7 @@
 .pl-table { width: 100%; margin-top: 8px; border-collapse: collapse; font-size: 14.5px; }
 .pl-table caption { text-align: left; color: var(--muted); font-size: 12.5px; padding-bottom: 6px; }
 .pl-table th, .pl-table td { padding: 8px 10px 8px 0; text-align: left; border-bottom: 1px solid var(--hairline); }
-.pl-table th { font-family: var(--font-mono); font-stretch: 85%; font-size: 11.5px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.pl-table th { font-family: var(--font-mono); font-stretch: 85%; font-size: 11.5px; font-weight: 500; text-transform: var(--etiquette-casse); letter-spacing: var(--etiquette-approche); color: var(--muted); }
 .pl-table td.n, .pl-table th.n { width: 10em; text-align: right; font-family: var(--font-mono); font-stretch: 85%; font-variant-numeric: tabular-nums; padding-right: 0; }
 .pl-table tr.is-group th { padding-top: 18px; color: var(--ink); font-size: 11.5px; border-bottom-color: var(--hairline-strong); }
 .pl-table tbody tr:last-child td { border-bottom: 0; }

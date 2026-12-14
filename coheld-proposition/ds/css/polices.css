@@ -24,7 +24,7 @@ html[data-police] .ld-brand { font-family: var(--police-logo); text-transform: n
 /* Étiquettes techniques en capitales, comme des marquages sur l'acier. */
 html[data-police] .ld-label,
 html[data-police] .ld-step-n,
-html[data-police] .ld-relay-verb { text-transform: uppercase; letter-spacing: .08em; font-size: 12px; }
+html[data-police] .ld-relay-verb { text-transform: var(--etiquette-casse); letter-spacing: var(--etiquette-approche); font-size: 12px; }
 html[data-police] .ld { font-family: var(--font-body); }
 
 /* A · Atelier : Archivo étroit en capitales (titres), Archivo (texte), JetBrains Mono (étiquettes). */

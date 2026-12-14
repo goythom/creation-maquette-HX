@@ -34,7 +34,7 @@ textarea.dl-in { height: auto; min-height: 96px; padding: 10px 12px; resize: ver
 /* ---- Tableau-liste (projets, membres, facturation) : une ligne = un lien ; sur mobile, deux colonnes ---- */
 .pl-row { display: grid; grid-template-columns: minmax(0, 1fr) 150px 110px 130px 110px; gap: 16px; align-items: center; padding: 14px 18px; border-top: 1px solid var(--hairline); text-decoration: none; color: var(--ink); }
 a.pl-row:hover { background: var(--c-surface); }
-.pl-row.h { font: 600 12px var(--font-mono); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); border-top: 0; padding-top: 12px; padding-bottom: 10px; }
+.pl-row.h { font: 600 12px var(--font-mono); text-transform: var(--etiquette-casse); letter-spacing: var(--etiquette-approche); color: var(--muted); border-top: 0; padding-top: 12px; padding-bottom: 10px; }
 .pl-row b { font-size: 16px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pl-row .n { font: 600 14px var(--font-mono); font-variant-numeric: tabular-nums; }
 .pl-row .d { font: 600 14px var(--font-mono); }
@@ -76,7 +76,7 @@ a.pl-row:hover { background: var(--c-surface); }
 .cp-in { display: flex; align-items: center; gap: 10px; padding: 8px 10px 12px; border-bottom: 1px solid var(--hairline); }
 .cp-in input { flex: 1; min-width: 0; border: 0; outline: 0; font: 500 16px var(--font-body); background: none; }
 .cp-in kbd, .cp-i kbd { font: 600 11px var(--font-mono); color: var(--muted); background: var(--c-surface); border-radius: 6px; padding: 3px 6px; }
-.cp-g { margin: 10px 10px 4px; font: 600 11.5px var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.cp-g { margin: 10px 10px 4px; font: 600 11.5px var(--font-mono); text-transform: var(--etiquette-casse); letter-spacing: var(--etiquette-approche); color: var(--muted); }
 .cp-i { display: flex; justify-content: space-between; align-items: center; padding: 9px 10px; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 14.5px; }
 .cp-i[aria-selected=true] { background: var(--c-surface); }
 .cp-i[hidden] { display: none; }
