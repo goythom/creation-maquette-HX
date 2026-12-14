@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Itération 9 · Audit noté des pages produit</title>
+<link rel="stylesheet" href="ds/app.css">
+<style>
+  body { background: var(--c-surface); }
+  .au { max-width: 1120px; margin: 0 auto; padding: 48px var(--gutter) 96px; color: var(--ink); font-family: var(--font-body); }
+  .au h1 { font: var(--lettrage-graisse) 40px/1 var(--font-display); letter-spacing: 0; text-transform: var(--lettrage-casse); margin: 0 0 10px; }
+  .au h2 { font: var(--lettrage-graisse) 24px/1.1 var(--font-display); letter-spacing: 0; text-transform: var(--lettrage-casse); margin: 64px 0 6px; }
+  .au h3 { font: 600 16px/1.3 var(--font-body); margin: 0 0 10px; }
+  .au p { margin: 0 0 14px; line-height: 1.55; max-width: 760px; }
+  .au .muted { color: var(--muted); }
+  .au code { font-family: var(--font-mono); font-size: 13px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 28px 0 8px; }
+  .kpi { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 16px 18px; }
+  .kpi b { display: block; font: var(--lettrage-graisse) 32px/1 var(--font-display); letter-spacing: 0; text-transform: var(--lettrage-casse); font-variant-numeric: tabular-nums; }
+  .kpi span { color: var(--muted); font-size: 13.5px; }
+  .card { background: var(--c-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-panel); padding: 22px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); font-size: 13px; }
+  td.n { font: 600 15px var(--font-mono); white-space: nowrap; }
+  .sec { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 18px; }
+  .sec figure { margin: 0; display: grid; gap: 10px; }
+  .sec img { width: 100%; height: auto; display: block; border-radius: var(--radius); box-shadow: var(--shadow-panel); background: var(--c-white); }
+  .sec .mob { max-width: 240px; }
+  .sec figcaption { font-size: 12.5px; color: var(--muted); }
+  ul.f { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  ul.f li { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 12px 14px; line-height: 1.5; font-size: 14.5px; }
+  .t { display: inline-block; font: 600 11.5px/1 var(--font-body); padding: 4px 7px; border-radius: 999px; margin-right: 6px; vertical-align: 1px; background: var(--c-surface-2); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--hairline); }
+  .t.r1 { background: var(--c-ink); color: var(--c-white); box-shadow: none; }
+  .t.r2 { background: var(--c-white); color: var(--c-ink); box-shadow: inset 0 0 0 1.5px var(--c-ink); }
+  .t.r3 { background: var(--c-anthracite); color: var(--c-white); box-shadow: none; }
+  .keep { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .keep div { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 14px 16px; font-size: 14.5px; line-height: 1.5; }
+  .keep b { display: block; margin-bottom: 4px; }
+  .next { margin-top: 64px; }
+  @media (max-width: 860px) { .sec { grid-template-columns: 1fr; } .au h1 { font-size: 32px; } }
+  .sc { font: 600 15px var(--font-mono); white-space: nowrap; }
+  .ok { color: var(--ink); } .ko { color: var(--c-red-36); }
+  .track { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 18px 0; }
+  .track div { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 14px 16px; }
+  .track b { display: block; font: 800 30px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+  .track span { font-size: 13.5px; color: var(--muted); }
+  .track .pass { box-shadow: inset 0 0 0 2px var(--c-ink); }
+  .scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main class="au">
+  <p class="muted">Coheld · proposition — itération 9, pages produit · 2026-12-14</p>
+  <h1>Audit noté des pages produit</h1>
+  <p>48 pages de l’application capturées à 1440, 768 et 390&nbsp;px. Chaque page est notée, refaite, puis notée à nouveau, jusqu’au seuil.</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>48 pages</b><span>auditées (10 groupes)</span></div>
+    <div class="kpi"><b>0&nbsp;px</b><span>de débordement à 390 et 768, partout</span></div>
+    <div class="kpi"><b>17 / 20</b><span>seuil « satisfaisant », sans aucun point à 0</span></div>
+    <div class="kpi"><b>8 → 19</b><span>accueil connecté, en 3 versions</span></div>
+  </div>
+
+  <h2>La grille (0 à 2 par point, sur 20)</h2>
+  <div class="card scroll">
+    <table>
+      <tr><th>#</th><th>Point</th><th>2 = réussi quand…</th></tr>
+      <tr><td>1</td><td>But clair en 3 s</td><td>On sait quoi faire sur la page sans lire.</td></tr>
+      <tr><td>2</td><td>Hiérarchie</td><td>3 niveaux nets ; 3 à 5 éléments clés en premier.</td></tr>
+      <tr><td>3</td><td>Texte court <span class="t r1">R1</span></td><td>Une ligne par idée, pas de phrase d’explication répétée.</td></tr>
+      <tr><td>4</td><td>Espace, alignement <span class="t r2">R2</span></td><td>Grille régulière, colonnes alignées, rien de collé ni de perdu.</td></tr>
+      <tr><td>5</td><td>Bonne forme <span class="t r3">R3</span></td><td>Liste, chiffre, barre, tableau : la forme suit l’information.</td></tr>
+      <tr><td>6</td><td>Une action principale</td><td>Un seul bouton plein par vue.</td></tr>
+      <tr><td>7</td><td>Statuts</td><td>Validé, En cours, À valider, Périmé, À revoir : mot + forme, jamais détournés.</td></tr>
+      <tr><td>8</td><td>États et preuves</td><td>Vide, chargement, erreur prévus ; on voit qui a gardé quoi.</td></tr>
+      <tr><td>9</td><td>Cohérence DS v4</td><td>Jetons seulement ; pas de bleu ni de violet hors palette.</td></tr>
+      <tr><td>10</td><td>Mobile 390</td><td>Rien de coupé, rien sur deux lignes par accident, ordre logique.</td></tr>
+    </table>
+  </div>
+
+  <h2>Notes de départ, par groupe</h2>
+  <p class="muted">Première lecture sur captures. Chaque groupe sera noté point par point quand il sera refait, comme l’accueil ci-dessous.</p>
+  <div class="card scroll">
+    <table>
+      <tr><th>Groupe</th><th>Pages</th><th>Note</th><th>Ce qui coûte le plus</th></tr>
+      <tr><td>Accueil connecté</td><td>dashboard, karim-, lea-, sacha-first-steps</td><td class="sc ko">8</td><td>12 cartes de même poids, ~10 boutons pleins, 22 lignes « il y a 49 min ».</td></tr>
+      <tr><td>Projet</td><td>project, -team, -personal, -files, lea-project</td><td class="sc ko">10</td><td>Brief aux champs vides, 5 pastilles d’info en tête, colonne de petit texte.</td></tr>
+      <tr><td>Équipe et connexions</td><td>team, team-manage, connections, sacha-connections</td><td class="sc ko">10</td><td>Encadrés « Dites à votre agent » répétés, pastille violette, boutons gris.</td></tr>
+      <tr><td>Projets</td><td>projects, karim-, sacha-</td><td class="sc ko">11</td><td>Étiquettes coupées (« Atelier L… »), grand vide, cartes petites.</td></tr>
+      <tr><td>Documents</td><td>14 pages doc-* et lea-doc</td><td class="sc ko">11</td><td>2 boutons pleins, métadonnées lourdes, « &lt;!-- page 1 --&gt; » visible.</td></tr>
+      <tr><td>Données et réglages</td><td>exports, import, trash, settings, billing</td><td class="sc ko">11</td><td>Import : 409 mots ; corbeille : une ligne dans une page vide.</td></tr>
+      <tr><td>Réception et partages</td><td>inbox, karim-inbox, shares</td><td class="sc ko">12</td><td>Encadré bleu hors palette ; partages : une carte seule.</td></tr>
+      <tr><td>Fenêtres</td><td>7 pages dlg-*</td><td class="sc ko">12</td><td>Connecter un agent : longs blocs de texte ; encadré bleu ; violet.</td></tr>
+      <tr><td>Mémoire et recherche</td><td>memory, search</td><td class="sc ko">13</td><td>25 lignes à plat, sans regroupement ni filtre visible.</td></tr>
+      <tr><td>Erreur après mise à jour</td><td>error-update</td><td class="sc ok">16</td><td>Correct ; un seul point à revoir (texte).</td></tr>
+    </table>
+  </div>
+
+  <h2>Accueil connecté : 8 → 19</h2>
+  <div class="track">
+    <div><b>8</b><span>Actuel</span></div>
+    <div><b>16</b><span>v1 · file d’attente</span></div>
+    <div class="pass"><b>18</b><span>v2 · statuts justes</span></div>
+    <div class="pass"><b>19</b><span>v3 · mobile propre</span></div>
+  </div>
+  <div class="card scroll">
+    <table>
+      <tr><th>Point</th><th>Actuel</th><th>v1</th><th>v2</th><th>v3</th><th>Pourquoi (dernière version)</th></tr>
+      <tr><td>But clair en 3 s</td><td class="n">1</td><td class="n">2</td><td class="n">2</td><td class="n">2</td><td>« À décider » et 3 chiffres en haut.</td></tr>
+      <tr><td>Hiérarchie</td><td class="n">0</td><td class="n">2</td><td class="n">2</td><td class="n">2</td><td>Urgent d’abord, puis par projet ; activité en colonne.</td></tr>
+      <tr><td>Texte court</td><td class="n">1</td><td class="n">2</td><td class="n">2</td><td class="n">2</td><td>1 011 mots → 270. Une ligne par élément.</td></tr>
+      <tr><td>Espace, alignement</td><td class="n">1</td><td class="n">1</td><td class="n">2</td><td class="n">2</td><td>v1 : badge étiré sur toute la ligne. Corrigé.</td></tr>
+      <tr><td>Bonne forme</td><td class="n">0</td><td class="n">2</td><td class="n">2</td><td class="n">2</td><td>Liste triée, barres par projet, commandes en tableau.</td></tr>
+      <tr><td>Une action principale</td><td class="n">0</td><td class="n">2</td><td class="n">2</td><td class="n">2</td><td>~10 boutons pleins → 1, sur l’élément ouvert.</td></tr>
+      <tr><td>Statuts</td><td class="n">2</td><td class="n">1</td><td class="n">2</td><td class="n">2</td><td>v1 utilisait « En cours » pour un message. Message = type, pas statut.</td></tr>
+      <tr><td>États et preuves</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td>Logo de l’agent sur chaque ligne. Il manque l’état « rien à décider ».</td></tr>
+      <tr><td>Cohérence DS v4</td><td class="n">1</td><td class="n">2</td><td class="n">2</td><td class="n">2</td><td>Jetons seulement, statuts du DS.</td></tr>
+      <tr><td>Mobile 390</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">2</td><td>v2 : ligne « Message » cassée, badge coupé. Corrigé en v3.</td></tr>
+      <tr><th>Total</th><th class="n">8</th><th class="n">16</th><th class="n">18</th><th class="n">19</th><th>v2 passe le seuil ; v3 règle le mobile.</th></tr>
+    </table>
+  </div>
+
+  <div class="sec">
+    <figure><img src="iter/p1-dash-avant-1440.jpg" alt="Accueil actuel à 1440 px" loading="lazy"><figcaption>Actuel, haut de page (4 721 px de haut au total).</figcaption></figure>
+    <figure><img src="iter/p1-dash-v3-1440.jpg" alt="Accueil v3 à 1440 px" loading="lazy"><figcaption>v3 : 1 216 px, tout tient en un écran et demi.</figcaption></figure>
+  </div>
+  <div class="sec">
+    <figure><img class="mob" src="iter/p1-dash-avant-390.jpg" alt="Accueil actuel à 390 px" loading="lazy"><figcaption>Actuel à 390 (6 451 px).</figcaption></figure>
+    <figure><img class="mob" src="iter/p1-dash-v3-390.jpg" alt="Accueil v3 à 390 px" loading="lazy"><figcaption>v3 à 390 (2 258 px).</figcaption></figure>
+  </div>
+
+  <h2>Références (étape B)</h2>
+  <p>Sources libres, regards.design. Usage interne uniquement.</p>
+  <ul class="f">
+    <li><b>Adaptive Security, triage</b> : une file d’éléments à traiter, un score par ligne, une seule action. <a href="https://www.regards.design/sections/adaptive-security/01">Voir</a></li>
+    <li><b>Spellbook, tableau des dossiers</b> : étapes en liste, pastille « action requise » sur la ligne. <a href="https://www.regards.design/sections/ai-contract-review-amp-drafting-spellbook/03">Voir</a></li>
+    <li><b>Shadow, permissions</b> : tableau dense mais aéré, une pastille par ligne. <a href="https://www.regards.design/sections/shadow-ai-marketing-agents-for-your-whole-stack/05">Voir</a></li>
+  </ul>
+
+  <div class="next">
+    <h2>Étape suivante</h2>
+    <p>Ajouter l’état « rien à décider » à l’accueil, puis passer au groupe Projet (note de départ 10).</p>
+    <p><a href="proposition-dashboard-3.html">Ouvrir l’accueil v3</a> · <a href="proposition-dashboard-1.html">v1</a> · <a href="proposition-dashboard-2.html">v2</a></p>
+  </div>
+</main>
+</body>
+</html>

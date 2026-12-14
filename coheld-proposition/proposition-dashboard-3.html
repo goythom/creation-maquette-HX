@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Itération 5 · Proposition pour l’accueil connecté (v3)</title>
+<!-- Workflow Drive « 04 » : étape C. Même contenu que dashboard.html, autre forme. Une seule action principale. -->
+<link rel="stylesheet" href="ds/app.css">
+<script src="ds/icons.js" defer></script>
+<script src="ds/kit.js" defer></script>
+<style>
+  .mm .mm-wrap.pd { display: block; --row: 56px; }
+  .pd-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin: 8px 0 28px; }
+  .pd-head h1 { margin: 6px 0 0; }
+  .pd-count { display: flex; gap: 10px; flex-wrap: wrap; }
+  .pd-count div { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 10px 16px; min-width: 120px; }
+  .pd-count b { display: block; font: 800 28px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+  .pd-count span { font-size: 13px; color: var(--muted); }
+  .pd-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; align-items: start; }
+  .pd-h2 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 12px; }
+  .pd-h2 h2 { font: 800 22px/1.1 var(--font-display); text-transform: uppercase; margin: 0; }
+  .pd-h2 small { color: var(--muted); font-size: 13px; }
+  .pd-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 12px; }
+  .pd-tabs button { font: 600 13px var(--font-body); border: 0; border-radius: var(--radius-pill); padding: 7px 12px; background: var(--c-white); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--hairline); cursor: pointer; }
+  .pd-tabs button[aria-pressed="true"] { background: var(--c-ink); color: var(--c-white); box-shadow: none; }
+  .pd-tabs em { font-style: normal; opacity: .65; margin-left: 4px; font-variant-numeric: tabular-nums; }
+  .pd-list { background: var(--c-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-panel); overflow: hidden; }
+  .pd-grp { font: 600 12px var(--font-mono); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding: 14px 18px 6px; }
+  .pd-row { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; gap: 14px; align-items: center; min-height: var(--row); padding: 8px 18px; border-top: 1px solid var(--hairline); cursor: pointer; }
+  .pd-row:hover { background: var(--c-surface); }
+  .pd-row .t { min-width: 0; }
+  .pd-row .t b { display: block; font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pd-row .t > span { display: block; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pd-row .m { font-size: 13px; color: var(--muted); white-space: nowrap; display: flex; align-items: center; gap: 6px; }
+  .pd-row .m svg { opacity: .9; }
+  .pd-type { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .pd-type::before { content: ""; width: 9px; height: 7px; border: 1.5px solid currentColor; border-radius: 1.5px; }
+  .pd-end { padding: 14px 18px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--hairline); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .pd-end a { color: var(--ink); font-weight: 600; }
+  .pd-row .t b .pd-flag, .pd-flag { display: inline-block; font: 600 11.5px/1 var(--font-body); padding: 4px 7px; border-radius: var(--radius-pill); margin-left: 6px; color: var(--c-red-36); box-shadow: inset 0 0 0 1px currentColor; vertical-align: 1px; }
+  .pd-open { background: var(--c-surface); border-top: 1px solid var(--hairline); padding: 16px 18px 18px 144px; }
+  .pd-open blockquote { margin: 0 0 10px; font-size: 15px; line-height: 1.5; }
+  .pd-open .prov { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+  .pd-open .act { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pd-more { display: block; text-align: center; padding: 14px; font-size: 14px; font-weight: 600; border-top: 1px solid var(--hairline); color: var(--ink); text-decoration: none; }
+  .pd-side { display: grid; gap: 20px; }
+  .pd-card { background: var(--c-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-panel); padding: 18px; }
+  .pd-card h3 { font: 600 15px var(--font-body); margin: 0 0 12px; display: flex; justify-content: space-between; }
+  .pd-card h3 a { font-size: 13px; color: var(--muted); }
+  .pd-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .pd-bars li { display: grid; grid-template-columns: minmax(0, 1fr) 28px; gap: 4px 10px; font-size: 14px; }
+  .pd-bars li b { font: 600 14px var(--font-mono); text-align: right; font-variant-numeric: tabular-nums; }
+  .pd-bars i { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--c-surface-2); overflow: hidden; }
+  .pd-bars i::after { content: ''; display: block; height: 100%; width: var(--w); background: var(--c-ink); border-radius: 3px; }
+  .pd-feed { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; font-size: 14px; line-height: 1.4; }
+  .pd-feed li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; }
+  .pd-feed small { display: block; color: var(--muted); font-size: 12.5px; }
+  .pd-av { width: 28px; height: 28px; border-radius: 50%; background: var(--c-surface-2); display: grid; place-items: center; font: 600 11px var(--font-body); }
+  .pd-agent { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+  .pd-agent small { display: block; color: var(--muted); font-size: 12.5px; }
+  .pd-agent a { margin-left: auto; font-size: 13px; color: var(--muted); }
+  .pd-cmd { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 12px; font-size: 13.5px; margin: 0; }
+  .pd-cmd dt { font: 600 13px var(--font-mono); background: var(--c-surface); border-radius: var(--radius-sm); padding: 2px 6px; justify-self: start; }
+  .pd-cmd dd { margin: 0; color: var(--ink-2); }
+  @media (max-width: 900px) {
+    .pd-grid { grid-template-columns: minmax(0, 1fr); }
+    .pd-side { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .pd-count div { min-width: 0; flex: 1; }
+    .pd-row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; padding: 10px 14px; }
+    .pd-row > :first-child { grid-column: 1 / -1; }
+    .pd-row .t b { white-space: normal; }
+    .pd-head > .pd-count { flex: 1 1 100%; }
+    .pd-count div { padding: 10px 12px; }
+    .pd-count span { white-space: nowrap; font-size: 12.5px; }
+    .pd-open { padding: 14px; }
+    .pd-tabs { flex-wrap: nowrap; overflow-x: auto; margin: 0 -24px 12px; padding: 0 24px; scrollbar-width: none; }
+    .pd-tabs button { flex: none; }
+    .pd-h2 small { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="mm"><header class="mm-top" data-avatar="C" data-badge="12" data-on="/app" data-part="app-top"></header>
+<main class="mm-main"><div class="mm-wrap pd">
+
+  <div class="pd-head">
+    <div>
+      <div class="mm-eyebrow" style="text-transform:none">Mercredi 9 décembre</div>
+      <h1 class="mm-title">Bonjour Camille.</h1>
+    </div>
+    <div class="pd-count" aria-label="Résumé">
+      <div><b>12</b><span>à décider</span></div>
+      <div><b>1</b><span>en retard</span></div>
+      <div><b>22</b><span>en 7 jours</span></div>
+    </div>
+  </div>
+
+  <div class="pd-grid">
+    <section aria-labelledby="h-dec">
+      <div class="pd-h2"><h2 id="h-dec">À décider</h2><small>Un agent ne valide jamais à votre place</small></div>
+      <div class="pd-tabs" role="group" aria-label="Filtrer">
+        <button aria-pressed="true">Tout<em>12</em></button>
+        <button aria-pressed="false">À valider<em>9</em></button>
+        <button aria-pressed="false">À revoir<em>1</em></button>
+        <button aria-pressed="false">Pour vous<em>2</em></button>
+      </div>
+
+      <div class="pd-list">
+        <div class="pd-grp">Urgent</div>
+        <div class="pd-row" aria-expanded="true">
+          <span class="mm-st"><span class="mm-s mm-avalider"></span>À valider</span>
+          <div class="t"><b>Coût de l’hébergement <span class="pd-flag">Sans source</span></b><span>Fait de référence · Refonte du site</span></div>
+          <span class="m"><svg class="ag-logo" data-i="agent-claude" width="14" height="14" aria-label="Gardé par Claude"></svg>49 min</span>
+        </div>
+        <div class="pd-open">
+          <blockquote>Coût annuel estimé : 1 200 € par an.</blockquote>
+          <p class="prov"><svg class="ag-logo" data-i="agent-claude" width="14" height="14"></svg>Gardé par Claude · ajoutez une source avant de valider</p>
+          <div class="act">
+            <a class="mm-btn mm-ink mm-sm" href="doc-fact-nosource.html">Ajouter la source</a>
+            <button class="mm-btn mm-ghost mm-sm" type="button">Refuser</button>
+            <button class="mm-btn mm-ghost mm-sm" type="button">C’est dépassé</button>
+          </div>
+        </div>
+        <div class="pd-row">
+          <span class="mm-st"><span class="mm-s mm-cours"></span>En cours</span>
+          <div class="t"><b>Choisir le photographe <span class="pd-flag">En retard</span></b><span>Tâche pour vous · pour le 7 déc.</span></div>
+          <span class="m">2 j</span>
+        </div>
+        <div class="pd-row">
+          <span class="mm-st mm-revoir"><span class="mm-s mm-revoir"></span>À revoir</span>
+          <div class="t"><b>Plan de lancement.md</b><span>S’appuie sur Brief v1, Brief est en v2</span></div>
+          <span class="m"><svg class="ag-logo" data-i="agent-claude" width="14" height="14" aria-label="Gardé par Claude"></svg>49 min</span>
+        </div>
+        <div class="pd-row">
+          <span class="mm-st"><span class="mm-s mm-avalider"></span>À valider</span>
+          <div class="t"><b>Date de mise en ligne <span class="pd-flag">Contradiction</span></b><span>5 mars ou 1er mars ? · Refonte du site</span></div>
+          <span class="m"><svg class="ag-logo" data-i="agent-claude" width="14" height="14" aria-label="Gardé par Claude"></svg>49 min</span>
+        </div>
+
+        <div class="pd-grp">Refonte du site</div>
+        <div class="pd-row">
+          <span class="pd-type">Message</span>
+          <div class="t"><b>Karim vous a écrit</b><span>« Je pars sur trois pistes pour lundi. »</span></div>
+          <span class="m">49 min</span>
+        </div>
+        <div class="pd-row">
+          <span class="mm-st"><span class="mm-s mm-avalider"></span>À valider</span>
+          <div class="t"><b>Photos : prévoir deux semaines</b><span>Leçon</span></div>
+          <span class="m"><svg class="ag-logo" data-i="agent-claude" width="14" height="14" aria-label="Gardé par Claude"></svg>49 min</span>
+        </div>
+        <div class="pd-row">
+          <span class="mm-st"><span class="mm-s mm-avalider"></span>À valider</span>
+          <div class="t"><b>Faut-il un blog ?</b><span>Question</span></div>
+          <span class="m"><svg class="ag-logo" data-i="agent-claude" width="14" height="14" aria-label="Gardé par Claude"></svg>49 min</span>
+        </div>
+        <div class="pd-row">
+          <span class="mm-st"><span class="mm-s mm-avalider"></span>À valider</span>
+          <div class="t"><b>Conventions du dépôt</b><span>Règle</span></div>
+          <span class="m"><svg class="ag-logo" data-i="agent-claude" width="14" height="14" aria-label="Gardé par Claude"></svg>49 min</span>
+        </div>
+
+        <div class="pd-grp">Lancement produit</div>
+        <div class="pd-row">
+          <span class="mm-st"><span class="mm-s mm-avalider"></span>À valider</span>
+          <div class="t"><b>Prix public de la lampe Orbe</b><span>Décision · 240 € TTC</span></div>
+          <span class="m"><svg class="ag-logo" data-i="agent-claude" width="14" height="14" aria-label="Gardé par Claude"></svg>49 min</span>
+        </div>
+        <div class="pd-end"><span>3 autres, moins récents</span><a href="memory.html">Tout voir</a></div>
+      </div>
+    </section>
+
+    <aside class="pd-side">
+      <div class="pd-card">
+        <h3>Cette semaine <a href="#">Tout l’historique</a></h3>
+        <ul class="pd-bars">
+          <li>Refonte du site<b>15</b><i style="--w:100%"></i></li>
+          <li>Lancement produit<b>6</b><i style="--w:40%"></i></li>
+          <li>Catalogue 2025<b>1</b><i style="--w:7%"></i></li>
+          <li>Salon de mars<b>1</b><i style="--w:7%"></i></li>
+        </ul>
+      </div>
+      <div class="pd-card">
+        <h3>Par d’autres que vous</h3>
+        <ul class="pd-feed">
+          <li><span class="pd-av">KB</span><div>Karim a ajouté <a href="doc-document.html">Notes maquette.md</a><small>via ChatGPT · il y a 49 min</small></div></li>
+        </ul>
+      </div>
+      <div class="pd-card">
+        <div class="pd-agent"><svg class="ag-logo" data-i="agent-claude" width="20" height="20"></svg><div>Claude<small>Lit et écrit · il y a 49 min</small></div><a href="connections.html">Accès</a></div>
+      </div>
+      <div class="pd-card">
+        <h3>Dans le chat</h3>
+        <dl class="pd-cmd">
+          <dt>/lk</dt><dd>ce qui est arrivé</dd>
+          <dt>/ctx</dt><dd>où en est un projet</dd>
+          <dt>/sv</dt><dd>garder ce qui compte</dd>
+          <dt>/send</dt><dd>envoyer à quelqu’un</dd>
+          <dt>/ok</dt><dd>valider ce qui attend</dd>
+        </dl>
+      </div>
+    </aside>
+  </div>
+
+</div></main></div>
+</body>
+</html>
