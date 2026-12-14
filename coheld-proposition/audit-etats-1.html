@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit des états manquants</title>
+<link rel="stylesheet" href="ds/app.css">
+<style>
+  body { background: var(--c-surface); }
+  .au { max-width: 1120px; margin: 0 auto; padding: 48px var(--gutter) 96px; color: var(--ink); font-family: var(--font-body); }
+  .au h1 { font: var(--lettrage-graisse) 40px/1 var(--font-display); letter-spacing: 0; text-transform: var(--lettrage-casse); margin: 0 0 10px; }
+  .au h2 { font: var(--lettrage-graisse) 24px/1.1 var(--font-display); letter-spacing: 0; text-transform: var(--lettrage-casse); margin: 64px 0 6px; }
+  .au h3 { font: 600 16px/1.3 var(--font-body); margin: 0 0 10px; }
+  .au p { margin: 0 0 14px; line-height: 1.55; max-width: 760px; }
+  .au .muted { color: var(--muted); }
+  .au code { font-family: var(--font-mono); font-size: 13px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 28px 0 8px; }
+  .kpi { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 16px 18px; }
+  .kpi b { display: block; font: var(--lettrage-graisse) 32px/1 var(--font-display); letter-spacing: 0; text-transform: var(--lettrage-casse); font-variant-numeric: tabular-nums; }
+  .kpi span { color: var(--muted); font-size: 13.5px; }
+  .card { background: var(--c-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-panel); padding: 22px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); font-size: 13px; }
+  td.n { font: 600 15px var(--font-mono); white-space: nowrap; }
+  .sec { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 18px; }
+  .sec figure { margin: 0; display: grid; gap: 10px; }
+  .sec img { width: 100%; height: auto; display: block; border-radius: var(--radius); box-shadow: var(--shadow-panel); background: var(--c-white); }
+  .sec .mob { max-width: 240px; }
+  .sec figcaption { font-size: 12.5px; color: var(--muted); }
+  ul.f { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  ul.f li { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 12px 14px; line-height: 1.5; font-size: 14.5px; }
+  .t { display: inline-block; font: 600 11.5px/1 var(--font-body); padding: 4px 7px; border-radius: 999px; margin-right: 6px; vertical-align: 1px; background: var(--c-surface-2); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--hairline); }
+  .t.r1 { background: var(--c-ink); color: var(--c-white); box-shadow: none; }
+  .t.r2 { background: var(--c-white); color: var(--c-ink); box-shadow: inset 0 0 0 1.5px var(--c-ink); }
+  .t.r3 { background: var(--c-anthracite); color: var(--c-white); box-shadow: none; }
+  .keep { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .keep div { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 14px 16px; font-size: 14.5px; line-height: 1.5; }
+  .keep b { display: block; margin-bottom: 4px; }
+  .next { margin-top: 64px; }
+  @media (max-width: 860px) { .sec { grid-template-columns: 1fr; } .au h1 { font-size: 32px; } }
+  .sc { font: 600 15px var(--font-mono); white-space: nowrap; }
+  .ok { color: var(--ink); } .ko { color: var(--c-red-36); }
+  .track { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 18px 0; }
+  .track div { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 14px 16px; }
+  .track b { display: block; font: 800 30px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+  .track span { font-size: 13.5px; color: var(--muted); }
+  .track .pass { box-shadow: inset 0 0 0 2px var(--c-ink); }
+  .scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main class="au">
+  <p class="muted">Workflow Drive « 04 » · même grille, même seuil (17/20 sans 0)</p>
+  <h1>Audit des états manquants</h1>
+  <p>Écrans, e-mails et messages qui existent dans le vrai produit mais pas dans la maquette. Textes repris du code du produit ; les ajouts de la maquette sont signalés comme « à valider ».</p>
+  <div class="kpis">
+    <div class="kpi"><b>13 pages</b><span>nouvelles (lots 1 et 2)</span></div>
+    <div class="kpi"><b>0&nbsp;px</b><span>de débordement à 390 et 1280</span></div>
+    <div class="kpi"><b>≥ 18</b><span>partout</span></div>
+  </div>
+  <h2>Notes (sur 20)</h2>
+  <div class="card scroll">
+    <table>
+      <tr><th>Page</th><th>Départ</th><th>Note</th><th>Ce qui change</th><th></th></tr>
+      <tr><td>E-mail : invitation sur un projet<br><small class="muted">guests.ts</small></td><td class="sc">—</td><td class="sc">19</td><td>Rendu exact du gabarit. Titre raccourci (« Consultez le projet Refonte du site ») et sur-titre « Invitation » : à valider côté produit.</td><td><a href="proposition-mail-guest-invite-1.html">Ouvrir</a></td></tr>
+      <tr><td>E-mail : déjà un compte (Google)<br><small class="muted">password.ts</small></td><td class="sc">—</td><td class="sc">19</td><td>Texte réel. Le bouton propose d’ajouter un mot de passe, sans rien changer au compte Google.</td><td><a href="proposition-mail-account-exists-google-1.html">Ouvrir</a></td></tr>
+      <tr><td>E-mail : déjà un compte (mot de passe)<br><small class="muted">password.ts</small></td><td class="sc">—</td><td class="sc">19</td><td>Texte réel, plus court : un seul bouton, nouveau mot de passe.</td><td><a href="proposition-mail-account-exists-password-1.html">Ouvrir</a></td></tr>
+      <tr><td>E-mail : abonnement démarré<br><small class="muted">billing.ts</small></td><td class="sc">—</td><td class="sc">18</td><td>Texte réel (confirmation de la renonciation au délai de rétractation). Sur-titre « Abonnement ». Le titre reste long : il reprend le sujet.</td><td><a href="proposition-mail-billing-1.html">Ouvrir</a></td></tr>
+      <tr><td>E-mail : invitation dans une équipe<br><small class="muted">mis à jour</small></td><td class="sc">19</td><td class="sc">19</td><td>Sur-titre « Invitation » au lieu de « Compte ».</td><td><a href="proposition-mail-team-invite-2.html">Ouvrir</a></td></tr>
+      <tr><td>Lien d’inscription expiré<br><small class="muted">Login.tsx</small></td><td class="sc">—</td><td class="sc">19</td><td>Écran dédié au lieu d’un bandeau sur la connexion : on arrive d’un e-mail, l’action utile est « Recommencer l’inscription ».</td><td><a href="proposition-login-link-expired-1.html">Ouvrir</a></td></tr>
+      <tr><td>Connexion échouée<br><small class="muted">Login.tsx</small></td><td class="sc">—</td><td class="sc">19</td><td>Bandeau d’erreur du produit au-dessus des deux façons de se connecter, avec l’adresse de contact.</td><td><a href="proposition-login-failed-1.html">Ouvrir</a></td></tr>
+      <tr><td>Inscription : vérification anti-robot<br><small class="muted">SignupChallenge.tsx</small></td><td class="sc">16</td><td class="sc">18</td><td>4 états (chargement, prête, expirée, indisponible), bouton grisé tant que rien n’est vérifié. v1 : le sélecteur de la maquette recouvrait « Se connecter » et débordait sur mobile. Corrigé.</td><td><a href="proposition-signup-check-1.html">Ouvrir</a></td></tr>
+      <tr><td>Page qui n’a pas pu s’afficher<br><small class="muted">ErrorBoundary.tsx</small></td><td class="sc">—</td><td class="sc">19</td><td>Texte réel : signalé automatiquement, données non touchées. Recharger en plein, accueil en second.</td><td><a href="proposition-app-crash-1.html">Ouvrir</a></td></tr>
+      <tr><td>Projet introuvable ou sans accès<br><small class="muted">ProjectMemory.tsx</small></td><td class="sc">—</td><td class="sc">18</td><td>Phrase du produit + une piste (« demandez l’accès à la personne qui a envoyé le lien »), à valider.</td><td><a href="proposition-project-not-found-1.html">Ouvrir</a></td></tr>
+      <tr><td>Document : conflit de version<br><small class="muted">ArtifactDetail.tsx</small></td><td class="sc">15</td><td class="sc">19</td><td>v1 : alerte glissée entre le titre et les boutons, liste des versions restée à v1. Corrigé. Le produit garde le texte dans l’éditeur après un conflit ; la maquette le dit et propose « Enregistrer mon texte (v3) ».</td><td><a href="proposition-doc-conflict-1.html">Ouvrir</a></td></tr>
+      <tr><td>Abonnement : paiement qui ne s’ouvre pas<br><small class="muted">Billing.tsx</small></td><td class="sc">—</td><td class="sc">18</td><td>Erreur sous le bouton payer, « Rien n’a été payé ». Montre aussi le statut « Annulé ».</td><td><a href="proposition-billing-error-1.html">Ouvrir</a></td></tr>
+      <tr><td>Abonnement : trop de tentatives<br><small class="muted">Billing.tsx</small></td><td class="sc">—</td><td class="sc">18</td><td>Même page, message « Trop de tentatives. Réessayez dans un moment. »</td><td><a href="proposition-billing-limit-1.html">Ouvrir</a></td></tr>
+      <tr><td>Exports : import refusé<br><small class="muted">Exports.tsx</small></td><td class="sc">—</td><td class="sc">18</td><td>Phrase du produit + le nom du fichier refusé et « Rien n’a été importé ». L’erreur est sous la ligne fautive, en bas de page.</td><td><a href="proposition-import-error-1.html">Ouvrir</a></td></tr>
+    </table>
+  </div>
+  <h2>À valider pour le vrai produit</h2>
+  <ul class="f">
+    <li><span class="t r1">E-mails</span>Titres d’invitation raccourcis (équipe et projet) ; sur-titre « Invitation » ou « Abonnement » au lieu de « Compte » partout (aujourd’hui fixe dans le gabarit).</li>
+    <li><span class="t r2">Connexion</span>Lien expiré en écran dédié plutôt qu’en bandeau sur la page de connexion.</li>
+    <li><span class="t r2">Document</span>Après un conflit, deux boutons explicites : enregistrer mon texte comme nouvelle version, ou annuler ma modification.</li>
+    <li><span class="t r3">Erreurs</span>Une phrase de plus quand c’est vrai : « Rien n’a été payé », « Rien n’a été importé ».</li>
+  </ul>
+  <p class="muted" style="margin-top:24px">Reste à faire : lot 3 (états vides) et lot 4 (petits éléments d’interface). Liste complète : todo-etats-manquants.md.</p>
+</main>
+</body>
+</html>
