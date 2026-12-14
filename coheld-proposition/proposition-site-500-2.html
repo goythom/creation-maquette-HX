@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr" data-police="signaletique">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erreur du serveur · Coheld</title>
+<!-- Proposition, itération 3 v3 (2026-12-10) : connecteur pour agents, erreur « page introuvable ». Avant : copie 1:1 de « Error: page not found » (voir ../coheld/mcp-err-404.html). -->
+<!-- Police de l’accueil : Big Shoulders, Instrument Sans, Martian Mono (ds/css/polices.css). Mise en page : ds/css/connexion.css. -->
+<link rel="stylesheet" href="ds/app.css">
+<link rel="preload" href="ds/fonts/big-shoulders-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="ds/css/polices.css">
+<link rel="stylesheet" href="ds/css/connexion.css">
+<script src="ds/icons.js" defer></script>
+<script src="ds/kit.js" defer></script>
+</head>
+<body>
+<div class="cx">
+  <a class="cx-skip" href="#contenu">Aller au contenu</a>
+  <header class="cx-top"><a class="cx-brand" href="home-mix.html"><svg data-i="logo" width="22" height="22"></svg>Coheld</a></header>
+  <main class="cx-main" id="contenu">
+    <div class="cx-col">
+      <div class="cx-badge is-error"><svg data-i="rotate-ccw" width="24" height="24" aria-hidden="true"></svg></div>
+      <p class="cx-label">Erreur</p>
+      <h1>Un problème de notre côté</h1>
+      <p class="cx-lead">La page n’a pas pu s’afficher. Réessayez dans un instant.</p>
+      <button class="cx-btn is-ink cx-submit" style="display:flex;width:100%;margin-top:8px" type="button" onclick="location.reload()">Réessayer</button>
+      <a class="cx-back" href="mailto:contact@coheld.team"><svg data-i="arrow-right" width="16" height="16" aria-hidden="true"></svg>Si ça continue : contact@coheld.team</a>
+      <p class="cx-code">server_error · 500</p>
+    </div>
+  </main>
+  <footer class="cx-foot">
+    <p class="cx-trust">La mémoire de travail partagée de votre équipe.</p>
+    <div class="cx-legal"><a href="proposition-your-data-2.html">Vos données</a><a href="proposition-privacy-2.html">Confidentialité</a><a href="proposition-legal-2.html">Mentions légales</a></div>
+  </footer>
+</div>
+</body>
+</html>

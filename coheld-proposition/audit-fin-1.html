@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit des dernières pages</title>
+<link rel="stylesheet" href="ds/app.css">
+<style>
+  body { background: var(--c-surface); }
+  .au { max-width: 1120px; margin: 0 auto; padding: 48px var(--gutter) 96px; color: var(--ink); font-family: var(--font-body); }
+  .au h1 { font: var(--lettrage-graisse) 40px/1 var(--font-display); letter-spacing: 0; text-transform: var(--lettrage-casse); margin: 0 0 10px; }
+  .au h2 { font: var(--lettrage-graisse) 24px/1.1 var(--font-display); letter-spacing: 0; text-transform: var(--lettrage-casse); margin: 64px 0 6px; }
+  .au h3 { font: 600 16px/1.3 var(--font-body); margin: 0 0 10px; }
+  .au p { margin: 0 0 14px; line-height: 1.55; max-width: 760px; }
+  .au .muted { color: var(--muted); }
+  .au code { font-family: var(--font-mono); font-size: 13px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 28px 0 8px; }
+  .kpi { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 16px 18px; }
+  .kpi b { display: block; font: var(--lettrage-graisse) 32px/1 var(--font-display); letter-spacing: 0; text-transform: var(--lettrage-casse); font-variant-numeric: tabular-nums; }
+  .kpi span { color: var(--muted); font-size: 13.5px; }
+  .card { background: var(--c-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-panel); padding: 22px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); font-size: 13px; }
+  td.n { font: 600 15px var(--font-mono); white-space: nowrap; }
+  .sec { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 18px; }
+  .sec figure { margin: 0; display: grid; gap: 10px; }
+  .sec img { width: 100%; height: auto; display: block; border-radius: var(--radius); box-shadow: var(--shadow-panel); background: var(--c-white); }
+  .sec .mob { max-width: 240px; }
+  .sec figcaption { font-size: 12.5px; color: var(--muted); }
+  ul.f { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  ul.f li { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 12px 14px; line-height: 1.5; font-size: 14.5px; }
+  .t { display: inline-block; font: 600 11.5px/1 var(--font-body); padding: 4px 7px; border-radius: 999px; margin-right: 6px; vertical-align: 1px; background: var(--c-surface-2); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--hairline); }
+  .t.r1 { background: var(--c-ink); color: var(--c-white); box-shadow: none; }
+  .t.r2 { background: var(--c-white); color: var(--c-ink); box-shadow: inset 0 0 0 1.5px var(--c-ink); }
+  .t.r3 { background: var(--c-anthracite); color: var(--c-white); box-shadow: none; }
+  .keep { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .keep div { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 14px 16px; font-size: 14.5px; line-height: 1.5; }
+  .keep b { display: block; margin-bottom: 4px; }
+  .next { margin-top: 64px; }
+  @media (max-width: 860px) { .sec { grid-template-columns: 1fr; } .au h1 { font-size: 32px; } }
+  .sc { font: 600 15px var(--font-mono); white-space: nowrap; }
+  .ok { color: var(--ink); } .ko { color: var(--c-red-36); }
+  .track { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 18px 0; }
+  .track div { background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow-panel); padding: 14px 16px; }
+  .track b { display: block; font: 800 30px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+  .track span { font-size: 13.5px; color: var(--muted); }
+  .track .pass { box-shadow: inset 0 0 0 2px var(--c-ink); }
+  .scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main class="au">
+  <p class="muted">Workflow Drive « 04 » · même grille, même seuil (17/20 sans 0)</p>
+  <h1>Audit des dernières pages</h1>
+  <p>Tout ce qui restait dans le menu, plus quatre ajouts : recherche vide, 404, 500, e-mails.</p>
+  <div class="kpis">
+    <div class="kpi"><b>28 pages</b><span>notées</span></div>
+    <div class="kpi"><b>6 nouvelles</b><span>404, 500, recherche vide, 3 e-mails</span></div>
+    <div class="kpi"><b>0&nbsp;px</b><span>de débordement à 390 et 1440</span></div>
+    <div class="kpi"><b>≥ 18</b><span>partout</span></div>
+  </div>
+  <h2>Notes (sur 20)</h2>
+  <div class="card scroll">
+    <table>
+      <tr><th>Page</th><th>Départ</th><th>Note</th><th>Ce qui change</th><th></th></tr>
+      <tr><td>Connexion (8 écrans)<br><small class="muted">login … reset</small></td><td class="sc">—</td><td class="sc">19</td><td>Déjà refaits en place à l’itération connexion (14/14 sur sa grille). Notés ici : rien à refaire.</td><td><a href="login.html">Ouvrir</a></td></tr>
+      <tr><td>Administration<br><small class="muted">admin</small></td><td class="sc">—</td><td class="sc">19</td><td>Déjà refaite en place (itération propriétaire). Rien à refaire.</td><td><a href="admin.html">Ouvrir</a></td></tr>
+      <tr><td>Indicateurs d’usage<br><small class="muted">metrics</small></td><td class="sc">—</td><td class="sc">19</td><td>Déjà refaite en place (itération propriétaire). Rien à refaire.</td><td><a href="metrics.html">Ouvrir</a></td></tr>
+      <tr><td>Connecteur (9 écrans)<br><small class="muted">mcp-*</small></td><td class="sc">—</td><td class="sc">19</td><td>Notés avec les pages produit. Rien à refaire.</td><td><a href="mcp-home.html">Ouvrir</a></td></tr>
+      <tr><td>Ce qu’on entend<br><small class="muted">research</small></td><td class="sc">15</td><td class="sc">18</td><td>En-tête et pied du site public (avant : en-tête vide). Contenu inchangé ; reste long (2 000 mots).</td><td><a href="proposition-research-1.html">Ouvrir</a></td></tr>
+      <tr><td>Page introuvable<br><small class="muted">nouvelle</small></td><td class="sc">—</td><td class="sc">17 → 19</td><td>Même style que la connexion. v1 : bouton étroit, aligné à gauche. Corrigé.</td><td><a href="proposition-site-404-2.html">Ouvrir</a></td></tr>
+      <tr><td>Erreur du serveur<br><small class="muted">nouvelle</small></td><td class="sc">—</td><td class="sc">17 → 19</td><td>Réessayer en plein, contact en second.</td><td><a href="proposition-site-500-2.html">Ouvrir</a></td></tr>
+      <tr><td>Recherche : aucun résultat<br><small class="muted">nouvelle</small></td><td class="sc">—</td><td class="sc">19</td><td>État vide avec la phrase à copier pour l’agent.</td><td><a href="proposition-search-empty-1.html">Ouvrir</a></td></tr>
+      <tr><td>E-mail : confirmer l’adresse<br><small class="muted">mailTemplate.ts</small></td><td class="sc">—</td><td class="sc">19</td><td>Rendu exact du gabarit du produit, texte réel.</td><td><a href="proposition-mail-welcome-1.html">Ouvrir</a></td></tr>
+      <tr><td>E-mail : nouveau mot de passe<br><small class="muted">mailTemplate.ts</small></td><td class="sc">—</td><td class="sc">19</td><td>Rendu exact du gabarit du produit, texte réel.</td><td><a href="proposition-mail-reset-1.html">Ouvrir</a></td></tr>
+      <tr><td>E-mail : invitation dans une équipe<br><small class="muted">mailTemplate.ts</small></td><td class="sc">18</td><td class="sc">19</td><td>v1 = produit : titre de 5 lignes sur mobile. v2 propose « Rejoignez l’équipe Atelier Lumen » (l’objet ne change pas).</td><td><a href="proposition-mail-team-invite-2.html">Ouvrir</a></td></tr>
+      <tr><td>Direction artistique<br><small class="muted">brand</small></td><td class="sc">18</td><td class="sc">18</td><td>Page de référence, gardée telle quelle.</td><td><a href="brand.html">Ouvrir</a></td></tr>
+      <tr><td>Jetons et composants<br><small class="muted">ds-overview</small></td><td class="sc">18</td><td class="sc">18</td><td>Référence du système de design, gardée telle quelle.</td><td><a href="ds-overview.html">Ouvrir</a></td></tr>
+    </table>
+  </div>
+  <p class="muted" style="margin-top:12px">Non fait : pages légales en anglais. Traduire un texte juridique demande une relecture humaine ; à faire si vous le souhaitez.</p>
+</main>
+</body>
+</html>
