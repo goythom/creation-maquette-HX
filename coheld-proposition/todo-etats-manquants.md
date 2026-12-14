@@ -20,8 +20,8 @@ Méthode : même audit /20 que les autres pages (seuil 17, aucun critère à 0).
 - [x] 12. app-crash-1 — « Cette page n'a pas pu s'afficher »
 
 ## Lot 3 — États vides
-- [ ] 13. project-empty-1 · 14. memory-empty-1 · 15. projects-nomatch-1 · 16. search-type-empty-1
-- [ ] 17. shares-empty-1 · 18. inbox-empty-1 · 19. team-empty-1 · 20. exports-empty-1
+- [x] 13. project-empty-1 · 14. memory-empty-1 · 15. projects-nomatch-1 · 16. search-type-empty-1
+- [x] 17. shares-empty-1 · 18. inbox-empty-1 · 19. team-empty-1 · 20. exports-empty-1
 
 ## Lot 4 — Petits éléments d'interface
 - [ ] 21. chargement · 22. notifications · 23. menu du compte · 24. palette de commandes
