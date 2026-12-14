@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coheld</title>
+<!-- Proposition (2026-12-14) : état du vrai produit absent de la maquette, textes repris du produit. Noté dans audit-etats-1. -->
+<link rel="stylesheet" href="ds/app.css">
+<link rel="stylesheet" href="ds/produit.css">
+<script src="ds/icons.js" defer></script>
+<script src="ds/kit.js" defer></script>
+<style>.mm .mm-wrap.pp.narrow{max-width:860px}</style>
+<style>.pa-err{display:flex;gap:8px;align-items:flex-start;margin:0;padding:12px 18px 16px;color:var(--c-red-36,#8a1c1c);font-size:14px;line-height:20px}.pa-err svg{flex:none;margin-top:2px}.pa-chip{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--c-surface,#f3f2ef);font-size:12.5px;font-weight:600}</style>
+</head>
+<body>
+<div class="mm"><header class="mm-top" data-avatar="C" data-badge="12" data-on="/settings" data-part="app-top"></header>
+<main class="mm-main"><div class="mm-wrap pp narrow">
+  <p class="pp-crumb"><a href="proposition-settings-1.html">Paramètres</a> / Abonnement</p>
+  <div class="pp-head">
+    <div><h1 class="mm-title">Abonnement</h1><p>Votre formule et son paiement.</p></div>
+    
+  </div>
+  <p class="pa-test"><b>Mode test</b>Aucun vrai paiement. Carte <code>4242 4242 4242 4242</code>, date 06/32, code 123.</p>
+  <section class="pp-sec">
+    <div class="pp-h2"><h2>Atelier Lumen</h2><small>3 membres</small></div>
+    <div class="pp-card">
+      <div class="pa-row"><div><b>Abonnement Équipe</b><p>Résilié&nbsp;: choisissez une formule pour reprendre.</p></div><div class="pa-acts"><span class="pa-chip">Annulé</span></div></div>
+      <h3 class="pa-h" style="border-top:1px solid var(--hairline)">Choisir une formule</h3>
+      <div class="pa-plans" role="group" aria-label="Formule">
+        <button class="pa-plan" type="button" aria-pressed="false"><b>Solo</b><span class="p">4,99 $<small>par mois</small></span><span class="d">Une personne et tous ses agents.</span></button>
+        <button class="pa-plan" type="button" aria-pressed="true"><b>Équipe</b><span class="p">25 $<small>par membre et par mois</small></span><span class="d">Une mémoire commune pour l’équipe et ses agents.</span></button>
+      </div>
+      <div class="pa-row"><div><b>Membres</b><p>Au moins 2 : ceux déjà dans l’équipe, vous compris.</p></div><div class="pa-acts"><span class="pa-step"><button type="button" aria-label="Moins">−</button><output>3</output><button type="button" aria-label="Plus">+</button></span></div></div>
+      <div class="pa-total"><b>75 $ par mois</b><small>Taxes calculées au paiement. Paiement par Dodo Payments : Coheld ne voit jamais votre carte.</small></div>
+      <label class="pa-check"><input type="checkbox" checked><span>Je demande l’accès immédiat et renonce à mon droit de rétractation de 14 jours dès le début du service. <a href="proposition-terms-2.html#paiement">Conditions</a></span></label>
+      <div class="pa-form"><button class="mm-btn mm-ink mm-sm" type="button">Payer (test)</button><span class="pa-sub" style="padding:0">L’abonnement appartient à l’équipe : il reste actif si vous la quittez.</span></div>
+      <p class="pa-err" role="alert"><svg data-i="circle-alert" width="16" height="16" aria-hidden="true"></svg><span><b>La page de paiement n’a pas pu s’ouvrir. Réessayez.</b> Rien n’a été payé.</span></p>
+    </div>
+  </section>
+</div></main></div>
+</body>
+</html>
