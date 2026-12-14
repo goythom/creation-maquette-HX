@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coheld</title>
+<!-- Workflow Drive « 04 » : étape C. Réunit inbox.html et shares.html : Reçus / Envoyés. -->
+<link rel="stylesheet" href="ds/app.css">
+<link rel="stylesheet" href="ds/produit.css">
+<script src="ds/icons.js" defer></script>
+<script src="ds/kit.js" defer></script>
+<style>
+  .ib { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 24px; align-items: start; }
+  .ib-item { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 10px; padding: 12px 16px; border-top: 1px solid var(--hairline); align-items: start; cursor: pointer; }
+  .ib-item[aria-current="true"] { background: var(--c-surface); box-shadow: inset 3px 0 0 var(--c-ink); }
+  .ib-item b { display: block; font-size: 14.5px; }
+  .ib-item span.s { display: block; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ib-item small { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+  .ib-det { padding: 22px 24px; }
+  .ib-from { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); margin: 0 0 6px; }
+  .ib-det h2 { font: 800 26px/1.1 var(--font-display); text-transform: uppercase; margin: 0 0 18px; }
+  .ib-file { border-radius: var(--radius); box-shadow: inset 0 0 0 1px var(--hairline); overflow: hidden; margin: 0 0 18px; }
+  .ib-file header { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--hairline); flex-wrap: wrap; }
+  .ib-file header b { font-size: 15px; }
+  .ib-file header span { font-size: 13px; color: var(--muted); }
+  .ib-file pre { margin: 0; padding: 14px; font: 13.5px/1.6 var(--font-mono); background: var(--c-surface); white-space: pre-wrap; }
+  .ib-say { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px; border-radius: var(--radius); background: var(--c-surface); }
+  .ib-say q { flex: 1 1 260px; font-size: 14.5px; quotes: "« " " »"; }
+  .ib-foot { font-size: 13px; color: var(--muted); margin: 12px 0 0; }
+  .ib-thread { display: grid; gap: 10px; }
+  .ib-msg { max-width: 78%; padding: 10px 14px; border-radius: 14px; font-size: 14.5px; line-height: 1.45; background: var(--c-surface); }
+  .ib-msg.me { justify-self: end; background: var(--c-ink); color: var(--c-white); }
+  .ib-msg small { display: block; font-size: 12px; opacity: .7; margin-top: 4px; }
+  @media (max-width: 860px) { .ib { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 560px) { .ib-det { padding: 18px; } .ib-msg { max-width: 90%; } }
+</style>
+</head>
+<body>
+<div class="mm"><header class="mm-top" data-avatar="K" data-badge="11" data-on="/inbox" data-part="app-top" data-who="karim"></header>
+<main class="mm-main"><div class="mm-wrap pp">
+
+  <div class="pp-head">
+    <div><h1 class="mm-title">Réception</h1><p>Rien n’entre dans un projet sans votre accord.</p></div>
+  </div>
+  <div class="pp-tabs" role="group" aria-label="Filtrer">
+    <button aria-pressed="true">Reçus<em>2</em></button>
+    <button aria-pressed="false">Envoyés<em>1</em></button>
+  </div>
+
+  <div class="ib">
+    <div class="pp-card">
+      <div class="pp-grp"><span>À valider</span><span>1</span></div>
+      <div class="ib-item" aria-current="true">
+        <span class="pp-av">CM</span>
+        <div><b>Pour la page Réalisations</b><span class="s">Camille · 1 document · Refonte du site</span></div>
+        <small>52 min</small>
+      </div>
+      <div class="pp-grp"><span>Messages</span><span>2</span></div>
+      <div class="ib-item">
+        <span class="pp-av">CM</span>
+        <div><b>Camille Martin</b><span class="s">J’ai mis le brief à jour : l’anglais passe dès le lancement.</span><span class="s">Refonte du site · 2 messages</span></div>
+        <small>52 min</small>
+      </div>
+    </div>
+
+    <div>
+      <article class="pp-card ib-det">
+        <p class="ib-from"><span class="pp-av">CM</span>Camille Martin · il y a 52 min</p>
+        <h2>Pour la page Réalisations</h2>
+        <div class="ib-file">
+          <header><b>Fiche produit Orbe.md</b><span class="mm-st"><span class="mm-s mm-avalider"></span>À valider</span><span>v1 · figée à l’envoi</span></header>
+          <pre># Lampe Orbe
+Laiton brossé, verre soufflé. 32 cm.</pre>
+        </div>
+        <div class="ib-say">
+          <q>Ajoute les documents de Camille à mon projet Refonte du site</q>
+          <button class="mm-btn mm-ink mm-sm" type="button">Copier pour votre agent</button>
+        </div>
+        <p class="ib-foot">L’ajout crée une nouvelle version. Rien n’est écrasé, la source reste visible.</p>
+      </article>
+
+    </div>
+  </div>
+
+</div></main></div>
+</body>
+</html>
