@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr" data-police="signaletique">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Créer un compte · Coheld</title>
+<!-- Proposition (2026-12-14) : état du vrai produit absent de la maquette, textes repris du produit. Noté dans audit-etats-1. -->
+<!-- Police de l’accueil : Big Shoulders, Instrument Sans, Martian Mono (ds/css/polices.css). Mise en page : ds/css/connexion.css. -->
+<link rel="stylesheet" href="ds/app.css">
+<link rel="preload" href="ds/fonts/big-shoulders-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="ds/css/polices.css">
+<link rel="stylesheet" href="ds/css/connexion.css">
+<script src="ds/icons.js" defer></script>
+<script src="ds/kit.js" defer></script>
+<style>.ck{margin:4px 0 14px;padding:12px 14px;border-radius:12px;background:var(--c-surface,#f3f2ef)}.ck-msg{margin:0;font-size:14px;line-height:20px}.ck-msg span{display:none;align-items:center;gap:8px}.ck[data-status=loading] [data-s=loading],.ck[data-status=pending] [data-s=pending],.ck[data-status=expired] [data-s=expired],.ck[data-status=unavailable] [data-s=unavailable]{display:flex}.ck[data-status=expired] .ck-msg,.ck[data-status=unavailable] .ck-msg{color:var(--c-red-36,#8a1c1c)}.ck-retry{display:none;margin:8px 0 0 24px;padding:0;border:0;background:none;font:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:inherit}.ck[data-status=expired] .ck-retry,.ck[data-status=unavailable] .ck-retry{display:block}.ck-spin{width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:ckr .8s linear infinite}@keyframes ckr{to{transform:rotate(1turn)}}@media (prefers-reduced-motion:reduce){.ck-spin{animation:none}}.cx-submit:disabled{opacity:.45;cursor:not-allowed}.ck-demo{display:flex;flex-wrap:wrap;justify-content:center;width:max-content;max-width:100%;margin:32px auto 0;gap:4px;align-items:center;padding:4px;border-radius:18px;background:#1b1b19;color:#fff;font-size:12px}.ck-demo span{padding:0 8px;opacity:.7;white-space:nowrap}.ck-demo button{border:0;border-radius:999px;padding:6px 10px;background:none;color:inherit;font:inherit;cursor:pointer;white-space:nowrap}.ck-demo button[aria-pressed=true]{background:#fff;color:#1b1b19}</style>
+</head>
+<body>
+<div class="cx">
+  <a class="cx-skip" href="#contenu">Aller au contenu</a>
+  <header class="cx-top"><a class="cx-brand" href="home-mix.html"><svg data-i="logo" width="22" height="22"></svg>Coheld</a></header>
+  <main class="cx-main" id="contenu">
+    <div class="cx-col">
+      <p class="cx-label">Inscription</p>
+      <h1>Créer un compte</h1>
+      <p class="cx-lead">Avec Google, ou avec votre e-mail.</p>
+      <a class="cx-btn is-line cx-google" href="#"><svg data-i="auth-google" width="18" height="18" aria-hidden="true"></svg>Continuer avec Google</a>
+      <p class="cx-or">ou par e-mail</p>
+      <form class="cx-form" action="signup-sent.html">
+        <div class="cx-field"><label for="nom">Nom</label><input id="nom" name="nom" type="text" autocomplete="name" value="Karim Haddad"></div>
+        <div class="cx-field"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" value="karim@exemple.fr" required></div>
+        <div class="cx-field"><label for="password">Mot de passe</label><input id="password" name="password" type="password" autocomplete="new-password" minlength="10" value="un-long-mot-de-passe" required aria-describedby="regle"><p class="cx-hint" id="regle">10 caractères minimum.</p></div>
+        <div class="ck" data-status="expired" id="ck">
+          <p class="ck-msg" role="status">
+            <span data-s="loading"><i class="ck-spin" aria-hidden="true"></i>Chargement de la vérification anti-robot…</span>
+            <span data-s="pending"><svg data-i="check" width="16" height="16" aria-hidden="true"></svg>Vérification anti-robot prête.</span>
+            <span data-s="expired"><svg data-i="circle-alert" width="16" height="16" aria-hidden="true"></svg>La vérification anti-robot a expiré.</span>
+            <span data-s="unavailable"><svg data-i="circle-alert" width="16" height="16" aria-hidden="true"></svg>La vérification anti-robot n’a pas pu se charger.</span>
+          </p>
+          <button class="ck-retry" type="button">Réessayer la vérification</button>
+        </div>
+        <button class="cx-btn is-ink cx-submit" type="submit" id="go" disabled>Créer mon compte</button>
+      </form>
+      <p class="cx-switch">Déjà un compte ? <a href="login.html">Se connecter</a></p>
+    
+    <div class="ck-demo" role="group" aria-label="État montré (maquette)"><span>Maquette · état</span><button type="button" data-v="loading" aria-pressed="false">Chargement</button><button type="button" data-v="pending" aria-pressed="false">Prête</button><button type="button" data-v="expired" aria-pressed="true">Expirée</button><button type="button" data-v="unavailable" aria-pressed="false">Indisponible</button></div>
+    </div>
+    <script>
+    (function(){var ck=document.getElementById('ck'),go=document.getElementById('go');
+    function set(v){ck.dataset.status=v;go.disabled=v!=='pending';document.querySelectorAll('.ck-demo button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v)})}
+    document.querySelectorAll('.ck-demo button').forEach(function(b){b.onclick=function(){set(b.dataset.v)}});
+    ck.querySelector('.ck-retry').onclick=function(){set('loading');setTimeout(function(){set('pending')},900)};set('expired')})();
+    </script>
+  </main>
+  <footer class="cx-foot">
+    <p class="cx-trust"><svg data-i="lock" width="14" height="14" aria-hidden="true"></svg>Coheld ne lit ni vos e-mails, ni vos documents.</p>
+    <div class="cx-legal"><a href="proposition-terms-2.html">Conditions</a><a href="proposition-privacy-2.html">Confidentialité</a><a href="proposition-legal-2.html">Mentions légales</a><span>Une marque ASAS SEED X</span><nav class="cx-lang" aria-label="Langue"><a aria-current="true" href="login-wrong.html" lang="fr">FR</a><a href="login-wrong.html" lang="en">EN</a></nav></div>
+  </footer>
+</div>
+</body>
+</html>
