@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coheld</title>
+<!-- Droits par dossier : fenêtre Accès, portée par personne, proposition 2 (16 déc. 2026). Décision de Louis : limite par personne, pour tous les rôles ; une personne limitée ne voit rien hors de ses dossiers. -->
+<link rel="stylesheet" href="ds/app.css">
+<link rel="stylesheet" href="ds/produit.css">
+<link rel="stylesheet" href="ds/css/composants.css">
+<script src="ds/icons.js" defer></script>
+<script src="ds/kit.js" defer></script>
+<style>
+  html, body { margin: 0; height: 100%; }
+  .dl-ag { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 20px; }
+  .dl-ag button { display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: var(--radius-pill); padding: 7px 12px 7px 9px; background: var(--c-white); box-shadow: inset 0 0 0 1px var(--hairline); font: 600 13px var(--font-body); cursor: pointer; }
+  .dl-ag button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--c-ink); }
+  .dl-ag img { width: 16px; height: 16px; }
+  .dl ol { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 14px; counter-reset: s; }
+  .dl li { counter-increment: s; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 2px 12px; font-size: 14.5px; line-height: 1.45; }
+  .dl li::before { content: counter(s); grid-row: span 3; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--c-ink); color: var(--c-white); font: 700 12px var(--font-mono); }
+  .dl li small { color: var(--muted); font-size: 13px; }
+  .dl-url { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+  .dl-url code { flex: 1; min-width: 0; font: 600 13.5px var(--font-mono); background: var(--c-surface); border-radius: var(--radius); padding: 9px 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dl-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--hairline); padding-top: 16px; font-size: 13px; color: var(--muted); }
+  textarea.dl-in.mono { font: 500 13.5px/1.5 var(--font-mono); min-height: 140px; }
+  .dl-seg { display: inline-flex; background: var(--c-surface); border-radius: var(--radius); padding: 3px; margin: 0 0 16px; }
+  .dl-seg button { border: 0; background: transparent; font: 600 13px var(--font-body); padding: 7px 14px; border-radius: calc(var(--radius) - 2px); color: var(--muted); cursor: pointer; }
+  .dl-seg button[aria-pressed="true"] { background: var(--c-white); color: var(--ink); box-shadow: var(--shadow-panel); }
+  .dl-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .dl-chips button { border: 0; border-radius: var(--radius-pill); padding: 6px 11px; background: var(--c-white); box-shadow: inset 0 0 0 1px var(--hairline); font: 600 12.5px var(--font-body); color: var(--ink-2); cursor: pointer; }
+  .dl-chips button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--c-ink); color: var(--ink); }
+  .dl-drop { display: grid; place-items: center; gap: 4px; text-align: center; padding: 26px 16px; border-radius: var(--radius-lg); background: var(--c-surface); box-shadow: inset 0 0 0 1.5px var(--hairline); margin: 0 0 16px; font-size: 14px; }
+  .dl-drop small { color: var(--muted); font-size: 13px; }
+  .dl-ppl { list-style: none; margin: 0 0 16px; padding: 0; }
+  .dl-ppl li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--hairline); font-size: 14px; }
+  .dl-ppl li:first-child { border-top: 0; }
+  .dl-ppl li div { flex: 1; min-width: 0; }
+  .dl-ppl small { display: block; color: var(--muted); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; }
+  .dl-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 0 0 16px; }
+  .dl-row .dl-in { flex: 1 1 200px; }
+  .dl-row .dl-seg { margin: 0; }
+  .dl-say { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; background: var(--c-surface); border-radius: var(--radius-lg); padding: 12px 14px; margin: 0 0 12px; }
+  .dl-say q { flex: 1 1 220px; font: 600 14.5px var(--font-body); }
+  .dl-fine { margin: 0 0 16px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+  .mv-tree { list-style: none; margin: 0 0 14px; padding: 6px; border-radius: var(--radius-lg); box-shadow: inset 0 0 0 1px var(--hairline); background: var(--c-white); }
+  .dl .mv-tree li { margin: 0; display: block; }
+  .dl .mv-tree li::before { content: none; }
+  .mv-tree button { width: 100%; display: flex; align-items: center; gap: 10px; border: 0; background: transparent; padding: 9px 10px; border-radius: var(--radius); font: 600 14px var(--font-body); color: var(--ink); cursor: pointer; text-align: left; }
+  .mv-tree button:hover { background: var(--c-surface); }
+  .mv-tree button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--c-ink); }
+  .mv-tree button[disabled] { color: var(--muted); cursor: default; }
+  .mv-tree .l1 { padding-left: 34px; }
+  .mv-tree small { margin-left: auto; color: var(--muted); font: 500 12.5px var(--font-body); }
+  .mv-root { width: 22px; height: 18px; display: grid; place-items: center; color: var(--muted); }
+  .mv-new { border: 0; background: transparent; font: 600 13.5px var(--font-body); color: var(--ink); padding: 4px 0; cursor: pointer; margin: 0 0 14px; }
+  .mv-path { font: 600 13px var(--font-mono); background: var(--c-surface); border-radius: 6px; padding: 1px 6px; }
+
+  .dl .dl-ppl li { display: flex; }
+  .dl .dl-ppl li::before { content: none; }
+  .ac-scope { display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: var(--radius-pill); padding: 5px 10px; background: var(--c-white); box-shadow: inset 0 0 0 1px var(--hairline); font: 600 12.5px var(--font-body); color: var(--ink); cursor: pointer; white-space: nowrap; }
+  .ac-scope::after { content: "▾"; color: var(--muted); font-size: 11px; }
+  .ac-scope.lim { box-shadow: inset 0 0 0 1.5px var(--c-ink); }
+  .ac-opt { display: grid; grid-template-columns: 20px minmax(0,1fr); gap: 2px 10px; align-items: start; padding: 12px 14px; border-radius: var(--radius-lg); box-shadow: inset 0 0 0 1px var(--hairline); margin: 0 0 8px; cursor: pointer; font-size: 14.5px; }
+  .ac-opt[aria-checked="true"] { box-shadow: inset 0 0 0 2px var(--c-ink); }
+  .ac-opt i { grid-row: span 2; width: 16px; height: 16px; margin-top: 2px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--muted); }
+  .ac-opt[aria-checked="true"] i { box-shadow: inset 0 0 0 5px var(--c-ink); }
+  .ac-opt b { font-weight: 600; }
+  .ac-opt small { color: var(--muted); font-size: 13px; }
+  .ac-tree { list-style: none; margin: 4px 0 12px 30px; padding: 6px; border-radius: var(--radius-lg); box-shadow: inset 0 0 0 1px var(--hairline); }
+  .dl .ac-tree li { display: block; margin: 0; }
+  .dl .ac-tree li::before { content: none; }
+  .ac-tree label { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--radius); font: 600 14px var(--font-body); cursor: pointer; }
+  .ac-tree label:hover { background: var(--c-surface); }
+  .ac-tree input { width: 16px; height: 16px; accent-color: var(--c-ink); margin: 0; }
+  .ac-tree .l1 { padding-left: 36px; }
+  .ac-tree small { margin-left: auto; color: var(--muted); font: 500 12.5px var(--font-body); }
+  .ac-tree input:disabled ~ span { opacity: .6; }
+  .ac-sees { background: var(--c-surface); border-radius: var(--radius-lg); padding: 12px 14px; margin: 0 0 16px; font-size: 13.5px; line-height: 1.5; }
+  .ac-sees b { font-weight: 600; }
+</style>
+</head>
+<body>
+<iframe class="dl-bg" src="proposition-sous-dossiers-2.html" title="" tabindex="-1" aria-hidden="true"></iframe>
+<div class="dl-ov mm">
+  <div class="dl" role="dialog" aria-modal="true" aria-labelledby="dl-t">
+    <h2 id="dl-t">Accès au projet</h2>
+    <p>Ouvert à toute l’équipe Atelier Lumen. Chaque personne voit tout le projet, ou seulement les dossiers que vous choisissez.</p>
+    <ul class="dl-ppl">
+      <li><span class="pp-av">CM</span><div>Camille Martin (vous)<small>Propriétaire</small></div><span class="pp-role">Tout le projet</span></li>
+      <li><span class="pp-av">KB</span><div>Karim Benali<small>Éditeur · via l’équipe</small></div><button class="ac-scope" type="button" data-go="proposition-dlg-access-folders-1">Tout le projet</button></li>
+      <li><span class="pp-av">NR</span><div>Nina Roux<small>Éditrice · ce projet seulement</small></div><button class="ac-scope lim" type="button" data-go="proposition-dlg-access-folders-1"><svg class="vf-folder" data-i="vf-folder-2" height="13" width="16" aria-hidden="true"></svg>Maquettes</button></li>
+      <li><span class="pp-av">LC</span><div>Léa Client<small>Lectrice · ce projet seulement · jusqu’au 31 mars</small></div><button class="ac-scope lim" type="button" data-go="proposition-dlg-access-folders-1"><svg class="vf-folder" data-i="vf-folder-2" height="13" width="16" aria-hidden="true"></svg>Photos, Lancement</button></li>
+    </ul>
+    <form onsubmit="return false"><div class="dl-row" style="margin-bottom:8px"><input class="dl-in" type="email" placeholder="E-mail d’une personne" aria-label="Adresse e-mail"><div class="dl-seg" role="group" aria-label="Rôle"><button type="button" aria-pressed="false">Éditeur</button><button type="button" aria-pressed="true">Lecteur</button></div></div><div class="dl-row" style="justify-content:space-between"><span style="font-size:13.5px;color:var(--muted)">Verra : <button class="ac-scope" type="button" data-go="proposition-dlg-access-folders-1">Tout le projet</button></span><button class="mm-btn mm-ink mm-sm" type="submit">Inviter</button></div></form>
+    <p class="dl-fine">Depuis votre agent : « Donne à mon client lea@client.fr accès au dossier Lancement, en lecture ». Les fichiers privés restent privés.</p>
+    <div class="dl-act"><button class="mm-btn mm-ghost mm-sm" type="button" data-go="back">Fermer</button></div>
+  </div>
+</div>
+</body>
+</html>

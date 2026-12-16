@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coheld</title>
+<!-- Droits par dossier : vue d’une lectrice limitée à Photos et Lancement (16 déc. 2026).  Sous-dossiers, proposition 2 (après audit : bouton, colonnes, alignement) (16 déc. 2026). Référence : liste dépliable de shadow.co (flèche, contenu décalé, colonnes gardées). -->
+<link rel="stylesheet" href="ds/app.css">
+<link rel="stylesheet" href="ds/produit.css">
+<link rel="stylesheet" href="ds/css/composants.css">
+<script src="ds/icons.js" defer></script>
+<script src="ds/kit.js" defer></script>
+<style>.mm .mm-wrap.pp.narrow{max-width:860px}
+.sd-folder{cursor:pointer}.sd-folder:hover{background:var(--c-surface)}
+.sd-folder b{display:flex;align-items:center;gap:8px}
+.sd-chev{width:0;height:0;border-left:5px solid var(--muted);border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .15s}
+.sd-open .sd-chev{transform:rotate(90deg)}
+.sd-l1>b{padding-left:30px}.sd-l2>b{padding-left:60px}
+a.pa-el>b{padding-left:18px}a.sd-l1>b{padding-left:48px}a.sd-l2>b{padding-left:78px}
+a.sd-l1>b,a.sd-l2>b{font-weight:500}
+.sd-sum{font-size:12.5px;color:var(--muted)}
+@media (max-width:700px){.sd-l1>b{padding-left:16px}.sd-l2>b{padding-left:32px}a.pa-el>b{padding-left:0}a.sd-l1>b{padding-left:24px}a.sd-l2>b{padding-left:40px}}
+.sd-path{font:600 12.5px var(--font-mono);background:var(--c-surface);border:1px solid var(--hairline);border-radius:6px;padding:1px 6px}
+.pp-head .pp-acts{display:flex;gap:8px;align-items:center}
+</style>
+</head>
+<body>
+<div class="mm"><header class="mm-top" data-avatar="L" data-badge="12" data-on="/projects" data-part="app-top"></header>
+<main class="mm-main"><div class="mm-wrap pp">
+  <p class="pp-crumb"><a href="proposition-projects-2.html">Projets</a> / <a href="proposition-project-2.html">Refonte du site</a></p>
+  <div class="pp-head">
+    <div><h1 class="mm-title">Tous les éléments</h1><p>Refonte du site · vous avez accès à 2 dossiers de ce projet, en lecture.</p></div>
+    
+  </div>
+  
+  <div class="pp-grid">
+    <div class="pp-card">
+      <div class="pa-el h"><span>Élément</span><span class="t2">Type</span><span class="v">Version</span><span>Statut</span><span>Modifié</span></div>
+      <div class="pa-el sd-folder sd-l0 sd-open" role="button" aria-expanded="true"><b><span class="sd-chev" aria-hidden="true"></span><svg class="vf-folder" data-i="vf-folder-2" height="18" width="22" aria-hidden="true"></svg>Photos</b><span class="t2">Dossier · 3 éléments</span><span class="v"></span><span class="sd-sum">1 à valider</span><span class="q">il y a 50 min</span></div>
+      <div class="pa-el sd-folder sd-l1 sd-open" role="button" aria-expanded="true"><b><span class="sd-chev" aria-hidden="true"></span><svg class="vf-folder" data-i="vf-folder-2" height="18" width="22" aria-hidden="true"></svg>Devis</b><span class="t2">Dossier · 1 élément</span><span class="v"></span><span class="sd-sum"></span><span class="q">il y a 50 min</span></div>
+      <a class="pa-el sd-l2" href="proposition-doc-pdf-2.html"><b>Devis photographe.pdf</b><span class="t2">Document</span><span class="v">v1</span><span class="mm-st"><span class="mm-s mm-cours"></span>En cours</span><span class="q">il y a 50 min</span></a>
+      <a class="pa-el sd-l1" href="proposition-doc-task-2.html"><b>Choisir le photographe</b><span class="t2">Tâche</span><span class="v">v1</span><span class="mm-st"><span class="mm-s mm-cours"></span>En cours</span><span class="q">il y a 50 min</span></a>
+      <a class="pa-el sd-l1" href="proposition-doc-lesson-2.html"><b>Photos : prévoir deux semaines</b><span class="t2">Leçon</span><span class="v">v1</span><span class="mm-st"><span class="mm-s mm-avalider"></span>À valider</span><span class="q">il y a 50 min</span></a>
+      <div class="pa-el sd-folder sd-l0 " role="button" aria-expanded="false"><b><span class="sd-chev" aria-hidden="true"></span><svg class="vf-folder" data-i="vf-folder-2" height="18" width="22" aria-hidden="true"></svg>Lancement</b><span class="t2">Dossier · 3 éléments</span><span class="v"></span><span class="sd-sum"></span><span class="q">il y a 50 min</span></div>
+    </div>
+    <aside class="pp-side">
+      <div class="pp-card">
+        <h3>Votre accès</h3>
+        <dl class="pa-dl" style="grid-template-columns:minmax(0,1fr);padding:0">
+          <dt>Dossiers ouverts</dt><dd>Photos (avec Devis) · Lancement</dd>
+          <dt>Rôle</dt><dd>Lecture seule, jusqu’au 31 mars</dd>
+          <dt>Donné par</dt><dd>Camille Martin</dd>
+        </dl>
+        <p class="sd-sum" style="margin:10px 0 0">Votre agent voit les mêmes dossiers que vous, rien d’autre.</p>
+      </div>
+    </aside>
+  </div>
+</div></main></div>
+<script>document.querySelectorAll('.sd-folder').forEach(f=>f.addEventListener('click',()=>{const lvl=+f.className.match(/sd-l(\d)/)[1];const open=f.classList.toggle('sd-open');f.setAttribute('aria-expanded',open);let n=f.nextElementSibling;while(n&&+(n.className.match(/sd-l(\d)/)||[0,0])[1]>lvl){n.hidden=!open;n=n.nextElementSibling}}));</script>
+</body>
+</html>
