@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coheld</title>
+<!-- Sous-dossiers, proposition 2 (après audit : bouton, colonnes, alignement) (16 déc. 2026). Référence : liste dépliable de shadow.co (flèche, contenu décalé, colonnes gardées). -->
+<link rel="stylesheet" href="ds/app.css">
+<link rel="stylesheet" href="ds/produit.css">
+<link rel="stylesheet" href="ds/css/composants.css">
+<script src="ds/icons.js" defer></script>
+<script src="ds/kit.js" defer></script>
+<style>.mm .mm-wrap.pp.narrow{max-width:860px}
+.sd-folder{cursor:pointer}.sd-folder:hover{background:var(--c-surface)}
+.sd-folder b{display:flex;align-items:center;gap:8px}
+.sd-chev{width:0;height:0;border-left:5px solid var(--muted);border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .15s}
+.sd-open .sd-chev{transform:rotate(90deg)}
+.sd-l1>b{padding-left:30px}.sd-l2>b{padding-left:60px}
+a.pa-el>b{padding-left:18px}a.sd-l1>b{padding-left:48px}a.sd-l2>b{padding-left:78px}
+a.sd-l1>b,a.sd-l2>b{font-weight:500}
+.sd-sum{font-size:12.5px;color:var(--muted)}
+@media (max-width:700px){.sd-l1>b{padding-left:16px}.sd-l2>b{padding-left:32px}a.pa-el>b{padding-left:0}a.sd-l1>b{padding-left:24px}a.sd-l2>b{padding-left:40px}}
+.sd-path{font:600 12.5px var(--font-mono);background:var(--c-surface);border:1px solid var(--hairline);border-radius:6px;padding:1px 6px}
+.pp-head .pp-acts{display:flex;gap:8px;align-items:center}
+</style>
+</head>
+<body>
+<div class="mm"><header class="mm-top" data-avatar="C" data-badge="12" data-on="/projects" data-part="app-top"></header>
+<main class="mm-main"><div class="mm-wrap pp">
+  <p class="pp-crumb"><a href="proposition-projects-2.html">Projets</a> / <a href="proposition-project-2.html">Refonte du site</a></p>
+  <div class="pp-head">
+    <div><h1 class="mm-title">Tous les éléments</h1><p>Refonte du site · 17 éléments rangés dans 3 dossiers.</p></div>
+    <div class="pp-acts"><a class="mm-btn mm-ghost mm-sm" href="#">Nouveau dossier</a><a class="mm-btn mm-ink mm-sm" href="proposition-dlg-add-text-1.html">Ajouter</a></div>
+  </div>
+  <div class="pp-tabs" role="group" aria-label="Filtrer"><button aria-pressed="true">Tout<em>17</em></button><button aria-pressed="false">Documents<em>4</em></button><button aria-pressed="false">Règles<em>3</em></button><button aria-pressed="false">Décisions<em>2</em></button><button aria-pressed="false">Faits<em>2</em></button><button aria-pressed="false">Tâches<em>2</em></button><button aria-pressed="false">Questions<em>2</em></button><button aria-pressed="false">Brief<em>1</em></button><button aria-pressed="false">Leçons<em>1</em></button></div>
+  <div class="pp-grid">
+    <div class="pp-card">
+      <div class="pa-el h"><span>Élément</span><span class="t2">Type</span><span class="v">Version</span><span>Statut</span><span>Modifié</span></div>
+      <div class="pa-el sd-folder sd-l0 sd-open" role="button" aria-expanded="true"><b><span class="sd-chev" aria-hidden="true"></span><svg class="vf-folder" data-i="vf-folder-2" height="18" width="22" aria-hidden="true"></svg>Photos</b><span class="t2">Dossier · 3 éléments</span><span class="v"></span><span class="sd-sum">1 à valider</span><span class="q">il y a 50 min</span></div>
+      <div class="pa-el sd-folder sd-l1 sd-open" role="button" aria-expanded="true"><b><span class="sd-chev" aria-hidden="true"></span><svg class="vf-folder" data-i="vf-folder-2" height="18" width="22" aria-hidden="true"></svg>Devis</b><span class="t2">Dossier · 1 élément</span><span class="v"></span><span class="sd-sum"></span><span class="q">il y a 50 min</span></div>
+      <a class="pa-el sd-l2" href="proposition-doc-pdf-2.html"><b>Devis photographe.pdf</b><span class="t2">Document</span><span class="v">v1</span><span class="mm-st"><span class="mm-s mm-cours"></span>En cours</span><span class="q">il y a 50 min</span></a>
+      <a class="pa-el sd-l1" href="proposition-doc-task-2.html"><b>Choisir le photographe</b><span class="t2">Tâche</span><span class="v">v1</span><span class="mm-st"><span class="mm-s mm-cours"></span>En cours</span><span class="q">il y a 50 min</span></a>
+      <a class="pa-el sd-l1" href="proposition-doc-lesson-2.html"><b>Photos : prévoir deux semaines</b><span class="t2">Leçon</span><span class="v">v1</span><span class="mm-st"><span class="mm-s mm-avalider"></span>À valider</span><span class="q">il y a 50 min</span></a>
+      <div class="pa-el sd-folder sd-l0 " role="button" aria-expanded="false"><b><span class="sd-chev" aria-hidden="true"></span><svg class="vf-folder" data-i="vf-folder-2" height="18" width="22" aria-hidden="true"></svg>Maquettes</b><span class="t2">Dossier · 2 éléments</span><span class="v"></span><span class="sd-sum"></span><span class="q">il y a 50 min</span></div>
+      <div class="pa-el sd-folder sd-l0 " role="button" aria-expanded="false"><b><span class="sd-chev" aria-hidden="true"></span><svg class="vf-folder" data-i="vf-folder-2" height="18" width="22" aria-hidden="true"></svg>Lancement</b><span class="t2">Dossier · 3 éléments</span><span class="v"></span><span class="sd-sum">1 à revoir</span><span class="q">il y a 50 min</span></div>
+      <a class="pa-el sd-l0" href="proposition-doc-brief-2.html"><b>Brief</b><span class="t2">Brief</span><span class="v">v2</span><span class="mm-st"><span class="mm-s mm-cours"></span>En cours</span><span class="q">il y a 50 min</span></a>
+      <a class="pa-el sd-l0" href="proposition-doc-fact-nosource-2.html"><b>Coût de l’hébergement</b><span class="t2">Fait de référence</span><span class="v">v1</span><span class="mm-st"><span class="mm-s mm-avalider"></span>À valider</span><span class="q">il y a 50 min</span></a>
+      <a class="pa-el sd-l0" href="proposition-doc-instruction-2.html"><b>Conventions du dépôt</b><span class="t2">Règle</span><span class="v">v1</span><span class="mm-st"><span class="mm-s mm-avalider"></span>À valider</span><span class="q">il y a 50 min</span></a>
+      <a class="pa-el sd-l0" href="proposition-doc-decision-2.html"><b>Hébergeur retenu</b><span class="t2">Décision</span><span class="v">v1</span><span class="mm-st"><span class="mm-s mm-val"></span>Validé</span><span class="q">il y a 50 min</span></a>
+      <a class="pa-el sd-l0" href="proposition-doc-decision-2.html"><b>Typographie du site</b><span class="t2">Décision</span><span class="v">v1</span><span class="mm-st"><span class="mm-s mm-val"></span>Validé</span><span class="q">il y a 50 min</span></a>
+      <a class="pa-el sd-l0" href="proposition-doc-fact-2.html"><b>Budget de la refonte</b><span class="t2">Fait de référence</span><span class="v">v1</span><span class="mm-st"><span class="mm-s mm-val"></span>Validé</span><span class="q">il y a 50 min</span></a>
+      <a class="pa-el sd-l0" href="proposition-doc-instruction-2.html"><b>Ton des textes</b><span class="t2">Règle</span><span class="v">v1</span><span class="mm-st"><span class="mm-s mm-val"></span>Validé</span><span class="q">il y a 50 min</span></a>
+      <a class="pa-el sd-l0" href="proposition-doc-instruction-2.html"><b>Règles du projet</b><span class="t2">Règle</span><span class="v">v1</span><span class="mm-st"><span class="mm-s mm-val"></span>Validé</span><span class="q">il y a 50 min</span></a>
+      <a class="pa-el sd-l0" href="proposition-doc-document-2.html"><b>Arborescence.md</b><span class="t2">Document</span><span class="v">v1</span><span class="mm-st"><span class="mm-s mm-val"></span>Validé</span><span class="q">il y a 50 min</span></a>
+    </div>
+    <aside class="pp-side">
+      <div class="pp-card">
+        <h3>Ce projet</h3>
+        <dl class="pa-dl" style="grid-template-columns:minmax(0,1fr);padding:0">
+          <dt>Ouvert à l’équipe</dt><dd>Atelier Lumen · <a href="proposition-dlg-access-2.html">Accès</a></dd>
+          <dt>Dossiers</dt><dd>3, dont 1 sous-dossier</dd>
+          <dt>Dernière capture</dt><dd>il y a 50 min · Claude (Camille)</dd>
+        </dl>
+      </div>
+      <div class="pp-card">
+        <h3>Ranger</h3>
+        <p class="sd-sum" style="margin:6px 0 0">Glissez un élément sur un dossier, ou ouvrez-le et choisissez « Déplacer ». Vos agents rangent aussi : ils écrivent dans <span class="sd-path">Photos/Devis</span> comme vous.</p>
+      </div>
+      <div class="pp-card">
+        <ul class="pp-links">
+          <li><a href="proposition-exports-1.html">Exporter le projet</a></li>
+          <li><a href="proposition-trash-1.html">Corbeille</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div></main></div>
+<script>document.querySelectorAll('.sd-folder').forEach(f=>f.addEventListener('click',()=>{const lvl=+f.className.match(/sd-l(\d)/)[1];const open=f.classList.toggle('sd-open');f.setAttribute('aria-expanded',open);let n=f.nextElementSibling;while(n&&+(n.className.match(/sd-l(\d)/)||[0,0])[1]>lvl){n.hidden=!open;n=n.nextElementSibling}}));</script>
+</body>
+</html>
