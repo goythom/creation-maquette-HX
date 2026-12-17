@@ -1,6 +1,10 @@
-/* Coheld · proposition — page d'accueil (itération 1, v1).
-   Uniquement des jetons de ds/tokens.css : changer un jeton change cette page.
-   Une seule largeur de contenu, 5 tailles de texte, la couleur réservée à l'action et au prix. */
+/* ============================================================
+   Coheld — page d'accueil (« accueil mélangé », classes ld-* et mx-*)
+   Uniquement des jetons de design/tokens.css : changer un jeton change cette page.
+   Une seule largeur de contenu, 5 tailles de texte, noir et blanc, quelques touches
+   de rouge métallique (document du relais, numéros d'étapes, prix).
+   La vidéo et l'entrée du titre (.lp-rise) viennent de design/home.css.
+   ============================================================ */
 
 .ld {
   --ld-max: 1120px;
@@ -71,7 +75,7 @@
 
 /* ---------- 2 · Démonstration (balisage et vidéo inchangés) ---------- */
 .ld .lp-demo.lp-wrap { max-width: calc(var(--ld-max) + 2 * var(--ld-pad)); padding-inline: var(--ld-pad); padding-top: clamp(32px, 4vw, 48px); align-items: stretch; }
-.ld .lp-video-stage { max-width: none; }
+.ld .lp-video-stage { max-width: 640px; }
 
 /* ---------- Bandes ---------- */
 .ld-band { padding-block: var(--ld-band); }
@@ -97,7 +101,7 @@
   .ld-step-vis { border-right: 0; border-bottom: 1px solid var(--hairline); min-height: 0; }
 }
 
-/* Statuts : un symbole + un mot, jamais la couleur seule (mêmes règles que ds/css/espace.css) */
+/* Statuts : un symbole + un mot, jamais la couleur seule (mêmes règles que pages/espace/espace.css) */
 .ld .es-status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--ink-2); white-space: nowrap; flex: none; }
 .ld .es-status svg { flex: none; display: block; }
 .ld .es-status--confirmee { color: var(--ink); font-weight: 600; }
@@ -210,7 +214,7 @@
 .ld-lang a[aria-current] { background: var(--paper); color: var(--ink); box-shadow: var(--shadow-panel); }
 @media (max-width: 820px) { .ld-foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ld-foot-brand { grid-column: 1 / -1; } }
 
-/* ---------- v4 · Mise en page centrée (retour de Louis : « le texte est à gauche ») ----------
+/* ---------- v4 · Mise en page centrée (retour : « le texte est à gauche ») ----------
    Titres, chapeaux et appels à l'action au centre. Les listes, tableaux, document et cartes de prix
    gardent leur texte aligné à gauche à l'intérieur de leur bloc, pour rester faciles à lire. */
 .ld-hero { text-align: center; }
@@ -229,7 +233,7 @@
 .ld-faq .ld-head { margin-bottom: var(--sp-2); }
 .ld-final { grid-template-columns: 1fr; justify-items: center; text-align: center; }
 
-/* ---------- v4 · Sans filets (retour de Louis : « trop de lignes ») ----------
+/* ---------- v4 · Sans filets (retour : « trop de lignes ») ----------
    Plus de traits de séparation : l'espace, les fonds doux et les cartes séparent les blocs. */
 .ld-nav { border-bottom: 0; }
 .ld-agents { border-top: 0; padding-top: 0; margin-top: clamp(32px, 4vw, 48px); }
@@ -258,7 +262,7 @@
 .ld-foot-end { border-top: 0; padding-top: 0; }
 .ld-lang { box-shadow: none; background: var(--paper); }
 
-/* ---------- v4 · Noir et blanc seulement (retour de Louis : « que du blanc ou du noir ») ----------
+/* ---------- v4 · Noir et blanc seulement (retour : « que du blanc ou du noir ») ----------
    Plus de rouge ni d'orange sur cette page : boutons, prix et icônes en noir, logos d'agents en noir. */
 .ld-band.is-tint { background: var(--paper); }
 .ld-crumb { color: var(--ink-2); }
@@ -289,7 +293,7 @@
   .ld-relay-verb { font-size: 12px; }
 }
 
-/* ---------- v5 · Retours de Louis : logos d'agents en couleurs, touches de rouge métallique, liens centrés ----------
+/* ---------- v5 · logos d'agents en couleurs, touches de rouge métallique, liens centrés ----------
    Le noir et blanc reste la base ; le rouge métallique (jetons --red-metal-gradient, --c-red-metal)
    ne marque que quelques repères : le document qui passe d'un agent à l'autre, les numéros d'étapes, les prix. */
 .ld-nav-in { display: grid; grid-template-columns: 1fr auto 1fr; }
@@ -306,14 +310,14 @@
 @media (max-width: 1060px) { .ld-links { display: none; } .ld-nav-in { grid-template-columns: 1fr auto; } }
 .ld-nav .ld-brand { justify-self: start; }
 
-/* ---------- v6 · Espacements (retour de Louis : « trop grand ? ») ----------
+/* ---------- v6 · Espacements (retour : « trop grand ? ») ----------
    Un seul blanc entre deux parties : 160 px sur ordinateur, 112 px sur téléphone (2 × --ld-band).
    L'accueil et la vidéo restent collés ; même blanc avant le panneau noir et avant le pied de page. */
 .ld { --ld-band: clamp(56px, 5.6vw, 80px); }
 .ld .lp-demo.lp-wrap { padding-bottom: var(--ld-band); }
 .ld-foot { padding-top: var(--ld-band); }
 
-/* ---------- v7 · Plus compact (retour de Louis : « trop d'espace, surtout du haut jusqu'au titre ») ----------
+/* ---------- v7 · Plus compact (retour : « trop d'espace, surtout du haut jusqu'au titre ») ----------
    Haut de page → titre au minimum ; accueil resserré ; 128 px entre deux parties sur ordinateur, 96 px sur téléphone. */
 .ld { --ld-band: clamp(48px, 4.4vw, 64px); }
 .ld-hero { padding-top: clamp(20px, 2.2vw, 32px); }
@@ -333,3 +337,87 @@
 .ld-foot ul { gap: 6px; }
 .ld-final { padding: clamp(24px, 3vw, 40px); gap: var(--sp-4); }
 .ld-final .ld-head { margin-bottom: 0; }
+
+/* ---------- Polices : jeu A · Signalisation (design/typo.css), titres en capitales ---------- */
+.ld { font-family: var(--font-body); --ld-h1: clamp(30px, 4vw, 56px); --ld-h2: clamp(24px, 2.8vw, 38px); }
+/* Le logo garde sa police : c'est l'identité de Coheld. */
+.ld-brand { font-family: var(--font-logo); text-transform: none; letter-spacing: -0.02em; font-stretch: normal; }
+/* Étiquettes techniques en capitales, comme des marquages sur l'acier. */
+.ld-label, .ld-step-n, .ld-relay-verb { text-transform: var(--etiquette-casse, none); letter-spacing: var(--etiquette-approche, .02em); font-size: 12px; }
+.ld h1, .ld h2, .ld-price strong { font-weight: var(--lettrage-graisse); text-transform: var(--lettrage-casse); letter-spacing: 0; line-height: 1; }
+.ld h3 { font-weight: var(--lettrage-graisse); text-transform: var(--lettrage-casse); letter-spacing: .02em; font-size: 22px; line-height: 1.1; }
+.ld-step-n { font-family: var(--police-pochoir); font-size: 28px; font-weight: var(--lettrage-graisse); letter-spacing: 0; }
+/* Titre de l'accueil sur 3 lignes. */
+.ld-hero h1 { max-width: 9.2em; }
+/* Pied de page : petites capitales sans gras forcé (la police du texte s'arrête au demi-gras). */
+.ld-foot h2 { font-weight: 600; letter-spacing: .06em; line-height: 1.3; }
+
+/* ---------- Les quatre phrases à pastilles, en noir et blanc ---------- */
+/* Phrases à pastilles : noir et blanc, titres du jeu en service, plus petites que sur le site en ligne (56 px). */
+.mx-lines {
+  display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 1.4vw, 16px);
+  padding-block: clamp(16px, 1.6vw, 24px); /* même écart que entre les autres sections (environ 56 px avec leurs marges) */
+}
+.mx-lines p {
+  max-width: 30em; margin: 0; text-align: center; text-wrap: balance; color: var(--ink);
+  font-family: var(--font-display); font-weight: var(--lettrage-graisse); text-transform: var(--lettrage-casse);
+  font-size: clamp(22px, 2.8vw, 36px); line-height: 1.5; letter-spacing: 0;
+}
+.mx-pop {
+  display: inline-flex; align-items: center; gap: .22em;
+  margin: 0 .06em; padding: 0 .3em .02em; border-radius: .3em;
+  background: var(--c-gray-95a); box-shadow: inset 0 0 0 1px var(--hairline);
+  color: var(--ink); line-height: 1.2; white-space: nowrap; vertical-align: baseline;
+}
+.mx-pop svg { flex: none; width: .78em; height: .78em; }
+.mx-pop.is-ink { background: var(--ink); box-shadow: none; color: var(--c-white); }
+.mx-nowrap { white-space: nowrap; }
+.mx-logos {
+  display: inline-flex; align-items: center; gap: .14em;
+  margin: 0 .06em; padding: .08em .24em; border-radius: .3em;
+  background: var(--c-gray-95a); box-shadow: inset 0 0 0 1px var(--hairline); vertical-align: -.08em;
+}
+.mx-logos svg, .mx-logos img { width: .78em; height: .78em; filter: grayscale(1) contrast(1.15); }
+
+@media (max-width: 640px) {
+  .mx-lines p { line-height: 1.55; }
+}
+
+/* ---------- Barre du haut : menu « Produit » (guide, FAQ) ; liens toujours centrés sur la page ---------- */
+.ld-nav-in { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+@media (max-width: 1060px) { .ld-nav-in { grid-template-columns: minmax(0, 1fr) auto; } }
+.ld-links { align-items: center; }
+.ld-menu { position: relative; }
+.ld-menu-btn { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.ld-menu-btn:hover, .ld-menu-btn[aria-expanded='true'] { color: var(--ink); }
+.ld-menu-btn svg { transition: transform .15s ease; }
+.ld-menu-btn[aria-expanded='true'] svg { transform: rotate(180deg); }
+/* Le panneau commence collé au bouton (padding-top) pour que la souris ne le perde pas en descendant. */
+.ld-menu-panel { position: absolute; top: 100%; left: -16px; padding-top: 14px; z-index: 60; white-space: normal; }
+.ld-menu-panel[hidden] { display: none; }
+.ld-menu-panel::before { content: ''; position: absolute; inset: 14px 0 0; border-radius: 16px; background: var(--c-white); box-shadow: 0 0 0 1px rgba(27,27,25,.08), 0 12px 32px -8px rgba(27,27,25,.22); }
+.ld-menu-panel a { position: relative; display: flex; align-items: center; gap: 14px; width: 320px; padding: 12px 14px; border-radius: 12px; color: var(--ink); }
+.ld-menu-panel a:first-of-type { margin-top: 8px; } .ld-menu-panel a:last-of-type { margin-bottom: 8px; }
+.ld-menu-panel a { margin-inline: 8px; width: 344px; }
+.ld-menu-panel a:hover, .ld-menu-panel a:focus-visible { background: var(--c-surface); }
+.ld-menu-ic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--c-ink); color: var(--c-white); }
+.ld-menu-panel b { display: block; font-size: 15px; font-weight: 600; }
+.ld-menu-panel small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.35; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .ld-menu-btn svg { transition: none; } }
+/* Menu « Produit » plus compact (retour : « trop gros »). */
+.ld-menu-panel { left: -10px; padding-top: 10px; }
+.ld-menu-panel::before { inset: 10px 0 0; border-radius: 12px; }
+.ld-menu-panel a { gap: 10px; width: 284px; margin-inline: 6px; padding: 8px 10px; border-radius: 8px; }
+.ld-menu-panel a:first-of-type { margin-top: 6px; } .ld-menu-panel a:last-of-type { margin-bottom: 6px; }
+.ld-menu-ic { width: 30px; height: 30px; border-radius: 8px; }
+.ld-menu-ic svg { width: 15px; height: 15px; }
+.ld-menu-panel b { font-size: 14px; }
+.ld-menu-panel small { margin-top: 1px; font-size: 12px; }
+
+/* Cibles d’au moins 24 px de haut (WCAG 2.5.8), sans changer le dessin. */
+.ld-links a, .ld-menu-btn, .ld-login, .ld-more { display: inline-flex; align-items: center; min-height: 28px; }
+/* Titre de l’accueil en français : trois lignes voulues, chacune sans coupure ;
+   sur téléphone, la taille suit la largeur de l’écran pour que la plus longue tienne. */
+.ld-hero h1:has(.ld-h1-line) { max-width: none; }
+.ld-h1-line { display: block; white-space: nowrap; }
+@media (max-width: 700px) { .ld-hero h1:has(.ld-h1-line) { font-size: 7.6vw; } }
