@@ -8,7 +8,10 @@
    {} dans une phrase         le premier champ rempli */
 (function () {
   var un = function (s, r) { return (r || document).querySelector(s); }, tous = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
-  var voix = un('#annonce'), ici = location.pathname.split('/').pop();
+  var voix = un('#annonce');
+  /* En ligne, l'hébergeur retire « .html » des adresses : on compare toujours les noms complets. */
+  function nom(chemin) { return chemin.split('/').pop().replace(/\.html$/, '') + '.html'; }
+  var ici = nom(location.pathname);
   function annoncer(t) { voix.textContent = ''; setTimeout(function () { voix.textContent = t; }, 40); }
   function creer(tag, classe, texte) { var e = document.createElement(tag); if (classe) e.className = classe; if (texte) e.textContent = texte; return e; }
   function bouton(texte, classe, faire) { var b = creer('button', 'act court ' + (classe || ''), texte); b.type = 'button'; b.onclick = faire; return b; }
@@ -31,7 +34,7 @@
     if (!f) { f = creer('p', 'fait'); f.append(creer('span')); if (lieu.offsetParent === null) lieu = un('.textes'); var r = un('.retour', lieu); if (r) r.after(f); else lieu.prepend(f); }
     f.firstElementChild.textContent = d[0]; var a = un('a', f);
     if (/^app-[a-z0-9-]+\.html(#[\w-]+)?$/.test(d[1])) { if (!a) { a = creer('a', 'act court', 'Annuler'); f.append(a); } a.href = d[1]; }
-    try { history.replaceState(null, '', ici); } catch (e) {}
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
     annoncer(d[0]);
   }
 
@@ -139,7 +142,7 @@
   /* Une page qui contient plusieurs textes montre celui de l'adresse ; la liste le marque. */
   function ouvrir() {
     var t = tous('[data-texte]'); if (!t.length) return; var id = location.hash.slice(1), v = t.filter(function (x) { return x.dataset.texte === id; })[0] || t[0];
-    t.forEach(function (x) { x.hidden = x !== v; }); tous('.textes .txt').forEach(function (a) { if (a.hash === '#' + v.dataset.texte && a.pathname === location.pathname) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    t.forEach(function (x) { x.hidden = x !== v; }); tous('.textes .txt').forEach(function (a) { if (a.hash === '#' + v.dataset.texte && nom(a.pathname) === ici) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     document.title = un('h1', v).textContent + ' · Coheld'; scrollTo(0, 0);
   }
   addEventListener('hashchange', ouvrir);
