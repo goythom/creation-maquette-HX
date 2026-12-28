@@ -15,7 +15,7 @@ Le menu de gauche de la planche est dans `board.js` (`const groups = [...]`).
 
 ## L’application une fois connecté (`app-*.html`, 28 décembre 2026)
 
-45 écrans, en tête du menu de la planche. Ils remplacent les 42 copies `live-*` de l’application en ligne, retirées le même jour (elles restent dans l’historique, commit `e55d66a`). Les groupes « Avant : … » montrent les propositions plus anciennes.
+50 écrans, en tête du menu de la planche. Ils remplacent les 42 copies `live-*` de l’application en ligne, retirées le même jour (elles restent dans l’historique, commit `e55d66a`). Les groupes « Avant : … » montrent les propositions plus anciennes.
 
 | Pour changer… | Modifier |
 |---|---|
@@ -24,7 +24,7 @@ Le menu de gauche de la planche est dans `board.js` (`const groups = [...]`).
 | la place ou la forme d’une pièce | `ds/css/application.css` |
 | un geste : copier, dire ce qui s’est passé, annuler, demander avant, corriger un champ, filtrer, chercher | `ds/application.js` (la liste des attributs `data-…` est en haut du fichier) |
 
-Les pièces sont montrées dans `app-systeme.html`. Règles :
+Les pièces sont montrées dans `app-systeme.html`. Les règles complètes et la liste de contrôle sont dans `REGLES-ECRANS.md`. En résumé :
 
 - Fond blanc pour le travail, noir pour le menu. Le gris clair est réservé à ce qui se touche : bouton, mot réglable, champ, phrase à copier.
 - Le rouge veut dire « à vous de décider » (et, une seule fois, « effacer pour de bon »). Bouton, petite étiquette ou dossier d’équipe, jamais un bandeau.
@@ -33,7 +33,7 @@ Les pièces sont montrées dans `app-systeme.html`. Règles :
 - Un projet montre tous ses textes à gauche et celui qu’on lit à droite : on passe de l’un à l’autre en un clic. Là où l’on est, la ligne est noire. Sur téléphone (moins de 700 px), la liste d’abord, puis le texte seul.
 - Quand plusieurs choses attendent, répondre affiche la suivante. Seules les notes qu’on a écrites soi-même se valident ensemble.
 - Tout geste répond là où il a été fait, avec « Annuler ». Ce qui ne se défait pas demande avant.
-- Un champ à corriger a un contour noir et une phrase qui dit quoi faire, juste en dessous. Pas de rouge.
+- Un champ a un contour gris bien visible. À corriger, il a un contour noir et une phrase qui dit quoi faire, juste en dessous. Pas de rouge.
 - Un état n’a qu’un nom : validé, en cours, à décider, refusé, dépassé.
 - Un réglage est une phrase dont on change un mot. Un compteur à zéro ne s’affiche pas.
 

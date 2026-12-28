@@ -38,15 +38,23 @@
     annoncer(d[0]);
   }
 
-  /* Les champs : une phrase claire sous celui qui manque. */
+  /* Les champs : une phrase claire sous celui qui manque. Une adresse mal écrite se dit dès qu'on quitte le champ, jamais pendant qu'on écrit. */
+  function forme(c) {
+    var v = c.value.trim(); if (!v) return '';
+    if (c.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return 'Cette adresse n’est pas complète. Elle s’écrit comme prenom@exemple.fr.';
+    if (c.type === 'url' && !/^https:\/\/\S+\.\S+/.test(v)) return 'Cette adresse doit commencer par https://';
+    return '';
+  }
+  document.addEventListener('focusout', function (e) {
+    var c = e.target; if (!c.matches('input[type=email], input[type=url]')) return;
+    setTimeout(function () { var dit = forme(c); if (!dit || c.hasAttribute('aria-invalid') || document.activeElement === c || !c.isConnected) return; montrer(c, dit); annoncer(dit); }, 200); /* après le clic éventuel sur le bouton */
+  });
   function verifier(form) {
     var faux = null;
     tous('input, textarea', form).forEach(function (c) {
-      var v = c.type === 'file' ? c.value : c.value.trim(), dit = '';
+      var v = c.type === 'file' ? c.value : c.value.trim(), dit = forme(c);
       if (c.required && !v) dit = c.dataset.erreur || 'Ce champ est vide.';
       else if (c.dataset.exact && v !== c.dataset.exact) dit = c.dataset.erreur;
-      else if (c.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) dit = 'Cette adresse n’est pas complète. Elle s’écrit comme prenom@exemple.fr.';
-      else if (c.type === 'url' && v && !/^https:\/\/\S+\.\S+/.test(v)) dit = 'Cette adresse doit commencer par https://';
       effacer(c); if (dit) { montrer(c, dit); faux = faux || c; }
     });
     if (faux) { faux.focus(); annoncer(un('#' + faux.getAttribute('aria-describedby')).textContent); } return !faux;
@@ -112,6 +120,7 @@
   tous('select').forEach(function (s) { s.dataset.avant = s.value; });
   document.addEventListener('change', function (e) {
     var s = e.target;
+    if (s.type === 'file' && s.dataset.ajout && s.files[0]) { var l = s.closest('.depot'), n = s.files[0].name; s.value = ''; fait(l, '« ' + n + ' » ' + s.dataset.ajout, function () { l.hidden = false; s.focus(); annoncer('Annulé'); }); return; }
     if (s.type === 'file') { if (s.files[0]) { s.parentNode.firstChild.nodeValue = s.files[0].name; effacer(s); } return; }
     if (!s.matches('select')) return;
     if (s.hasAttribute('data-filtre')) { trier(); return; }
