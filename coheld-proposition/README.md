@@ -13,6 +13,29 @@ Chaque page `coheld/<nom>.html` est une copie statique d'une page du vrai site C
 
 Le menu de gauche de la planche est dans `board.js` (`const groups = [...]`).
 
+## L’application une fois connecté (`app-*.html`, 28 décembre 2026)
+
+37 écrans, en tête du menu de la planche. Ils remplacent les 42 copies `live-*` de l’application en ligne, retirées le même jour (elles restent dans l’historique, commit `e55d66a`). Les groupes « Avant : … » montrent les propositions plus anciennes.
+
+| Pour changer… | Modifier |
+|---|---|
+| une couleur, un espace, une hauteur de bouton | `ds/tokens.css` (`--composant`, `--a-decider`, `--sp-*`, `--h-court/normal/grand`) |
+| une taille ou un style de texte | `ds/css/typo.css` |
+| la place ou la forme d’une pièce | `ds/css/application.css` |
+| la copie d’une phrase, le tri d’une liste | `ds/application.js` |
+
+Les pièces sont montrées dans `app-systeme.html`. Règles :
+
+- Fond blanc pour le travail, noir pour le menu. Le gris clair est réservé à ce qui se touche : bouton, mot réglable, champ, phrase à copier.
+- Le rouge veut dire « à vous de décider » (et, une seule fois, « effacer pour de bon »). Bouton, petite étiquette ou dossier d’équipe, jamais un bandeau.
+- Une seule action forte par écran. Boutons de 36, 44 ou 52 px. Aucun texte sous 13 px.
+- On lit la chose avant d’en décider : le texte est là, les boutons sont au pied de la feuille.
+- Un réglage est une phrase dont on change un mot. Un compteur à zéro ne s’affiche pas.
+
+Où est passé le contenu des anciens écrans : la réception et ses décisions sont sur l’accueil ; la mémoire et la recherche rapide sont dans Recherche ; « Mon équipe » et « Mes connexions IA » sont dans Équipe et accès ; le menu du compte est dans Réglages ; les indicateurs sont dans Administration ; les fenêtres sont devenues des pages.
+
+Limite : quand Karim, Léa ou Sacha ouvrent un écran qui n’a pas sa propre version, c’est celui de Camille qui s’affiche.
+
 ## Où changer quoi
 
 | Pour changer… | Modifier | Effet |

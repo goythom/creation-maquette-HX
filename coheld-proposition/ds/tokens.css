@@ -222,6 +222,21 @@
   --sp-5: 24px;
   --sp-6: 32px;
   --sp-7: 40px;
+  --sp-8: 48px;
+  --sp-9: 64px;
+
+  /* Application : hauteurs des composants. Trois tailles, pas une de plus (ajouté le 2026-12-28) */
+  --h-court: 36px;   /* dans une ligne ou une phrase */
+  --h-normal: 44px;  /* bouton, champ, ligne de menu : la taille d'un doigt */
+  --h-grand: 52px;   /* la seule grande action d'un écran */
+  --radius-xs: 6px;  /* petite étiquette */
+
+  /* Application : couleurs par rôle. Le gris est toujours un composant, jamais un fond de page */
+  --composant: var(--c-surface-2);
+  --composant-survol: var(--c-gray-90a);
+  --a-decider: var(--c-red);
+  --a-decider-survol: var(--c-red-36);
+  --texte-second: var(--c-gray-35);
 
   /* Layout */
   --container: 1200px;
