@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Supprimer le compte · Coheld</title>
 <!-- Coheld · proposition : application, une fois connecté (direction validée le 2026-12-28).
-     Jetons : ds/tokens.css. Rôles de texte : ds/css/typo.css. Mise en page : ds/css/application.css. -->
+     Jetons : ds/tokens.css. Rôles de texte : ds/css/typo.css. Mise en page : ds/css/application.css. Gestes : ds/application.js. -->
 <link rel="stylesheet" href="ds/fonts.css">
 <link rel="stylesheet" href="ds/tokens.css">
 <link rel="stylesheet" href="ds/css/polices.css">
@@ -30,7 +30,7 @@
 </header>
 <main id="contenu" tabindex="-1"><div class="corps">
 <h1>Supprimer votre compte</h1><p class="dire">Votre compte et vos projets seront effacés pour de bon. Personne ne pourra les retrouver, nous non plus. Ce que vos collègues ont déjà ajouté à leurs projets reste chez eux.</p><p class="dire" style="margin-top:var(--sp-3)"><a class="lien" href="app-exporter.html">Exportez vos projets d’abord</a> si vous voulez en garder une copie.</p>
-<form class="formulaire" style="margin-top:var(--sp-6)"><label class="champ moyen"><span>Pour confirmer, tapez SUPPRIMER</span><input autocomplete="off"></label><div class="actes"><a class="act noir" href="app-reglages.html">Garder mon compte</a><button type="button" class="act rouge">Supprimer définitivement</button></div></form>
+<form class="formulaire" style="margin-top:var(--sp-6)" data-fait="Votre compte est supprimé. Vous allez être déconnecté." data-sans><label class="champ moyen"><span>Pour confirmer, tapez SUPPRIMER</span><input autocomplete="off" required data-exact="SUPPRIMER" data-erreur="Rien n’a été supprimé : tapez SUPPRIMER en majuscules pour confirmer."></label><div class="actes"><a class="act noir" href="app-reglages.html">Garder mon compte</a><button class="act rouge">Supprimer définitivement</button></div></form>
 </div></main>
 </div>
 <p id="annonce" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>

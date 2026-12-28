@@ -15,14 +15,14 @@ Le menu de gauche de la planche est dans `board.js` (`const groups = [...]`).
 
 ## L’application une fois connecté (`app-*.html`, 28 décembre 2026)
 
-37 écrans, en tête du menu de la planche. Ils remplacent les 42 copies `live-*` de l’application en ligne, retirées le même jour (elles restent dans l’historique, commit `e55d66a`). Les groupes « Avant : … » montrent les propositions plus anciennes.
+45 écrans, en tête du menu de la planche. Ils remplacent les 42 copies `live-*` de l’application en ligne, retirées le même jour (elles restent dans l’historique, commit `e55d66a`). Les groupes « Avant : … » montrent les propositions plus anciennes.
 
 | Pour changer… | Modifier |
 |---|---|
 | une couleur, un espace, une hauteur de bouton | `ds/tokens.css` (`--composant`, `--a-decider`, `--sp-*`, `--h-court/normal/grand`) |
 | une taille ou un style de texte | `ds/css/typo.css` |
 | la place ou la forme d’une pièce | `ds/css/application.css` |
-| la copie d’une phrase, le tri d’une liste | `ds/application.js` |
+| un geste : copier, dire ce qui s’est passé, annuler, demander avant, corriger un champ, filtrer, chercher | `ds/application.js` (la liste des attributs `data-…` est en haut du fichier) |
 
 Les pièces sont montrées dans `app-systeme.html`. Règles :
 
@@ -30,11 +30,16 @@ Les pièces sont montrées dans `app-systeme.html`. Règles :
 - Le rouge veut dire « à vous de décider » (et, une seule fois, « effacer pour de bon »). Bouton, petite étiquette ou dossier d’équipe, jamais un bandeau.
 - Une seule action forte par écran. Boutons de 36, 44 ou 52 px. Aucun texte sous 13 px.
 - On lit la chose avant d’en décider : le texte est là, les boutons sont au pied de la feuille.
+- Un projet montre tous ses textes à gauche et celui qu’on lit à droite : on passe de l’un à l’autre en un clic. Là où l’on est, la ligne est noire. Sur téléphone (moins de 700 px), la liste d’abord, puis le texte seul.
+- Quand plusieurs choses attendent, répondre affiche la suivante. Seules les notes qu’on a écrites soi-même se valident ensemble.
+- Tout geste répond là où il a été fait, avec « Annuler ». Ce qui ne se défait pas demande avant.
+- Un champ à corriger a un contour noir et une phrase qui dit quoi faire, juste en dessous. Pas de rouge.
+- Un état n’a qu’un nom : validé, en cours, à décider, refusé, dépassé.
 - Un réglage est une phrase dont on change un mot. Un compteur à zéro ne s’affiche pas.
 
-Où est passé le contenu des anciens écrans : la réception et ses décisions sont sur l’accueil ; la mémoire et la recherche rapide sont dans Recherche ; « Mon équipe » et « Mes connexions IA » sont dans Équipe et accès ; le menu du compte est dans Réglages ; les indicateurs sont dans Administration ; les fenêtres sont devenues des pages.
+Où est passé le contenu des anciens écrans : la réception et ses décisions sont sur l’accueil ; la page des fichiers d’un projet est la liste du projet lui-même ; la mémoire et la recherche rapide sont dans Recherche ; « Mon équipe » et « Mes connexions IA » sont dans Équipe et accès ; le menu du compte est dans Réglages ; les indicateurs sont dans Administration ; les fenêtres sont devenues des pages.
 
-Limite : quand Karim, Léa ou Sacha ouvrent un écran qui n’a pas sa propre version, c’est celui de Camille qui s’affiche.
+Limite : Karim et Léa ont leur accueil, leur projet et leurs textes. Équipe, Recherche et Réglages montrent encore ceux de Camille.
 
 ## Où changer quoi
 

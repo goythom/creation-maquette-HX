@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Exporter · Coheld</title>
 <!-- Coheld · proposition : application, une fois connecté (direction validée le 2026-12-28).
-     Jetons : ds/tokens.css. Rôles de texte : ds/css/typo.css. Mise en page : ds/css/application.css. -->
+     Jetons : ds/tokens.css. Rôles de texte : ds/css/typo.css. Mise en page : ds/css/application.css. Gestes : ds/application.js. -->
 <link rel="stylesheet" href="ds/fonts.css">
 <link rel="stylesheet" href="ds/tokens.css">
 <link rel="stylesheet" href="ds/css/polices.css">
@@ -30,7 +30,7 @@
 </header>
 <main id="contenu" tabindex="-1"><div class="corps">
 <h1>Exporter</h1><p class="dire">Vos projets vous appartiennent. Téléchargez-les quand vous voulez, dans un format que tout agent sait lire.</p>
-<div class="fiches"><section><h2>Télécharger</h2><div class="r"><p class="dire"><select class="regle" aria-label="Projet"><option>Refonte du site</option><option>Salon de mars</option><option>Tous vos projets</option></select> en <select class="regle" aria-label="Format"><option>dossier complet (.zip)</option><option>JSON</option><option>Markdown</option></select></p><button type="button" class="act noir">Télécharger</button><details><summary>Ce que contient le dossier complet</summary><ul class="points"><li>La dernière version de chaque texte</li><li>Les fichiers d’origine (PDF, images, tableurs), toutes versions</li><li>Chaque ancienne version des textes</li><li>Un fichier LISEZMOI pour s’y retrouver, et tout le reste en JSON avec les empreintes SHA-256</li></ul></details></div></section>
+<div class="fiches"><section><h2>Télécharger</h2><div class="r"><p class="dire"><select data-muet class="regle" aria-label="Projet"><option>Refonte du site</option><option>Salon de mars</option><option>Tous vos projets</option></select> en <select data-muet class="regle" aria-label="Format"><option>dossier complet (.zip)</option><option>JSON</option><option>Markdown</option></select></p><button type="button" class="act noir" data-fait="Le téléchargement est prêt." data-sans>Télécharger</button><details><summary>Ce que contient le dossier complet</summary><ul class="points"><li>La dernière version de chaque texte</li><li>Les fichiers d’origine (PDF, images, tableurs), toutes versions</li><li>Chaque ancienne version des textes</li><li>Un fichier LISEZMOI pour s’y retrouver, et tout le reste en JSON avec les empreintes SHA-256</li></ul></details></div></section>
 <section><h2>Garder une copie à jour</h2><div class="r"><p class="dire">Avec un agent qui écrit des fichiers (Claude Code, Cursor, Codex), dites <button type="button" class="phrase seule" title="Copier">Sauvegarde Coheld dans ce dossier</button></p><p class="petit sec">Il vous proposera de la refaire chaque semaine. Coheld ne fait pas encore de sauvegarde planifiée.</p></div></section></div>
 </div></main>
 </div>

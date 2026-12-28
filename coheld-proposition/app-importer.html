@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reprendre des notes existantes · Coheld</title>
 <!-- Coheld · proposition : application, une fois connecté (direction validée le 2026-12-28).
-     Jetons : ds/tokens.css. Rôles de texte : ds/css/typo.css. Mise en page : ds/css/application.css. -->
+     Jetons : ds/tokens.css. Rôles de texte : ds/css/typo.css. Mise en page : ds/css/application.css. Gestes : ds/application.js. -->
 <link rel="stylesheet" href="ds/fonts.css">
 <link rel="stylesheet" href="ds/tokens.css">
 <link rel="stylesheet" href="ds/css/polices.css">
@@ -29,11 +29,11 @@
 <div class="bas"><a class="mot" href="app-reglages.html" aria-current="page">Réglages<small class="calme">Camille Martin</small></a></div>
 </header>
 <main id="contenu" tabindex="-1"><div class="corps">
-<h1>Ne repartez pas de zéro</h1><p class="dire">Votre agent lit vos notes, vous montre ce qu’il en tire, puis le met dans Coheld. Tout arrive « à décider » : rien ne fait foi sans vous.</p>
+<h1>Ne repartez pas de zéro</h1><p class="dire">Votre agent lit vos notes, vous montre ce qu’il en tire, puis le met dans Coheld. Tout arrive « à décider » : rien n’est validé sans vous.</p>
 <div class="fiches"><section><div><h2>Un fichier pour agents</h2><p>AGENTS.md, CLAUDE.md, README</p></div><div class="r"><p class="dire">Ouvrez une conversation où votre agent voit le fichier, ou joignez-le, puis dites <button type="button" class="phrase seule" title="Copier">Importe mon AGENTS.md dans le projet Site</button></p><p class="petit sec">Il propose ensuite de remplacer ce qui est repris par un court renvoi vers Coheld, pour éviter deux versions qui divergent. Les commandes et les chemins restent dans le fichier.</p></div></section>
 <section><div><h2>Un dossier de notes</h2><p>Obsidian, Notion exporté, Markdown</p></div><div class="r"><p class="dire">Dites <button type="button" class="phrase seule" title="Copier">Mets mon dossier Obsidian Studio dans Coheld, projet Studio. Garde les décisions, les faits et les consignes, laisse le reste.</button></p><p class="petit sec">Il laisse de côté ce qui est personnel, les mots de passe et les doublons.</p></div></section>
 <section><div><h2>La mémoire d’un autre assistant</h2><p>ChatGPT, Claude, Gemini</p></div><div class="r"><p class="dire">Demandez-lui la liste de ce qu’il sait de votre travail, avec ce texte :</p><button type="button" class="act" data-copier="Fais la liste de tout ce que tu sais de mon travail : mes projets, mon entreprise ou mon équipe, mes clients, les décisions prises et leur raison, les chiffres et dates de référence, mes consignes de style et de format, les tâches en cours. Laisse de côté ma vie privée et tout ce qui n'a pas de rapport avec le travail. Réponds en Markdown, une section par projet, une ligne par élément, en indiquant pour chacun s'il s'agit d'une consigne, d'un fait, d'une décision, d'une tâche ou d'une question, et sa date si tu la connais. N'invente rien : si tu n'es pas sûr, écris « (incertain) ».">Copier le texte à lui donner</button><p class="dire">Collez sa réponse dans votre agent relié à Coheld, et dites <button type="button" class="phrase seule" title="Copier">Importe ça dans Coheld, projet Site</button></p></div></section>
-<section><h2>Un export Coheld</h2><div class="r"><p class="dire">Un .zip ou un .json sorti de Coheld devient un nouveau projet, avec toutes ses versions. Rien d’existant n’est modifié.</p><label class="act depot">Choisir le fichier exporté<input type="file"></label></div></section></div>
+<section><h2>Un export Coheld</h2><div class="r"><p class="dire">Un .zip ou un .json sorti de Coheld devient un nouveau projet, avec toutes ses versions. Rien d’existant n’est modifié.</p><form class="formulaire" action="app-projets.html" data-dit="Le projet est repris de votre export."><label class="act depot">Choisir le fichier exporté<input type="file" required data-erreur="Choisissez d’abord le fichier exporté."></label><button class="act noir">Reprendre ce projet</button></form></div></section></div>
 </div></main>
 </div>
 <p id="annonce" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>

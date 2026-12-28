@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Administration · Coheld</title>
 <!-- Coheld · proposition : application, une fois connecté (direction validée le 2026-12-28). Réunit « Administration » et « Indicateurs d’usage ». Les zéros sont dits en une phrase.
-     Jetons : ds/tokens.css. Rôles de texte : ds/css/typo.css. Mise en page : ds/css/application.css. -->
+     Jetons : ds/tokens.css. Rôles de texte : ds/css/typo.css. Mise en page : ds/css/application.css. Gestes : ds/application.js. -->
 <link rel="stylesheet" href="ds/fonts.css">
 <link rel="stylesheet" href="ds/tokens.css">
 <link rel="stylesheet" href="ds/css/polices.css">
@@ -33,7 +33,7 @@
 <div class="fiches"><section><h2>À faire</h2><div class="r"><p class="dire">Deux services ne sont pas encore mesurés : la consommation de Cloudflare et les e-mails de Brevo.</p><details><summary>Les brancher</summary><ul class="points"><li>Cloudflare : ajoutez au projet Pages les secrets CF_ANALYTICS_TOKEN (lecture seule) et CF_ACCOUNT_ID</li><li>Brevo : ajoutez la clé Brevo pour compter les envois</li></ul></details></div></section>
 <section><div><h2>L’usage</h2><p>* Total depuis la connexion de chaque agent</p></div><div class="defile" tabindex="0" role="group" aria-label="Tableau d’usage"><table class="nombre"><thead><tr><th>Sans les comptes de démonstration</th><th>7 jours</th><th>30 jours</th></tr></thead><tbody><tr><td>Comptes créés</td><td>4</td><td>4</td></tr><tr><td>Comptes actifs avec un agent</td><td>2</td><td>2</td></tr><tr><td>Équipes créées</td><td>1</td><td>1</td></tr><tr><td>Équipes avec deux agents ou plus</td><td>1</td><td>1</td></tr><tr><td>Lectures par les agents *</td><td>54</td><td>54</td></tr><tr><td>Ajouts par les agents *</td><td>21</td><td>21</td></tr></tbody></table></div></section>
 <section><h2>L’argent</h2><p class="dire">Aucun abonnement pour l’instant, donc ni revenu ni résiliation à montrer.</p></section>
-<section><h2>Ce qui est gardé</h2><p class="dire">1 équipe, 2 projets, 10 documents.</p></section>
+<section><h2>Ce qui est gardé</h2><p class="dire">1 équipe, 2 projets, 27 textes.</p></section>
 <section><h2>Les erreurs</h2><p class="dire">Aucune ces sept derniers jours. Elles sont gardées 30 jours : page, code et message, jamais de contenu.</p></section>
 <section><div><h2>Les limites gratuites</h2><p>Relevées le 8 décembre 2026</p></div><div class="defile" tabindex="0" role="group" aria-label="Limites des services"><table class="nombre"><thead><tr><th>Service</th><th>Limite</th></tr></thead><tbody><tr><td>Site et connecteur, requêtes</td><td>100 000 par jour</td></tr><tr><td>Base de données, lignes lues</td><td>5 000 000 par jour</td></tr><tr><td>Base de données, lignes écrites</td><td>100 000 par jour</td></tr><tr><td>Taille de la base</td><td>500 Mo</td></tr><tr><td>Connexions des agents, écritures</td><td>1 000 par jour</td></tr><tr><td>Connexions des agents, lectures</td><td>100 000 par jour</td></tr><tr><td>Fichiers stockés</td><td>10 Go</td></tr><tr><td>E-mails</td><td>300 par jour</td></tr></tbody></table></div></section></div>
 </div></main>
