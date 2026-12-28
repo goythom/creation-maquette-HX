@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="fr" data-police="signaletique">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coheld</title>
+<!-- Coheld · proposition : nouvelle page d'accueil, itération 2. Image validée le 2026-12-28.
+     Jetons : ds/tokens.css. Rôles de texte : ds/css/typo.css. Composants : ds/css/landing.css. Mise en page : ds/css/accueil2.css.
+     Fonds de page en blanc, noir et rouge seulement ; le gris reste dans les composants. -->
+<link rel="stylesheet" href="ds/app.css">
+<link rel="stylesheet" href="ds/css/landing.css">
+<link rel="preload" href="ds/fonts/big-shoulders-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="ds/css/polices.css">
+<link rel="stylesheet" href="ds/css/accueil2.css">
+<script src="ds/icons.js" defer></script>
+<script src="ds/kit.js" defer></script>
+</head>
+<body>
+<!--page-->
+<div class="lp ld a2">
+<a class="lp-skip" href="#contenu">Aller au contenu</a>
+
+<header class="ld-nav">
+  <div class="ld-wrap ld-nav-in">
+    <a class="ld-brand" href="proposition-accueil-2.html"><svg data-i="logo" width="24" height="24"></svg>Coheld</a>
+    <nav class="ld-links" aria-label="Sections">
+      <a href="#comment">Comment ça marche</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#questions">Questions</a>
+    </nav>
+    <div class="ld-nav-end"><a class="ld-login" href="login.html">Se connecter</a></div>
+  </div>
+</header>
+
+<main id="contenu">
+
+  <!-- 1 · Premier écran -->
+  <section class="ld-wrap a2-hero" aria-labelledby="titre">
+    <div class="a2-hero-txt">
+      <h1 id="titre"><span>Gagnez 5 heures</span> <span>par semaine à ne plus</span> <span>réexpliquer vos projets</span> <span>à l’IA.</span></h1>
+      <p class="ld-lede"><b>Coheld est la mémoire commune de votre équipe et de vos agents IA.</b> Un collègue reprend votre projet en 1,5 minute, avec tout le contexte.</p>
+      <div class="a2-act"><a class="ld-btn is-ink" href="signup.html">Créer mon espace</a><p>14 jours gratuits, sans carte bancaire</p></div>
+      <div class="a2-avec"><span>Avec</span><span class="ld-agent"><svg data-i="agent-claude"></svg>Claude</span><span class="ld-agent"><img alt="" src="ds/img/agents/chatgpt.svg">ChatGPT</span><span class="ld-agent"><img alt="" src="ds/img/agents/gemini.svg">Gemini</span><span>et 3 autres</span></div>
+    </div>
+    <div class="a2-face">
+      <article class="a2-panneau is-sans">
+        <p class="a2-panneau-nom">Sans Coheld, chaque nouvelle conversation</p>
+        <p class="a2-long">Alors, je te réexplique. On refait le site d’un client. Le brief a changé la semaine dernière, je te recolle la dernière version, enfin je crois que c’est la dernière. On avait parlé de trois offres, mais Camille a tranché, il n’y en a plus qu’une. Non, sans engagement, je te l’ai déjà dit hier, mais c’était dans une autre conversation. Le ton, c’est vouvoiement partout. Karim s’occupe des textes, il utilise ChatGPT, donc il faudra tout lui réexpliquer aussi. Ah, et ne touche pas à la page d’accueil, elle est validée. Je te remets aussi les couleurs, et la liste de ce qui reste à faire. Pour les tarifs, regarde le fichier que je t’avais donné, tu ne l’as plus&nbsp;? Attends, je le cherche. Voilà. Donc on reprend depuis le début. Le client veut un site simple, en noir et blanc, avec une seule action par écran</p>
+      </article>
+      <article class="a2-panneau is-avec">
+        <p class="a2-panneau-nom"><svg data-i="logo" width="18" height="18"></svg>Avec Coheld</p>
+        <strong>« Reprends<br>le projet Refonte. »</strong>
+        <p class="a2-texte">Brief lu, décision de Camille lue, deux tâches ouvertes. Votre agent continue.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 2 · Comment ça marche. L'animation remplacera .a2-anim : 16:9 sur ordinateur, 4:5 sur téléphone. -->
+  <section class="ld-band" id="comment" aria-labelledby="t-comment">
+    <div class="ld-wrap">
+      <h2 id="t-comment">Un dossier. Toute l’équipe. N’importe quel agent.</h2>
+      <div class="a2-anim"><h3>Espace pour l’animation</h3><p class="a2-legende">Format large (16:9) sur ordinateur, vertical (4:5) sur téléphone</p></div>
+      <div class="a2-trois">
+        <div><h3>Vous parlez à votre agent</h3><p class="a2-texte">Rien à ranger, rien à recopier. Il garde le brief au bon endroit.</p></div>
+        <div><h3>Vous validez</h3><p class="a2-texte">Ce que vous validez fait foi. Chaque version est gardée, rien n’est écrasé.</p></div>
+        <div><h3>Votre collègue reprend</h3><p class="a2-texte">Il ouvre son agent, et il sait déjà où en est le projet.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · Messages publics (sources : page « Ce qu'on entend »). Ce ne sont pas des avis de clients. -->
+  <section class="ld-band" aria-labelledby="t-mots">
+    <div class="ld-wrap a2-mots">
+      <div>
+        <h2 id="t-mots">Vous n’êtes pas seul à tout réexpliquer.</h2>
+        <p class="a2-legende">Messages publics de personnes qui décrivent le problème. Ce ne sont pas des avis de clients. <a class="a2-lien" href="proposition-research-1.html">Lire les 21 sources</a></p>
+      </div>
+      <div class="a2-fil">
+        <figure><blockquote>Tu tapes les mêmes instructions à Claude au début de CHAQUE conversation.</blockquote><figcaption class="a2-legende">Sur X, 47 j’aime</figcaption></figure>
+        <figure class="is-d"><blockquote>Le jour où on pourra dire à notre Claude de parler au Claude d’une autre personne…</blockquote><figcaption class="a2-legende">Sur X, 117 j’aime, 40 réponses</figcaption></figure>
+        <figure><blockquote>Comment peuvent-ils savoir quelle info prévaut sur l’autre ?</blockquote><figcaption class="a2-legende">Sur X</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Brancher son agent -->
+  <section class="ld-band" id="installer" aria-labelledby="t-installer">
+    <div class="ld-wrap">
+      <div class="a2-brancher">
+        <div>
+          <h2 id="t-installer">Une adresse à coller, et c’est branché.</h2>
+          <p class="a2-chapo">Créez votre compte avec Google, ajoutez cette adresse aux connecteurs de votre agent, puis parlez-lui normalement. Rien à installer.</p>
+        </div>
+        <div class="ld-copy"><code>https://mcp.coheld.team/mcp</code><button type="button" aria-label="Copier l’adresse" data-copy="https://mcp.coheld.team/mcp"><svg data-i="copy" width="14" height="14"></svg><span>Copier</span></button></div>
+      </div>
+      <ul class="a2-agents" aria-label="Agents compatibles">
+        <li><span class="ld-agent"><svg data-i="agent-claude"></svg>Claude</span><small class="a2-legende">Compatible</small></li>
+        <li><span class="ld-agent"><img alt="" src="ds/img/agents/codex.svg">Codex</span><small class="a2-legende">Compatible</small></li>
+        <li><span class="ld-agent"><img alt="" src="ds/img/agents/gemini.svg">Gemini</span><small class="a2-legende">Compatible</small></li>
+        <li><span class="ld-agent"><img alt="" src="ds/img/agents/chatgpt.svg">ChatGPT</span><small class="a2-legende">Offre Business</small></li>
+        <li><span class="ld-agent"><svg data-i="agent-perplexity"></svg>Perplexity</span><small class="a2-legende">Pro ou Enterprise</small></li>
+        <li><span class="ld-agent"><img alt="" src="ds/img/agents/grok.svg">Grok</span><small class="a2-legende">Offre payante</small></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5 · Vos fichiers, sur fond noir -->
+  <section class="ld-band is-noir" id="donnees" aria-labelledby="t-donnees">
+    <div class="ld-wrap ld-proof">
+      <div>
+        <h2 id="t-donnees">Vos fichiers restent à vous.</h2>
+        <dl class="a2-faits">
+          <div><dt>Lisibles</dt><dd class="a2-texte">Du texte simple, que vous et vos agents pouvez ouvrir.</dd></div>
+          <div><dt>Versionnés</dt><dd class="a2-texte">Chaque enregistrement crée une version.</dd></div>
+          <div><dt>Partagés</dt><dd class="a2-texte">Rien ne part chez quelqu’un sans votre accord.</dd></div>
+          <div><dt>Exportables</dt><dd class="a2-texte">Un projet ou tout l’espace, à tout moment.</dd></div>
+        </dl>
+      </div>
+      <figure class="ld-doc">
+          <div class="ld-doc-top">
+            <svg data-i="file-text" width="16" height="16"></svg><span class="ld-name">brief.md</span><span class="ld-v">v2</span>
+            <span class="es-status es-status--confirmee"><svg data-i="es-status-confirmee" width="12" height="12"></svg><span>Validé</span></span>
+          </div>
+          <div class="ld-doc-meta">Projet Refonte · gardé par Camille dans Claude</div>
+          <div class="ld-doc-body">
+            <p><b># Brief — refonte du site</b></p>
+            <p><b>## Objectif</b></p>
+            <p>Clarifier la promesse en une phrase.</p>
+            <p>- Noir et blanc, formes arrondies</p>
+            <p>- Une seule action par écran</p>
+          </div>
+          <figcaption class="ld-doc-foot"><img alt="" src="ds/img/agents/chatgpt.svg">Repris par Karim dans ChatGPT<span class="ld-label" style="margin-left:auto">Scénario illustré · noms fictifs</span></figcaption>
+        </figure>
+    </div>
+  </section>
+
+  <!-- 6 · Tarifs -->
+  <section class="ld-band" id="tarifs" aria-labelledby="t-tarifs">
+    <div class="ld-wrap a2-prix">
+      <div>
+        <h2 id="t-tarifs">Un prix simple.</h2>
+        <p class="a2-chapo"><b>14 jours gratuits, sans carte bancaire.</b> Puis le prix de l’offre choisie, résiliable à tout moment.</p>
+        <p class="a2-chapo">Vous gardez vos abonnements&nbsp;IA ; Coheld ne facture que la mémoire commune.</p>
+        <p class="a2-legende">Prix en dollars américains, taxes comprises.</p>
+      </div>
+      <div class="ld-plans">
+        <article class="ld-plan">
+          <div class="ld-plan-top"><h3>Solo</h3><p>Pour une personne et tous ses agents.</p></div>
+          <div class="ld-price"><strong>4,99 $</strong><span>par mois</span></div>
+          <ul class="ld-checks">
+            <li><svg data-i="check" width="14" height="14"></svg>Une mémoire pour tous vos agents</li>
+            <li><svg data-i="check" width="14" height="14"></svg>Import de votre AGENTS.md ou de vos notes</li>
+            <li><svg data-i="check" width="14" height="14"></svg>Versions, historique et corbeille</li>
+            <li><svg data-i="check" width="14" height="14"></svg>Export complet à tout moment</li>
+            <li><svg data-i="check" width="14" height="14"></svg>Un projet partagé, jusqu’à 3 personnes</li>
+          </ul>
+          <a class="ld-btn is-line" href="signup.html">Commencer seul</a>
+        </article>
+        <article class="ld-plan">
+          <div class="ld-plan-top"><h3>Équipe</h3><p>Pour une équipe qui partage ses projets.</p></div>
+          <div class="ld-price"><strong>9,99 $</strong><span>par membre et par mois, 2 minimum</span></div>
+          <ul class="ld-checks">
+            <li><svg data-i="check" width="14" height="14"></svg>Tout le Solo, pour chaque membre</li>
+            <li><svg data-i="check" width="14" height="14"></svg>Autant de projets partagés que nécessaire</li>
+            <li><svg data-i="check" width="14" height="14"></svg>Projets et règles de l’équipe</li>
+            <li><svg data-i="check" width="14" height="14"></svg>Validation humaine : le validé fait foi</li>
+            <li><svg data-i="check" width="14" height="14"></svg>Accès par agent, retrait immédiat</li>
+          </ul>
+          <a class="ld-btn is-line" href="signup.html">Créer l’espace d’équipe</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · Questions : même composant que le site en ligne -->
+  <section class="ld-band" id="questions" aria-labelledby="t-questions">
+    <div class="ld-wrap ld-faq">
+      <div class="ld-head"><h2 id="t-questions">Questions</h2></div>
+      <div>
+        <details open><summary>Mes collègues utilisent un autre agent. Ça marche ?<svg data-i="plus" width="16" height="16"></svg></summary><p>Oui. Vous dans Claude, un collègue dans ChatGPT : vous partagez la même mémoire.</p></details>
+        <details><summary>J’ai déjà un AGENTS.md ou un CLAUDE.md. Je repars de zéro ?<svg data-i="plus" width="16" height="16"></svg></summary><p>Non. Votre agent l’importe dans un projet et vous montre le découpage avant.</p></details>
+        <details><summary>Qui peut voir mes documents ?<svg data-i="plus" width="16" height="16"></svg></summary><p>Les membres de l’équipe voient ses projets. Vos projets personnels restent privés.</p></details>
+        <details><summary>Mon agent se souvient d’autre chose. Qui a raison ?<svg data-i="plus" width="16" height="16"></svg></summary><p>Ce qui est Validé dans Coheld fait foi. En cas de doute, l’agent vous demande.</p></details>
+        <details><summary>Comment retirer l’accès à un agent ?<svg data-i="plus" width="16" height="16"></svg></summary><p>Sur le site, dans Mes connexions IA. L’agent ne lit plus rien, tout de suite.</p></details>
+        <details><summary>Que se passe-t-il après les 14 jours ?<svg data-i="plus" width="16" height="16"></svg></summary><p>Vous choisissez une offre, ou vous arrêtez. Vos données sont conservées et vous pouvez les exporter.</p></details>
+        <p class="a2-texte a2-aide"><a class="a2-lien" href="proposition-faq-2.html">Toutes les questions</a> ou écrivez à <a class="a2-lien" href="mailto:contact@coheld.team">contact@coheld.team</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · Dernier appel : le dossier rouge -->
+  <section class="ld-band" aria-labelledby="t-final">
+    <div class="ld-wrap">
+      <div class="a2-dossier">
+        <svg viewBox="0 0 296 72" aria-hidden="true"><path d="M0 20A20 20 0 0 1 20 0h226a26 26 0 0 1 19 8l31 34v30H0z"/></svg>
+        <span class="a2-dossier-dos" aria-hidden="true"></span>
+        <span class="a2-dossier-feuille" aria-hidden="true"></span>
+        <div class="ld-final">
+          <div class="ld-final-txt"><h2 id="t-final">Ne repartez plus de zéro.</h2><p>Votre prochain agent saura déjà où en est le projet.</p></div>
+          <div class="a2-act"><a class="ld-btn is-white" href="signup.html">Créer mon espace</a><p>14 jours gratuits, sans carte bancaire</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ld-foot">
+  <div class="ld-wrap">
+    <div class="ld-foot-grid">
+      <div class="ld-foot-brand">
+        <span class="ld-brand"><svg data-i="logo" width="20" height="20"></svg>Coheld</span>
+        <p>Une marque ASAS SEED X</p>
+      </div>
+      <nav aria-labelledby="f-produit"><h2 id="f-produit">Produit</h2><ul><li><a href="#comment">Comment ça marche</a></li><li><a href="#tarifs">Tarifs</a></li><li><a href="proposition-guide-2.html">Guide de démarrage</a></li><li><a href="proposition-faq-2.html">FAQ</a></li></ul></nav>
+      <nav aria-labelledby="f-donnees"><h2 id="f-donnees">Vos données</h2><ul><li><a href="proposition-your-data-2.html">Vos données</a></li><li><a href="proposition-privacy-2.html">Confidentialité</a></li><li><a href="proposition-terms-2.html">Conditions</a></li><li><a href="proposition-legal-2.html">Mentions légales</a></li></ul></nav>
+      <nav aria-labelledby="f-coheld"><h2 id="f-coheld">Coheld</h2><ul><li><a href="proposition-research-1.html">Ce qu’on entend</a></li><li><a href="#">llms.txt</a></li><li><a href="mailto:contact@coheld.team">Contact</a></li><li><a href="login.html">Se connecter</a></li></ul></nav>
+    </div>
+    <div class="ld-foot-end">
+      <span>© 2026 ASAS SEED X</span>
+      <nav class="ld-lang" aria-label="Langue"><a aria-current="true" href="proposition-accueil-2.html" lang="fr">FR</a><a href="home-mix-en.html" lang="en">EN</a></nav>
+    </div>
+  </div>
+</footer>
+<ul class="toast-viewport"></ul>
+</div>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.querySelector('span');
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function () {
+      t.textContent = 'Copié';
+      setTimeout(function () { t.textContent = 'Copier'; }, 1600);
+    }).catch(function () {});
+  });
+});
+</script>
+<!--/page-->
+</body>
+</html>

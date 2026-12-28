@@ -1,0 +1,113 @@
+/* Accueil, itération 2 (page validée en image le 2026-12-28).
+   Uniquement de la mise en page, posée sur ds/css/landing.css : couleurs, arrondis, ombres et espacements viennent de
+   ds/tokens.css, les polices et les tailles des rôles de ds/css/typo.css.
+   Règles de cette page : fonds de page en blanc, noir et rouge seulement ; le gris reste dans les composants
+   (message, bulles, FAQ, espace de l'animation) ; ni traits au-dessus des colonnes, ni gros numéros. */
+
+.a2 { --ld-band: clamp(36px, 4vw, 56px); --a2-gap: clamp(32px, 5vw, 72px); background: var(--paper); }
+.a2 .ld-nav { border-bottom: 0; }
+.a2 .ld-band { border: 0; }
+.a2 .ld-band.is-noir { margin-block: var(--sp-6); padding-block: clamp(48px, 5.6vw, 80px); background: var(--c-black); color: var(--c-white); }
+
+/* Textes : chaque rôle vient de typo.css. */
+.a2 main h2 { font-size: var(--t-titre-page-size); line-height: var(--t-titre-page-leading); max-width: 15em; }
+.a2 main .is-noir h2 { color: var(--c-white); }
+.a2 .a2-chapo { margin-top: var(--sp-4); font-size: var(--t-chapo-size); line-height: var(--t-chapo-leading); color: var(--ink-2); max-width: 34em; text-wrap: pretty; }
+.a2 .a2-chapo b { color: var(--ink); font-weight: 600; }
+.a2 .a2-texte { font-size: var(--t-texte-size); line-height: var(--t-texte-leading); color: var(--ink-2); text-wrap: pretty; }
+.a2 .a2-legende { font-size: var(--t-legende-size); line-height: var(--t-legende-leading); color: var(--muted); }
+.a2 .a2-lien { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Bouton principal et sa condition */
+.a2-act { display: grid; gap: var(--sp-3); justify-items: start; }
+.a2 .a2-act p { font-size: var(--t-interface-size); line-height: var(--t-interface-leading); color: var(--muted); }
+
+/* 1 · Premier écran : sans Coheld, avec Coheld */
+.a2-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 4vw, 56px); padding-block: clamp(24px, 3.6vw, 52px) var(--sp-6); }
+.a2-hero-txt { display: grid; gap: clamp(20px, 2vw, 28px); align-content: start; padding-top: clamp(0px, 2vw, 28px); }
+.a2 h1 { font-size: var(--t-affiche-size); line-height: var(--t-affiche-leading); }
+.a2 h1 span { display: block; white-space: nowrap; }
+.a2 .ld-lede b { color: var(--ink); font-weight: 600; }
+.a2-avec { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-5); font-size: var(--t-interface-size); color: var(--ink-2); }
+.a2-avec > span:first-child { color: var(--muted); }
+.a2-face { display: grid; gap: var(--sp-4); align-content: start; }
+.a2-panneau { position: relative; overflow: hidden; padding: clamp(20px, 2vw, 28px); border-radius: var(--radius-lg); }
+.a2 .a2-panneau-nom { display: flex; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-3); font-size: var(--t-intitule-size); line-height: var(--t-intitule-leading); font-weight: 600; }
+.a2-panneau.is-sans { height: 384px; background: var(--c-surface-2); color: var(--muted); }
+.a2 .is-sans .a2-long { font-size: var(--t-texte-size); line-height: var(--t-texte-leading); }
+.a2-panneau.is-sans::after { content: ''; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(transparent, var(--c-surface-2) 88%); }
+.a2-panneau.is-avec { background: var(--c-black); color: var(--c-white); }
+.a2 .is-avec .a2-panneau-nom { color: var(--c-gray-78); }
+.a2-panneau strong { display: block; font-family: var(--police-lettrage); font-weight: var(--lettrage-graisse); text-transform: var(--lettrage-casse); font-size: var(--t-titre-section-size); line-height: var(--t-titre-section-leading); }
+.a2 .is-avec .a2-texte { margin-top: var(--sp-3); color: var(--c-gray-86); }
+
+/* 2 · Comment ça marche : espace réservé à l'animation (16:9 sur ordinateur, 4:5 sur téléphone, formats du storyboard) */
+.a2-anim { display: grid; place-content: center; justify-items: center; gap: var(--sp-2); margin-top: var(--sp-7); padding: var(--sp-5); aspect-ratio: 16 / 9; border-radius: var(--radius-lg); background: var(--c-surface-2); text-align: center; }
+.a2-trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5) var(--sp-7); margin-top: var(--sp-6); }
+.a2-trois h3 { margin-bottom: var(--sp-2); }
+
+/* 3 · Messages publics */
+.a2-mots { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: var(--sp-6) var(--a2-gap); align-items: start; }
+.a2 .a2-mots p.a2-legende { margin-top: var(--sp-5); }
+.a2-fil { display: grid; gap: var(--sp-5); }
+.a2-fil figure { display: grid; gap: var(--sp-2); max-width: 30em; margin: 0; }
+.a2-fil figure.is-d { justify-self: end; } .a2-fil .is-d figcaption { text-align: right; }
+.a2-fil blockquote { margin: 0; padding: var(--sp-4) var(--sp-5); border-radius: var(--radius-lg); background: var(--c-surface-2); color: var(--ink); font-size: var(--t-chapo-size); line-height: var(--t-chapo-leading); }
+.a2-fil .is-d blockquote { background: var(--c-black); color: var(--c-white); }
+.a2-fil figcaption { padding-inline: var(--sp-5); }
+
+/* 4 · Brancher son agent */
+.a2-brancher { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--sp-5) var(--a2-gap); align-items: end; }
+.a2-brancher .ld-copy { display: flex; justify-content: space-between; max-width: none; margin: 0; padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-5); border-radius: var(--radius-lg); background: var(--paper); box-shadow: var(--shadow-float); }
+.a2-agents { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-5); margin: var(--sp-7) 0 0; padding: 0; list-style: none; }
+.a2-agents li { display: grid; gap: var(--sp-1); }
+.a2-agents .ld-agent { font-size: var(--t-intitule-size); font-weight: 600; color: var(--ink); }
+.a2-agents small { padding-left: calc(18px + var(--sp-2)); }
+
+/* 5 · Vos fichiers */
+.a2-faits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5) var(--sp-7); margin: var(--sp-7) 0 0; }
+.a2-faits dt { margin-bottom: var(--sp-1); font-size: var(--t-intitule-size); line-height: var(--t-intitule-leading); font-weight: 600; }
+.a2 .a2-faits dd { margin: 0; color: var(--c-gray-78); }
+.a2 .is-noir .ld-proof { align-items: center; }
+.a2 .is-noir .ld-doc { color: var(--ink); margin: 0; }
+
+/* 6 · Tarifs */
+.a2-prix { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: var(--sp-6) clamp(32px, 4vw, 56px); align-items: start; }
+.a2 .a2-prix .a2-legende { margin-top: var(--sp-5); }
+.a2-prix .ld-plan { padding: clamp(20px, 2vw, 28px); }
+
+/* 7 · Questions : le composant de la page en ligne, sans changement */
+.a2 main .ld-faq h2 { text-align: center; }
+.a2 .a2-aide { margin-top: var(--sp-5); text-align: center; }
+
+/* 8 · Dernier appel : dossier d'équipe en verre rouge */
+.a2-dossier { position: relative; padding-top: 68px; }
+.a2-dossier > svg { position: absolute; left: 0; top: 0; width: 296px; height: 72px; fill: var(--c-red-30); }
+.a2-dossier-dos { position: absolute; inset: 32px 0 50%; border-radius: var(--radius-lg); background: var(--c-red-30); }
+.a2-dossier-feuille { position: absolute; inset: 46px var(--sp-6) 50%; border-radius: var(--radius); background: var(--paper); }
+.a2 .a2-dossier .ld-final { position: relative; min-height: 330px; padding: clamp(24px, 4vw, 56px); grid-template-columns: minmax(0, 1fr) auto; justify-items: stretch; text-align: left; background: var(--glass-red-gradient); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--c-white) 45%, transparent); }
+.a2 main .a2-dossier h2 { max-width: 8em; color: var(--c-white); font-size: var(--t-chiffre-size); }
+.a2 .a2-dossier p { color: var(--c-white); }
+.a2-dossier .a2-act { justify-items: end; }
+.a2 .a2-dossier .ld-final-txt p { margin-top: var(--sp-4); font-size: var(--t-chapo-size); }
+
+/* Pied de page sur fond blanc */
+.a2 .ld-foot { padding-block: var(--sp-7) var(--sp-5); background: var(--paper); }
+
+/* Tablette et téléphone */
+@media (max-width: 860px) {
+  .a2-hero, .a2-mots, .a2-brancher, .a2-prix { grid-template-columns: minmax(0, 1fr); }
+  .a2-hero-txt { padding-top: 0; }
+  .a2 h1 { font-size: clamp(28px, 9vw, 56px); }
+  .a2-panneau.is-sans { height: 300px; }
+  .a2-trois { grid-template-columns: minmax(0, 1fr); }
+  .a2-agents { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+}
+@media (max-width: 640px) {
+  .a2 main h2 { font-size: clamp(28px, 7.6vw, 36px); }
+  .a2-anim { aspect-ratio: 4 / 5; }
+  .a2-dossier .a2-act { justify-items: start; }
+  .a2-fil figure { max-width: 92%; }
+  .a2-faits { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .a2 .a2-dossier .ld-final { grid-template-columns: minmax(0, 1fr); align-content: end; }
+}
