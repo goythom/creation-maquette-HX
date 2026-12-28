@@ -8,11 +8,13 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--c-white); color: var(--ink); font: 400 var(--t-texte-size)/var(--t-texte-leading) var(--police-interface); font-variant-ligatures: no-common-ligatures; }
+body { margin: 0; background: var(--c-white); color: var(--ink); font: 400 var(--t-interface-size)/1.5 var(--police-interface); font-variant-ligatures: no-common-ligatures; }
 h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; border: 0; }
 ul, ol { list-style: none; }
-/* Dans l'application, cinq tailles et pas une de plus : 14 pour une mention, 16 pour lire et agir, 22, titre de feuille, titre d'écran. 13 était petit, et l'œil ne distingue pas 15 de 16. Trois graisses : 400, 600, 800. */
-:root { --t-legende-size: 14px; --t-chapo-size: var(--t-texte-size); --t-interface-size: var(--t-texte-size); --t-intitule-size: var(--t-texte-size); --t-bouton-size: var(--t-texte-size); --lecture: 34em; /* environ 65 signes par ligne */ --calage: 2px; /* la police est dessinée un peu haut : seul écart hors échelle */ --bord-champ: var(--c-gray-53); /* 3,5:1 sur blanc : on voit où écrire */ }
+/* Dans l'application, cinq tailles : 14 pour naviguer et agir, 16 pour lire un texte de la mémoire, 18 titre de partie, 22 titre de feuille, 28 titre d'écran. Un outil se parcourt : il s'écrit plus petit qu'une page qu'on lit.
+   Pour distinguer deux textes de 14, on change la graisse ou le gris, pas la taille. Trois graisses : 400, 600, 800. */
+:root { --t-legende-size: 14px; --t-chapo-size: 14px; --t-interface-size: 14px; --t-intitule-size: 14px; --t-bouton-size: 14px; --t-champ-size: 14px; --t-titre-bloc-size: 18px; --t-titre-section-size: 22px; --t-titre-page-size: 28px; --t-titre-page-leading: 1.05;
+  --h-court: 32px; --h-normal: 40px; --h-grand: 44px; --barre: 216px; --lecture: 34em; /* environ 65 signes par ligne */ --calage: 2px; /* la police est dessinée un peu haut : seul écart hors échelle */ --bord-champ: var(--c-gray-53); /* 3,5:1 sur blanc : on voit où écrire */ }
 a, button, select, input, textarea { color: inherit; font: inherit; letter-spacing: inherit; }
 button { border: 0; background: none; padding: 0; cursor: pointer; text-align: left; }
 b { font-weight: 600; }
@@ -26,26 +28,21 @@ h1 { font: var(--lettrage-graisse) var(--t-titre-page-size)/var(--t-titre-page-l
 h2 { font: var(--lettrage-graisse) var(--t-titre-bloc-size)/var(--t-titre-bloc-leading) var(--police-lettrage); text-transform: var(--lettrage-casse); letter-spacing: var(--t-titre-bloc-tracking); }
 
 /* ---------- La charpente ---------- */
-.ap { display: grid; grid-template-columns: 256px minmax(0, 1fr); min-height: 100vh; background: linear-gradient(90deg, var(--c-ink) 256px, var(--c-white) 256px); }
+.ap { display: grid; grid-template-columns: var(--barre) minmax(0, 1fr); min-height: 100vh; background: linear-gradient(90deg, var(--c-ink) var(--barre), var(--c-white) var(--barre)); }
 
-/* Votre côté : ce qui attend, puis vos dossiers. Il ne bouge pas quand le travail change. */
+/* Votre côté : cinq onglets, toujours tous visibles. Les projets et leurs dossiers sont dans la page, jamais ici : il peut y en avoir cent. */
 .cote { position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; padding: var(--sp-5) 0 var(--sp-5) var(--sp-5); color: var(--c-white); }
-.marque { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--h-normal); font: 600 20px/1 var(--police-logo); letter-spacing: -.02em; text-decoration: none; }
+.marque { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--h-normal); font: 600 18px/1 var(--police-logo); letter-spacing: -.02em; text-decoration: none; }
 .cote nav { display: grid; gap: var(--sp-1); margin-top: var(--sp-6); }
-.mot { display: block; margin-left: calc(var(--sp-3) * -1); padding: var(--sp-3); border-radius: var(--radius-sm) 0 0 var(--radius-sm); font: var(--lettrage-graisse) var(--t-titre-bloc-size)/1 var(--police-lettrage); text-transform: var(--lettrage-casse); letter-spacing: var(--t-titre-bloc-tracking); text-decoration: none; }
-.mot small { display: block; width: max-content; margin-top: var(--sp-1); font: 600 var(--t-legende-size)/1.2 var(--police-interface); letter-spacing: 0; text-transform: none; }
-.mot small.attente { background: var(--a-decider); color: var(--c-white); border-radius: var(--radius-xs); padding: var(--sp-1) var(--sp-2); }
-.mot small.calme { font-weight: 400; }
-.cote ul { margin: 0 0 var(--sp-2); }
-.cote li a { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--h-normal); margin-left: calc(var(--sp-3) * -1); padding: var(--sp-2) var(--sp-3); border-radius: var(--radius-sm) 0 0 var(--radius-sm); font-size: var(--t-intitule-size); line-height: 1.3; text-decoration: none; }
-.cote li svg { width: 24px; height: 20px; flex: none; }
+.mot { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); min-height: var(--h-normal); margin-left: calc(var(--sp-3) * -1); padding: var(--calage) var(--sp-3) 0; border-radius: var(--radius-sm) 0 0 var(--radius-sm); font: 600 var(--t-intitule-size)/1.3 var(--police-interface); text-decoration: none; } .mot .ordi { white-space: pre; margin-right: auto; margin-left: calc(var(--sp-2) * -1); }
+.mot small { font: 600 var(--t-legende-size)/1.2 var(--police-interface); }
+.mot small.attente { background: var(--a-decider); color: var(--c-white); border-radius: var(--radius-xs); padding: calc(var(--sp-1) + 1px) var(--sp-2) 3px; }
+.mot:has(.calme) { display: grid; align-content: center; justify-content: start; gap: 0; padding-block: var(--sp-2); } .mot small.calme { font-weight: 400; overflow-wrap: anywhere; }
 .cote [aria-current] { background: var(--c-white); color: var(--ink); }
-.cote li [aria-current] { font-weight: 600; }
 .cote a:not([aria-current]):not(.marque):hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .cote .bas { margin-top: auto; padding-top: var(--sp-5); }
-.cote .bas .mot { margin-top: 0; }
 
-main { min-width: 0; padding: var(--sp-8) var(--sp-9) var(--sp-9); outline: none; }
+main { min-width: 0; padding: var(--sp-7) var(--sp-8) var(--sp-9); outline: none; }
 .corps { max-width: 1040px; }
 
 /* ---------- Le texte ---------- */
@@ -53,7 +50,7 @@ main { min-width: 0; padding: var(--sp-8) var(--sp-9) var(--sp-9); outline: none
 .dire a, .lien { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
 .dire a:hover, .lien:hover { text-decoration-thickness: 2px; text-decoration-color: currentColor; }
 .dire { text-wrap: pretty; } .dire > .lien:last-child { white-space: nowrap; }
-h1 + .dire { margin-top: var(--sp-4); }
+h1 + .dire { margin-top: var(--sp-3); }
 main p { max-width: 36em; } .actes, .entete, .montrer { max-width: none !important; }
 .sec { color: var(--texte-second); }
 .petit { font-size: var(--t-interface-size); line-height: 1.5; }
@@ -70,7 +67,7 @@ main p { max-width: 36em; } .actes, .entete, .montrer { max-width: none !importa
 .act.court { min-height: var(--h-court); padding-inline: var(--sp-3); }
 .actes { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
 /* Une phrase à dire à son agent : la phrase est le bouton, un clic la copie. */
-.phrase { padding: var(--sp-1) var(--sp-2); border-radius: var(--radius-sm); background: var(--composant); font: 400 var(--t-intitule-size)/1.4 var(--police-donnee); }
+.phrase { color: var(--ink); padding: var(--sp-1) var(--sp-2); border-radius: var(--radius-sm); background: var(--composant); font: 400 var(--t-intitule-size)/1.4 var(--police-donnee); }
 /* Une phrase entière prend sa propre ligne, à la hauteur d'un doigt. */
 .phrase.seule { display: block; width: fit-content; max-width: 100%; min-height: var(--h-normal); margin-top: var(--sp-2); padding: var(--sp-3); }
 .phrase:hover { background: var(--composant-survol); }
@@ -80,18 +77,18 @@ main p { max-width: 36em; } .actes, .entete, .montrer { max-width: none !importa
 .regle:hover { background-color: var(--composant-survol); }
 /* Champ : sa largeur annonce la longueur attendue. */
 .champ { display: grid; gap: var(--sp-2); justify-items: start; } .champ > span { font-weight: 600; font-size: var(--t-intitule-size); } .champ > small { font-size: var(--t-interface-size); color: var(--texte-second); }
-.champ input, .champ textarea { width: 100%; min-height: var(--h-normal); padding: var(--sp-2) var(--sp-3); border: 1px solid var(--bord-champ); border-radius: var(--radius-sm); background: var(--composant); font-size: var(--t-texte-size); line-height: 1.5; }
+.champ input, .champ textarea { width: 100%; min-height: var(--h-normal); padding: var(--sp-2) var(--sp-3); border: 1px solid var(--bord-champ); border-radius: var(--radius-sm); background: var(--composant); font-size: var(--t-champ-size); line-height: 1.5; }
 .champ ::placeholder { color: var(--texte-second); opacity: 1; }
 .champ.moyen input { width: min(100%, 360px); } .champ.long input { width: min(100%, 480px); } .champ.large, .champ.long { width: 100%; } .ligne .champ { width: auto; }
 .libre { font-family: inherit !important; min-height: 0 !important; margin: 0 !important; }
-.formulaire { display: grid; gap: var(--sp-5); }
+.formulaire { display: grid; gap: var(--sp-5); justify-items: start; }
 .ligne { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: end; }
 /* Choisir un fichier : un vrai bouton, dans la langue de la personne. */
 .depot input { position: absolute; width: 1px; height: 1px; opacity: 0; } .depot:focus-within { outline: 2px solid var(--ink); outline-offset: 3px; }
 .choix { display: grid; gap: var(--sp-1); } .choix legend { padding: 0; } .choix label { display: flex; gap: var(--sp-3); align-items: baseline; min-height: var(--h-normal); padding: var(--sp-2) 0; cursor: pointer; } .choix input { width: 18px; height: 18px; margin: 0; accent-color: var(--c-ink); flex: none; translate: 0 3px; }
 
 /* ---------- La feuille : un texte de la mémoire, tel qu'il est gardé ---------- */
-.feuille { background: var(--c-white); border-radius: var(--radius-xs); padding: var(--sp-6) var(--sp-7) var(--sp-7); box-shadow: var(--shadow-float); font-size: var(--t-chapo-size); line-height: 1.6; }
+.feuille { background: var(--c-white); border-radius: var(--radius-xs); padding: var(--sp-6) var(--sp-7) var(--sp-7); box-shadow: var(--shadow-float); font-size: var(--t-texte-size); line-height: 1.6; }
 .feuille > .fichier { font-size: var(--t-interface-size); color: var(--texte-second); }
 .feuille :is(h1, h2) { font-size: var(--t-titre-section-size); line-height: var(--t-titre-section-leading); letter-spacing: 0; margin: var(--sp-3) 0 var(--sp-4); text-wrap: balance; }
 .points { display: grid; gap: var(--sp-1); } .points li { position: relative; padding-left: var(--sp-5); } .points li::before { content: ''; position: absolute; left: 1px; top: .74em; width: 9px; height: 2px; background: currentColor; }
@@ -100,7 +97,7 @@ main p { max-width: 36em; } .actes, .entete, .montrer { max-width: none !importa
 .feuille textarea { display: block; width: 100%; min-height: 320px; margin-top: var(--sp-3); padding: var(--sp-4); border: 1px solid var(--bord-champ); border-radius: var(--radius-sm); background: var(--composant); font: 400 var(--t-texte-size)/1.6 var(--police-donnee); resize: vertical; field-sizing: content; }
 /* Au pied de la feuille : le dossier où elle ira, puis la réponse. */
 .pied { display: flex; flex-wrap: wrap; gap: var(--sp-4); align-items: center; justify-content: space-between; margin-top: var(--sp-8); }
-.ou { display: flex; align-items: center; gap: var(--sp-3); font-size: var(--t-interface-size); line-height: 1.4; } .ou b { display: block; font-size: var(--t-texte-size); } .ou svg { width: 48px; height: 40px; flex: none; }
+.ou { display: flex; align-items: center; gap: var(--sp-3); font-size: var(--t-interface-size); line-height: 1.4; } .ou b { display: block; } .ou svg { width: 34px; height: 28px; flex: none; }
 
 /* Décider : la question à gauche, le texte entier à droite. */
 .decider { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: var(--sp-5) var(--sp-8); align-items: start; }
@@ -114,21 +111,21 @@ main p { max-width: 36em; } .actes, .entete, .montrer { max-width: none !importa
 .fait { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; font-weight: 600; outline: none; } p.fait { margin-bottom: var(--sp-5); max-width: 720px; }
 .fait .act { flex: none; } .outils .fait, .actes .fait { min-height: var(--h-court); font-size: var(--t-interface-size); }
 /* Des lignes courtes : qui a fait quoi, et quand. */
-.nouvelles { display: grid; max-width: 720px; } .nouvelles li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-5); min-height: var(--h-court); align-items: baseline; padding: var(--sp-1) 0; }
+.nouvelles { display: grid; max-width: 720px; } .nouvelles li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-5); min-height: var(--sp-6); align-items: baseline; padding: var(--sp-1) 0; }
 
-/* ---------- Un projet : tous ses textes à gauche, celui qu'on lit à droite. On passe de l'un à l'autre en un clic. ---------- */
-main.avec { display: grid; grid-template-columns: 320px minmax(0, 1fr); padding: 0; align-items: start; }
-main.avec > .corps { max-width: 816px; padding: var(--sp-8) var(--sp-8) var(--sp-9); outline: none; } main.avec .retour { display: none; }
-.textes { position: sticky; top: 0; height: 100vh; overflow-y: auto; overscroll-behavior: contain; padding: var(--sp-8) var(--sp-3) var(--sp-7); box-shadow: inset -1px 0 0 var(--hairline-strong); }
-.textes > p, .textes > .outil, .textes > .nomprojet { padding-inline: var(--sp-3); }
-.nomprojet { font: var(--lettrage-graisse) var(--t-titre-bloc-size)/1.1 var(--police-lettrage); letter-spacing: var(--t-titre-bloc-tracking); text-transform: var(--lettrage-casse); } .nomprojet a { display: flex; align-items: start; gap: var(--sp-3); text-decoration: none; } .nomprojet svg { width: 32px; height: 26px; flex: none; }
-.nomprojet + p { margin: var(--sp-2) 0 var(--sp-3); }
-.outil { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; justify-content: space-between; margin-top: var(--sp-2); } .outil { flex-wrap: nowrap; } .outil > p { flex: 1 1 0; min-width: 0; } .outil > .act { flex: none; } .outil .regle { max-width: 100%; text-overflow: ellipsis; }
+/* ---------- Un texte ouvert : son dossier reste à gauche, pour passer au texte suivant en un clic. ---------- */
+main.avec { display: grid; grid-template-columns: 280px minmax(0, 1fr); padding: 0; align-items: start; }
+main.avec > .corps { max-width: 816px; padding: var(--sp-7) var(--sp-7) var(--sp-9); outline: none; }
+.textes { position: sticky; top: 0; height: 100vh; overflow-y: auto; overscroll-behavior: contain; padding: var(--sp-7) var(--sp-3) var(--sp-7); box-shadow: inset -1px 0 0 var(--hairline-strong); }
+.textes p, .textes .chemin { padding-inline: var(--sp-3); } .textes .ajout { margin: var(--sp-3) 0 var(--sp-2); }
+.nomprojet { font: var(--lettrage-graisse) var(--t-titre-bloc-size)/1.1 var(--police-lettrage); letter-spacing: var(--t-titre-bloc-tracking); text-transform: var(--lettrage-casse); } .nomprojet a { display: flex; align-items: start; gap: var(--sp-3); text-decoration: none; } .nomprojet svg { width: 24px; height: 20px; flex: none; } .nomprojet a:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; } .nomprojet span { min-width: 0; overflow-wrap: anywhere; }
 /* Les noms de groupes restent discrets : c'est le nom du projet et la ligne noire qu'on doit voir d'abord. */
-.textes h2, .attentes h2 { padding: var(--sp-5) var(--sp-3) var(--sp-1); font: 600 var(--t-intitule-size)/1.35 var(--police-interface); text-transform: none; letter-spacing: 0; } .textes h2.att { padding-bottom: var(--sp-2); }
+.textes h2, .attentes h2 { padding: var(--sp-4) var(--sp-3) var(--sp-1); font: 600 var(--t-intitule-size)/1.35 var(--police-interface); text-transform: none; letter-spacing: 0; } .textes h2.att { padding-bottom: var(--sp-2); }
 .attente { display: inline-block; background: var(--a-decider); color: var(--c-white); border-radius: var(--radius-xs); padding: var(--sp-1) var(--sp-2); font: 600 var(--t-legende-size)/1.2 var(--police-interface); letter-spacing: 0; text-transform: none; }
 /* Une ligne de la liste. Là où l'on est : noir sur blanc devient blanc sur noir, comme dans le menu. */
-.txt { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); width: 100%; min-height: var(--h-court); padding: calc(var(--sp-1) + var(--calage)) var(--sp-3) var(--sp-1); border-radius: var(--radius-sm); font-size: var(--t-intitule-size); line-height: 1.35; text-decoration: none; overflow-wrap: anywhere; }
+.txt { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); width: 100%; min-height: var(--h-court); padding: calc(var(--sp-1) + var(--calage)) var(--sp-3) var(--sp-1); border-radius: var(--radius-sm); font-size: var(--t-intitule-size); line-height: 1.35; text-decoration: none; }
+.txt > span:not(.cache) { min-width: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .txt > span.fichier { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.txt.dossier { justify-content: start; } .txt.dossier svg { flex: none; } .txt.dossier small { margin-left: auto; }
 .txt small { flex: none; font-size: var(--t-legende-size); color: var(--texte-second); } .txt:hover { background: var(--composant); }
 .txt[aria-current] { background: var(--c-ink); color: var(--c-white); } .txt[aria-current] small { color: inherit; }
 .act[aria-current] { background: var(--c-ink); color: var(--c-white); }
@@ -136,7 +133,7 @@ main.avec > .corps { max-width: 816px; padding: var(--sp-8) var(--sp-8) var(--sp
 .parties { display: grid; gap: var(--sp-7); margin-top: var(--sp-7); } .parties > section { display: grid; gap: var(--sp-3); justify-items: start; } .parties .formulaire { width: 100%; justify-items: start; }
 
 /* La file de ce qui attend : même geste, le texte suivant s'affiche dès qu'on a répondu. */
-.decider.file { grid-template-columns: 320px minmax(0, 1fr); margin-top: var(--sp-6); } .attentes { margin-left: calc(var(--sp-3) * -1); } .attentes > section:first-child h2 { padding-top: 0; }
+.decider.file { grid-template-columns: 280px minmax(0, 1fr); margin-top: var(--sp-6); } .attentes { margin-left: calc(var(--sp-3) * -1); } .attentes > section:first-child h2 { padding-top: 0; }
 .attentes .petit { padding: 0 var(--sp-3) var(--sp-3); } .attentes .petit + .act { margin: 0 var(--sp-3) var(--sp-2); }
 .cartes { position: sticky; top: var(--sp-6); max-width: 720px; } .cartes > .fait { min-height: var(--h-court); }
 
@@ -147,34 +144,50 @@ details > summary { cursor: pointer; min-height: var(--h-court); display: inline
 details > summary::-webkit-details-marker { display: none; } details > summary:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
 details[open] > summary { margin-bottom: var(--sp-2); }
 
-/* Où l'on est : le dossier, qui est aussi le chemin de retour. */
-.retour { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: var(--h-normal); margin-bottom: var(--sp-3); font-weight: 600; } .retour svg { width: 34px; height: 28px; flex: none; } .retour span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; } .retour { text-decoration: none; } .retour:hover span { text-decoration-thickness: 2px; }
-.titre { display: flex; align-items: center; gap: var(--sp-4); } .titre svg { width: 64px; height: 53px; flex: none; }
+/* Où l'on est : le chemin depuis « Projets ». Chaque nom est un retour, en un clic. Trop long, un nom se coupe ; dans la colonne et sur téléphone, le milieu se replie. */
+.chemin { margin-bottom: var(--sp-2); color: var(--texte-second); } .chemin ol { display: flex; flex-wrap: wrap; align-items: center; } .chemin li { display: flex; align-items: center; min-width: 0; } .chemin li + li::before { content: '/'; margin-inline: var(--sp-2); }
+.chemin a { display: block; max-width: 26ch; padding: calc(var(--sp-1) + var(--calage)) 0 var(--sp-1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--hairline-strong); } .chemin a:hover { text-decoration-color: currentColor; }
+.chemin .coupe, .chemin.seul { display: none; } .textes .chemin .loin { display: none; } .textes .chemin .coupe { display: flex; } .textes .chemin ol { flex-wrap: nowrap; } .textes .chemin a { max-width: none; } .textes .chemin li:last-child { flex: 0 1 auto; } .textes .chemin li:not(:last-child) { flex: none; }
+.titre { display: flex; align-items: start; gap: var(--sp-3); } .titre svg { width: 36px; height: 30px; flex: none; }
 .attend { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; margin-top: var(--sp-5); }
-.tete { display: flex; flex-wrap: wrap; gap: var(--sp-4) var(--sp-6); align-items: end; justify-content: space-between; }
+.tete { display: flex; gap: var(--sp-4) var(--sp-6); align-items: start; justify-content: space-between; } .tete h1 { min-width: 0; padding-top: calc((var(--h-normal) - 1.05em) / 2); overflow-wrap: anywhere; } .tete > :is(.act, .actes) { flex: none; } .tete + .sec { margin-top: var(--sp-2); } .tenu { display: inline-block; }
 
 /* ---------- Un début de projet : une partie sous l'autre ---------- */
 .memo { display: grid; gap: var(--sp-7); margin-top: var(--sp-7); max-width: 640px; } .memo .t { margin-top: var(--sp-2); font-size: var(--t-chapo-size); line-height: var(--t-chapo-leading); } .memo .t > * + * { margin-top: var(--sp-2); } .memo .marge { margin-top: var(--sp-2); }
 
 /* ---------- Une liste : on suit une colonne des yeux ; à droite, seulement ce qui sort de l'ordinaire ---------- */
-.liste { width: 100%; border-collapse: collapse; font-size: var(--t-texte-size); }
-.liste th { padding: var(--sp-6) 0 var(--sp-1); text-align: left; font: var(--lettrage-graisse) var(--t-titre-bloc-size)/1 var(--police-lettrage); text-transform: var(--lettrage-casse); letter-spacing: var(--t-titre-bloc-tracking); } .liste th span { margin-left: var(--sp-2); font: 400 var(--t-interface-size)/1 var(--police-interface); text-transform: none; letter-spacing: 0; color: var(--texte-second); }
-.liste td { height: 48px; padding: 0; vertical-align: middle; } .liste td:nth-child(2) { width: 24%; } .liste td:nth-child(3) { width: 12%; } .liste td:last-child { width: 27%; text-align: right; }
-.liste td:first-child a { display: flex; align-items: center; gap: var(--sp-3); min-height: var(--sp-8); text-decoration: none; } .liste td:first-child svg { width: 34px; height: 28px; flex: none; }
+.liste { width: 100%; border-collapse: collapse; }
+.liste th { padding: var(--sp-5) 0 var(--sp-1); text-align: left; font: var(--lettrage-graisse) var(--t-titre-bloc-size)/1 var(--police-lettrage); text-transform: var(--lettrage-casse); letter-spacing: var(--t-titre-bloc-tracking); } .liste th span { margin-left: var(--sp-2); font: 400 var(--t-interface-size)/1 var(--police-interface); text-transform: none; letter-spacing: 0; color: var(--texte-second); }
+.liste td { height: var(--h-normal); padding: 0; vertical-align: middle; } .liste td:nth-child(2) { width: 24%; } .liste td:nth-child(3) { width: 12%; } .liste td:last-child { width: 27%; text-align: right; }
+.liste td:first-child a { display: flex; align-items: center; gap: var(--sp-3); min-height: var(--h-normal); text-decoration: none; } .liste td:first-child svg { width: 24px; height: 20px; flex: none; }
 .liste td:first-child { border-radius: var(--radius-sm) 0 0 var(--radius-sm); } .liste td:last-child { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
 @media (hover: hover) and (min-width: 901px) {
   .liste tr:is(:hover, :focus-within) td { background: var(--composant); } .liste tr:is(:hover, :focus-within) td:first-child { box-shadow: -12px 0 0 var(--composant); } .liste tr:is(:hover, :focus-within) td:last-child { box-shadow: 12px 0 0 var(--composant); }
 }
-.montrer { margin: var(--sp-5) 0 var(--sp-3); } .bilan { margin-top: var(--sp-5); font-weight: 600; } .bilan:empty { display: none; } .rien { margin-top: var(--sp-4); }
+.montrer { margin: var(--sp-4) 0 var(--sp-1); }
+/* Un projet, un dossier : une ligne par nom, comme dans un gestionnaire de fichiers. Le nom, ce qu'il contient ou son état, sa date, et « … » pour le ranger. */
+.fichiers { table-layout: fixed; margin-top: var(--sp-5); } .montrer + .fichiers { margin-top: var(--sp-3); } .fichiers col.c2 { width: 17%; } .fichiers col.c3 { width: 88px; } .fichiers col.c4 { width: var(--h-normal); } .fichiers col.c5 { width: 96px; } .liste.fichiers td:nth-child(n) { width: auto; } .fichiers td.sec { padding-right: var(--sp-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fichiers td:first-child { padding-right: var(--sp-4); } .fichiers td:first-child :is(a, .nu) { display: flex; align-items: center; gap: var(--sp-3); min-height: var(--h-normal); } .fichiers td:first-child :is(a, .nu) > span { min-width: 0; padding-top: var(--calage); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .fichiers a:hover > span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.fichiers tbody:first-of-type th { padding-top: 0; } .fichiers tbody:first-of-type:has(.attente) th { padding-bottom: var(--sp-2); } .fichiers td:last-child { position: relative; }
+.fichiers .message td { height: auto; padding: var(--sp-1) 0; border-radius: var(--radius-sm); text-align: left; background: none !important; box-shadow: none !important; } .fichiers .message p { margin: 0; max-width: none; } .fichiers form { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; padding: var(--sp-1) 0; } .fichiers form input { flex: 1 1 200px; min-width: 0; min-height: var(--h-court); padding: 0 var(--sp-3); border: 1px solid var(--bord-champ); border-radius: var(--radius-sm); background: var(--composant); font-size: var(--t-champ-size); }
+.plus { width: var(--h-normal); min-height: var(--h-normal); padding: 0; background: none; } .plus[aria-expanded=true] { background: var(--composant-survol); }
+.archives { margin-top: var(--sp-6); } .archives .fichiers { margin-top: var(--sp-2); } .archives col.c4 { width: 104px; }
+/* Le petit menu d'une ligne, et la fenêtre pour choisir un dossier. */
+.menu { position: absolute; right: 0; top: 100%; z-index: 6; display: grid; min-width: 220px; padding: var(--sp-2); border-radius: var(--radius); background: var(--c-white); box-shadow: var(--shadow-float); text-align: left; } .menu.haut { top: auto; bottom: 100%; }
+.menu :is(a, button) { display: flex; align-items: center; min-height: var(--h-normal); padding: var(--calage) var(--sp-3) 0; border-radius: var(--radius-sm); text-decoration: none; } .menu :is(a, button):is(:hover, :focus-visible) { background: var(--composant); }
+.fenetre { width: min(480px, calc(100vw - var(--sp-6))); max-height: calc(100vh - var(--sp-8)); padding: var(--sp-5); border: 0; border-radius: var(--radius); background: var(--c-white); color: var(--ink); } .fenetre::backdrop { background: color-mix(in srgb, var(--c-ink) 55%, transparent); }
+.fenetre h2 { overflow-wrap: anywhere; } .fenetre .choix { max-height: min(44vh, 400px); margin: var(--sp-3) calc(var(--sp-2) * -1) var(--sp-4); overflow-y: auto; } .fenetre .choix label { align-items: center; padding: 0 var(--sp-2); border-radius: var(--radius-sm); } .fenetre .choix label:hover { background: var(--composant); } .fenetre .choix input { translate: 0; } .fenetre .choix svg { flex: none; } .fenetre .choix small { margin-left: auto; flex: none; font-size: var(--t-legende-size); color: var(--texte-second); } .fenetre .champ { margin-bottom: var(--sp-4); }
+.lignes-t { margin-top: var(--sp-6); } .lignes-t li { display: flex; align-items: center; min-height: var(--h-normal); }
+ .bilan { margin-top: var(--sp-5); font-weight: 600; } .bilan:empty { display: none; } .rien { margin-top: var(--sp-4); }
 .liste .nom { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--hairline-strong); } .liste a:hover .nom { text-decoration-color: currentColor; }
 .liste .extrait { display: block; padding-bottom: var(--sp-3); font-size: var(--t-interface-size); color: var(--texte-second); } .extrait mark { background: none; color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 
 /* ---------- Un nom à gauche, sa règle à droite (équipe, réglages, importer, exporter) ---------- */
 .fiches { display: grid; gap: var(--sp-7); margin-top: var(--sp-7); }
-.fiches > section { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: var(--sp-2) var(--sp-8); align-items: start; }
+.fiches > section { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: var(--sp-2) var(--sp-7); align-items: start; }
 .fiches > section > div:first-child > h2 + p { margin-top: var(--sp-1); font-size: var(--t-interface-size); color: var(--texte-second); }
 .fiches .r { display: grid; gap: var(--sp-3); justify-items: start; } .fiches .r > .formulaire { width: 100%; } .fiches .r > :not(p) { max-width: 100%; }
-.agent { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: var(--sp-1) var(--sp-4); align-items: center; width: 100%; font-size: var(--t-chapo-size); } .agent > :is(img, svg) { width: 28px; height: 28px; } .agent .detail { grid-column: 2; font-size: var(--t-interface-size); line-height: 1.5; color: var(--texte-second); max-width: var(--lecture); }
+.agent { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: var(--sp-1) var(--sp-3); align-items: center; width: 100%; font-size: var(--t-chapo-size); } .agent > :is(img, svg) { width: 24px; height: 24px; } .agent .detail { grid-column: 2; font-size: var(--t-interface-size); line-height: 1.5; color: var(--texte-second); max-width: var(--lecture); }
 .agent > .act { grid-column: 3; grid-row: 1; }
 
 /* Un tableau de nombres : alignés à droite pour se comparer d'un coup d'œil. */
@@ -183,47 +196,57 @@ details[open] > summary { margin-bottom: var(--sp-2); }
 
 .tel { display: none; }
 
-@media (max-width: 1180px) and (min-width: 901px) { main { padding-inline: var(--sp-7); } .ap { grid-template-columns: 212px minmax(0, 1fr); background: linear-gradient(90deg, var(--c-ink) 212px, var(--c-white) 212px); } main.avec, .decider.file { grid-template-columns: 272px minmax(0, 1fr); } main.avec > .corps { padding-inline: var(--sp-6); } .decider:not(.file) { grid-template-columns: 1fr; } .fiches > section { grid-template-columns: 200px minmax(0, 1fr); gap: var(--sp-2) var(--sp-6); } }
+@media (max-width: 1180px) and (min-width: 901px) { main { padding-inline: var(--sp-7); } :root { --barre: 204px; } main.avec, .decider.file { grid-template-columns: 248px minmax(0, 1fr); } main.avec > .corps { padding-inline: var(--sp-6); } .decider:not(.file) { grid-template-columns: 1fr; } .fiches > section { grid-template-columns: 200px minmax(0, 1fr); gap: var(--sp-2) var(--sp-6); } }
+
+/* Au doigt, téléphone ou tablette : 44 px pour tout ce qui se touche, et 16 dans les champs (sinon l'écran grossit tout seul). */
+@media (max-width: 900px), (pointer: coarse) {
+  :root { --h-court: 44px; --h-normal: 44px; --h-grand: 48px; --t-champ-size: 16px; }
+  details > summary { display: flex; align-items: center; width: fit-content; } .chemin a, .nomprojet a { display: flex; align-items: center; min-height: var(--h-normal); } .chemin a { display: block; padding: 13px 0 9px; } .nomprojet a { align-items: center; }
+  .phrase:not(.seule) { display: inline-flex; align-items: center; justify-content: center; min-width: var(--h-normal); min-height: var(--h-normal); } :is(p, .dire):has(> .phrase:not(.seule)) { line-height: 3.2; } .liens a { display: inline-flex; align-items: center; min-height: var(--h-normal); } .etat > p:has(.regle), .formulaire p:has(.regle), .parties .dire:has(.regle), .montrer:has(.regle) { line-height: 3.4; }
+}
 
 @media (max-width: 900px) {
-  .ap { display: block; background: none; }
+  .ap { display: block; background: none; } .liste.fichiers { display: table; } .liste.fichiers tbody { display: table-row-group; } .liste.fichiers tr { display: table-row; } .liste.fichiers :is(td, th):nth-child(n) { display: table-cell; }
   .cote { position: fixed; z-index: 5; inset: auto 0 0; height: auto; overflow: visible; flex-direction: row; padding: 0 0 env(safe-area-inset-bottom); background: var(--c-ink); }
-  .cote .marque, .cote ul, .cote .ordi { display: none; } .cote .tel { display: inline; }
+  .cote .marque, .cote .ordi { display: none; } .cote .tel { display: inline; }
   .cote nav { flex: 1; margin: 0; display: flex; } .cote .bas { margin: 0; padding: 0; display: flex; }
-  .mot { flex: 1 1 auto; margin: 0; min-height: var(--sp-9); padding: var(--sp-1) var(--sp-2); display: grid; place-content: center; justify-items: center; border-radius: 0; font-size: var(--t-titre-bloc-size); text-align: center; } .cote .bas .mot small { display: none; }
-  .mot small { margin-top: var(--sp-1); } .mot small.attente { padding: var(--sp-1) var(--sp-2); } .mot.dedans { background: var(--c-white); color: var(--ink); }
-  main { padding: var(--sp-5) var(--sp-4) calc(var(--sp-9) + var(--sp-7)); } .titre { gap: var(--sp-3); } .titre svg { width: 50px; height: 42px; }
+  .mot { flex: 1 1 auto; margin: 0; min-height: 56px; padding: var(--sp-1) var(--sp-2); display: grid; gap: 2px; place-content: center; justify-items: center; border-radius: 0; text-align: center; } .cote .bas .mot small { display: none; } .mot:has(.calme) { gap: 0; justify-content: center; }
+  .mot.dedans { background: var(--c-white); color: var(--ink); }
+  main { padding: var(--sp-5) var(--sp-4) calc(var(--sp-9) + var(--sp-7)); } .titre svg { width: 32px; height: 27px; }
   .decider, .fiches > section { grid-template-columns: minmax(0, 1fr); }
-  main.avec { padding: 0; grid-template-columns: 272px minmax(0, 1fr); } main.avec > .corps { padding: var(--sp-6) var(--sp-5) calc(var(--sp-9) + var(--sp-7)); } .textes { padding: var(--sp-6) var(--sp-2) calc(var(--sp-9) + var(--sp-5)); } .decider.file { grid-template-columns: 252px minmax(0, 1fr); gap: var(--sp-5); }
-  .txt, .act.court, .regle, details > summary, .nomprojet a { min-height: var(--h-normal); } details > summary { display: flex; align-items: center; width: fit-content; } .phrase:not(.seule) { display: inline-flex; align-items: center; justify-content: center; min-width: var(--h-normal); min-height: var(--h-normal); } :is(p, .dire):has(> .phrase:not(.seule)) { line-height: 3; } .liens a { display: inline-flex; align-items: center; min-height: var(--h-normal); } .etat > p:has(.regle), .formulaire p:has(.regle), .parties .dire:has(.regle) { line-height: 3; }
+  main.avec { padding: 0; grid-template-columns: 232px minmax(0, 1fr); } main.avec > .corps { padding: var(--sp-6) var(--sp-5) calc(var(--sp-9) + var(--sp-7)); } .textes { padding: var(--sp-6) var(--sp-2) calc(var(--sp-9) + var(--sp-5)); } .decider.file { grid-template-columns: 232px minmax(0, 1fr); gap: var(--sp-5); }
   .feuille { padding: var(--sp-5) var(--sp-4); } .pied { margin-top: var(--sp-6); }
     .liste, .liste tbody { display: block; } .liste tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: center; } .liste td, .liste td:last-child { width: auto; height: auto; } .liste td:nth-child(2), .liste td:nth-child(3) { display: none; } .liste th { grid-column: 1 / -1; } .liste td:first-child a { overflow-wrap: anywhere; }
   .fiches { gap: var(--sp-7); } .agent > .act { grid-column: 2; grid-row: auto; order: 1; justify-self: start; margin-top: var(--sp-2); }
   .nombre td + td, .nombre th + th { width: auto; padding-left: var(--sp-4); }
   main .tel { display: block; }
 }
-@media (max-width: 350px) { .mot { font-size: 18px; padding-inline: 5px; } }
 @media (prefers-reduced-motion: no-preference) { .act, .phrase, .regle { transition: background-color 140ms cubic-bezier(.32, .72, 0, 1); } }
-.trouves td:first-child { width: 52%; padding-right: var(--sp-6); }
+.trouves td:first-child { width: 46%; padding-right: var(--sp-5); } .trouves td { white-space: nowrap; } .trouves td:first-child { white-space: normal; }
 /* Téléphone : une chose à la fois. Le projet montre la liste ; un texte se lit seul, le dossier ramène à la liste. */
 @media (max-width: 699px) {
+  :root { --t-legende-size: 14px; --t-chapo-size: 15px; --t-interface-size: 15px; --t-intitule-size: 15px; --t-bouton-size: 15px; } .regle { font-size: 16px; } .mot { font-size: 14px; }
   main.avec, .decider.file { grid-template-columns: minmax(0, 1fr); } main.avec > .corps { padding: var(--sp-5) var(--sp-4) calc(var(--sp-9) + var(--sp-7)); }
-  main.avec .textes { display: none; } main.avec .retour { display: inline-flex; margin-bottom: var(--sp-2); }
-  main.telliste .textes { display: block; position: static; height: auto; overflow: visible; box-shadow: none; padding: var(--sp-5) var(--sp-1) calc(var(--sp-9) + var(--sp-7)); } main.telliste > .corps { display: none; }
-  .telliste .nomprojet { font-size: var(--t-titre-page-size); line-height: 1; } .telliste .nomprojet svg { width: 43px; height: 36px; } main.telliste .txt[aria-current] { background: none; color: inherit; } main.telliste .txt[aria-current] small { color: var(--texte-second); }
+  main.avec .textes { display: none; } main.avec .chemin.seul { display: block; }
+  .chemin .loin { display: none; } .chemin .coupe { display: flex; } .chemin ol { flex-wrap: nowrap; } .chemin a { max-width: none; } .chemin li:not(:last-child) { flex: none; }
+  .tete:has(.actes) { display: grid; } .tete:has(.actes) .actes { justify-self: start; } .montrer { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; line-height: 1.5 !important; }
+  /* Sur téléphone, l'état et la date passent sous le nom ; toute la ligne ouvre. */
+  .liste.fichiers, .liste.fichiers tbody { display: block; } .liste.fichiers tr { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: 32px 26px; gap: 0; align-items: start; } .liste.fichiers tr:is(:has(th), .message) { display: block; } .liste.fichiers :is(td, th):nth-child(n) { display: block; padding: 0; } .liste.fichiers tr:has(th) th:nth-child(n) { padding: var(--sp-5) 0 var(--sp-1); } .liste.fichiers tbody:first-of-type tr:has(th) th:nth-child(n) { padding-top: var(--sp-2); }
+  .liste.fichiers td:first-child { grid-area: 1 / 1 / 3 / 3; } .fichiers td:first-child :is(a, .nu) { align-items: start; min-height: 58px; padding-top: 10px; } .liste.fichiers td:nth-child(2) { grid-area: 2 / 1; padding-left: 36px; } .liste.fichiers td:nth-child(3) { grid-area: 2 / 2; } .fichiers td.sec { font-size: var(--t-legende-size); line-height: 1.4; pointer-events: none; } .fichiers td:nth-child(2):not(:empty) + td::before { content: ', '; }
+  .liste.fichiers tr:has(form) { display: block; } .liste.fichiers tr:has(form) td:not(:first-child):nth-child(n) { display: none; }
+  .liste.fichiers tr:not(.message) td:last-child:not(:first-child) { grid-area: 1 / 3 / 3 / 4; align-self: center; }
   .trouves td:first-child { width: auto; padding-right: var(--sp-4); } .trouves td:last-child { white-space: nowrap; } .cartes { position: static; order: -1; } .etat > p { flex-basis: 100%; } .nouvelles li { gap: var(--sp-3); }
 }
 .feuille + .actes { margin-top: var(--sp-4); }
 
-.textes > .fait { padding: 0 var(--sp-3); margin-bottom: var(--sp-4); }
 /* Les mots à dire à son agent : une ligne chacun, on la trouve sans tout lire. */
 .mots { display: grid; gap: var(--sp-1); margin-top: var(--sp-3); } .mots li { display: grid; grid-template-columns: var(--sp-9) minmax(0, 1fr); gap: var(--sp-4); align-items: center; min-height: var(--h-normal); } .mots .phrase { justify-self: start; }
 .liens { display: grid; gap: var(--sp-2); }
 /* L'adresse à donner à son agent, et le bouton qui la copie. */
-.adresse { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-4); align-items: center; margin-top: var(--sp-5); font-size: var(--t-texte-size); overflow-wrap: anywhere; }
+.adresse { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-4); align-items: center; margin-top: var(--sp-5); overflow-wrap: anywhere; }
 /* Pendant que ça charge : la forme de ce qui arrive, à la même place, pour que rien ne saute. */
 .trait { display: block; height: var(--sp-3); border-radius: var(--radius-xs); background: var(--composant); } .trait.titre-t { height: var(--sp-6); } .trait.ligne-t { height: var(--h-court); border-radius: var(--radius-sm); }
 .traits { display: grid; gap: var(--sp-4); } .textes .traits { gap: var(--sp-5); padding: var(--sp-6) var(--sp-3); }
 @media (prefers-reduced-motion: no-preference) { .trait { animation: attendre 1.6s ease-in-out infinite alternate; } @keyframes attendre { to { opacity: .45; } } }
 /* Ce qui n'a pas marché : dit près du bouton, le texte écrit reste là. */
-.souci { display: grid; gap: var(--sp-2); justify-items: start; max-width: var(--lecture); } .souci b { font-size: var(--t-texte-size); }
+.souci { display: grid; gap: var(--sp-2); justify-items: start; max-width: var(--lecture); }

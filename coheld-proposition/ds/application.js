@@ -5,7 +5,9 @@
    data-sur="…" data-oui="…"  demande avant de faire, pour ce qui coûte cher
    data-dit="…"               ouvre l'écran suivant et y dit ce qui s'est passé, avec « Annuler »
    data-erreur="…"            ce que dit un champ vide ; data-exact="…" : le mot à taper
-   {} dans une phrase         le premier champ rempli */
+   {} dans une phrase         le premier champ rempli
+   data-menu="texte|dossier"  le bouton « … » d'une ligne : renommer, déplacer, archiver
+   data-deplacer              choisir un autre dossier pour le texte ouvert */
 (function () {
   var un = function (s, r) { return (r || document).querySelector(s); }, tous = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var voix = un('#annonce');
@@ -28,10 +30,9 @@
   function partir(href, texte) { location.href = href + (texte ? '#fait=' + encodeURIComponent(texte + '|' + ici + (/^#[\w-]+$/.test(location.hash) ? location.hash : '')) : ''); }
   function arrivee() {
     var m = location.hash.match(/^#fait=(.*)$/), f = un('p.fait:not(.change)');
-    if (f && un('main.telliste') && f.offsetParent === null) un('.textes').prepend(f); /* téléphone : le message passe au-dessus de la liste */
     if (!m) return;
     var d = decodeURIComponent(m[1]).split('|'), lieu = un('.corps');
-    if (!f) { f = creer('p', 'fait'); f.append(creer('span')); if (lieu.offsetParent === null) lieu = un('.textes'); var r = un('.retour', lieu); if (r) r.after(f); else lieu.prepend(f); }
+    if (!f) { f = creer('p', 'fait'); f.append(creer('span')); var r = un('.chemin', lieu); if (r) r.after(f); else lieu.prepend(f); }
     f.firstElementChild.textContent = d[0]; var a = un('a', f);
     if (/^app-[a-z0-9-]+\.html(#[\w-]+)?$/.test(d[1])) { if (!a) { a = creer('a', 'act court', 'Annuler'); f.append(a); } a.href = d[1]; }
     try { history.replaceState(null, '', location.pathname); } catch (e) {}
@@ -82,6 +83,9 @@
       annoncer('Copié. Collez-le dans votre agent.'); p.style.minWidth = p.offsetWidth + 'px'; p.textContent = 'Copié'; setTimeout(function () { p.textContent = avant; p.style.minWidth = ''; }, 2000); return;
     }
     var b = e.target.closest('button, a'); if (!b) return;
+    if (b.dataset.menu) { ouvrirMenu(b); return; }
+    if (b.hasAttribute('data-deplacer')) { choisir(un('.textes'), un('[data-texte]:not([hidden]) .entete .fichier, .entete .fichier').textContent, null, function (lieu) { fait(b, 'Rangé dans « ' + lieu + ' ».', rendre(b)); }, b); return; }
+    if (b.dataset.remettre) { fait(b, 'Remis dans la liste.', rendre(b)); return; }
     if (b.dataset.sur) {
       var q = creer('span', 'sur'), l = creer('span', 'actes'); q.append(creer('span', '', b.dataset.sur), l);
       var fermer = function () { q.remove(); b.hidden = false; };
@@ -124,6 +128,7 @@
     if (s.type === 'file') { if (s.files[0]) { s.parentNode.firstChild.nodeValue = s.files[0].name; effacer(s); } return; }
     if (!s.matches('select')) return;
     if (s.hasAttribute('data-filtre')) { trier(); return; }
+    if (s.hasAttribute('data-ordre')) { ordonner(s); return; }
     if (s.form || s.hasAttribute('data-muet') || s.closest('[data-carte]')) return;
     var lieu = s.closest('.etat, .agent, p'), vieux = lieu.nextElementSibling; if (vieux && vieux.classList.contains('change')) vieux.remove();
     if (s.value === s.dataset.avant) return;
@@ -141,9 +146,11 @@
         var i = net(dedans).indexOf(net(mot)), dansNom = net(nom).indexOf(net(mot)) >= 0; ok = dansNom || i >= 0;
         if (i >= 0 && dedans.length === net(dedans).length) { x = creer('span', 'extrait'); var de = Math.max(0, dedans.lastIndexOf(' ', Math.max(0, i - 40))); x.append((de ? '… ' : '') + dedans.slice(de, i), creer('mark', '', dedans.slice(i, i + mot.length)), dedans.slice(i + mot.length, i + mot.length + 70) + (dedans.length > i + mot.length + 70 ? ' …' : '')); l.cells[0].append(x); }
       }
+      if (l.hasAttribute('data-range') && !s.value) ok = false; /* ce qui est dans un dossier ne sort que si on le demande */
       l.hidden = !ok; if (ok) n++;
     });
     tous('[data-groupe]').forEach(function (g) { g.hidden = !un('[data-genre]:not([hidden])', g); });
+    tous('[data-tous-dossiers]').forEach(function (g) { g.hidden = !!s.value; });
     var bilan = un('.bilan'); if (bilan) { bilan.textContent = !mot ? '' : n ? '« ' + mot + ' » se trouve dans ' + n + (n > 1 ? ' textes.' : ' texte.') : 'Aucun texte ne contient « ' + mot + ' »' + (s.value ? ' dans ce que vous montrez.' : '.'); un('.rien').hidden = !!n; }
   }
   function chercher() { trier(); }
@@ -151,10 +158,82 @@
   /* Une page qui contient plusieurs textes montre celui de l'adresse ; la liste le marque. */
   function ouvrir() {
     var t = tous('[data-texte]'); if (!t.length) return; var id = location.hash.slice(1), v = t.filter(function (x) { return x.dataset.texte === id; })[0] || t[0];
-    t.forEach(function (x) { x.hidden = x !== v; }); tous('.textes .txt').forEach(function (a) { if (a.hash === '#' + v.dataset.texte && nom(a.pathname) === ici) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    t.forEach(function (x) { x.hidden = x !== v; });
+    /* À gauche : le dossier du texte ouvert. */
+    tous('[data-lieu]').forEach(function (l) { l.hidden = !tous('.txt', l).some(function (a) { return a.hash === '#' + v.dataset.texte && nom(a.pathname) === ici; }); }); tous('.textes .txt').forEach(function (a) { if (a.hash === '#' + v.dataset.texte && nom(a.pathname) === ici) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     document.title = un('h1', v).textContent + ' · Coheld'; scrollTo(0, 0);
   }
   addEventListener('hashchange', ouvrir);
+
+  /* Ranger une liste : les dossiers restent devant, les textes derrière. */
+  function ordonner(s) {
+    var lieu = s.closest('[data-texte]') || document;
+    tous('.fichiers:not(.archives *) tbody', lieu).forEach(function (g) {
+      var l = tous('tr[data-jour]', g), poids = function (x) { return x.dataset.genre ? 1 : 0; }, mot = function (x) { return net(x.cells[0].textContent); };
+      l.sort(function (a, b) { return poids(a) - poids(b) || (s.value === 'nom' ? mot(a).localeCompare(mot(b), 'fr', { numeric: true }) : b.dataset.jour - a.dataset.jour); }).forEach(function (x) { g.append(x); });
+    });
+    annoncer(s.value === 'nom' ? 'Rangé par nom' : 'Rangé du plus récent au plus ancien');
+  }
+
+  /* Le bouton « … » d'une ligne. Il s'ouvre au clic, se parcourt avec les flèches, se ferme avec Échap. */
+  var CHOIX = { texte: [['Renommer', renommer], ['Déplacer', deplacer], ['Partager', 'app-doc-partager.html'], ['Épingler', epingler], ['Archiver', archiver]], dossier: [['Renommer', renommer], ['Déplacer', deplacer], ['Ajouter dedans', 'app-ajouter.html'], ['Créer un lien de dépôt', deposer], ['Archiver', archiver]] }, menu;
+  function fermerMenu(rendreLeDoigt) { if (!menu) return; var b = menu.bouton; menu.remove(); menu = null; b.setAttribute('aria-expanded', 'false'); if (rendreLeDoigt) b.focus(); }
+  function ouvrirMenu(b) {
+    if (menu) { var meme = menu.bouton === b; fermerMenu(true); if (meme) return; }
+    menu = creer('div', 'menu'); menu.setAttribute('role', 'menu'); menu.bouton = b; menu.setAttribute('aria-label', b.getAttribute('aria-label'));
+    CHOIX[b.dataset.menu].forEach(function (c) {
+      var x = creer(typeof c[1] === 'string' ? 'a' : 'button', '', c[0]); x.setAttribute('role', 'menuitem'); x.tabIndex = -1;
+      if (typeof c[1] === 'string') x.href = c[1]; else { x.type = 'button'; x.onclick = function (ev) { ev.stopPropagation(); var l = b.closest('tr'); fermerMenu(true); c[1](l, b); }; }
+      menu.append(x);
+    });
+    b.after(menu); b.setAttribute('aria-expanded', 'true');
+    if (menu.getBoundingClientRect().bottom > innerHeight - (innerWidth < 901 ? 72 : 8)) menu.classList.add('haut');
+    menu.firstChild.focus({ preventScroll: true });
+  }
+  document.addEventListener('pointerdown', function (e) { if (menu && !menu.contains(e.target) && !menu.bouton.contains(e.target)) fermerMenu(); });
+  document.addEventListener('keydown', function (e) {
+    if (!menu) return; var l = tous('[role=menuitem]', menu), i = l.indexOf(document.activeElement);
+    if (e.key === 'Escape' || e.key === 'Tab') { e.preventDefault(); fermerMenu(true); return; }
+    var vers = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: l.length - 1 }[e.key]; if (vers === undefined) return; e.preventDefault(); l[(vers + l.length) % l.length].focus();
+  });
+  function nomDe(l) { return un('a > span', l).textContent; }
+  /* Ce qui vient de se passer prend la place de la ligne, ou se met juste dessous. */
+  function dire(l, texte, defaire, garder) {
+    tous('.fichiers .message').forEach(function (x) { x.remove(); });
+    var m = creer('tr', 'message'), c = creer('td'), p = creer('p', 'fait'); c.colSpan = 4; m.append(c); c.append(p); p.tabIndex = -1;
+    p.append(creer('span', '', texte)); if (defaire) p.append(bouton('Annuler', '', function () { m.remove(); l.hidden = false; defaire(); un('.plus', l).focus(); annoncer('Annulé'); }));
+    l.after(m); l.hidden = !garder; p.focus({ preventScroll: true }); annoncer(texte);
+  }
+  function rien() {}
+  function archiver(l) { dire(l, '« ' + nomDe(l) + ' » est archivé. Rien n’est effacé.', rien); }
+  function epingler(l) { var suite = l.nextElementSibling, g = l.parentNode, premier = un('tr[data-jour]', g); if (premier !== l) premier.before(l); dire(l, 'Épinglé : il reste en haut, pour tout le projet.', function () { g.insertBefore(l, suite); }, true); }
+  function deposer(l) { dire(l, 'Le lien est copié. Ce qu’on y dépose arrivera dans « ' + nomDe(l) + ' ».', null, true); }
+  function deplacer(l, b) { choisir(l.closest('.fichiers'), nomDe(l), l.dataset.genre ? null : nomDe(l), function (lieu) { dire(l, '« ' + nomDe(l) + ' » est maintenant dans « ' + lieu + ' ».', rien); }, b); }
+  function renommer(l, b) {
+    var a = un('a', l), s = un('a > span', l), vieux = s.textContent, f = creer('form'), c = creer('input'), ok = creer('button', 'act noir court', 'Garder ce nom');
+    c.value = vieux; c.setAttribute('aria-label', 'Nouveau nom'); f.noValidate = true; f.append(c, ok, bouton('Annuler', '', finir)); a.hidden = true; a.after(f); c.focus(); c.setSelectionRange(0, /\.md$/.test(vieux) ? vieux.length - 3 : vieux.length);
+    function finir() { f.remove(); a.hidden = false; b.focus(); }
+    ok.type = 'button'; ok.onclick = function () { var v = c.value.trim(); if (!v || v === vieux) { finir(); return; } finir(); mettre(v); dire(l, 'Renommé.', function () { mettre(vieux); }, true); };
+    c.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); ok.click(); } if (e.key === 'Escape') finir(); };
+    function mettre(v) { s.textContent = v; a.title = v; b.setAttribute('aria-label', 'Ranger ou modifier : ' + v); }
+  }
+  /* Choisir un dossier : tous les dossiers du projet, chacun décalé sous le sien. On peut aussi en créer un. */
+  function choisir(source, quoi, sauf, faire, b) {
+    var d = creer('dialog', 'fenetre'), f = creer('form'), liste = creer('div', 'choix'), noms = (source.dataset.dossiers || '').split('|').filter(function (n) { return n && (!sauf || n.split(' / ').indexOf(sauf) < 0); }), dessin = un('.fichiers a[href*=dossier] svg, .txt.dossier svg');
+    var page = un('[data-lieu]:not([hidden]) .nomprojet span') || un('[data-texte]:not([hidden]) h1'), place = page ? page.textContent : source.dataset.projet; /* là où il est rangé maintenant */
+    if (b.closest('tr[data-range]')) place = b.closest('tr').cells[1].textContent;
+    var h = creer('h2', '', 'Déplacer « ' + quoi + ' »'); h.id = 'titre-fenetre'; d.setAttribute('aria-labelledby', h.id); liste.setAttribute('role', 'radiogroup'); liste.setAttribute('aria-labelledby', h.id);
+    function ajouter(texte, valeur, niveau, sans) { var l = creer('label'), r = creer('input'); r.type = 'radio'; r.name = 'lieu'; r.value = valeur; l.style.paddingLeft = 8 + niveau * 24 + 'px'; l.append(r); if (dessin && !sans) l.append(dessin.cloneNode(true)); l.append(creer('span', '', texte)); if (valeur && valeur === place) { l.append(creer('small', '', 'il est ici')); r.checked = true; } liste.append(l); return r; }
+    ajouter(source.dataset.projet + ', sans dossier', source.dataset.projet, 0, true);
+    noms.forEach(function (n) { var p = n.split(' / '); ajouter(p[p.length - 1], p[p.length - 1], p.length - 1); });
+    ajouter('Un nouveau dossier', '', 0, true);
+    var champ = creer('label', 'champ large'), nomNeuf = creer('input'); champ.append(creer('span', '', 'Son nom'), nomNeuf); champ.hidden = true;
+    liste.onchange = function () { champ.hidden = !!f.elements.lieu.value; if (!champ.hidden) nomNeuf.focus(); };
+    var actes = creer('p', 'actes'), oui = creer('button', 'act noir', 'Déplacer ici'), non = creer('button', 'act', 'Annuler'); oui.type = non.type = 'button'; actes.append(oui, non); f.append(h, liste, champ, actes); d.append(f); document.body.append(d);
+    non.onclick = function () { d.close(); }; d.onclose = function () { d.remove(); if (b.isConnected && !b.hidden && document.activeElement === document.body) b.focus(); };
+    oui.onclick = function (e) { e.stopPropagation(); var lieu = f.elements.lieu.value || nomNeuf.value.trim(); if (!lieu) { effacer(nomNeuf); montrer(nomNeuf, 'Donnez un nom au dossier.'); nomNeuf.focus(); return; } d.close(); if (lieu !== place) faire(lieu); };
+    d.showModal();
+  }
 
   /* La liste reste où on l'avait laissée. */
   var liste = un('.textes');
