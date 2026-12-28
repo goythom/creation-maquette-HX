@@ -28,7 +28,7 @@ Les pièces sont montrées dans `app-systeme.html`. Les règles complètes et la
 
 - Fond blanc pour le travail, noir pour le menu. Le gris clair est réservé à ce qui se touche : bouton, mot réglable, champ, phrase à copier.
 - Le rouge veut dire « à vous de décider » (et, une seule fois, « effacer pour de bon »). Bouton, petite étiquette ou dossier d’équipe, jamais un bandeau.
-- Une seule action forte par écran. Boutons de 36, 44 ou 52 px. Aucun texte sous 13 px.
+- Une seule action forte par écran. Boutons de 36, 44 ou 52 px. Aucun texte sous 14 px.
 - On lit la chose avant d’en décider : le texte est là, les boutons sont au pied de la feuille.
 - Un projet montre tous ses textes à gauche et celui qu’on lit à droite : on passe de l’un à l’autre en un clic. Là où l’on est, la ligne est noire. Sur téléphone (moins de 700 px), la liste d’abord, puis le texte seul.
 - Quand plusieurs choses attendent, répondre affiche la suivante. Seules les notes qu’on a écrites soi-même se valident ensemble.

@@ -23,7 +23,8 @@
 - Pas de boîte dans une boîte. Fond blanc ; le gris clair est réservé à ce qui se touche et aux traits d'attente.
 
 ## 4. Texte
-- Six tailles : 13, 15, 16, 22, titre de feuille, titre d'écran. Trois graisses : 400, 600, 800.
+- Cinq tailles : 14 pour une mention, 16 pour lire, écrire et agir, 22, titre de feuille, titre d'écran. Trois graisses : 400, 600, 800.
+- Jamais sous 14 px. Pour distinguer deux textes de 16 px, on change la graisse ou le gris, pas la taille : l'œil ne voit pas la différence entre 15 et 16.
 - Un bouton dit ce qui se passe : « Garder la version 5 », pas « Envoyer ».
 - Un état n'a qu'un nom : validé, en cours, à décider, refusé, dépassé.
 

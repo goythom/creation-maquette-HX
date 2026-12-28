@@ -11,8 +11,8 @@ html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--c-white); color: var(--ink); font: 400 var(--t-texte-size)/var(--t-texte-leading) var(--police-interface); font-variant-ligatures: no-common-ligatures; }
 h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; border: 0; }
 ul, ol { list-style: none; }
-/* Dans l'application, six tailles et pas une de plus : 13, 15, 16, 22, titre de feuille, titre d'écran. Trois graisses : 400, 600, 800. */
-:root { --t-chapo-size: var(--t-texte-size); --t-interface-size: var(--t-intitule-size); --lecture: 34em; /* environ 65 signes par ligne */ --calage: 2px; /* la police est dessinée un peu haut : seul écart hors échelle */ --bord-champ: var(--c-gray-53); /* 3,5:1 sur blanc : on voit où écrire */ }
+/* Dans l'application, cinq tailles et pas une de plus : 14 pour une mention, 16 pour lire et agir, 22, titre de feuille, titre d'écran. 13 était petit, et l'œil ne distingue pas 15 de 16. Trois graisses : 400, 600, 800. */
+:root { --t-legende-size: 14px; --t-chapo-size: var(--t-texte-size); --t-interface-size: var(--t-texte-size); --t-intitule-size: var(--t-texte-size); --t-bouton-size: var(--t-texte-size); --lecture: 34em; /* environ 65 signes par ligne */ --calage: 2px; /* la police est dessinée un peu haut : seul écart hors échelle */ --bord-champ: var(--c-gray-53); /* 3,5:1 sur blanc : on voit où écrire */ }
 a, button, select, input, textarea { color: inherit; font: inherit; letter-spacing: inherit; }
 button { border: 0; background: none; padding: 0; cursor: pointer; text-align: left; }
 b { font-weight: 600; }
@@ -123,7 +123,7 @@ main.avec > .corps { max-width: 816px; padding: var(--sp-8) var(--sp-8) var(--sp
 .textes > p, .textes > .outil, .textes > .nomprojet { padding-inline: var(--sp-3); }
 .nomprojet { font: var(--lettrage-graisse) var(--t-titre-bloc-size)/1.1 var(--police-lettrage); letter-spacing: var(--t-titre-bloc-tracking); text-transform: var(--lettrage-casse); } .nomprojet a { display: flex; align-items: start; gap: var(--sp-3); text-decoration: none; } .nomprojet svg { width: 32px; height: 26px; flex: none; }
 .nomprojet + p { margin: var(--sp-2) 0 var(--sp-3); }
-.outil { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; justify-content: space-between; margin-top: var(--sp-2); } .outil > p { flex: 1 0 186px; } .outil .regle { max-width: 100%; text-overflow: ellipsis; }
+.outil { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; justify-content: space-between; margin-top: var(--sp-2); } .outil { flex-wrap: nowrap; } .outil > p { flex: 1 1 0; min-width: 0; } .outil > .act { flex: none; } .outil .regle { max-width: 100%; text-overflow: ellipsis; }
 /* Les noms de groupes restent discrets : c'est le nom du projet et la ligne noire qu'on doit voir d'abord. */
 .textes h2, .attentes h2 { padding: var(--sp-5) var(--sp-3) var(--sp-1); font: 600 var(--t-intitule-size)/1.35 var(--police-interface); text-transform: none; letter-spacing: 0; } .textes h2.att { padding-bottom: var(--sp-2); }
 .attente { display: inline-block; background: var(--a-decider); color: var(--c-white); border-radius: var(--radius-xs); padding: var(--sp-1) var(--sp-2); font: 600 var(--t-legende-size)/1.2 var(--police-interface); letter-spacing: 0; text-transform: none; }
